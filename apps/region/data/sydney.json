@@ -4,7 +4,7 @@
   "lang": "en",
   "city": "Sydney",
   "country": "Australija",
-  "updatedAt": "2026-11-29T12:37:16.447Z",
+  "updatedAt": "2026-11-29T13:15:05.864Z",
   "sources": [
     {
       "id": "abc",
@@ -14,7 +14,7 @@
       "fetched": 25,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T12:37:11.934Z"
+      "checkedAt": "2026-11-29T13:15:01.615Z"
     },
     {
       "id": "smh",
@@ -24,7 +24,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T12:37:12.020Z"
+      "checkedAt": "2026-11-29T13:15:01.630Z"
     },
     {
       "id": "guardianau",
@@ -34,7 +34,7 @@
       "fetched": 121,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T12:37:12.236Z"
+      "checkedAt": "2026-11-29T13:15:01.662Z"
     },
     {
       "id": "newscomau",
@@ -46,7 +46,7 @@
       "errors": [
         "https://www.news.com.au/content-feeds/latest-news-national/: nije feed"
       ],
-      "checkedAt": "2026-11-29T12:37:12.714Z"
+      "checkedAt": "2026-11-29T13:15:03.116Z"
     },
     {
       "id": "sbs",
@@ -56,7 +56,7 @@
       "fetched": 25,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T12:37:13.273Z"
+      "checkedAt": "2026-11-29T13:15:03.626Z"
     },
     {
       "id": "afr",
@@ -68,7 +68,7 @@
       "errors": [
         "https://www.afr.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T12:37:14.330Z"
+      "checkedAt": "2026-11-29T13:15:04.347Z"
     },
     {
       "id": "theaustralian",
@@ -80,7 +80,7 @@
       "errors": [
         "https://www.theaustralian.com.au/feed/: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T12:37:15.187Z"
+      "checkedAt": "2026-11-29T13:15:05.118Z"
     },
     {
       "id": "9news",
@@ -90,12 +90,65 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.9news.com.au/rss: HTTP 406"
+        "https://www.9news.com.au/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T12:37:16.447Z"
+      "checkedAt": "2026-11-29T13:15:05.863Z"
     }
   ],
   "items": [
+    {
+      "slug": "sydney-2026-11-29-smh-superquiz-monday-november-30-3209a8",
+      "title": "Superquiz, Monday, November 30",
+      "summary": "Trivia buffs, test your knowledge with today’s interactive superquiz.",
+      "date": "2026-11-29T12:59:00.000Z",
+      "url": "https://www.smh.com.au/national/superquiz-monday-november-30-20261129-p61hzy.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source": "smh",
+      "sourceName": "The Sydney Morning Herald",
+      "categories": [
+        "National"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Superquiz, Monday, November 30",
+      "addedAt": "2026-11-29T13:15:01.631Z"
+    },
+    {
+      "slug": "sydney-2026-11-29-guardianau-brighton-v-newcastle-sunderland-v-tottenham-6926ba",
+      "title": "Brighton v Newcastle, Sunderland v Tottenham, and more: Premier League – live",
+      "summary": "️⚽️ Premier League updates from the 2.05pm GMT kick-offs ⚽️ Live match centre | Latest table | Follow us on BlueSky There’s an early derby match in the Championship, too. Swansea are beating Cardiff 1-0 at home thanks to a strike from Joseph Opoku in the 15th minute. Hello. It’s a busy afternoon of Premier League action with four matches kicking off at, erm, 2.05pm before Arsenal v Manchester City at 4.30pm. We’ll have a separate live blog on that match so we’ll be focusing on: Continue reading...",
+      "date": "2026-11-29T12:50:25.000Z",
+      "url": "https://www.theguardian.com/football/live/2026/nov/29/brighton-v-newcastle-sunderland-v-tottenham-and-more-premier-league-live",
+      "source": "guardianau",
+      "sourceName": "The Guardian Australia",
+      "categories": [
+        "Football",
+        "Sport"
+      ],
+      "author": "Billy Munday (now) and Dominic Booth",
+      "theme": "sport",
+      "image": "https://i.guim.co.uk/img/media/dffd5acbfa23db2f1cbc8e830f3fd3c7c1760eeb/294_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=7d84fb1c656333bdeccc47110a5638fa",
+      "imageAlt": "Brighton v Newcastle, Sunderland v Tottenham, and more: Premier League – live",
+      "addedAt": "2026-11-29T13:15:01.663Z"
+    },
+    {
+      "slug": "sydney-2026-11-29-abc-saudi-arabia-says-the-yemen-war-could-end-3afa6a",
+      "title": "Saudi Arabia says the Yemen war could end 'tomorrow' if Houthis accept plan",
+      "summary": "Saudi-led Coalition spokesperson Major General Turki al-Maliki says if the Houthis agree to the road map set by the Yemeni government, the conflict will end almost immediately.",
+      "date": "2026-11-29T12:32:47.000Z",
+      "url": "https://www.abc.net.au/news/2026-11-29/saudi-coalition-says-war-could-end-tomorrow/107440420",
+      "source": "abc",
+      "sourceName": "ABC News",
+      "categories": [
+        "Unrest, Conflict and War",
+        "World Politics"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Saudi Arabia says the Yemen war could end 'tomorrow' if Houthis accept plan",
+      "addedAt": "2026-11-29T13:15:01.615Z"
+    },
     {
       "slug": "sydney-2026-11-29-guardianau-everton-v-liverpool-premier-league-live-b745f3",
       "title": "Everton v Liverpool: Premier League – live",

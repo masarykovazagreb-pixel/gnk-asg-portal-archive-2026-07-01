@@ -1,19 +1,19 @@
 {
   "version": 1,
   "lastRun": {
-    "at": "2026-11-29T12:38:02.275Z",
+    "at": "2026-11-29T13:15:50.511Z",
     "channels": {
       "zagreb": {
-        "fetched": 40,
-        "total": 4661,
+        "fetched": 24,
+        "total": 4685,
         "sourcesOk": 7,
         "sourcesTotal": 7,
         "corrupt": 0,
         "failed": []
       },
       "sarajevo": {
-        "fetched": 29,
-        "total": 3912,
+        "fetched": 20,
+        "total": 3932,
         "sourcesOk": 6,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -23,8 +23,8 @@
         ]
       },
       "ljubljana": {
-        "fetched": 35,
-        "total": 3772,
+        "fetched": 9,
+        "total": 3781,
         "sourcesOk": 6,
         "sourcesTotal": 13,
         "corrupt": 0,
@@ -39,8 +39,8 @@
         ]
       },
       "sofija": {
-        "fetched": 22,
-        "total": 2821,
+        "fetched": 9,
+        "total": 2830,
         "sourcesOk": 5,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -51,8 +51,8 @@
         ]
       },
       "nairobi": {
-        "fetched": 13,
-        "total": 1689,
+        "fetched": 2,
+        "total": 1691,
         "sourcesOk": 4,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -64,8 +64,8 @@
         ]
       },
       "newyork": {
-        "fetched": 17,
-        "total": 2492,
+        "fetched": 4,
+        "total": 2496,
         "sourcesOk": 7,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -74,8 +74,8 @@
         ]
       },
       "sydney": {
-        "fetched": 12,
-        "total": 2384,
+        "fetched": 3,
+        "total": 2387,
         "sourcesOk": 4,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -87,8 +87,8 @@
         ]
       },
       "kairo": {
-        "fetched": 15,
-        "total": 1195,
+        "fetched": 2,
+        "total": 1197,
         "sourcesOk": 4,
         "sourcesTotal": 9,
         "corrupt": 0,
@@ -101,8 +101,8 @@
         ]
       },
       "peking": {
-        "fetched": 15,
-        "total": 2059,
+        "fetched": 8,
+        "total": 2067,
         "sourcesOk": 6,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -115,48 +115,48 @@
     "built": [
       {
         "channel": "zagreb",
-        "pages": 4681,
-        "items": 4661
+        "pages": 4705,
+        "items": 4685
       },
       {
         "channel": "sarajevo",
-        "pages": 3932,
-        "items": 3912
+        "pages": 3952,
+        "items": 3932
       },
       {
         "channel": "ljubljana",
-        "pages": 3794,
-        "items": 3772
+        "pages": 3803,
+        "items": 3781
       },
       {
         "channel": "sofija",
-        "pages": 2840,
-        "items": 2821
+        "pages": 2849,
+        "items": 2830
       },
       {
         "channel": "nairobi",
-        "pages": 1706,
-        "items": 1689
+        "pages": 1708,
+        "items": 1691
       },
       {
         "channel": "newyork",
-        "pages": 2512,
-        "items": 2492
+        "pages": 2516,
+        "items": 2496
       },
       {
         "channel": "sydney",
-        "pages": 2402,
-        "items": 2384
+        "pages": 2405,
+        "items": 2387
       },
       {
         "channel": "kairo",
-        "pages": 1213,
-        "items": 1195
+        "pages": 1215,
+        "items": 1197
       },
       {
         "channel": "peking",
-        "pages": 2078,
-        "items": 2059
+        "pages": 2086,
+        "items": 2067
       }
     ],
     "env": {
@@ -164,6 +164,169 @@
     }
   },
   "runs": [
+    {
+      "at": "2026-11-29T13:15:50.511Z",
+      "channels": {
+        "zagreb": {
+          "fetched": 24,
+          "total": 4685,
+          "sourcesOk": 7,
+          "sourcesTotal": 7,
+          "corrupt": 0,
+          "failed": []
+        },
+        "sarajevo": {
+          "fetched": 20,
+          "total": 3932,
+          "sourcesOk": 6,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "oslobodjenje",
+            "hayat"
+          ]
+        },
+        "ljubljana": {
+          "fetched": 9,
+          "total": 3781,
+          "sourcesOk": 6,
+          "sourcesTotal": 13,
+          "corrupt": 0,
+          "failed": [
+            "sta",
+            "dnevnik",
+            "siol",
+            "mladina",
+            "zurnal24",
+            "primorske",
+            "staslo"
+          ]
+        },
+        "sofija": {
+          "fetched": 9,
+          "total": 2830,
+          "sourcesOk": 5,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "bta",
+            "novinite",
+            "btaen"
+          ]
+        },
+        "nairobi": {
+          "fetched": 2,
+          "total": 1691,
+          "sourcesOk": 4,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "star",
+            "businessdaily",
+            "citizen",
+            "eastafrican"
+          ]
+        },
+        "newyork": {
+          "fetched": 4,
+          "total": 2496,
+          "sourcesOk": 7,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "politico"
+          ]
+        },
+        "sydney": {
+          "fetched": 3,
+          "total": 2387,
+          "sourcesOk": 4,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "newscomau",
+            "afr",
+            "theaustralian",
+            "9news"
+          ]
+        },
+        "kairo": {
+          "fetched": 2,
+          "total": 1197,
+          "sourcesOk": 4,
+          "sourcesTotal": 9,
+          "corrupt": 0,
+          "failed": [
+            "youm7",
+            "almasryalyoum",
+            "aljazeera",
+            "ahram",
+            "ahramonline"
+          ]
+        },
+        "peking": {
+          "fetched": 8,
+          "total": 2067,
+          "sourcesOk": 6,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "zaobaozh",
+            "chinadaily"
+          ]
+        }
+      },
+      "built": [
+        {
+          "channel": "zagreb",
+          "pages": 4705,
+          "items": 4685
+        },
+        {
+          "channel": "sarajevo",
+          "pages": 3952,
+          "items": 3932
+        },
+        {
+          "channel": "ljubljana",
+          "pages": 3803,
+          "items": 3781
+        },
+        {
+          "channel": "sofija",
+          "pages": 2849,
+          "items": 2830
+        },
+        {
+          "channel": "nairobi",
+          "pages": 1708,
+          "items": 1691
+        },
+        {
+          "channel": "newyork",
+          "pages": 2516,
+          "items": 2496
+        },
+        {
+          "channel": "sydney",
+          "pages": 2405,
+          "items": 2387
+        },
+        {
+          "channel": "kairo",
+          "pages": 1215,
+          "items": 1197
+        },
+        {
+          "channel": "peking",
+          "pages": 2086,
+          "items": 2067
+        }
+      ],
+      "env": {
+        "node": "v22.23.5"
+      }
+    },
     {
       "at": "2026-11-29T12:38:02.275Z",
       "channels": {
@@ -6192,171 +6355,6 @@
           "channel": "peking",
           "pages": 1842,
           "items": 1823
-        }
-      ],
-      "env": {
-        "node": "v22.23.5"
-      }
-    },
-    {
-      "at": "2026-11-26T00:13:39.982Z",
-      "channels": {
-        "zagreb": {
-          "fetched": 33,
-          "total": 4003,
-          "sourcesOk": 6,
-          "sourcesTotal": 7,
-          "corrupt": 0,
-          "failed": [
-            "hrt"
-          ]
-        },
-        "sarajevo": {
-          "fetched": 26,
-          "total": 3419,
-          "sourcesOk": 6,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "oslobodjenje",
-            "hayat"
-          ]
-        },
-        "ljubljana": {
-          "fetched": 16,
-          "total": 3225,
-          "sourcesOk": 6,
-          "sourcesTotal": 13,
-          "corrupt": 0,
-          "failed": [
-            "sta",
-            "dnevnik",
-            "siol",
-            "mladina",
-            "zurnal24",
-            "primorske",
-            "staslo"
-          ]
-        },
-        "sofija": {
-          "fetched": 12,
-          "total": 2465,
-          "sourcesOk": 5,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "bta",
-            "novinite",
-            "btaen"
-          ]
-        },
-        "nairobi": {
-          "fetched": 3,
-          "total": 1457,
-          "sourcesOk": 4,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "star",
-            "businessdaily",
-            "citizen",
-            "eastafrican"
-          ]
-        },
-        "newyork": {
-          "fetched": 18,
-          "total": 2230,
-          "sourcesOk": 7,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "politico"
-          ]
-        },
-        "sydney": {
-          "fetched": 14,
-          "total": 2098,
-          "sourcesOk": 4,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "newscomau",
-            "afr",
-            "theaustralian",
-            "9news"
-          ]
-        },
-        "kairo": {
-          "fetched": 6,
-          "total": 1062,
-          "sourcesOk": 4,
-          "sourcesTotal": 9,
-          "corrupt": 0,
-          "failed": [
-            "youm7",
-            "almasryalyoum",
-            "aljazeera",
-            "ahram",
-            "ahramonline"
-          ]
-        },
-        "peking": {
-          "fetched": 9,
-          "total": 1809,
-          "sourcesOk": 6,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "zaobaozh",
-            "chinadaily"
-          ]
-        }
-      },
-      "built": [
-        {
-          "channel": "zagreb",
-          "pages": 4023,
-          "items": 4003
-        },
-        {
-          "channel": "sarajevo",
-          "pages": 3439,
-          "items": 3419
-        },
-        {
-          "channel": "ljubljana",
-          "pages": 3247,
-          "items": 3225
-        },
-        {
-          "channel": "sofija",
-          "pages": 2484,
-          "items": 2465
-        },
-        {
-          "channel": "nairobi",
-          "pages": 1474,
-          "items": 1457
-        },
-        {
-          "channel": "newyork",
-          "pages": 2250,
-          "items": 2230
-        },
-        {
-          "channel": "sydney",
-          "pages": 2116,
-          "items": 2098
-        },
-        {
-          "channel": "kairo",
-          "pages": 1080,
-          "items": 1062
-        },
-        {
-          "channel": "peking",
-          "pages": 1828,
-          "items": 1809
         }
       ],
       "env": {
