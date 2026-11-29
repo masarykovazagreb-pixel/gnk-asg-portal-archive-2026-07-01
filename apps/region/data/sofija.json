@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-29T01:03:18.479Z",
+  "updatedAt": "2026-11-29T01:23:40.303Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T01:03:09.722Z"
+      "checkedAt": "2026-11-29T01:23:32.892Z"
     },
     {
       "id": "capital",
@@ -27,20 +27,17 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T01:03:10.317Z"
+      "checkedAt": "2026-11-29T01:23:33.922Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.mediapool.bg/rss: HTTP 304",
-        "https://www.mediapool.bg/rss/: HTTP 304"
-      ],
-      "checkedAt": "2026-11-29T01:03:12.430Z"
+      "errors": [],
+      "checkedAt": "2026-11-29T01:23:34.950Z"
     },
     {
       "id": "dnevnikbg",
@@ -52,7 +49,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T01:03:13.631Z"
+      "checkedAt": "2026-11-29T01:23:36.177Z"
     },
     {
       "id": "actualno",
@@ -62,7 +59,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T01:03:14.343Z"
+      "checkedAt": "2026-11-29T01:23:36.893Z"
     },
     {
       "id": "sega",
@@ -72,7 +69,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T01:03:14.556Z"
+      "checkedAt": "2026-11-29T01:23:37.173Z"
     },
     {
       "id": "novinite",
@@ -84,7 +81,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T01:03:16.726Z"
+      "checkedAt": "2026-11-29T01:23:38.557Z"
     },
     {
       "id": "btaen",
@@ -96,7 +93,7 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T01:03:18.478Z"
+      "checkedAt": "2026-11-29T01:23:40.302Z"
     }
   ],
   "items": [
@@ -269,6 +266,26 @@
       "image": "https://static.actualno.com/actualno_2013/upload/news/2026/07/16/8159753255a97500e8279b9aee30eb50_2618915_1920x1080.jpg",
       "imageAlt": "Пълни резултати на всички мачове в Първа лига през сезон 2026/27 (ОБНОВЕНА)",
       "addedAt": "2026-11-29T00:35:42.696Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-mediapool-zimata-pak-ni-iznenada-zade-stvaha-bg-alert-01cd38",
+      "title": "Зимата пак ни изненада, задействаха BG-Alert в Царево и Разград",
+      "summary": "Обилен сняг, ураганен вятър и студ сковаваха страната. През деня станаха катастрофи на няколко места в страната, за щастие без жертви.Шофьори се оплакват от непочистени пътищата. Има закъсали автомобили и затворени пътни участъци…",
+      "date": "2026-11-28T17:56:00.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/zimata-pak-ni-iznenada-zadeistvaha-bg-alert-v-tsarevo-i-razgrad/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "Шипка",
+        "Петрохан",
+        "Ловеч"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Зимата пак ни изненада, задействаха BG-Alert в Царево и Разград",
+      "addedAt": "2026-11-29T01:23:34.951Z"
     },
     {
       "slug": "sofija-2026-11-28-sega-zografski-vleze-v-top-20-na-ski-skokovete-5cc5bc",
