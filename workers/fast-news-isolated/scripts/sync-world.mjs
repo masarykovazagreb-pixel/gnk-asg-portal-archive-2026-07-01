@@ -7,7 +7,7 @@ const cache=JSON.parse(await readFile(input,"utf8"));
 const origin=new URL(process.env.FAST_NEWS_DEV_ORIGIN||"");
 if(origin.origin!=="https://dev.gnk-asg.hr"||origin.protocol!=="https:"||origin.pathname!=="/"||origin.username||origin.password||origin.search||origin.hash)throw Error("Invalid authorized DEV origin");
 const token=process.env.FAST_NEWS_PUBLISH_TOKEN;if(!token)throw Error("Missing authorized publisher token");
-let ok=0,failed=0,skipped=0;
+let ok=0,failed=0,skipped=0,superseded=0;
 const failures=[];let cursor=0;
 async function worker(){while(cursor<countries.length){const c=countries[cursor++];
  const stamp=cache.scopeUpdatedAt?.countries?.[c.slug];
@@ -16,7 +16,7 @@ async function worker(){while(cursor<countries.length){const c=countries[cursor+
  const checks=(cache.sourceChecks||[]).filter(x=>x.kind==="country"&&x.scope===c.slug);
  const complete=checks.length>0&&!checks.some(x=>x.status==="failed");
  if(!items.length&&!complete){skipped++;continue}
- try{const res=await fetch(new URL("/api/world/snapshot",origin),{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({country:c.slug,updatedAt:stamp,items:items.slice(0,100),complete}),redirect:"error",signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error("HTTP "+res.status);const result=await res.json();if(result.status!=="accepted"||result.country!==c.slug)throw Error("Unconfirmed receipt");ok++}catch(e){failed++;failures.push({country:c.slug,reason:String(e.message).slice(0,120)})}
+ try{const res=await fetch(new URL("/api/world/snapshot",origin),{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({country:c.slug,updatedAt:stamp,items:items.slice(0,100),complete}),redirect:"error",signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error("HTTP "+res.status);const result=await res.json();if(result.status!=="accepted"||result.country!==c.slug||!Number.isInteger(result.items)||result.items<0||result.items>100)throw Error("Unconfirmed receipt");const stored=Date.parse(result.updatedAt),sent=Date.parse(stamp);if(!Number.isFinite(stored)||stored<sent||stored>Date.now()+300000)throw Error("Invalid receipt timestamp");if(stored>sent)superseded++;else ok++}catch(e){failed++;failures.push({country:c.slug,reason:String(e.message).slice(0,120)})}
 }}
 await Promise.all(Array.from({length:6},()=>worker()));
-console.log(JSON.stringify({acceptedSnapshots:ok,failedSnapshots:failed,skippedSnapshots:skipped,originalArticlesPublished:0,failures}));if(failed)process.exitCode=1;
+console.log(JSON.stringify({acceptedSnapshots:ok,supersededSnapshots:superseded,failedSnapshots:failed,skippedSnapshots:skipped,originalArticlesPublished:0,failures}));if(failed)process.exitCode=1;
