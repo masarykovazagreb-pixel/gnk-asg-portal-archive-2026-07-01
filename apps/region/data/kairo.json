@@ -4,7 +4,7 @@
   "lang": "ar",
   "city": "Kairo",
   "country": "Egipat",
-  "updatedAt": "2026-11-29T17:51:43.815Z",
+  "updatedAt": "2026-11-29T22:43:03.695Z",
   "sources": [
     {
       "id": "madamasr",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T17:51:38.043Z"
+      "checkedAt": "2026-11-29T22:42:26.153Z"
     },
     {
       "id": "egyptindependent",
@@ -24,7 +24,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T17:51:38.093Z"
+      "checkedAt": "2026-11-29T22:42:26.246Z"
     },
     {
       "id": "youm7",
@@ -36,7 +36,7 @@
       "errors": [
         "https://www.youm7.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T17:51:39.021Z"
+      "checkedAt": "2026-11-29T22:42:27.230Z"
     },
     {
       "id": "almasryalyoum",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.almasryalyoum.com/rss/: nije feed"
       ],
-      "checkedAt": "2026-11-29T17:51:39.069Z"
+      "checkedAt": "2026-11-29T22:42:27.461Z"
     },
     {
       "id": "aljazeera",
@@ -61,17 +61,17 @@
         "https://www.aljazeera.net/aljazeera/rss/ar: HTTP 404",
         "https://www.aljazeera.net/aljazeera/rss/all: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T17:51:41.530Z"
+      "checkedAt": "2026-11-29T22:42:30.902Z"
     },
     {
       "id": "skynewsarabia",
       "name": "Sky News Arabia",
       "url": "https://www.skynewsarabia.com/rss",
       "ok": true,
-      "fetched": 73,
+      "fetched": 70,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T17:51:41.566Z"
+      "checkedAt": "2026-11-29T22:42:31.053Z"
     },
     {
       "id": "ahram",
@@ -83,7 +83,7 @@
       "errors": [
         "https://gate.ahram.org.eg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T17:51:42.316Z"
+      "checkedAt": "2026-11-29T22:42:32.125Z"
     },
     {
       "id": "ahramonline",
@@ -95,20 +95,117 @@
       "errors": [
         "https://english.ahram.org.eg/rss.aspx: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T17:51:43.062Z"
+      "checkedAt": "2026-11-29T22:42:32.991Z"
     },
     {
       "id": "dailynewsegypt",
       "name": "Daily News Egypt (English)",
       "url": "https://www.dailynewsegypt.com/feed/",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-11-29T17:51:43.814Z"
+      "errors": [
+        "https://www.dailynewsegypt.com/feed/: This operation was aborted"
+      ],
+      "checkedAt": "2026-11-29T22:43:03.694Z"
     }
   ],
   "items": [
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-imi-dfd35e",
+      "title": "منى المري تزور مجموعة IMI وتوقع مذكرة تفاهم لتأهيل الكوادر",
+      "summary": "زارت منى غانم المري، نائب رئيس مجلس دبي للإعلام والمدير العام للمكتب الإعلامي لحكومة دبي ورئيسة نادي دبي للصحافة، مجموعة IMI الإعلامية في أبوظبي.",
+      "date": "2026-11-29T21:42:17.000Z",
+      "url": "https://www.skynewsarabia.com/varieties/1907975-%D9%85%D9%86%D9%89-%D8%A7%D9%84%D9%85%D8%B1%D9%8A-%D8%AA%D8%B2%D9%88%D8%B1-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-imi-%D9%88%D8%AA%D9%88%D9%82%D8%B9-%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D8%AA%D9%81%D8%A7%D9%87%D9%85-%D9%84%D8%AA%D8%A3%D9%87%D9%8A%D9%84-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%AF%D8%B1",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "politika",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/30/1907973/95/53/1-1907973.jpg",
+      "imageAlt": "منى المري تزور مجموعة IMI وتوقع مذكرة تفاهم لتأهيل الكوادر",
+      "addedAt": "2026-11-29T22:42:31.054Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-osvrt-7457f5",
+      "title": "انتخابات إسبانيا.. تقدم لليمين في استطلاعات ما بعد التصويت",
+      "summary": "أظهرت استطلاعات الرأي التي أجريت عقب التصويت فى الانتخابات البرلمانية في إسبانيا تقدما طفيفا لحزب الشعب المحافظ وحليفه المحتمل حزب \"فوكس\" اليميني المتطرف. وفقا لعدة وسائل إعلام.",
+      "date": "2026-11-29T20:00:29.000Z",
+      "url": "https://www.skynewsarabia.com/world/1907971-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D9%82%D8%AF%D9%85-%D9%84%D9%84%D9%8A%D9%85%D9%8A%D9%86-%D8%A7%D8%B3%D8%AA%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B5%D9%88%D9%8A%D8%AA",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "politika",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/30/1907972/95/53/1-1907972.jpg",
+      "imageAlt": "انتخابات إسبانيا.. تقدم لليمين في استطلاعات ما بعد التصويت",
+      "addedAt": "2026-11-29T22:42:31.054Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-24-cf436f",
+      "title": "السعودية تعلن تنفيذ رد على هجمات الحوثيين شمل تدمير 24 هدفا",
+      "summary": "أعلنت المملكة العربية السعودية تدمير 24 هدفا تابعا للحوثيين في رد عسكري على إطلاق الجماعة صواريخ باليستية وطائرات مسيرة على الأعيان المدنية في المملكة.",
+      "date": "2026-11-29T19:45:34.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1907970-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%B1%D8%AF-%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86-%D8%B4%D9%85%D9%84-%D8%AA%D8%AF%D9%85%D9%8A%D8%B1-24-%D9%87%D8%AF%D9%81%D8%A7",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/29/1907969/95/53/1-1907969.jpg",
+      "imageAlt": "السعودية تعلن تنفيذ رد على هجمات الحوثيين شمل تدمير 24 هدفا",
+      "addedAt": "2026-11-29T22:42:31.054Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-osvrt-8781e9",
+      "title": "\"سبيس إكس\" ترد على تقرير استخدام إيران \"ستارلينك\" في الحرب",
+      "summary": "قالت شركة ​\"سبيس إكس\" الأحد إن تقرير صحيفة \"واشنطن ​بوست\"عن استخدام إيران خدمة ⁠الإنترنت عبر الأقمار الصناعية (ستارلينك) في شن هجمات على قوات أميركية \"زائف بشكل قاطع\".",
+      "date": "2026-11-29T19:27:26.000Z",
+      "url": "https://www.skynewsarabia.com/world/1907967-%D8%B3%D8%A8%D9%8A%D8%B3-%D8%A5%D9%83%D8%B3-%D8%AA%D8%B1%D8%AF-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%D9%8A%D9%86%D9%83-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "rat",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/29/1907966/95/53/1-1907966.jpg",
+      "imageAlt": "\"سبيس إكس\" ترد على تقرير استخدام إيران \"ستارلينك\" في الحرب",
+      "addedAt": "2026-11-29T22:42:31.054Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-osvrt-afa67c",
+      "title": "الدوري الإنجليزي.. تعادل مثير يحسم قمة أرسنال ومانشستر سيتي",
+      "summary": "حسم التعادل الإيجابي 2-2 مواجهة أرسنال وضيفه مانشستر سيتي، الأحد، على ملعب الإمارات، ضمن منافسات الجولة الثانية عشرة من الدوري الإنجليزي الممتاز لكرة القدم، ليبقى الصراع على الصدارة دون تغيير.",
+      "date": "2026-11-29T19:15:16.000Z",
+      "url": "https://www.skynewsarabia.com/sport/1907965-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D8%AA%D8%B9%D8%A7%D8%AF%D9%84-%D9%85%D8%AB%D9%8A%D8%B1-%D9%8A%D8%AD%D8%B3%D9%85-%D9%82%D9%85%D8%A9-%D8%A3%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%88%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sport",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/29/1907964/95/53/1-1907964.jpg",
+      "imageAlt": "الدوري الإنجليزي.. تعادل مثير يحسم قمة أرسنال ومانشستر سيتي",
+      "addedAt": "2026-11-29T22:42:31.054Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-madamasr-osvrt-4efaf2",
+      "title": "«فين وحشتونا»",
+      "summary": "الحكومة تعلن خطة من 14 نقطة للحد من حوادث الطرق The post «فين وحشتونا» first appeared on Mada Masr .",
+      "date": "2026-11-29T17:49:07.000Z",
+      "url": "https://www.madamasr.com/2026/11/29/news/u/%d9%81%d9%8a%d9%86-%d9%88%d8%ad%d8%b4%d8%aa%d9%88%d9%86%d8%a7/",
+      "source": "madamasr",
+      "sourceName": "Mada Masr",
+      "categories": [
+        "النشرة",
+        "حوادث الطرق",
+        "سد النهضة",
+        "مدى مصر"
+      ],
+      "author": "مدى مصر",
+      "theme": "politika",
+      "image": "https://www.madamasr.com/wp-content/uploads/2026/11/Mada-5%D8%B0-150x150.jpg",
+      "imageAlt": "«فين وحشتونا»",
+      "addedAt": "2026-11-29T22:42:26.154Z"
+    },
     {
       "slug": "kairo-2026-11-29-skynewsarabia-osvrt-94fc0c",
       "title": "عراقجي: مقترح إيران لفتح مضيق هرمز لا يزال مطروحا",
