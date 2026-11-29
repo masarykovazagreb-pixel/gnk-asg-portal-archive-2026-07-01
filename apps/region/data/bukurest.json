@@ -4,7 +4,7 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-11-29T15:30:33.137Z",
+  "updatedAt": "2026-11-29T20:57:18.867Z",
   "sources": [
     {
       "id": "agerpres",
@@ -14,10 +14,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.agerpres.ro/rss: HTTP 520",
-        "https://www.agerpres.ro/rss/: HTTP 500"
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: This operation was aborted"
       ],
-      "checkedAt": "2026-11-29T15:30:27.431Z"
+      "checkedAt": "2026-11-29T20:57:11.264Z"
     },
     {
       "id": "hotnews",
@@ -27,17 +27,17 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T15:30:27.922Z"
+      "checkedAt": "2026-11-29T20:57:12.087Z"
     },
     {
       "id": "zf",
       "name": "Ziarul Financiar",
       "url": "https://www.zf.ro/rss",
       "ok": true,
-      "fetched": 20,
+      "fetched": 16,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T15:30:29.576Z"
+      "checkedAt": "2026-11-29T20:57:14.217Z"
     },
     {
       "id": "profit",
@@ -47,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T15:30:29.652Z"
+      "checkedAt": "2026-11-29T20:57:14.618Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 159,
+      "fetched": 139,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T15:30:31.131Z"
+      "checkedAt": "2026-11-29T20:57:16.948Z"
     },
     {
       "id": "g4media",
@@ -67,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T15:30:32.729Z"
+      "checkedAt": "2026-11-29T20:57:18.413Z"
     },
     {
       "id": "newsro",
@@ -77,10 +77,589 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T15:30:33.135Z"
+      "checkedAt": "2026-11-29T20:57:18.865Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-11-29-newsro-actiuni-de-verificare-a-zonelor-din-582daf",
+      "title": "Acţiuni de verificare a zonelor din municipiile Botoşani şi Dorohoi frecventate de oameni fără adăpost, în contextul temepraturilor extrem de scăzute, de până la minus 18 grade…",
+      "summary": "Pompierii şi poliţiştii locali din judeţul Botoşani, aflat sub atenţionare de ger cu temperaturi de până la minus 18 grade Celsius, au verificat zonele cunoscute ca fiind frecventate de oameni fără adăpost, expuşi temperaturilor extrem de scăzute. În urma acţiunilor, au fost găsite trei astfel de persoane, două dintre ele refuzând sprijinul, iar cea de-a treia fiind transportată de echipajul SMURD la Unitatea de Primiri Urgenţe pentru evaluarea stării de sănătate.",
+      "date": "2026-11-29T20:53:59.000Z",
+      "url": "https://www.news.ro/eveniment/actiuni-verificare-zonelor-municipiile-botosani-dorohoi-frecventate-oameni-adapost-contextul-temepraturilor-extrem-scazute-pana-minus-18-grade-celsius-prognozate-meteorologi-foto-1922405329592026112223018944",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Acţiuni de verificare a zonelor din municipiile Botoşani şi Dorohoi frecventate de oameni fără adăpost, în contextul temepraturilor extrem de scăzute, de până la minus 18 grade Cel",
+      "addedAt": "2026-11-29T20:57:18.865Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-digi24-ministrul-dezvoltarii-le-cere-primarilor-sa-e35758",
+      "title": "Ministrul Dezvoltării le cere primarilor să meargă din poartă în poartă: „Reforma administrativă nu se face din birou”",
+      "summary": "Ministrul Dezvoltării, Alexandru Stoica, consideră că reforma administrativă „nu se face din pix, din birou”, ci „stând de vorbă deschis cu oamenii care trăiesc zi de zi în aceste comunităţi”. „Nu intrăm cu forţa şi nu impunem nimic, ci încurajăm primarii să meargă din poartă în poartă, să se consulte cu fiecare cetăţean din localitate şi să construiască împreună această schimbare”, mai spune Stoica.",
+      "date": "2026-11-29T20:48:33.000Z",
+      "url": "https://www.digi24.ro/stiri/ministrul-dezvoltarii-le-cere-primarilor-sa-mearga-din-poarta-in-poarta-reforma-administrativa-nu-se-face-din-birou-4058033",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMSUyRjIwJTJGMzA4MDQyMV8zMDgw/NDIxX29yaWdpbmFsX3doYXRzYXBwX2lt/YWdlXzIwMjYtMTEtMjBfYXRfMTZfMTRf/MjMuanBlZyZoYXNoPWExYTAwYTU1ZjdlYjFiYjBmZmEyNDgzNTEyMDFkZWNh.jpeg",
+      "imageAlt": "Ministrul Dezvoltării le cere primarilor să meargă din poartă în poartă: „Reforma administrativă nu se face din birou”",
+      "addedAt": "2026-11-29T20:57:16.950Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-g4media-procurorul-claudiu-sandu-membru-al-csm-d4ddb7",
+      "title": "Procurorul Claudiu Sandu, membru al CSM, critică noul sistem ECRIS V / „Procurorul devine încet, încet un funcționar cu atribuții de statistică”",
+      "summary": "Procurorul Claudiu Sandu, membru CSM, susține că noul sistem electronic de gestionare a dosarelor, ECRIS V, le lasă procurorilor mai puțin timp pentru studierea și soluționarea cauzelor. Sandu spune, într-o postare pe Facebook, că mai mulți colegi i-au semnalat că trebuie să acceseze aplicația și să introducă date din dosar ori de câte ori îndeplinesc […] © G4Media.ro .",
+      "date": "2026-11-29T20:44:38.000Z",
+      "url": "https://www.g4media.ro/ecris-v-claudiu-sandu-critici-procurori.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "Claudiu Sandu",
+        "csm",
+        "digitalizarea justiției"
+      ],
+      "author": "Redacția",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/07/Claudiu-Sandu-scaled-e1785667055453.jpg",
+      "imageAlt": "Procurorul Claudiu Sandu, membru al CSM, critică noul sistem ECRIS V / „Procurorul devine încet, încet un funcționar cu atribuții de statistică”",
+      "addedAt": "2026-11-29T20:57:18.413Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-newsro-bundesliga-borussia-dortmund-bayer-06ea67",
+      "title": "Bundesliga: Borussia Dortmund – Bayer Leverkusen 1-2",
+      "summary": "Echipa germană Bayer Leverkusen a învins duminică seara, în deplasare, scor 2-1, pe Borussia Dortmund, în etapa a 11-a din Bundesliga.",
+      "date": "2026-11-29T20:41:13.000Z",
+      "url": "https://www.news.ro/sport/bundesliga-borussia-dortmund-bayer-leverkusen-1-2-1922404129132026112223018939",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Bundesliga: Borussia Dortmund – Bayer Leverkusen 1-2",
+      "addedAt": "2026-11-29T20:57:18.865Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-digi24-circulatia-feroviara-spre-si-dinspre-0931a7",
+      "title": "Circulaţia feroviară spre şi dinspre Aeroportul Henri Coandă, întreruptă temporar din cauza defectării unui tren",
+      "summary": "Compania Naţională de Căi Ferate „CFR” S.A. informează că duminică seară circulaţia feroviară spre şi dinspre Aeroportul Internaţional Henri Coandă (Otopeni) este întreruptă temporar, din cauza defectării unui tren de călători pe secţia de circulaţie cu linie simplă dintre haltele de mişcare Pajura şi Mogoşoaia. Potrivit sursei citate, a fost semnalat fum la nivelul materialului rulant. În această situaţie, circulaţia trenurilor pe sectorul respectiv al liniei 700 a fost întreruptă, astfel că un tren este staţionat în halta Mogoşoaia.",
+      "date": "2026-11-29T20:32:22.000Z",
+      "url": "https://www.digi24.ro/stiri/circulatia-feroviara-spre-si-dinspre-aeroportul-henri-coanda-intrerupta-temporar-din-cauza-defectarii-unui-tren-4058029",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA3dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjEl/MkYwNCUyRjA4JTJGMTMxMDgwNV8xMzEw/ODA1X2xpbmllLWRlLXRyZW4uanBnJmhh/c2g9NzhlMDlmZmE3MTNhMjZiNDhjNDM5NTFiNTExNGYyMDE=.jpg",
+      "imageAlt": "Circulaţia feroviară spre şi dinspre Aeroportul Henri Coandă, întreruptă temporar din cauza defectării unui tren",
+      "addedAt": "2026-11-29T20:57:16.950Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-newsro-radu-oprea-despre-pregatirea-populatiei-in-b9063e",
+      "title": "Radu Oprea, despre pregătirea populaţiei în cazul unui conflict: Pregătirea poate fi o componentă a descurajării / Parada militară este tot un astfel de răspuns în care arătăm…",
+      "summary": "Ministrul Apărării, Radu Oprea, a afirmat că pregătirea populaţiei în cazul izbucnirii unui conflict poate fi o componentă a descurajării, care se face contra unui posibil agresor pentru ca acesta să ştie că eşti pregătit. El a adăugat că parada militară este tot un astfel de răspuns deoarece astfel se arată capabilităţile noi ale Armatei Române, precizând că vor fi multe surprize în acest sens la parada de Ziua Naţională a României.",
+      "date": "2026-11-29T20:28:26.000Z",
+      "url": "https://www.news.ro/social/radu-oprea-pregatirea-populatiei-cazul-unui-conflict-pregatirea-componenta-descurajarii-parada-militara-tot-astfel-raspuns-aratam-capabilitatile-armatei-romane-vor-multe-surprize-1922402829262026112223018929",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Radu Oprea, despre pregătirea populaţiei în cazul unui conflict: Pregătirea poate fi o componentă a descurajării / Parada militară este tot un astfel de răspuns în care arătăm capa",
+      "addedAt": "2026-11-29T20:57:18.865Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-hotnews-deputat-albanez-impuscat-cu-un-glont-de-53379c",
+      "title": "Deputat albanez, împuşcat cu un glonţ de cauciuc de către poliţie în timpul manifestației antiguvernamentale de la Tirana",
+      "summary": "Un deputat albanez de opoziţie a fost împuşcat în spate cu un glonţ de cauciuc tras de poliţie la Tirana, duminică, pe fondul escaladării protestelor antiguvernamentale care durează de câteva luni şi care au continuat să se intensifice în weekend, relatează Politico, conform News.ro. Kliti Hoti, deputat al Partidului Democrat din opoziţie, a fost împuşcat …",
+      "date": "2026-11-29T20:26:00.000Z",
+      "url": "https://hotnews.ro/deputat-albanez-impuscat-cu-un-glont-de-cauciuc-de-catre-politie-in-timpul-manifestatiei-antiguvernamentale-de-la-tirana-2417494",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Ana Teșcan",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Deputat albanez, împuşcat cu un glonţ de cauciuc de către poliţie în timpul manifestației antiguvernamentale de la Tirana",
+      "addedAt": "2026-11-29T20:57:12.087Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-newsro-circulatia-feroviara-spre-si-dinspre-420f03",
+      "title": "Circulaţia feroviară spre şi dinspre Aeroportul Henri Coandă, întreruptă temporar din cauza defectării unui tren/ A fost semnalat fum la nivelul materialului rulant/ Un alt tren…",
+      "summary": "Compania Naţională de Căi Ferate „CFR” S.A. informează că duminică seară circulaţia feroviară spre şi dinspre Aeroportul Internaţional Henri Coandă (Otopeni) este întreruptă temporar, din cauza defectării unui tren de călători pe secţia de circulaţie cu linie simplă dintre haltele de mişcare Pajura şi Mogoşoaia. Potrivit sursei citate, a fost semnalat fum la nivelul materialului rulant. În această situaţie, circulaţia trenurilor pe sectorul respectiv al liniei 700 a fost întreruptă, astfel că un tren este staţionat în halta Mogoşoaia.",
+      "date": "2026-11-29T20:23:17.000Z",
+      "url": "https://www.news.ro/eveniment/circulatia-feroviara-spre-dinspre-aeroportul-henri-coanda-intrerupta-temporar-cauza-defectarii-unui-tren-semnalat-fum-nivelul-materialului-rulant-tren-stationeaza-halta-mogosoaia-1922402329172026112223018926",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Circulaţia feroviară spre şi dinspre Aeroportul Henri Coandă, întreruptă temporar din cauza defectării unui tren/ A fost semnalat fum la nivelul materialului rulant/ Un alt tren st",
+      "addedAt": "2026-11-29T20:57:18.866Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-zf-gheorghe-bacanu-cititor-zf-guvernul-va-565586",
+      "title": "Gheorghe Băcanu, cititor ZF: Guvernul va forţa în 2027 creşterea „economiilor forţate”? Probabil că da, întrucât nu s-a făcut mai nimic pentru reducerea cheltuielilor statului…",
+      "summary": "",
+      "date": "2026-11-29T20:23:00.000Z",
+      "url": "https://www.zf.ro/opinii/gheorghe-bacanu-cititor-zf-guvernul-va-forta-in-2027-cresterea-economiilor-fortate-probabil-ca-da-intrucat-nu-s-a-facut-mai-nimic-pentru-reducerea-cheltuielilor-statului-supradimensionat-23292096",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Opinii"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10369/23292096/1/oameni-strada-publimedia-shutterstock.jpg?width=700",
+      "imageAlt": "Gheorghe Băcanu, cititor ZF: Guvernul va forţa în 2027 creşterea „economiilor forţate”? Probabil că da, întrucât nu s-a făcut mai nimic pentru reducerea cheltuielilor statului supr",
+      "addedAt": "2026-11-29T20:57:14.218Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-digi24-horatiu-moldovan-atac-la-rogobete-2aa320",
+      "title": "Horaţiu Moldovan, atac la Rogobete: Propunerea de a limita activitatea medicilor din privat e şocantă şi profund discriminatorie",
+      "summary": "Fostul preşedinte al Casei Naţionale de Asigurări de Sănătate (CNAS) Horaţiu Moldovan afirmă că România trebuie să fie ţara în care medicii îşi doresc să rămână, nu ţara din care caută să plece, considerând „şocantă şi profund discriminatorie” propunerea ministrului Sănătăţii, Alexandru Rogobete, de a permite spitalelor publice să limiteze temporar activitatea medicilor în sistemul privat. Potrivit lui Moldovan, această propunere riscă să producă exact efectul opus celui declarat: plecarea medicilor din spitalele publice şi, mai grav, din România.",
+      "date": "2026-11-29T20:21:28.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/politica/horatiu-moldovan-atac-la-rogobete-propunerea-de-a-limita-activitatea-medicilor-din-privat-e-socanta-si-profund-discriminatorie-4058013",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOSUyRjAxJTJGMjkzNDE5OV8yOTM0/MTk5XzIwMjYtMDktMDEtMDgxNi5qcGcm/aGFzaD02NzkwZjM0OTRlYTMwZjFhNTYzYzNmMTM3MTg3ZjhiZA==.jpg",
+      "imageAlt": "Horaţiu Moldovan, atac la Rogobete: Propunerea de a limita activitatea medicilor din privat e şocantă şi profund discriminatorie",
+      "addedAt": "2026-11-29T20:57:16.950Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-g4media-14-tineri-romani-premiati-la-paris-de-ziua-0f4dda",
+      "title": "14 tineri români, premiați la Paris de Ziua Națională / Ambasada României a lansat premiul „Génération Excellence”",
+      "summary": "Ambasada României în Franța a lansat premiul „Génération Excellence – Viitorul începe cu tine”, dedicat tinerilor români care s-au remarcat în Franța. La prima ediție, ce a avut loc la Palatul Béhague din Paris, au fost premiați 14 tineri cu vârste între 8 și 24 de ani, pentru performanțe în domenii precum muzica, baletul, filmul, […] © G4Media.ro .",
+      "date": "2026-11-29T20:17:15.000Z",
+      "url": "https://www.g4media.ro/14-tineri-romani-premiati-paris-generation-excellence.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "Ambasada Romaniei in Franta",
+        "corul madrigal",
+        "Génération Excellence"
+      ],
+      "author": "Redacția",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/11/924609568_10164182235198067_4573228065685745009_n.jpg",
+      "imageAlt": "14 tineri români, premiați la Paris de Ziua Națională / Ambasada României a lansat premiul „Génération Excellence”",
+      "addedAt": "2026-11-29T20:57:18.413Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-digi24-alegeri-in-spania-prezenta-considerabila-la-33ee12",
+      "title": "Alegeri în Spania: Prezență considerabilă la urne. Conservatorii câştigă, dar au nevoie de extrema dreaptă pentru a guverna (sondaje)",
+      "summary": "Spaniolii au mers duminică la urne pentru alegeri parlamentare anticipate, convocate pe 5 octombrie de şeful guvernului Pedro Sanchez, după respingerea de către Parlament a două decrete privind locuinţele. Scrutinul s-a încheiat la ora 22:00. Primele date concrete vor apărea după ora 22:30 (ora României). Partidul Popular, formaţiunea conservatoare din Spania, este pe cale să obţină cele mai multe locuri în urma unor alegeri extrem de strânse, dar ar avea nevoie de sprijinul partidului de extremă dreaptă Vox pentru a forma un guvern viabil, conform sondajelor realizate în ultimele două săptămâni.",
+      "date": "2026-11-29T20:12:18.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/spania-merge-la-urne-intrebarea-este-cine-poate-decide-viitorul-guvern-sondajele-anunta-o-lupta-stransa-intre-stanga-si-dreapta-4057499",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMSUyRjI5JTJGMzA5MTIxM18zMDkx/MjEzX3Byb2ZpbWVkaWEtMTE1NjM3ODM5/Ny5qcGcmaGFzaD0xMjc0N2NiZjNhMGMwODQ4YTlkNWVhZDcwYWY2ZGU2Nw==.jpg",
+      "imageAlt": "Alegeri în Spania: Prezență considerabilă la urne. Conservatorii câştigă, dar au nevoie de extrema dreaptă pentru a guverna (sondaje)",
+      "addedAt": "2026-11-29T20:57:16.950Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-digi24-rogobete-vrea-reguli-mai-clare-pentru-c8a73b",
+      "title": "Rogobete vrea reguli mai clare pentru medici: Spitalele de stat trebuie să poată limita temporar activitatea privată a acestora",
+      "summary": "Ministrul Sănătăţii, Alexandru Rogobete, consideră că este nevoie de reguli mai clare pentru medicii care desfăşoară activitate atât în sistemul public, cât şi în cel privat, propunând analizarea unui mecanism prin care spitalele de stat să poată limita temporar activitatea privată a unor medici, în anumite condiţii obiective.",
+      "date": "2026-11-29T20:08:54.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/politica/rogobete-vrea-reguli-mai-clare-pentru-medici-spitalele-de-stat-trebuie-sa-poata-limita-temporar-activitatea-privata-a-acestora-4057741",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwNCUyRjAyJTJGMjY3MTE5OV8yNjcx/MTk5X2FsZXhhbmRydS1yb2dvYmV0ZS1p/bnF1YW0tZ2VvcmdlLWNhbGluLmpwZyZo/YXNoPTAyZDM0M2FjMjg1YjY4NjMzMDM4NGM5MGVmMTY3YmRi.jpg",
+      "imageAlt": "Rogobete vrea reguli mai clare pentru medici: Spitalele de stat trebuie să poată limita temporar activitatea privată a acestora",
+      "addedAt": "2026-11-29T20:57:16.951Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-digi24-cum-devoreaza-putin-averile-oligarhilor-sai-a7676f",
+      "title": "Cum devorează Putin averile oligarhilor săi: confiscările au devenit masive pentru finanțarea războiului cu Ucraina",
+      "summary": "Cheltuielile militare uriașe pun presiune pe finanțele publice ale Rusiei, determinând Kremlinul să caute metode alternative de finanțare a efortului de război",
+      "date": "2026-11-29T20:08:07.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/rusia/cum-devoreaza-putin-averile-oligarhilor-sai-confiscarile-au-devenit-masive-pentru-finantarea-razboiului-cu-ucraina-4057935",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjQl/MkYwNyUyRjMxJTJGMjAzNzgxOV8yMDM3/ODE5X3ZsYWRpbWlyLXB1dGluLXBhaGFy/LXNhbXBhbmllLmpwZyZoYXNoPTk4YWM2/OTNlYzEyZTBlYzliMzU0OGZlYTMzOGFhOTVj.jpg",
+      "imageAlt": "Cum devorează Putin averile oligarhilor săi: confiscările au devenit masive pentru finanțarea războiului cu Ucraina",
+      "addedAt": "2026-11-29T20:57:16.951Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-newsro-ministrul-dezvoltarii-reforma-28b39f",
+      "title": "Ministrul Dezvoltării: Reforma administrativă nu se face din pix, din birou, ci stând de vorbă deschis cu oamenii care trăiesc zi de zi în aceste comunităţi/ Stoica îi îndeamnă pe…",
+      "summary": "Ministrul Dezvoltării, Alexandru Stoica, consideră că reforma administrativă „nu se face din pix, din birou”, ci „stând de vorbă deschis cu oamenii care trăiesc zi de zi în aceste comunităţi”. „Nu intrăm cu forţa şi nu impunem nimic, ci încurajăm primarii să meargă din poartă în poartă, să se consulte cu fiecare cetăţean din localitate şi să construiască împreună această schimbare”, mai spune Stoica.",
+      "date": "2026-11-29T20:07:10.000Z",
+      "url": "https://www.news.ro/social/ministrul-dezvoltarii-reforma-administrativa-face-pix-birou-ci-stand-vorba-deschis-oamenii-traiesc-zi-zi-aceste-comunitati-stoica-ii-indeamna-primari-mearga-poarta-n-poarta-discute-cetatenii-1922400729102026112223018877",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Ministrul Dezvoltării: Reforma administrativă nu se face din pix, din birou, ci stând de vorbă deschis cu oamenii care trăiesc zi de zi în aceste comunităţi/ Stoica îi îndeamnă pe ",
+      "addedAt": "2026-11-29T20:57:18.866Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-hotnews-suspans-pana-la-sfarsit-ce-ne-spun-cifrele-479ca0",
+      "title": "Suspans până la sfârșit. Ce ne spun cifrele aflate după închiderea urnelor în alegerile cruciale din Spania",
+      "summary": "Primele semne după alegerile de duminică din Spania favorizează o schimbare de guvern la Madrid, în favoarea dreptei, dar acest lucru va fi clar abia după numărarea tuturor voturilor. Partidul Popular (PP) din Spania este aproape de o victorie în fața socialiștilor aflați la guvernare și ar putea forma o majoritate parlamentară împreună cu partidul …",
+      "date": "2026-11-29T20:01:01.000Z",
+      "url": "https://hotnews.ro/suspans-pana-la-sfarsit-ce-ne-spun-cifrele-aflate-dupa-inchiderea-urnelor-in-alegerile-cruciale-din-spania-2417376",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "alegeri",
+        "hnpremium"
+      ],
+      "author": "Adrian Cochino",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Suspans până la sfârșit. Ce ne spun cifrele aflate după închiderea urnelor în alegerile cruciale din Spania",
+      "addedAt": "2026-11-29T20:57:12.087Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-hotnews-alegerile-din-spania-marcate-de-prezenta-b6c1f5",
+      "title": "Alegerile din Spania, marcate de prezență istorică. Primul record, stabilit după doar 5 ore de vot",
+      "summary": "Alegerile parlamentare anticipate din Spania au înregistrat o participare istorică. Prezența finală încă nu a fost anunțată, dar au fost stabiliterecorduri la ambele ore intermediare de referință din prezentarea datelor oficiale. Urnele s-au deschis la ora locală 9:00, iar până la 14:00 votaseră 45,7% dintre cei aproape 39 de milioane de spanioli cu drept de …",
+      "date": "2026-11-29T19:53:17.000Z",
+      "url": "https://hotnews.ro/alegerile-din-spania-marcate-de-prezenta-istorica-primul-record-stabilit-dupa-doar-5-ore-de-vot-2417457",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "Spania"
+      ],
+      "author": "Vladimir Ionescu",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Alegerile din Spania, marcate de prezență istorică. Primul record, stabilit după doar 5 ore de vot",
+      "addedAt": "2026-11-29T20:57:12.088Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-newsro-superliga-meciul-s-a-decis-in-prima-repriza-6d9139",
+      "title": "Superliga: Meciul s-a decis în prima repriză, Rapid Bucureşti – FC Botoşani 5-0",
+      "summary": "Echipa bucureşteană Rapid a învins duminică seara, pe teren propriu, scor 5-0, gruparea FC Botoşani, în etapa a 17-a din Superligă.",
+      "date": "2026-11-29T19:53:07.000Z",
+      "url": "https://www.news.ro/sport/superliga-meciul-s-a-decis-in-prima-repriza-rapid-bucuresti-fc-botosani-5-0-1922405329072026112123018874",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Superliga: Meciul s-a decis în prima repriză, Rapid Bucureşti – FC Botoşani 5-0",
+      "addedAt": "2026-11-29T20:57:18.866Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-hotnews-marele-premiu-la-joker-a-fost-castigat-6e2666",
+      "title": "Marele premiu la Joker a fost câștigat duminică. Câți bani a pus Loteria Română în joc",
+      "summary": "Marele premiu la Joker, în valoare de 3,1 milioane de lei (aproximativ 594.700 de euro), a fost câștigat la tragerea de duminică, a anunțat Loteria Română. Biletul norocos a costat 14,50 de lei și a fost jucat pe joaca.loto.ro. A fost completat cu două variante la Joker. Acesta este al patrulea câștig de categoria I obținut …",
+      "date": "2026-11-29T19:49:37.000Z",
+      "url": "https://hotnews.ro/marele-premiu-la-joker-a-fost-castigat-duminica-cati-bani-a-pus-loteria-romana-in-joc-2417452",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Ana Teșcan",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Marele premiu la Joker a fost câștigat duminică. Câți bani a pus Loteria Română în joc",
+      "addedAt": "2026-11-29T20:57:12.088Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-zf-alegeri-cruciale-in-spania-partidul-popular-ad4cad",
+      "title": "Alegeri cruciale în Spania: Partidul Popular conduce în exit polluri, iar dreapta ar putea obţine majoritatea absolută în Parlament. Prezenţă record la vot de la revenirea ţării…",
+      "summary": "",
+      "date": "2026-11-29T19:41:15.000Z",
+      "url": "https://www.zf.ro/zf-24/alegeri-cruciale-spania-partidul-popular-conduce-exit-polluri-iar-dreapta-ar-putea-obtine-majoritatea-absoluta-parlament-prezenta-record-vot-revenirea-tarii-democratie-pedro-sanchez-ar-putea-pierde-23292082",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF 24"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/25589/23292082/1/hepta-9193801.jpg?width=700",
+      "imageAlt": "Alegeri cruciale în Spania: Partidul Popular conduce în exit polluri, iar dreapta ar putea obţine majoritatea absolută în Parlament. Prezenţă record la vot de la revenirea ţării la",
+      "addedAt": "2026-11-29T20:57:14.218Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-profit-a-fost-castigat-marele-premiu-la-joker-cu-603f40",
+      "title": "A fost câștigat marele premiu la Joker, cu un bilet jucat online la doar14,50 lei",
+      "summary": "Marele premiu la Joker, în valoare de peste 594.700 de euro, a fost câștigat cu un bilet jucat online, pe platforma joaca.loto.ro, la un preț de doar14,50 lei.",
+      "date": "2026-11-29T19:40:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/a-fost-castigat-marele-premiu-la-joker-cu-un-bilet-jucat-online-la-doar14-50-lei-23018863?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Povești cu Profit"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://i0.1616.ro/media/2/2621/33209/23018863/1/balls-6077901-1280.jpg?width=800",
+      "imageAlt": "A fost câștigat marele premiu la Joker, cu un bilet jucat online la doar14,50 lei",
+      "addedAt": "2026-11-29T20:57:14.618Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-g4media-bilant-la-incheierea-codului-galben-de-vant-1194f5",
+      "title": "Bilanț la încheierea codului galben de vânt puternic și viscol în București și Ilfov: 104 intervenții ale pompierilor duminică / 51 de copaci căzuți și 17 mașini avariate în…",
+      "summary": "Pompierii au avut 104 intervenții duminică, între orele 06:00 și 20:00, pentru a înlătura efectele vântului puternic în București și Ilfov. Dintre acestea, 95 au avut loc în Capitală și nouă în județul Ilfov, potrivit bilanțului transmis de ISU București-Ilfov și citat de Agerpres. În București, echipajele au îndepărtat 51 de copaci căzuți pe carosabil, […] © G4Media.ro .",
+      "date": "2026-11-29T19:37:35.000Z",
+      "url": "https://www.g4media.ro/bilant-cod-galben-bucuresti-ilfov-104-interventii.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "bucurești",
+        "cod galben",
+        "copaci cazuti"
+      ],
+      "author": "Redacția",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/11/zapada-iarna-nameti-drumuri-inchise-viscol-cod-rosu-vreme-rea-noroi-deszapezire-copaci-cazuti2.jpeg",
+      "imageAlt": "Bilanț la încheierea codului galben de vânt puternic și viscol în București și Ilfov: 104 intervenții ale pompierilor duminică / 51 de copaci căzuți și 17 mașini avariate în Capita",
+      "addedAt": "2026-11-29T20:57:18.414Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-zf-tot-aurul-extras-vreodata-ar-incapea-intr-o-fd41ff",
+      "title": "Tot aurul extras vreodată ar încăpea într-o clădire cu patru etaje. De ce cumpără românii lingouri mici, de mai multe ori pe an",
+      "summary": "",
+      "date": "2026-11-29T19:36:57.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/tot-aurul-extras-vreodata-ar-incapea-intr-o-cladire-cu-patru-etaje-de-ce-cumpara-romanii-lingouri-mici-de-mai-multe-ori-pe-an-23292080",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22467/23292080/1/businessmagazin-ro-ce-este-aurul-de-investitii-imag-principala.jpg?width=700",
+      "imageAlt": "Tot aurul extras vreodată ar încăpea într-o clădire cu patru etaje. De ce cumpără românii lingouri mici, de mai multe ori pe an",
+      "addedAt": "2026-11-29T20:57:14.218Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-hotnews-eisenkot-pare-sa-fi-respins-propunerea-lui-a4c725",
+      "title": "Eisenkot pare să fi respins propunerea lui Netanyahu privind formarea unui guvern de uniune națională",
+      "summary": "Gadi Eisenkot, fostul general care speră să devină următorul premier al Israelului, pare să se fi îndepărtat de ideea formării unui guvern de uniune națională alături de Benjamin Netanyahu, în urma discuțiilor purtate între cei doi rivali politici, notează The Guardian. Eisenkot s-a întâlnit duminică dimineață cu Netanyahu, care încearcă să-și mențină supraviețuirea politică, pentru …",
+      "date": "2026-11-29T19:28:07.000Z",
+      "url": "https://hotnews.ro/eisenkot-pare-sa-fi-respins-propunerea-lui-netanyahu-privind-formarea-unui-guvern-de-uniune-nationala-2417442",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Ana Teșcan",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Eisenkot pare să fi respins propunerea lui Netanyahu privind formarea unui guvern de uniune națională",
+      "addedAt": "2026-11-29T20:57:12.088Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-zf-dragos-damian-terapia-cluj-daca-eram-63b597",
+      "title": "Dragoş Damian, Terapia Cluj: Dacă eram Preşedinte, de 1 Decembrie, la Cotroceni, le ceream invitaţilor să cumpere lucruri fabricate în România - am şi pregătit un Top 20 cu ele…",
+      "summary": "Nu am fost invitat niciodată la vreo recepţie la Cotroceni, de 1 Decembrie sau la alta. M-aş fi dus mai ales ca să văd câţi directori de fabrici, uzine şi combinate din România sunt la eveniment.",
+      "date": "2026-11-29T19:14:19.000Z",
+      "url": "https://www.zf.ro/opinii/dragos-damian-terapia-cluj-eram-presedinte-1-decembrie-cotroceni-le-ceream-invitatilor-cumpere-lucruri-fabricate-romania-pregatit-top-20-tot-ne-laudam-ne-iubim-tara-cumparam-mult-des-lucruri-23292060",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Opinii"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21333/23292060/1/poza-dragos-damian.jpg?width=700",
+      "imageAlt": "Dragoş Damian, Terapia Cluj: Dacă eram Preşedinte, de 1 Decembrie, la Cotroceni, le ceream invitaţilor să cumpere lucruri fabricate în România - am şi pregătit un Top 20 cu ele. Da",
+      "addedAt": "2026-11-29T20:57:14.218Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-profit-foto-doua-marsuri-la-alba-iulia-de-ziua-602053",
+      "title": "FOTO Două marșuri la Alba Iulia de Ziua Națională. AUR organizează și un congres al partidului. Ministerul de Interne suplimentează paza",
+      "summary": "Liderul AUR, George Simion, își cheamă susținătorii la Alba Iulia pe 1 Decembrie, unde formațiunea sa estimează că va mobiliza peste 10.000 de persoane. Municipalitatea a avizat două marșuri politice, deși primarul Gabriel Pleșa anunțase anterior că nu mai dorește autorizarea manifestațiilor cu caracter politic de Ziua Națională.",
+      "date": "2026-11-29T19:12:00.000Z",
+      "url": "https://www.profit.ro/stiri/politic/foto-doua-marsuri-la-alba-iulia-de-ziua-nationala-aur-organizeaza-si-un-congres-al-partidului-ministerul-de-interne-suplimenteaza-paza-23018587?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Politic"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://i0.1616.ro/media/2/2621/33238/23018587/2/screenshot-2026-11-29-191244.png?width=800",
+      "imageAlt": "FOTO Două marșuri la Alba Iulia de Ziua Națională. AUR organizează și un congres al partidului. Ministerul de Interne suplimentează paza",
+      "addedAt": "2026-11-29T20:57:14.618Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-g4media-breaking-alegerile-din-spania-primele-855613",
+      "title": "BREAKING Alegerile din Spania: Primele rezultate oficiale / Coaliția PP-Vox (dreapta și extrema dreaptă) formează majoritatea absolută după numărarea a 36% din voturi",
+      "summary": "Urnele s-au închis în toată Spania, iar numărătoarea voturilor la alegerile parlamentare anticipate este în desfășurare. Prezența la vot a depășit 78%, cel mai ridicat nivel de la sfârșitul anilor ’70, potrivit BBC. Sondajele publicate în seara scrutinului au indicat rezultate diferite în cursa pentru primul loc. Cel realizat pentru televiziunea publică plasează Partidul Popular […] © G4Media.ro .",
+      "date": "2026-11-29T19:10:59.000Z",
+      "url": "https://www.g4media.ro/alegeri-anticipate-spania-2026-prezenta-record-vot.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "alegeri",
+        "alegeri parlamentare anticipate",
+        "alegeri Spania 2026"
+      ],
+      "author": "Teodora Stroe",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/11/profimedia-1156300827-scaled.jpg",
+      "imageAlt": "BREAKING Alegerile din Spania: Primele rezultate oficiale / Coaliția PP-Vox (dreapta și extrema dreaptă) formează majoritatea absolută după numărarea a 36% din voturi",
+      "addedAt": "2026-11-29T20:57:18.414Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-zf-mai-multe-targuri-de-craciun-din-germania-6387a4",
+      "title": "Mai multe târguri de Crăciun din Germania au fost anulate. Un motiv comun: lipsa banilor",
+      "summary": "Pentru milioane de oameni, vizitarea târgurilor de Crăciun reprezintă o parte integrantă a perioadei Adventului.",
+      "date": "2026-11-29T19:09:00.000Z",
+      "url": "https://www.zf.ro/business-international/mai-multe-targuri-de-craciun-din-germania-au-fost-anulate-un-motiv-comun-lipsa-banilor-23291970",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Internaţional"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21335/23291970/1/aachen-aachen-tourist-board1.jpg?width=700",
+      "imageAlt": "Mai multe târguri de Crăciun din Germania au fost anulate. Un motiv comun: lipsa banilor",
+      "addedAt": "2026-11-29T20:57:14.218Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-g4media-fotocolaj-din-capturi-video-zapada-de-doi-932365",
+      "title": "Fotocolaj din capturi video | Zăpadă de doi metri pe alocuri pe DN 65E, în Teleorman. Echipele de deszăpezire au intervenit",
+      "summary": "Zăpada a ajuns pe alocuri la doi metri pe drumul național DN 65E, în județul Teleorman, potrivit Ministerului Afacerilor Interne (MAI). Ministerul a publicat pe Facebook un videoclip de la intervenție și a transmis că personalul său a fost la fața locului, alături de echipele de deszăpezire. „Doi metri de zăpadă, pe alocuri, pe DN […] © G4Media.ro .",
+      "date": "2026-11-29T18:55:04.000Z",
+      "url": "https://www.g4media.ro/zapada-doi-metri-dn-65e-teleorman.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "deszăpezire",
+        "DN 65E",
+        "ministerul afacerilor interne"
+      ],
+      "author": "Teodora Stroe",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/11/930983187_1478541161149799_7880091585480781587_n.jpg",
+      "imageAlt": "Fotocolaj din capturi video | Zăpadă de doi metri pe alocuri pe DN 65E, în Teleorman. Echipele de deszăpezire au intervenit",
+      "addedAt": "2026-11-29T20:57:18.414Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-profit-foto-accident-pe-dn1-cu-doua-autoturisme-si-c921bc",
+      "title": "FOTO Accident pe DN1, cu două autoturisme și un autotren",
+      "summary": "Un accident a fost înregistrat pe DN1 la ieșirea din Scoreiu spre Brașov, fiind implicate două autoturisme și un autotren.",
+      "date": "2026-11-29T18:55:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/auto-transporturi/foto-accident-pe-dn1-cu-doua-autoturisme-si-un-autotren-23018774?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Auto/Transporturi"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33217/23018774/5/cars-2979931-1280.jpg?width=800",
+      "imageAlt": "FOTO Accident pe DN1, cu două autoturisme și un autotren",
+      "addedAt": "2026-11-29T20:57:14.618Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-hotnews-peste-100-de-interventii-ale-pompierilor-in-75459f",
+      "title": "Peste 100 de intervenții ale pompierilor în București, în urma ninsorii și a vântului puternic",
+      "summary": "Pompierii Inspectoratului pentru Situații de Urgență București-Ilfov (ISUBIF) au avut 104 intervenții, duminică, ca urmare a fenomenelor meteo. Cele mai multe au fost în Capitală, unde au căzut zeci de copaci și s-au desprins elemente de construcție de pe clădiri. „Astăzi, 29 noiembrie, în intervalul orar 06:00 – 20:00, pompierii ISU București-Ilfov au gestionat 104 …",
+      "date": "2026-11-29T18:53:39.000Z",
+      "url": "https://hotnews.ro/peste-100-de-interventii-ale-pompierilor-in-bucuresti-in-urma-ninsorii-si-a-vantului-puternic-2417403",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Ana Teșcan",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Peste 100 de intervenții ale pompierilor în București, în urma ninsorii și a vântului puternic",
+      "addedAt": "2026-11-29T20:57:12.088Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-profit-fratii-paval-dedeman-cumpara-o-parte-dintr-393d32",
+      "title": "Frații Pavăl (Dedeman) cumpără o parte dintr-o fostă platformă industrială. Pot construi sute de apartamente sau un parc de retail pe o parte din fosta platformă ICMA - CONFIRMARE",
+      "summary": "Frații Dragoș și Adrian Pavăl, proprietarii retailerului de bricolaj Dedeman, cumpără o parte din fosta platformă industrială a producătorului de cazane de încălzit ICMA, de lângă magazinul Dedeman Pantelimon, după ce au cumpărat și fosta platformă industrială Andami alăturată, în urmă cu doi ani, operațiune anunțată anterior de Profit.ro.",
+      "date": "2026-11-29T18:49:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/real-estate-constructii/fratii-paval-dedeman-cumpara-o-parte-dintr-o-fosta-platforma-industriala-pot-construi-sute-de-apartamente-sau-un-parc-de-retail-pe-o-parte-din-fosta-platforma-icma-confirmare-23018769?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Real Estate&Construcții"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://i0.1616.ro/media/2/2621/33219/23018769/1/dedeman-icma-teren.jpg?width=800",
+      "imageAlt": "Frații Pavăl (Dedeman) cumpără o parte dintr-o fostă platformă industrială. Pot construi sute de apartamente sau un parc de retail pe o parte din fosta platformă ICMA - CONFIRMARE",
+      "addedAt": "2026-11-29T20:57:14.619Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-g4media-oug-47-adoptata-discret-diana-buzoianu-ca7a36",
+      "title": "OUG 47, adoptată discret / Diana Buzoianu acuză PSD că „dă drumul” la angajări în companiile de stat pentru „pilele lor de partid”, cu acordul ministerelor / „Tare, nu?” „Ce face…",
+      "summary": "Fosta ministră a Mediului, Diana Buzoianu, a acuzat duminică PSD că, prin OUG 47/2026, dă drumul la angajările pe criterii de partid, „pentru pilele lor” în companiile de stat. Reacția vine după ce G4Media a relatat că Guvernul a transferat printr-o ordonanță „generoasă” aprobarea angajărilor și a majorărilor cheltuielilor salariale către ministere și autoritățile locale. […] © G4Media.ro .",
+      "date": "2026-11-29T18:41:45.000Z",
+      "url": "https://www.g4media.ro/diana-buzoianu-oug-47-angajari-companii-stat.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "angajari",
+        "companii de stat",
+        "Diana Buzoianu"
+      ],
+      "author": "Alina Mihai",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/10/ID277142-INQUAM-PHOTOS-GEORGE-CALIN-scaled.jpg",
+      "imageAlt": "OUG 47, adoptată discret / Diana Buzoianu acuză PSD că „dă drumul” la angajări în companiile de stat pentru „pilele lor de partid”, cu acordul ministerelor / „Tare, nu?” „Ce face P",
+      "addedAt": "2026-11-29T20:57:18.414Z"
+    },
+    {
+      "slug": "bukurest-2026-11-29-profit-nu-raman-romanii-fara-porc-de-craciun-d712de",
+      "title": "Nu rămân românii fără porc de Crăciun. Producătorii români pot livra carne la raft în 24-48 de ore, asigură ministrul Agriculturii, Florin Barbu",
+      "summary": "Ministrul Agriculturii, Florin Barbu, asigură că românii nu vor rămâne fără carne de porc de Sărbători, după ce comercianții au avertizat asupra unor posibile probleme de aprovizionare generate de noile reguli privind comercializarea cărnii proaspete, care vor intra în vigoare pe 19 decembrie, în ajunul Ignatului. Ministerul explică faptul că producătorii români pot livra carne la raft în 24-48 de ore.",
+      "date": "2026-11-29T15:50:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/nu-raman-romanii-fara-porc-de-craciun-producatorii-romani-pot-livra-carne-la-raft-in-24-48-de-ore-asigura-ministrul-agriculturii-florin-barbu-23018266?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23018266/1/399646147-738962311605485-7809298874216975371-n.jpg?width=800",
+      "imageAlt": "Nu rămân românii fără porc de Crăciun. Producătorii români pot livra carne la raft în 24-48 de ore, asigură ministrul Agriculturii, Florin Barbu",
+      "addedAt": "2026-11-29T20:57:14.619Z"
+    },
     {
       "slug": "bukurest-2026-11-29-newsro-dolj-tanar-de-21-de-ani-retinut-dupa-ce-a-598b2e",
       "title": "Dolj: Tânăr de 21 de ani, reţinut după ce a tractat un adolescent de 16 ani pe o anvelopă legată cu o funie de autoturism, acesta s-a dezechilibrat, s-a lovit cu capul de un stâlp…",
