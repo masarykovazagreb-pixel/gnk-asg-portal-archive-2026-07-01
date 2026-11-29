@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-29T02:42:35.568Z",
+  "updatedAt": "2026-11-29T08:45:11.110Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T02:42:26.562Z"
+      "checkedAt": "2026-11-29T08:45:03.903Z"
     },
     {
       "id": "capital",
@@ -27,20 +27,17 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T02:42:27.728Z"
+      "checkedAt": "2026-11-29T08:45:04.415Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.mediapool.bg/rss: HTTP 304",
-        "https://www.mediapool.bg/rss/: HTTP 304"
-      ],
-      "checkedAt": "2026-11-29T02:42:30.075Z"
+      "errors": [],
+      "checkedAt": "2026-11-29T08:45:05.756Z"
     },
     {
       "id": "dnevnikbg",
@@ -52,7 +49,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T02:42:31.376Z"
+      "checkedAt": "2026-11-29T08:45:07.003Z"
     },
     {
       "id": "actualno",
@@ -62,17 +59,17 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T02:42:31.904Z"
+      "checkedAt": "2026-11-29T08:45:07.457Z"
     },
     {
       "id": "sega",
       "name": "Sega.bg",
       "url": "https://www.segabg.com/rss",
       "ok": true,
-      "fetched": 91,
+      "fetched": 87,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T02:42:32.025Z"
+      "checkedAt": "2026-11-29T08:45:07.686Z"
     },
     {
       "id": "novinite",
@@ -84,7 +81,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T02:42:33.605Z"
+      "checkedAt": "2026-11-29T08:45:09.276Z"
     },
     {
       "id": "btaen",
@@ -96,10 +93,450 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T02:42:35.567Z"
+      "checkedAt": "2026-11-29T08:45:11.110Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-11-29-dnevnikbg-osem-d-rzavi-prizovaha-palestincite-da-6b19ad",
+      "title": "Осем държави призоваха палестинците да проведат избори",
+      "summary": "Осем държави призоваха Палестинската автономия да проведе избори до края на март. В заявление на външните министри Австралия, Белгия, Канада, Франция, Люксембург, Норвегия, Полша и Обединеното кралство изразяват съжаление за решението на...",
+      "date": "2026-11-29T08:43:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/11/29/4985797_osem_durjavi_prizovaha_palestincite_da_provedat_izbori/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4985798.jpg",
+      "imageAlt": "Осем държави призоваха палестинците да проведат избори",
+      "addedAt": "2026-11-29T08:45:07.003Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-sega-zaradi-gerb-i-dps-v-ob-estveni-s-vet-k-m-718b12",
+      "title": "Заради ГЕРБ и ДПС в Обществения съвет към ЦИК остават фантоми",
+      "summary": "",
+      "date": "2026-11-29T08:42:17.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/zaradi-gerb-i-dps-obshtestveniya-suvet-kum-cik-ostavat-fantomi",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/fc710c71-f2cc-4fb7-b191-1cec248a5873.jpeg",
+      "imageAlt": "Заради ГЕРБ и ДПС в Обществения съвет към ЦИК остават фантоми",
+      "addedAt": "2026-11-29T08:45:07.686Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-capital-sedmicni-novini-za-energetika-b-lgari-e-7e8d3d",
+      "title": "Седмични новини за енергетика: България ще строи резервоари за горива на НАТО; 5 GW вятърни проекти са в режим на изчакване",
+      "summary": "Пълна база данни за ВЕИ сектора, с включени топ 100 на работещите проекти за BESS и фотоволтаиците, топ 30 на вятърните паркове, както и 44-те най-големи очаквани нови проекти, информация за финансирането на активите, регионален профил и пазарни анализи може да намерите в първия по рода си Market Map & Intelligence Report 2026, подготвен от \"Капитал\". Педи три години Румен Радев, тогава в ролята си на президент, атакува пред Конституционния съд облекченията за изграждане на ВЕИ върху зем...",
+      "date": "2026-11-29T08:36:00.000Z",
+      "url": "https://www.capital.bg/biznes/energetika/2026/11/29/4984837_sedmichni_novini_za_energetika_bulgariia_shte_stroi/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "3092"
+      ],
+      "author": "Магдалена Цветанова",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "Седмични новини за енергетика: България ще строи резервоари за горива на НАТО; 5 GW вятърни проекти са в режим на изчакване",
+      "addedAt": "2026-11-29T08:45:04.415Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-actualno-za-da-n-ma-ednolicno-upravlenie-na-radev-465d46",
+      "title": "За да няма еднолично управление на Радев: ДСБ започват разговори за местните избори",
+      "summary": "Да не допусне едноличното управление на Румен Радев да прерасне в авторитарен популистки режим и да изгради национална д...",
+      "date": "2026-11-29T08:31:00.000Z",
+      "url": "https://www.actualno.com/politics/za-da-njama-ednolichno-upravlenie-na-radev-dsb-zapochvat-razgovori-za-mestnite-izbori-news_2668373.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Политика"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "politika",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/29/a1c3f9ffe955b0992dc5adafe29475b7_2668373_1920x1080.jpg",
+      "imageAlt": "За да няма еднолично управление на Радев: ДСБ започват разговори за местните избори",
+      "addedAt": "2026-11-29T08:45:07.458Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-mediapool-s-zdava-se-krizisen-ab-za-sk-sali-kotva-i-179893",
+      "title": "Създава се кризисен щаб за скъсалия котва и заседнал до скали край Созопол танкер \"Кайрос\"",
+      "summary": "Изоставеният преди близо година в български води след удар с дрон танкер „Кайрос“, който бе отведен и закотвен в Бургаския залив, късно следобед в събота се е откъснал от позицията си в Бургаския залив и е започнал дрейф, съобщиха от пресцентъра на Министерството на транспорта и съобщенията. Сигнал за промяна в котвената позиция е получен от Трафик кула – Бургас около 18:00 ч. По данни на системата за наблюдение към 17:50 ч…",
+      "date": "2026-11-29T08:28:00.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/sazdava-se-krizisen-shtab-za-skasaliya-kotva-i-zasednal-do-skali-krai-sozopol-tanker-kairos/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "дрейф",
+        "Кайрос",
+        "морски води"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Създава се кризисен щаб за скъсалия котва и заседнал до скали край Созопол танкер \"Кайрос\"",
+      "addedAt": "2026-11-29T08:45:05.756Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-actualno-imperializ-m-na-putin-ot-vo-nata-v-ukra-na-b9c80e",
+      "title": "Империализъм на Путин, от войната в Украйна няма нужда никой: Руски ветеран-затворник говори 2,5 часа (ВИДЕО)",
+      "summary": "\"Когато бяхме млади, бяхме против империализма, а сега стигнахме дотам да водим напълно имперска война\". Думите са на Да...",
+      "date": "2026-11-29T08:28:00.000Z",
+      "url": "https://www.actualno.com/europe/imperializym-na-putin-ot-vojnata-v-ukrajna-njama-nujda-nikoj-ruski-veteran-zatvornik-govori-25-chasa-video-news_2668371.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "rat",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/29/c144ac47e27646f1be529b3400b0a510_2668371_1920x1080.jpg",
+      "imageAlt": "Империализъм на Путин, от войната в Украйна няма нужда никой: Руски ветеран-затворник говори 2,5 часа (ВИДЕО)",
+      "addedAt": "2026-11-29T08:45:07.458Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-dnevnikbg-dsb-zapocva-da-t-rsi-partn-ori-za-mestnite-50fbcf",
+      "title": "ДСБ започва да търси партньори за местните избори",
+      "summary": "ДСБ започва да търси партньори за местните избори. Това реши вчера ръководството на партията. Според изпълнителното бюро на партията местните избори са важен етап, за да не се позволи на едноличното управление на Румен Радев да прерасне...",
+      "date": "2026-11-29T08:27:00.000Z",
+      "url": "https://www.dnevnik.bg/politika/2026/11/29/4985800_dsb_zapochva_da_tursi_partnyori_za_mestnite_izbori/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "4047"
+      ],
+      "author": "Георги Пауновски",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4985799.jpg",
+      "imageAlt": "ДСБ започва да търси партньори за местните избори",
+      "addedAt": "2026-11-29T08:45:07.003Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-sega-mat-makkonahi-podhrani-sluhovete-za-8ae699",
+      "title": "Матю Макконахи подхрани слуховете за президентска кандидатура през 2028 г.",
+      "summary": "",
+      "date": "2026-11-29T08:17:53.000Z",
+      "url": "https://www.segabg.com/hot/matyu-makkonahi-podhrani-sluhovete-za-prezidentska-kandidatura-prez-2028-g",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2022/06/9459552.jpg",
+      "imageAlt": "Матю Макконахи подхрани слуховете за президентска кандидатура през 2028 г.",
+      "addedAt": "2026-11-29T08:45:07.686Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-actualno-i-bdz-go-zak-sa-ot-snega-stana-sno-ima-li-34e743",
+      "title": "И БДЖ го закъса от снега: Стана ясно има ли бедстващи хора по гарите",
+      "summary": "Няма бедстващи пътници във връзка с лошите метеорологични условия от настъпващата зима. Това заяви изпълняващ длъжността...",
+      "date": "2026-11-29T08:17:00.000Z",
+      "url": "https://www.actualno.com/society/i-bdj-go-zakysa-ot-snega-stana-jasno-ima-li-bedstvashti-hora-po-garite-news_2668367.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Общество"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/29/108984dc8d5042b9348106e883790418_2668367_1920x1080.jpg",
+      "imageAlt": "И БДЖ го закъса от снега: Стана ясно има ли бедстващи хора по гарите",
+      "addedAt": "2026-11-29T08:45:07.458Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-dnevnikbg-prohod-t-tro-n-k-rnare-e-zatvoren-988e49",
+      "title": "Проходът Троян-Кърнаре е затворен",
+      "summary": "Временно се ограничава движението за всички автомобили през Прохода \"Троян - Кърнаре\" поради силни снегонавявания и снеговалеж. Това съобщиха от Агенция \"Пътна инфраструктура\". За преминаване между Северна и Южна България може да се...",
+      "date": "2026-11-29T08:15:00.000Z",
+      "url": "https://www.dnevnik.bg/skorost/2026/11/29/4985796_prohodut_troian-kurnare_e_zatvoren/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1710"
+      ],
+      "author": "Георги Пауновски",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4985795.jpg",
+      "imageAlt": "Проходът Троян-Кърнаре е затворен",
+      "addedAt": "2026-11-29T08:45:07.003Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-actualno-situaci-ta-ne-e-cak-tolkova-dramaticna-ne-d43656",
+      "title": "Ситуацията не е чак толкова драматична, не за първи път вали сняг",
+      "summary": "Думите от заглавието са на директора на Главна дирекция „Пожарна безопасност и защита на населението\" (ГДПБЗН) гла...",
+      "date": "2026-11-29T08:02:00.000Z",
+      "url": "https://www.actualno.com/cite/situacijata-ne-e-chak-tolkova-dramatichna-ne-za-pyrvi-pyt-vali-snjag-news_2668365.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Цитати"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/29/4313a8599b18b74fea02171611af40e2_2668365_1920x1080.jpg",
+      "imageAlt": "Ситуацията не е чак толкова драматична, не за първи път вали сняг",
+      "addedAt": "2026-11-29T08:45:07.458Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-dnevnikbg-sve-carcite-glasuvat-za-granicite-na-8b9d27",
+      "title": "Швейцарците гласуват за границите на неутралитета",
+      "summary": "Швейцарските избиратели започнаха да гласуват на референдум за границите на неутралитета. Те трябва да решат дали да смекчат ограниченията върху износа на оръжие - чувствителен въпрос, който засяга традиционния неутралитет на страната и бъдещето на...",
+      "date": "2026-11-29T08:01:00.000Z",
+      "url": "https://www.dnevnik.bg/sviat/2026/11/29/4985789_shveicarcite_glasuvat_za_granicite_na_neutraliteta/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1658"
+      ],
+      "author": "Джон Ревил, Ройтерс",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4985794.jpg",
+      "imageAlt": "Швейцарците гласуват за границите на неутралитета",
+      "addedAt": "2026-11-29T08:45:07.003Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-actualno-garanciite-na-tr-mp-za-ukra-na-sa-ea11eb",
+      "title": "Гаранциите на Тръмп за Украйна са безсмислени като тези към Полша през 1939, новият Конгрес измисля хитър начин да има обрат (ОБЗОР - ВИДЕО)",
+      "summary": "Изпълнителната власт на Европейския съюз ясно очертава бъдещия план за финансова помощ за Украйна, докато вътрешните п...",
+      "date": "2026-11-29T07:52:00.000Z",
+      "url": "https://www.actualno.com/europe/garanciite-na-trymp-za-ukrajna-sa-bezsmisleni-kato-tezi-kym-polsha-prez-1939-novijat-kongres-izmislja-hityr-nachin-da-ima-obrat-obzor-video-news_2668318.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/28/5411fb6b5862cef615ad8da060656f42_2668318_1920x1080.jpg",
+      "imageAlt": "Гаранциите на Тръмп за Украйна са безсмислени като тези към Полша през 1939, новият Конгрес измисля хитър начин да има обрат (ОБЗОР - ВИДЕО)",
+      "addedAt": "2026-11-29T08:45:07.458Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-capital-novi-t-dom-na-rent-a-baba-eb593d",
+      "title": "Новият дом на \"Rent-a-баба\"",
+      "summary": "\"Имам много идеи, а само 24 часа на ден за тяхното изпълнение\", споделя Стела Балжиева. И все пак за тези 24 часа тя успява да прави изключително много. Стела провежда консултации, преподава в университета, занимава се с копирайтинг на свободна практика, подпомага семейния бизнес, поддържа успешен блог, грижи се за двете си деца и не на последно място е основателка на фондация \"Rent-a-баба\". С нея се срещаме в новото физическо пространство на фондацията на ул. \"Братя Миладинови\" 7 в Пловдив. То ...",
+      "date": "2026-11-29T07:51:00.000Z",
+      "url": "https://www.capital.bg/moiat_capital/lica/2026/11/29/4962929_noviiat_dom_na_rent-a-baba/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2279"
+      ],
+      "author": "Йоана Иванова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Новият дом на \"Rent-a-баба\"",
+      "addedAt": "2026-11-29T08:45:04.415Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-actualno-kakvo-se-slucva-s-vaucerite-za-hrana-hil-di-c92101",
+      "title": "Какво се случва с ваучерите за храна: Хиляди пред угрозата да не си ги получат за празниците",
+      "summary": "Годишната квота за ваучери за храна за 2026 г., която е в размер на 818 млн. евро, е изчерпана. Това съобщиха от Асоциац...",
+      "date": "2026-11-29T07:48:00.000Z",
+      "url": "https://www.actualno.com/society/kakvo-se-sluchva-s-vaucherite-za-hrana-hiljadi-pred-ugrozata-da-ne-si-gi-poluchat-za-praznicite-news_2668362.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Общество"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/29/0bded7b0b6f1f94b4e4c7ca01541c646_2668362_1920x1080.jpg",
+      "imageAlt": "Какво се случва с ваучерите за храна: Хиляди пред угрозата да не си ги получат за празниците",
+      "addedAt": "2026-11-29T08:45:07.458Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-dnevnikbg-tanker-t-ka-ros-zasedna-kra-sozopol-d7998b",
+      "title": "Танкерът \"Кайрос\" заседна край Созопол",
+      "summary": "Танкерът \"Кайрос\" заседна край Созопол, след като скъса котва. На борда му има двама души - китайски граждани. В района морето е бурно, а вятърът изключително силен, съобщиха от министерството на транспорта. Пред БНТ зам.-областния...",
+      "date": "2026-11-29T07:47:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/11/29/4985788_tankerut_keiros_zasedna_krai_sozopol/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4964234.jpg",
+      "imageAlt": "Танкерът \"Кайрос\" заседна край Созопол",
+      "addedAt": "2026-11-29T08:45:07.003Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-mediapool-pocina-s-osnovatel-t-na-the-beach-boys-ma-k-316b79",
+      "title": "Почина съоснователят на The Beach Boys Майк Лав",
+      "summary": "Съоснователят и певец на The Beach Boys Майк Лав е починал на 85-годишна възраст, потвърди неговият представител за връзки с обществеността. Според официално изявление, той е починал в събота вечерта, заобиколен от семейството си. Причината за смъртта не се съобщава…",
+      "date": "2026-11-29T07:46:34.000Z",
+      "url": "https://www.mediapool.bg/kultura/pochina-saosnovatelyat-na-the-beach-boys-maik-lav/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Култура",
+        "The Beach Boys",
+        "Майк Лав",
+        "група"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Почина съоснователят на The Beach Boys Майк Лав",
+      "addedAt": "2026-11-29T08:45:05.756Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-sega-stotici-zak-saha-po-p-ti-ata-sled-tezkata-22e36a",
+      "title": "Стотици закъсаха по пътищата след тежката зимна нощ",
+      "summary": "",
+      "date": "2026-11-29T07:42:54.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/stotici-zakusaha-po-putishtata-sled-tezhkata-zimna-nosht",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/image_1_0.jpg",
+      "imageAlt": "Стотици закъсаха по пътищата след тежката зимна нощ",
+      "addedAt": "2026-11-29T08:45:07.686Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-capital-klasaci-ta-k100-na-golemite-kompanii-za-e71d7c",
+      "title": "Класацията К100 | Най-големите компании за храни и напитки: Вкусно, но трудно",
+      "summary": "[[img:4967034]]Статията е част от класацията на \"Капитал\" \"К100: Най-големите компании в България\". Достъп до пълната класация имат читателите с абонамент \"Kpro Принт Premium\" и \"Капитал Про\". Вижте още за бизнес доклада. Класацията К100 може да бъде закупена в хартиен формат тук. През ноември очаквайте Bulgaria Top 500 Companies. Бизнес докладът на английски ще съдържа анализи и база от данни с финансови показатели за 500-те най-големи компании в Excel, както и класации в 16 най-ключови за и...",
+      "date": "2026-11-29T07:30:00.000Z",
+      "url": "https://www.capital.bg/biznes/kompanii/2026/11/29/4967640_klasaciiata_k100_nai-golemite_kompanii_za_hrani_i/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2268"
+      ],
+      "author": "Мара Георгиева",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Класацията К100 | Най-големите компании за храни и напитки: Вкусно, но трудно",
+      "addedAt": "2026-11-29T08:45:04.415Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-capital-kogato-izbor-t-na-koleden-podar-k-zapocva-s-bebbe8",
+      "title": "Когато изборът на коледен подарък започва с разговор с AI",
+      "summary": "AI асистентите добавят нов начин за откриване и сравняване на продукти. Онлайн магазините трябва да предоставят достатъчно информация, за да попаднат сред подходящите предложения. Първи данни показват ефекта от рекламата в ChatGPT. За автора: [[img:4981297]] Георги Кандев има над 10 години професионален опит в дигиталния маркетинг, като се специализира в PPC, SEO и Email Automation комуникации. Към момента той ръководи търговския и маркетинг отдел на агенцията Netpeak. Кандев от...",
+      "date": "2026-11-29T07:17:00.000Z",
+      "url": "https://www.capital.bg/biznes/media_i_reklama/2026/11/28/4981046_kogato_izborut_na_koleden_podaruk_zapochva_s_razgovor/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2273"
+      ],
+      "author": "Георги Кандев, Netpeak",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Когато изборът на коледен подарък започва с разговор с AI",
+      "addedAt": "2026-11-29T08:45:04.415Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-capital-predi-izborite-ikonomikata-na-ispani-raste-241aed",
+      "title": "Преди изборите: икономиката на Испания расте три пъти повече от еврозоната",
+      "summary": "Испания гласува на предсрочните парламентарни избори на 29 ноември в необичайно противоречива ситуация. Икономиката ѝ продължава да расте с темпове, които поставят страната сред най-добре представящите се големи икономики в еврозоната. В същото време политическата стабилност е под натиск, а общественото недоволство остава високо. На пръв поглед това изглежда като парадокс, но по-внимателният анализ показва, че именно разминаването между макроикономическите резултати и ежедневното усещане за благ...",
+      "date": "2026-11-29T07:17:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sviat/2026/11/29/4983200_predi_izborite_ikonomikata_na_ispaniia_raste_tri_puti/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2253"
+      ],
+      "author": "Кирил Кирчев",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Преди изборите: икономиката на Испания расте три пъти повече от еврозоната",
+      "addedAt": "2026-11-29T08:45:04.415Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-mediapool-kita-ob-vi-ce-obedinenieto-s-ta-van-ne-moze-760565",
+      "title": "Китай обяви, че \"обединението\" с Тайван не може да бъде спряно",
+      "summary": "Китай обяви, че „обединението“ не може да бъде спряно след проведените местни избори в Тайван, на които управляващата Демократична прогресивна партия (ДПП) удвои броя на градовете и окръзите, които контролира, въпреки че загуби кметския прост в Тайпе, предаде Ройтерс. Китай разглежда самоуправляващия се демократичен остров като своя територия, докато правителството на Тайван отхвърля териториалните претенции на Пекин. Китайската служба по въпросите на Тайван заяви в изявление, че „отбелязва“ резултатите от изборите, като добави, че „преобладаващото обществено мнение“ в Тайван е за мир, развитие, обмен и сътрудничество…",
+      "date": "2026-11-29T07:11:57.000Z",
+      "url": "https://www.mediapool.bg/svyat/kitai-obyavi-che-obedinenieto-s-taivan-ne-mozhe-da-bade-spryano/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Свят",
+        "обединение",
+        "Тайван",
+        "избори"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Китай обяви, че \"обединението\" с Тайван не може да бъде спряно",
+      "addedAt": "2026-11-29T08:45:05.757Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-capital-20-v-prosa-albena-spasova-ko-to-sv-rzva-95bf30",
+      "title": "20 въпроса | Албена Спасова, която свързва хората на изкуството с тяхната публика",
+      "summary": "Албена Спасова е една от любимите преподавателки на студентите в Националната художествена академия вече години наред. Познаваме я и като организаторка на ценни изложби, които събират артисти от различни поколения с идеята, че изкуството е универсален език. През 1994 г. заедно с художниците Божидар Икономов (1943 - 2016) и Божидар Йонов създават Международното триенале на сценичния плакат, което тази година освен с поредица от изложби в цялата страна изненада и с конкурс за плакати, посветени на...",
+      "date": "2026-11-29T07:00:00.000Z",
+      "url": "https://www.capital.bg/moiat_capital/lica/2026/11/27/4983330_20_vuprosa_albena_spasova_prepodavatelka_v_nha/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2279"
+      ],
+      "author": "Краси Генова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "20 въпроса | Албена Спасова, която свързва хората на изкуството с тяхната публика",
+      "addedAt": "2026-11-29T08:45:04.415Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-mediapool-sofi-globi-s-97-hil-evro-firmi-za-348a5e",
+      "title": "София глоби с 97 хил. евро фирми за снегопочистване",
+      "summary": "В София обстановката също е усложнена заради падналия през нощта сняг, над 170 снегорина са на терен и чистят улиците, но общината е недоволна от почистването на спирките на градския транспрот и до 4.30 сутринта е наложила 97 хил. евро глоба на фирмите заради некачествено свършена работа. Това съобщи директорът на Столичния инспекторат Павлин Коджахристов, цитиран от БГНЕС в неделя…",
+      "date": "2026-11-29T06:48:18.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/sofiya-globi-s-97-hil-evro-firmi-za-snegopochistvane/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "глоба",
+        "Столична община",
+        "градски транспорт"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "София глоби с 97 хил. евро фирми за снегопочистване",
+      "addedAt": "2026-11-29T08:45:05.757Z"
+    },
+    {
+      "slug": "sofija-2026-11-29-mediapool-sneg-t-zatvori-p-ti-a-zak-sneni-na-leti-e-cfb47b",
+      "title": "Снегът затвори пътища, закъснения на летище София, спрени влакове, селища без ток",
+      "summary": "Обилният снеговалеж, започнал в събота и продължаващ интензивно в 16 области в страната в неделя усложни пътната обстановка, затвори пътища и остави населени места без електрозахранване. Пътната агенция съобщи, че от 6 „аса сутрента на терен са близо хиляда и сто снегорина. Работата има обаче се услогнява заради продължаващите валежи, а на места има силен вятър, снегонавявания и намалена видимост…",
+      "date": "2026-11-29T06:34:13.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/snegat-zatvori-patishta-zakasneniya-na-letishte-sofiya-spreni-vlakove-selishta-bez-tok/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "селища без ток",
+        "затворане пътища",
+        "зича"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Снегът затвори пътища, закъснения на летище София, спрени влакове, селища без ток",
+      "addedAt": "2026-11-29T08:45:05.757Z"
+    },
     {
       "slug": "sofija-2026-11-29-sega-sport-t-po-televizi-ta-29-noemvri-c78b06",
       "title": "Спортът по телевизията - 29 ноември",
