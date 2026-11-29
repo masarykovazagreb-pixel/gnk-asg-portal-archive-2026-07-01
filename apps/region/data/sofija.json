@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-29T01:23:40.303Z",
+  "updatedAt": "2026-11-29T02:42:35.568Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T01:23:32.892Z"
+      "checkedAt": "2026-11-29T02:42:26.562Z"
     },
     {
       "id": "capital",
@@ -27,17 +27,20 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T01:23:33.922Z"
+      "checkedAt": "2026-11-29T02:42:27.728Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-11-29T01:23:34.950Z"
+      "errors": [
+        "https://www.mediapool.bg/rss: HTTP 304",
+        "https://www.mediapool.bg/rss/: HTTP 304"
+      ],
+      "checkedAt": "2026-11-29T02:42:30.075Z"
     },
     {
       "id": "dnevnikbg",
@@ -49,7 +52,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T01:23:36.177Z"
+      "checkedAt": "2026-11-29T02:42:31.376Z"
     },
     {
       "id": "actualno",
@@ -59,7 +62,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T01:23:36.893Z"
+      "checkedAt": "2026-11-29T02:42:31.904Z"
     },
     {
       "id": "sega",
@@ -69,7 +72,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T01:23:37.173Z"
+      "checkedAt": "2026-11-29T02:42:32.025Z"
     },
     {
       "id": "novinite",
@@ -81,7 +84,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T01:23:38.557Z"
+      "checkedAt": "2026-11-29T02:42:33.605Z"
     },
     {
       "id": "btaen",
@@ -93,7 +96,7 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T01:23:40.302Z"
+      "checkedAt": "2026-11-29T02:42:35.567Z"
     }
   ],
   "items": [
