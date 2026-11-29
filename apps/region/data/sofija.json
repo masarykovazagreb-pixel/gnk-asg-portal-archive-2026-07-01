@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-28T17:52:45.420Z",
+  "updatedAt": "2026-11-29T00:35:46.023Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-28T17:52:37.993Z"
+      "checkedAt": "2026-11-29T00:35:38.501Z"
     },
     {
       "id": "capital",
@@ -27,17 +27,20 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-28T17:52:39.002Z"
+      "checkedAt": "2026-11-29T00:35:39.079Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-11-28T17:52:39.855Z"
+      "errors": [
+        "https://www.mediapool.bg/rss: HTTP 304",
+        "https://www.mediapool.bg/rss/: HTTP 304"
+      ],
+      "checkedAt": "2026-11-29T00:35:41.359Z"
     },
     {
       "id": "dnevnikbg",
@@ -49,7 +52,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-28T17:52:41.085Z"
+      "checkedAt": "2026-11-29T00:35:42.484Z"
     },
     {
       "id": "actualno",
@@ -59,7 +62,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-28T17:52:42.032Z"
+      "checkedAt": "2026-11-29T00:35:42.695Z"
     },
     {
       "id": "sega",
@@ -69,7 +72,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-28T17:52:42.111Z"
+      "checkedAt": "2026-11-29T00:35:42.981Z"
     },
     {
       "id": "novinite",
@@ -81,7 +84,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-28T17:52:43.590Z"
+      "checkedAt": "2026-11-29T00:35:44.273Z"
     },
     {
       "id": "btaen",
@@ -93,10 +96,180 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-28T17:52:45.419Z"
+      "checkedAt": "2026-11-29T00:35:46.022Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-11-29-sega-sport-t-po-televizi-ta-29-noemvri-c78b06",
+      "title": "Спортът по телевизията - 29 ноември",
+      "summary": "",
+      "date": "2026-11-29T00:02:47.000Z",
+      "url": "https://www.segabg.com/category-sport/sportut-po-televiziyata-29-noemvri",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Спорт"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2020/01/tv_1.jpg",
+      "imageAlt": "Спортът по телевизията - 29 ноември",
+      "addedAt": "2026-11-29T00:35:42.982Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-sega-stotici-avtomobili-sa-blokirani-mezdu-b56fa4",
+      "title": "Стотици автомобили са блокирани между Ботевград и Мездра",
+      "summary": "",
+      "date": "2026-11-28T23:20:54.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/stotici-avtomobili-sa-blokirani-mezhdu-botevgrad-i-mezdra",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/image_1_0.jpg",
+      "imageAlt": "Стотици автомобили са блокирани между Ботевград и Мездра",
+      "addedAt": "2026-11-29T00:35:42.982Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-sega-5-po-rihter-raztrese-kaliforni-de8fe5",
+      "title": "5 по Рихтер разтресе Калифорния",
+      "summary": "",
+      "date": "2026-11-28T23:19:56.000Z",
+      "url": "https://www.segabg.com/hot/category-foreign-country/5-po-rihter-raztrese-kaliforniya",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/earthquake-seismograph-seismic-wave-3167693_0.jpg",
+      "imageAlt": "5 по Рихтер разтресе Калифорния",
+      "addedAt": "2026-11-29T00:35:42.982Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-actualno-real-madrid-ruhna-na-bernabeu-cerven-karton-95bc9b",
+      "title": "Реал Мадрид рухна на \"Бернабеу\"! Червен картон заради симулация за една от \"кралските\" звезди",
+      "summary": "Испанският гранд Реал Мадрид допусна изненадващо поражение у дома. \"Кралете\" загубиха с 1:2 от ...",
+      "date": "2026-11-28T21:55:00.000Z",
+      "url": "https://www.actualno.com/football/real-madrid-ruhna-na-bernabeu-cherven-karton-zaradi-simulacija-za-edna-ot-kralskite-zvezdi-news_2668327.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол свят"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/28/76a311ee384632f93fb460c0709bfe72_2668327_1920x1080.jpg",
+      "imageAlt": "Реал Мадрид рухна на \"Бернабеу\"! Червен картон заради симулация за една от \"кралските\" звезди",
+      "addedAt": "2026-11-29T00:35:42.696Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-actualno-na-mnogo-suhi-mrezi-v-p-rva-liga-za-sezon-87a573",
+      "title": "Най-много \"сухи мрежи\" в Първа лига за сезон 2026/27 (ОБНОВЕНА)",
+      "summary": "Надпреварата между вратарите за най-много \"сухи мрежи\" в Първа лига през сезон 2026/27 вече започна. Начело в подр...",
+      "date": "2026-11-28T21:01:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/naj-mnogo-suhi-mreji-v-pyrva-liga-za-sezon-202627-obnovena-news_2625729.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/08/05/bbc89268974bb7c0cd591a4630eb890d_2625729_1920x1080.jpg",
+      "imageAlt": "Най-много \"сухи мрежи\" в Първа лига за сезон 2026/27 (ОБНОВЕНА)",
+      "addedAt": "2026-11-29T00:35:42.696Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-actualno-klasirane-na-golma-storite-v-p-rva-liga-00f200",
+      "title": "Класиране на голмайсторите в Първа лига 2026/27 - българин подгони лидера от ЦСКА",
+      "summary": "Битката за голмайсторския приз в Първа лига през сезон 2026/27 вече започна, а първите кръгове очертаха няколко основни ...",
+      "date": "2026-11-28T21:00:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/klasirane-na-golmajstorite-v-pyrva-liga-202627-bylgarin-podgoni-lidera-ot-cska-news_2625725.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/08/31/e108cf82511fe6b7d67c9daf0d6c38da_2625725_1920x1080.jpg",
+      "imageAlt": "Класиране на голмайсторите в Първа лига 2026/27 - българин подгони лидера от ЦСКА",
+      "addedAt": "2026-11-29T00:35:42.696Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-actualno-p-lno-klasirane-v-p-rva-liga-2026-27-df9414",
+      "title": "Пълно класиране в Първа лига 2026/27 (ОБНОВЕНА)",
+      "summary": "Сезон 2026/27 в Първа лига е 103-ият сезон в най-висшия ешелон на българския футбол. Кампанията започва на 17 юли, като ...",
+      "date": "2026-11-28T20:55:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/pylno-klasirane-v-pyrva-liga-202627-obnovena-news_2618889.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "sport",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/07/16/3843f223055764ac96079c212b73a9bd_2618889_1920x1080.jpg",
+      "imageAlt": "Пълно класиране в Първа лига 2026/27 (ОБНОВЕНА)",
+      "addedAt": "2026-11-29T00:35:42.696Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-sega-reabilitaci-ta-na-dzoni-dep-preminava-s-3aa899",
+      "title": "Реабилитацията на Джони Деп преминава с променлив успех",
+      "summary": "",
+      "date": "2026-11-28T20:53:56.000Z",
+      "url": "https://www.segabg.com/category-movie-release/reabilitaciyata-na-dzhoni-dep-preminava-promenliv-uspeh",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Кинопремиера"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/ebzr-01172r_jb.jpg",
+      "imageAlt": "Реабилитацията на Джони Деп преминава с променлив успех",
+      "addedAt": "2026-11-29T00:35:42.982Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-actualno-p-lna-programa-na-p-rva-liga-2026-27-idvat-5d2313",
+      "title": "Пълна програма на Първа лига 2026/27 - идват гостувания за ЦСКА, Левски и Лудогорец (обновява се)",
+      "summary": "Елитът на българския футбол се завърна с новия сезон 2026/27, който се явява под номер 103 в историята на най-високия ни...",
+      "date": "2026-11-28T20:53:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/pylna-programa-na-pyrva-liga-202627-idvat-gostuvanija-za-cska-levski-i-ludogorec-obnovjava-se-news_2618909.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "sport",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/07/16/b446db2d9f93b1c1b914bd3777551f27_2618909_1920x1080.jpg",
+      "imageAlt": "Пълна програма на Първа лига 2026/27 - идват гостувания за ЦСКА, Левски и Лудогорец (обновява се)",
+      "addedAt": "2026-11-29T00:35:42.696Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-actualno-p-lni-rezultati-na-vsicki-macove-v-p-rva-951657",
+      "title": "Пълни резултати на всички мачове в Първа лига през сезон 2026/27 (ОБНОВЕНА)",
+      "summary": "След 14-годишна хегемония на Лудогорец, българският футбол доживя да види друг шампион! Левски размести пластовете през ...",
+      "date": "2026-11-28T20:52:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/pylni-rezultati-na-vsichki-machove-v-pyrva-liga-prez-sezon-202627-obnovena-news_2618915.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "sport",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/07/16/8159753255a97500e8279b9aee30eb50_2618915_1920x1080.jpg",
+      "imageAlt": "Пълни резултати на всички мачове в Първа лига през сезон 2026/27 (ОБНОВЕНА)",
+      "addedAt": "2026-11-29T00:35:42.696Z"
+    },
     {
       "slug": "sofija-2026-11-28-sega-zografski-vleze-v-top-20-na-ski-skokovete-5cc5bc",
       "title": "Зографски влезе в Топ 20 на ски скоковете",
@@ -113,6 +286,23 @@
       "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/3293f330-0d7f-4c87-8bac-f88e7f9c6310.jpeg",
       "imageAlt": "Зографски влезе в Топ 20 на ски скоковете",
       "addedAt": "2026-11-28T17:52:42.112Z"
+    },
+    {
+      "slug": "sofija-2026-11-28-dnevnikbg-nikola-colov-uvelici-s-tocka-predninata-si-34cb58",
+      "title": "Никола Цолов увеличи с точка преднината си пред основния си съперник за титлата",
+      "summary": "Никола Цолов увеличи с точка преднината си пред основния си съперник за титлата. В спринта в Катар от Формула 2 пилотът на \"Кампос рейсинг\" стартира четвърти и завърши на тази позиция. Ирландецът Александър Дън, който е основен конкурент...",
+      "date": "2026-11-28T17:45:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/11/28/4985746_nikola_colov_uvelichi_s_tochka_predninata_si_pred/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4985747.jpg",
+      "imageAlt": "Никола Цолов увеличи с точка преднината си пред основния си съперник за титлата",
+      "addedAt": "2026-11-29T00:35:42.484Z"
     },
     {
       "slug": "sofija-2026-11-28-dnevnikbg-es-n-ma-da-meri-emisiite-na-phev-hibridite-592d85",
