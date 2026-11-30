@@ -1,14 +1,14 @@
 {
   "version": "GNK_ASG_FRESHNESS_V2",
-  "generatedAt": "2026-11-30T10:33:12.966Z",
+  "generatedAt": "2026-11-30T11:27:28.544Z",
   "overall": "stale",
   "resources": {
     "weather": {
       "name": "Weather",
-      "state": "stale",
+      "state": "fresh",
       "path": "apps/portal/data/weather-zagreb.json",
-      "observedAt": "2026-11-29T21:40:01.925Z",
-      "ageMinutes": 773,
+      "observedAt": "2026-11-30T11:27:28.498Z",
+      "ageMinutes": 0,
       "maxAgeMinutes": 420,
       "sourceState": "live"
     },
@@ -17,7 +17,7 @@
       "state": "fresh",
       "path": "apps/portal/data/news-automation-status.json",
       "observedAt": "2026-11-30T10:33:12.000Z",
-      "ageMinutes": 0,
+      "ageMinutes": 54,
       "maxAgeMinutes": 290,
       "sourceState": true
     },
@@ -26,7 +26,7 @@
       "state": "stale",
       "path": "apps/portal/data/fast_market_status.json",
       "observedAt": "2026-11-29T16:10:14.386Z",
-      "ageMinutes": 1103,
+      "ageMinutes": 1157,
       "maxAgeMinutes": 1080,
       "sourceState": "ok"
     }
