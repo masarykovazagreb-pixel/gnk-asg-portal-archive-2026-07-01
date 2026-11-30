@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-30T03:05:38.328Z",
+  "updatedAt": "2026-11-30T14:25:18.323Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-30T03:05:31.542Z"
+      "checkedAt": "2026-11-30T14:25:12.402Z"
     },
     {
       "id": "capital",
@@ -27,20 +27,17 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-30T03:05:32.171Z"
+      "checkedAt": "2026-11-30T14:25:12.956Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.mediapool.bg/rss: HTTP 304",
-        "https://www.mediapool.bg/rss/: HTTP 304"
-      ],
-      "checkedAt": "2026-11-30T03:05:34.134Z"
+      "errors": [],
+      "checkedAt": "2026-11-30T14:25:13.937Z"
     },
     {
       "id": "dnevnikbg",
@@ -52,7 +49,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-30T03:05:35.258Z"
+      "checkedAt": "2026-11-30T14:25:15.145Z"
     },
     {
       "id": "actualno",
@@ -62,7 +59,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-30T03:05:35.574Z"
+      "checkedAt": "2026-11-30T14:25:15.485Z"
     },
     {
       "id": "sega",
@@ -72,7 +69,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-30T03:05:35.759Z"
+      "checkedAt": "2026-11-30T14:25:15.622Z"
     },
     {
       "id": "novinite",
@@ -84,7 +81,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-30T03:05:36.685Z"
+      "checkedAt": "2026-11-30T14:25:16.614Z"
     },
     {
       "id": "btaen",
@@ -96,10 +93,465 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-30T03:05:38.327Z"
+      "checkedAt": "2026-11-30T14:25:18.322Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-11-30-mediapool-pb-e-slozim-red-v-imotni-brans-n-ma-da-a443c3",
+      "title": "ПБ: Ще сложим ред в имотния бранш, няма да спрем само с ДДС",
+      "summary": "Управляващите смятат да въведат ред в имотния бранш и да продължат да затварят законовите \"вратички\" за укриване на данъци и обороти в строителството. Това става ясно от позиция на председателя на икономическата комисия в парламента Стефан Белчев. Тя е провокирана от публичния отпор срещу една от мерките за затягане на контрола в сектора в пакета данъчни промени за 2027 г…",
+      "date": "2026-11-30T14:21:38.000Z",
+      "url": "https://www.mediapool.bg/biznes/pb-shte-slozhim-red-v-imotniya-bransh-nyama-da-sprem-samo-s-dds/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Бизнес",
+        "имоти",
+        "ДДС",
+        "брокери"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "ПБ: Ще сложим ред в имотния бранш, няма да спрем само с ДДС",
+      "addedAt": "2026-11-30T14:25:13.937Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-roditeli-protestiraha-sre-u-novi-sef-na-1401e6",
+      "title": "Родители протестираха срещу новия шеф на медицинския надзор",
+      "summary": "",
+      "date": "2026-11-30T14:21:07.000Z",
+      "url": "https://www.segabg.com/hot/category-zdrave/roditeli-protestiraha-sreshtu-noviya-shef-na-medicinskiya-nadzor",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/374c706a-bcaa-4636-889f-4e72f5879ad3.jpeg",
+      "imageAlt": "Родители протестираха срещу новия шеф на медицинския надзор",
+      "addedAt": "2026-11-30T14:25:15.622Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-mediapool-prokuraturata-razsledva-opit-za-ubi-stvo-na-dd2a2b",
+      "title": "Прокуратурата разследва опит за убийство на двама левскари в Марсилия",
+      "summary": "Софийската градска прокуратура е образувала дело за опит за убийство на двама българи по време на мача между „Левски“ и „Олимпик“-Марсилия. Миналия четвъртък българските фенове бяха нападнати и бити от местни ултраси. Трима души пострадаха тежко, а един от тях все още е в болница във Франция с опасност за живота…",
+      "date": "2026-11-30T14:18:56.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/prokuraturata-razsledva-opit-za-ubiystvo-na-dvama-levskari-v-marsiliya/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "прокуратура",
+        "Левски",
+        "Марсилия"
+      ],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Прокуратурата разследва опит за убийство на двама левскари в Марсилия",
+      "addedAt": "2026-11-30T14:25:13.937Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-voenni-iztegl-t-zak-salite-v-snega-koli-v-379ac0",
+      "title": "Военни изтеглят закъсалите в снега коли в Ямболско",
+      "summary": "Военнослужещи от Сухопътните войски се включват в дейностите за преодоляване на последиците от снеговалежа и непочистени...",
+      "date": "2026-11-30T14:14:00.000Z",
+      "url": "https://www.actualno.com/society/voenni-iztegljat-zakysalite-v-snega-koli-v-jambolsko-news_2668899.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Общество"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/ae588994eaca36495047f41afae7a29a_2668899_1920x1080.jpg",
+      "imageAlt": "Военни изтеглят закъсалите в снега коли в Ямболско",
+      "addedAt": "2026-11-30T14:25:15.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-putin-gotov-li-si-za-ostavka-lider-na-5d4d49",
+      "title": "Путин, готов ли си за оставка? Лидер на \"сепаратистите\" надъхва руснаци да се надигнат заради хуманитарната катастрофа в Донецк (ВИДЕО)",
+      "summary": "Руският ултранационалист Павел Губарев, един от първите лидери на \"сепаратистите\" в Донецк през 2014 г., засили кампания...",
+      "date": "2026-11-30T14:12:00.000Z",
+      "url": "https://www.actualno.com/europe/putin-gotov-li-si-za-ostavka-lider-na-separatistite-nadyhva-rusnaci-da-se-nadignat-zaradi-humanitarnata-katastrofa-v-doneck-video-news_2668897.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/1f2309c86564bbfc218bfa93661775ae_2668897_1920x1080.jpg",
+      "imageAlt": "Путин, готов ли си за оставка? Лидер на \"сепаратистите\" надъхва руснаци да се надигнат заради хуманитарната катастрофа в Донецк (ВИДЕО)",
+      "addedAt": "2026-11-30T14:25:15.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-b-lgarskite-izkustveni-elhi-zapazvat-cenite-244991",
+      "title": "Българските изкуствени елхи запазват цените си",
+      "summary": "Цените на изкуствените елхи, произвеждани в България, се запазват през тази година. Годишно се произвеждат близо 260 хил. декоративни елхи, като над 70% са за износ. Това съобщават от фабриката \"Грипс\" в Раковски. По данни на...",
+      "date": "2026-11-30T14:11:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/11/30/4986470_bulgarskite_izkustveni_elhi_zapazvat_cenite_si/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "ai",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986467.jpg",
+      "imageAlt": "Българските изкуствени елхи запазват цените си",
+      "addedAt": "2026-11-30T14:25:15.145Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-p-ln-t-b-dzeta-crez-globi-veto-na-dan-cnite-18a1c3",
+      "title": "\"Пълнят бюджета чрез глоби\": вето на данъчните закони поиска \"Да, България\"",
+      "summary": "\"Да, България\" поиска от президента Илияна Йотова да наложи вето на данъчните закони. По време на брифинг Мартин Димитров призова държавния глава да върне за ново обсъждане в парламента всички текстове, с които управляващите от \"Прогресивна...",
+      "date": "2026-11-30T14:10:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/11/30/4986469_pulniat_bjudjeta_chrez_globi_veto_na_danuchnite_zakoni/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986450.jpg",
+      "imageAlt": "\"Пълнят бюджета чрез глоби\": вето на данъчните закони поиска \"Да, България\"",
+      "addedAt": "2026-11-30T14:25:15.145Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-mediapool-tri-deca-postradaha-pri-spukvane-na-tr-ba-s-314888",
+      "title": "Три деца пострадаха при спукване на тръба с гореща вода в софийско училище",
+      "summary": "Три деца са пострадали при инцидент в 6. ОУ „Граф Н. П…",
+      "date": "2026-11-30T14:09:18.000Z",
+      "url": "https://www.mediapool.bg/obrazovanie/tri-detsa-postradaha-pri-spukvane-na-traba-s-goreshta-voda-v-sofiysko-uchilishte/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Образование",
+        "изгаряния",
+        "училище",
+        "инцидент"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Три деца пострадаха при спукване на тръба с гореща вода в софийско училище",
+      "addedAt": "2026-11-30T14:25:13.937Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-aleks-nikolov-posokata-e-v-rna-o-e-ne-sme-62716a",
+      "title": "Алекс Николов: \"Посоката е вярна, още не сме на желаното ниво\"",
+      "summary": "Един от най-добрите български волейболисти в момента Александър Николов и неговият отбор Кучине Лубе Чивитанова се завър...",
+      "date": "2026-11-30T14:08:00.000Z",
+      "url": "https://www.actualno.com/volleyball/aleks-nikolov-posokata-e-vjarna-oshte-ne-sme-na-jelanoto-nivo-news_2668895.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Волейбол"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/ee417b50095eb651b940bd63673f9521_2668895_1920x1080.jpg",
+      "imageAlt": "Алекс Николов: \"Посоката е вярна, още не сме на желаното ниво\"",
+      "addedAt": "2026-11-30T14:25:15.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-frenskoto-posolstvo-otlozi-vr-cvaneto-na-d632b5",
+      "title": "Френското посолство отложи връчването на орден на Лили Иванова",
+      "summary": "",
+      "date": "2026-11-30T14:07:06.000Z",
+      "url": "https://www.segabg.com/category-culture/frenskoto-posolstvo-otlozhi-vruchvaneto-na-orden-na-lili-ivanova",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Култура"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2020/02/x61wguiobd4imjfdgemzyutqlcz_7.jpg",
+      "imageAlt": "Френското посолство отложи връчването на орден на Лили Иванова",
+      "addedAt": "2026-11-30T14:25:15.622Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-koledni-t-bazar-v-trir-zatvori-zaradi-3a5881",
+      "title": "Коледният базар в Трир затвори заради заплахи",
+      "summary": "Коледният базар в западния германски град Трир беше затворен заради заплаха за сигурността. Полицията е призовала гражда...",
+      "date": "2026-11-30T14:05:00.000Z",
+      "url": "https://www.actualno.com/europe/kolednijat-bazar-v-trir-zatvori-zaradi-zaplahi-news_2668894.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "sigurnost",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/36b9ebf481bb88f0263bd316bce0ef21_2668894_1920x1080.jpg",
+      "imageAlt": "Коледният базар в Трир затвори заради заплахи",
+      "addedAt": "2026-11-30T14:25:15.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-pak-zaradi-parnoto-tehniceski-t-universitet-c2035e",
+      "title": "Пак заради парното: Техническият университет освобождава студентите до края на зимния семестър",
+      "summary": "И Техническият университет (ТУ) освобождава студентите от присъствие на лекции заради липсата на парно и топла вода в об...",
+      "date": "2026-11-30T14:05:00.000Z",
+      "url": "https://www.actualno.com/education/pak-zaradi-parnoto-tehnicheskijat-universitet-osvobojdava-studentite-do-kraja-na-zimnija-semestyr-news_2668893.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Образование"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/7c4404d904dfd2e1ff7922c1c0357190_2668893_1920x1080.jpg",
+      "imageAlt": "Пак заради парното: Техническият университет освобождава студентите до края на зимния семестър",
+      "addedAt": "2026-11-30T14:25:15.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-mediapool-sofi-ska-gradska-prokuratura-e-napravi-2c0663",
+      "title": "Софийска градска прокуратура ще направи проверка на INSAIT (Обновена)",
+      "summary": "Проф. Мартин Вечев: NSAIT е публичен институт и всяко изразходвано евро подлежи на финансов контрол. NSAIT е публичен институт и всяко изразходвано от него евро подлежи на финансов контрол, коментира в понеделник председателят на INSAIT проф…",
+      "date": "2026-11-30T14:00:00.000Z",
+      "url": "https://www.mediapool.bg/biznes/sofiyska-gradska-prokuratura-shte-napravi-proverka-na-insait-obnovena/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Бизнес",
+        "bgGPT INSAIT"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Софийска градска прокуратура ще направи проверка на INSAIT (Обновена)",
+      "addedAt": "2026-11-30T14:25:13.937Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-b-lgarskata-prokuratura-razsledva-opit-za-1ec4e3",
+      "title": "Българската прокуратура разследва опит за две убийства на мача в Марсилия",
+      "summary": "",
+      "date": "2026-11-30T13:57:26.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/bulgarskata-prokuratura-razsledva-opit-za-dve-ubiystva-na-macha-marsiliya",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "sport",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/2c920649-68cc-4844-aaf2-fd570737c715.jpeg",
+      "imageAlt": "Българската прокуратура разследва опит за две убийства на мача в Марсилия",
+      "addedAt": "2026-11-30T14:25:15.622Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-svedski-t-premier-ostava-na-vlast-i-otnovo-88cfbb",
+      "title": "Шведският премиер остава на власт и отново зависи от крайната десница",
+      "summary": "Шведският парламент одобри дясноцентристко правителство на малцинството, което разчита на крайната десница. С това се слага край на повече от двумесечна политическа безизходица след парламентарните избори. Министър-председателят Улф Кристершон си...",
+      "date": "2026-11-30T13:57:00.000Z",
+      "url": "https://www.dnevnik.bg/sviat/2026/11/30/4986422_shvedskiiat_premier_ostava_na_vlast_i_otnovo_zavisi_ot/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1658"
+      ],
+      "author": "Петър Карабоев",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986440.jpg",
+      "imageAlt": "Шведският премиер остава на власт и отново зависи от крайната десница",
+      "addedAt": "2026-11-30T14:25:15.145Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-da-b-lgari-poiska-ostavkata-na-direktora-na-c9be18",
+      "title": "\"Да, България\" поиска оставката на директора на \"Топлофикация София\"",
+      "summary": "\"Да, България\" поиска оставката на директора на \"Топлофикация София\". \"Положението вече е абсолютно нетърпимо, има над 500 аварии, а вече има и пострадали деца от столично училище\", каза по време на брифинг съпредседателят на партията Ивайло...",
+      "date": "2026-11-30T13:54:00.000Z",
+      "url": "https://www.dnevnik.bg/skorost/2026/11/30/4986443_da_bulgariia_poiska_ostavkata_na_direktora_na/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1710"
+      ],
+      "author": "Йорданка Веселинова",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986442.jpg",
+      "imageAlt": "\"Да, България\" поиска оставката на директора на \"Топлофикация София\"",
+      "addedAt": "2026-11-30T14:25:15.145Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-polici-ta-v-germani-zatvori-za-kratko-ab3d7f",
+      "title": "Полицията в Германия затвори за кратко коледен базар в Трир",
+      "summary": "Германската полиция временно затвори коледен пазар в Трир. В следобедните часове хората в центъра били предупредени чрез високоговорители за опасна ситуация. Причините и точното място на заплахата се изясняват. Югозападният град Трир,...",
+      "date": "2026-11-30T13:54:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/11/30/4986444_policiiata_v_germaniia_zatvori_za_kratko_koleden_bazar/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "ekonomija",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986439.jpg",
+      "imageAlt": "Полицията в Германия затвори за кратко коледен базар в Трир",
+      "addedAt": "2026-11-30T14:25:15.145Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-klasaci-ta-k100-na-golemite-transportni-80a0e0",
+      "title": "Класацията К100 | Най-големите транспортни компании: Авиовъзход, бурно море и тежки камиони",
+      "summary": "[[img:4967034]]Статията е част от класацията на \"Капитал\" \"К100: Най-големите компании в България\". Достъп до пълната класация имат читателите с абонамент \"Kpro Принт Premium\" и \"Капитал Про\". Вижте още за бизнес доклада. Класацията К100 може да бъде закупена в хартиен формат тук. През ноември очаквайте Bulgaria Top 500 Companies. Бизнес докладът на английски ще съдържа анализи и база от данни с финансови показатели за 500-те най-големи компании в Excel, както и класации в 16 най-ключови за и...",
+      "date": "2026-11-30T13:52:00.000Z",
+      "url": "https://www.capital.bg/biznes/kompanii/2026/12/17/4966897_klasaciiata_k100_nai-golemite_transportni_kompanii/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2268"
+      ],
+      "author": "Калина Горанова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Класацията К100 | Най-големите транспортни компании: Авиовъзход, бурно море и тежки камиони",
+      "addedAt": "2026-11-30T14:25:12.957Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-brizit-makron-zagubi-brat-si-7997b0",
+      "title": "Брижит Макрон загуби брат си",
+      "summary": "Първата дама на Франция Брижит Макрон е в траур, тъй като нейният брат Жан-Мишел Троньо е починал през изминалата нощ в ...",
+      "date": "2026-11-30T13:50:00.000Z",
+      "url": "https://www.actualno.com/europe/brijit-makron-zagubi-brat-si-news_2668888.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/d6813a164ec06734ab691b68ea31ae15_2668888_1920x1080.jpg",
+      "imageAlt": "Брижит Макрон загуби брат си",
+      "addedAt": "2026-11-30T14:25:15.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-niskoemisionnata-zona-v-sofi-vliza-v-sila-146722",
+      "title": "Нискоемисионната зона в София влиза в сила утре, остава въпросът за ефективния контрол",
+      "summary": "На 1 декември 2026 г. (вторник) за трета поредна година влиза в сила Зоната за ниски емисии в София. Както и предишни години в нея - до 28 февруари 2027 г., ще действат ограничения за движение на най-старите и замърсяващи автомобили: в т.нар. Малък ринг (центърът на града) е забранено движението на автомобили от I и II екогрупа, а в т.нар. Голям ринг (широкият център) е забранено движението на автомобили от I екогрупа. Забраните не важат за собствениците на коли с постоянен адрес в зоната. Мярка...",
+      "date": "2026-11-30T13:49:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/gradove/2026/11/30/4986434_niskoemisionnata_zona_v_sofiia_vliza_v_sila_utre/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "4911"
+      ],
+      "author": "Рая Лечева",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Нискоемисионната зона в София влиза в сила утре, остава въпросът за ефективния контрол",
+      "addedAt": "2026-11-30T14:25:12.957Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-leti-e-pod-blokada-tankeri-pod-prozorcite-961177",
+      "title": "Летище под блокада, танкери под прозорците",
+      "summary": "Транспортни кризи белязаха изминалия снежен уикенд. Снегът парализира част от София. Стигна се до рекордни закъснения в жп транспорта, като паднали дървета и клони повредиха контактната мрежа на редица места, а закъсненията на отделни композиции достигнаха близо 21 часа. В Бургаския залив силната буря откъсна танкера Kairos от котвената му стоянка и го изхвърли край Созопол. Дори последната абсурдна история обаче отстъпва пред почти блокираното летище София, което спря да приема кацащи самолети,...",
+      "date": "2026-11-30T13:40:00.000Z",
+      "url": "https://www.capital.bg/biznes/transport/2026/11/30/4986268_letishte_pod_blokada_tankeri_pod_prozorcite/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "3094"
+      ],
+      "author": "Калина Горанова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Летище под блокада, танкери под прозорците",
+      "addedAt": "2026-11-30T14:25:12.957Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-bi-t-ls-t-ci-to-kitara-tiho-place-si-otide-278ef4",
+      "title": "Бийтълсът, чиято \"китара тихо плаче\", си отиде тихо преди 25 години",
+      "summary": "",
+      "date": "2026-11-30T13:38:32.000Z",
+      "url": "https://www.segabg.com/category-culture/biytulsut-chiyato-kitara-tiho-plache-si-otide-tiho-predi-25-godini",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Култура"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/george_harrison_and_ringo_starr_kings_hall_belfast_1964_18226096790.jpg",
+      "imageAlt": "Бийтълсът, чиято \"китара тихо плаче\", си отиде тихо преди 25 години",
+      "addedAt": "2026-11-30T14:25:15.623Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-mediapool-s-debnata-palata-ostana-bez-parno-zaradi-a17c3e",
+      "title": "Съдебната палата остана без парно, заради студа се отлагат дела",
+      "summary": "Авария на „Топлофикация“ в центъра на София остави без отопление и Съдебната палата. Повредата всъщност засяга голяма част от градския център. Според сайта на „Топлофикация“ без парно са абонатите от с участъка от бул…",
+      "date": "2026-11-30T13:28:10.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/sadebnata-palata-ostana-bez-parno-zaradi-studa-se-otlagat-dela/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "дела",
+        "парно",
+        "съдебна палата"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Съдебната палата остана без парно, заради студа се отлагат дела",
+      "addedAt": "2026-11-30T14:25:13.937Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-es-otblizo-z-lt-karton-za-publicnite-45258c",
+      "title": "🇪🇺 ЕС отблизо: \"Жълт картон\" за публичните финанси- Възможно е спиране на еврофондовете още през април 2027 г., ако няма мерки",
+      "summary": "[[img:4986428]] Миналата седмица Европейската комисия даде жълт картон на финансовата политика на България. С доклада за Европейския семестър (есенен пакет), комисията констатира, че София не е предприела достатъчно мерки за ограничаване на разходите по процедурата за свръхдефицит. За 2026 г. Брюксел беше определил таван за растеж на нетните разходи от 4.2%, но според представения бюджетен план те ще нараснат до 10.1%. Заедно с Унгария, България остава единствената държава в ЕС с директно конста...",
+      "date": "2026-11-30T13:20:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sviat/2026/11/30/4986431__es_otblizo_jult_karton_za_publichnite_finansi/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2253"
+      ],
+      "author": "Моника Върбанова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "🇪🇺 ЕС отблизо: \"Жълт картон\" за публичните финанси- Възможно е спиране на еврофондовете още през април 2027 г., ако няма мерки",
+      "addedAt": "2026-11-30T14:25:12.957Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-inflaci-ta-ostava-visoka-i-prez-noemvri-5-9-39c33e",
+      "title": "Инфлацията остава висока и през ноември – 5.9% на годишна база",
+      "summary": "Инфлацията се забавя минимално през ноември, но остава повишена - 5.9% на годишна база спрямо 6% през октомври. Това показва експресна оценка на националната статистика. Основните двигатели на ръста на цените тази година остават енергийните ресурси след поскъпването на петрола заради войната в Иран, но не по-малък принос имат и услугите. В рамките на месеца потребителската кошница е поскъпнала с 0.3% - значително по-малко от отчетените 1.2% през октомври. Най-голям е ръстът при услугите, свързан...",
+      "date": "2026-11-30T12:50:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/ikonomika/2026/11/30/4986185_inflaciiata_ostava_visoka_i_prez_noemvri_59_na/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "3087"
+      ],
+      "author": "Васил Минков",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "Инфлацията остава висока и през ноември – 5.9% на годишна база",
+      "addedAt": "2026-11-30T14:25:12.957Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-biznes-globus-opek-otlaga-reseni-ta-za-32b72c",
+      "title": "Бизнес глобус: ОПЕК+ отлага решенията за добива през 2027 г.; Китай става водещ център за клинични изпитвания",
+      "summary": "Разногласия блокират решението на ОПЕК+ за добива през 2027 г. ОПЕК+ не успя да постигне съгласие за ключови въпроси относно добива на петрол през 2027 г., след като Ирак оспори оценката за производствения си капацитет. Групата оставя непроменени настоящите квоти поне през първото тримесечие на следващата година, но отлага решението за бъдещите нива на добив за юни 2027 г. или по-рано при подходящи пазарни условия. Разногласията се задълбочават на фона на войната с Иран, прекъснатите доставки пр...",
+      "date": "2026-11-30T11:27:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sviat/biznes-globus/2026/11/30/4986293_biznes_globus_opek_otlaga_resheniiata_za_dobiva_prez/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "5060"
+      ],
+      "author": "Александър Куколев",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Бизнес глобус: ОПЕК+ отлага решенията за добива през 2027 г.; Китай става водещ център за клинични изпитвания",
+      "addedAt": "2026-11-30T14:25:12.957Z"
+    },
     {
       "slug": "sofija-2026-11-29-dnevnikbg-pobeda-za-konservatorite-v-ispani-kra-nata-8c9547",
       "title": "Победа за консерваторите в Испания, крайната десница влиза във властта за пръв път от 50 години",
