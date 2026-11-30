@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-30T14:52:07.103Z",
+  "updatedAt": "2026-11-30T21:44:57.216Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-30T14:51:59.853Z"
+      "checkedAt": "2026-11-30T21:44:48.533Z"
     },
     {
       "id": "capital",
@@ -27,17 +27,20 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-30T14:52:00.614Z"
+      "checkedAt": "2026-11-30T21:44:49.141Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-11-30T14:52:01.646Z"
+      "errors": [
+        "https://www.mediapool.bg/rss: HTTP 304",
+        "https://www.mediapool.bg/rss/: HTTP 304"
+      ],
+      "checkedAt": "2026-11-30T21:44:51.480Z"
     },
     {
       "id": "dnevnikbg",
@@ -49,7 +52,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-30T14:52:02.881Z"
+      "checkedAt": "2026-11-30T21:44:52.746Z"
     },
     {
       "id": "actualno",
@@ -59,7 +62,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-30T14:52:03.326Z"
+      "checkedAt": "2026-11-30T21:44:53.486Z"
     },
     {
       "id": "sega",
@@ -69,7 +72,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-30T14:52:03.580Z"
+      "checkedAt": "2026-11-30T21:44:53.801Z"
     },
     {
       "id": "novinite",
@@ -81,7 +84,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-30T14:52:05.091Z"
+      "checkedAt": "2026-11-30T21:44:55.263Z"
     },
     {
       "id": "btaen",
@@ -93,10 +96,265 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-30T14:52:07.102Z"
+      "checkedAt": "2026-11-30T21:44:57.215Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-11-30-actualno-cska-ne-se-otkazva-ot-sk-p-kolumbiec-ko-to-6ca1ed",
+      "title": "ЦСКА не се отказва от скъп колумбиец, който може да реши най-големия проблем на Гиздол",
+      "summary": "ЦСКА продължава да следи ситуацията около колумбийското крило Оскар Кортес, но евентуалното му привличане през зимния тр...",
+      "date": "2026-11-30T21:34:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/cska-ne-se-otkazva-ot-skyp-kolumbiec-kojto-moje-da-reshi-naj-golemija-problem-na-gizdol-news_2669036.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/b2679df146eb7a80a3b2b9baf2c621e7_2669036_1920x1080.jpg",
+      "imageAlt": "ЦСКА не се отказва от скъп колумбиец, който може да реши най-големия проблем на Гиздол",
+      "addedAt": "2026-11-30T21:44:53.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-vagon-plamna-v-depo-mezdra-pozar-t-e-6148fe",
+      "title": "Вагон пламна в депо Мездра, пожарът е потушен",
+      "summary": "Около 19:00 ч. днес дежурният депомайстор в локомотивно депо Мездра подава сигнал за възникнал пожар във вагон, намиращ ...",
+      "date": "2026-11-30T21:15:00.000Z",
+      "url": "https://www.actualno.com/crime/vagon-plamna-v-depo-mezdra-pojaryt-e-potushen-news_2669035.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Крими"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/009f53bb20ed8eeff59130c228bca4bc_2669035_1920x1080.jpg",
+      "imageAlt": "Вагон пламна в депо Мездра, пожарът е потушен",
+      "addedAt": "2026-11-30T21:44:53.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-avtoekspert-si-dade-otvod-po-deloto-za-ceb945",
+      "title": "Автоексперт си даде отвод по делото за катастрофата на \"Тракия\"",
+      "summary": "Вещото лице Станимир Карапетков си даде отвод по делото за верижната катастрофа на \"Тракия\". Автоекспертът уточни пред \"Нова телевизия\", че е уведомил колегите си и следователя сутринта. Автоекспертът обясни решението с грижа за здравето...",
+      "date": "2026-11-30T21:11:00.000Z",
+      "url": "https://www.dnevnik.bg/bulgaria/2026/11/30/4986662_avtoekspert_si_dade_otvod_po_deloto_za_katastrofata_na/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4768744.jpg",
+      "imageAlt": "Автоексперт си даде отвод по делото за катастрофата на \"Тракия\"",
+      "addedAt": "2026-11-30T21:44:52.746Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-na-vaznite-novini-za-den-30-noemvri-2026-g-8a5c3d",
+      "title": "Най-важните новини за деня: 30 ноември 2026 г.",
+      "summary": "Редакционният екип ви представя най-важните новини за изминалия ден, 30 ноември 2026 г. \"НАПРАВЕН Е ОПИТ ЗА УБИЙСТВО ...",
+      "date": "2026-11-30T21:00:00.000Z",
+      "url": "https://www.actualno.com/society/naj-vajnite-novini-za-denja-30-noemvri-2026-g-news_2669019.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Общество"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/c42f041515970af0b56bbc6a926740f1_2669019_1920x1080.jpg",
+      "imageAlt": "Най-важните новини за деня: 30 ноември 2026 г.",
+      "addedAt": "2026-11-30T21:44:53.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-radar-za-ikonomika-na-vaznite-novini-na-30-4f3bc7",
+      "title": "Радар за икономика: Най-важните новини на 30 ноември 2026 г.",
+      "summary": "Редакционният екип Ви представя най-важните икономически новини от изминалия ден, 30 ноември 2026 г. Два месеца преди к...",
+      "date": "2026-11-30T21:00:00.000Z",
+      "url": "https://www.actualno.com/economy/radar-za-ikonomika-naj-vajnite-novini-na-30-noemvri-2026-g-news_2668962.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Икономика"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "ekonomija",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/7da08b80f3b3c62d92e1e5d5dd97d560_2668962_1920x1080.jpg",
+      "imageAlt": "Радар за икономика: Най-важните новини на 30 ноември 2026 г.",
+      "addedAt": "2026-11-30T21:44:53.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-sneg-t-donese-globi-politiceski-sbl-s-ci-i-fcbac8",
+      "title": "Снегът донесе глоби, политически сблъсъци и намеса на армията",
+      "summary": "Обилният снеговалеж, силните ветрове и ниските температури продължиха да създават сериозни проблеми и днес. Кризата в Ямболско наложи намесата на армията и доведе до искане за оставка в пътната агенция, докато в София напрежението около...",
+      "date": "2026-11-30T20:59:00.000Z",
+      "url": "https://www.dnevnik.bg/skorost/2026/11/30/4986655_snegut_donese_globi_politicheski_sblusuci_i_namesa_na/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1710"
+      ],
+      "author": "Георги Василев",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986231.jpg",
+      "imageAlt": "Снегът донесе глоби, политически сблъсъци и намеса на армията",
+      "addedAt": "2026-11-30T21:44:52.746Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-ruski-korab-vero-tno-e-bil-udaren-kra-51f28a",
+      "title": "Руски кораб вероятно е бил ударен край Египет седмица преди инцидента в Либия",
+      "summary": "Руски товарен кораб е потънал край Египет на 11 ноември. Инцидентът се случил малко преди украински морски дронове да потопят руски военен съд до Либия, съобщи \"Ройтерс\". Инцидентът засилва тревогите, че морската война на Украйна срещу...",
+      "date": "2026-11-30T20:55:00.000Z",
+      "url": "https://www.dnevnik.bg/sviat/voinata_v_ukraina/2026/11/30/4986654_ruski_korab_veroiatno_e_udaren_krai_egipet_sedmica/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "4992"
+      ],
+      "author": "Мартина Тонева",
+      "theme": "rat",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986652.jpg",
+      "imageAlt": "Руски кораб вероятно е бил ударен край Египет седмица преди инцидента в Либия",
+      "addedAt": "2026-11-30T21:44:52.746Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-siskov-e-uvolni-direktora-na-p-tnoto-v-mbol-8c2fc5",
+      "title": "Шишков ще уволни директора на пътното в Ямбол",
+      "summary": "Директорът на пътното управление в Ямбол е отказал да подаде исканата оставка. Това не означава, че утре няма да бъде уволнен, заяви регионалният министър Иван Шишков пред \"Нова телевизия\". По думите на министъра е имало бавна реакция...",
+      "date": "2026-11-30T20:37:00.000Z",
+      "url": "https://www.dnevnik.bg/skorost/2026/11/30/4986651_shishkov_shte_uvolni_direktora_na_putnoto_v_iambol/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1710"
+      ],
+      "author": "Георги Василев",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986649.jpg",
+      "imageAlt": "Шишков ще уволни директора на пътното в Ямбол",
+      "addedAt": "2026-11-30T21:44:52.746Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-sled-avari-ta-pri-ko-to-postradaha-deca-6db92c",
+      "title": "След аварията, при която пострадаха деца: \"Топлофикация\" приключи с ремонта на 6-о ОУ",
+      "summary": "\"Денис от 4Б, който пострада при спукването на топлопровод в 6-то училище, остава за тази нощ в Пирогов, но се е чул със...",
+      "date": "2026-11-30T20:20:00.000Z",
+      "url": "https://www.actualno.com/sofia/sled-avarijata-pri-kojato-postradaha-deca-toplofikacija-prikluchi-s-remonta-na-6-o-ou-news_2669032.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "София"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/052601b0805adfc645817b13c86103e2_2669032_1920x1080.jpg",
+      "imageAlt": "След аварията, при която пострадаха деца: \"Топлофикация\" приключи с ремонта на 6-о ОУ",
+      "addedAt": "2026-11-30T21:44:53.486Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-actualno-desetki-signali-i-videodokazatelstva-sre-u-c0d17d",
+      "title": "Десетки сигнали и видеодоказателства срещу Марсилия: БФС внесе официална жалба в УЕФА",
+      "summary": "Българският футболен съюз предприе нова официална стъпка след бруталните нападения срещу привържениците на Левски в Марс...",
+      "date": "2026-11-30T20:07:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/desetki-signali-i-videodokazatelstva-sreshtu-marsilija-bfs-vnese-oficialna-jalba-v-uefa-news_2669028.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "sport",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/11/30/6636e6787f3faa1c4572fc48df4983b9_2669028_1920x1080.jpg",
+      "imageAlt": "Десетки сигнали и видеодоказателства срещу Марсилия: БФС внесе официална жалба в УЕФА",
+      "addedAt": "2026-11-30T21:44:53.487Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-dnevnikbg-snimka-na-den-voenna-masina-mt-lb-iztegl-1fbe68",
+      "title": "Снимка на деня: Военна машина МТ-ЛБ изтегля закъсал тир в Ямболско",
+      "summary": "Военнослужещи от Сухопътните войски се включиха в справянето с последиците от обилния снеговалеж. Те се включиха в почистването в област Ямбол след искане от областната администрация, съобщиха от Министерството на отбраната. От 15 часа...",
+      "date": "2026-11-30T20:02:00.000Z",
+      "url": "https://www.dnevnik.bg/skorost/2026/11/30/4986645_snimka_na_denia_voenna_mashina_mt-lb_izteglia_zakusal/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1710"
+      ],
+      "author": "Георги Василев",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986644.jpg",
+      "imageAlt": "Снимка на деня: Военна машина МТ-ЛБ изтегля закъсал тир в Ямболско",
+      "addedAt": "2026-11-30T21:44:52.746Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-p-ten-sef-otkaza-da-napusne-sled-proval-s-s-6f3640",
+      "title": "Пътен шеф отказа да напусне след провал със снега в Ямбол",
+      "summary": "",
+      "date": "2026-11-30T19:48:47.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/puten-shef-otkaza-da-napusne-sled-proval-snega-yambol",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/07/shishkov_1.jpg",
+      "imageAlt": "Пътен шеф отказа да напусне след провал със снега в Ямбол",
+      "addedAt": "2026-11-30T21:44:53.801Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-uefa-zatvori-stadiona-na-olimpik-kato-007203",
+      "title": "УЕФА затвори стадиона на \"Олимпик\" като начало",
+      "summary": "",
+      "date": "2026-11-30T19:44:10.000Z",
+      "url": "https://www.segabg.com/hot/category-sport/uefa-zatvori-stadiona-na-olimpik-kato-nachalo",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/levs_3.jpeg",
+      "imageAlt": "УЕФА затвори стадиона на \"Олимпик\" като начало",
+      "addedAt": "2026-11-30T21:44:53.802Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-sega-stud-t-zatvori-ucili-ata-v-pleven-60dbf4",
+      "title": "Студът затвори училищата в Плевен",
+      "summary": "",
+      "date": "2026-11-30T19:37:10.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/studut-zatvori-uchilishtata-pleven",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/946883eb-4265-4042-bf48-dab7d549ad08.jpeg",
+      "imageAlt": "Студът затвори училищата в Плевен",
+      "addedAt": "2026-11-30T21:44:53.802Z"
+    },
+    {
+      "slug": "sofija-2026-11-30-capital-fotogaleri-melani-tr-mp-predstavi-kolednata-0b5bcc",
+      "title": "Фотогалерия: Мелания Тръмп представи коледната украса на Белия дом",
+      "summary": "",
+      "date": "2026-11-30T15:00:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sedmicata/2026/11/30/4986010_snimka_na_denia_melaniia_trump_predstavi_kolednata/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2260"
+      ],
+      "author": "Капитал",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Фотогалерия: Мелания Тръмп представи коледната украса на Белия дом",
+      "addedAt": "2026-11-30T21:44:49.142Z"
+    },
     {
       "slug": "sofija-2026-11-30-dnevnikbg-prokuraturata-zapocna-proverka-na-insait-za-e7cdd0",
       "title": "Прокуратурата започна проверка на INSAIT за непрозрачно финансиране",
