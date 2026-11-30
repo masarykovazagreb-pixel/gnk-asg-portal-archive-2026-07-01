@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-11-29T22:41:13.325Z",
+  "updatedAt": "2026-11-30T03:05:38.328Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T22:41:08.116Z"
+      "checkedAt": "2026-11-30T03:05:31.542Z"
     },
     {
       "id": "capital",
@@ -27,17 +27,20 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T22:41:08.587Z"
+      "checkedAt": "2026-11-30T03:05:32.171Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-11-29T22:41:09.450Z"
+      "errors": [
+        "https://www.mediapool.bg/rss: HTTP 304",
+        "https://www.mediapool.bg/rss/: HTTP 304"
+      ],
+      "checkedAt": "2026-11-30T03:05:34.134Z"
     },
     {
       "id": "dnevnikbg",
@@ -49,7 +52,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T22:41:10.556Z"
+      "checkedAt": "2026-11-30T03:05:35.258Z"
     },
     {
       "id": "actualno",
@@ -59,7 +62,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T22:41:10.908Z"
+      "checkedAt": "2026-11-30T03:05:35.574Z"
     },
     {
       "id": "sega",
@@ -69,7 +72,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T22:41:10.968Z"
+      "checkedAt": "2026-11-30T03:05:35.759Z"
     },
     {
       "id": "novinite",
@@ -81,7 +84,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T22:41:11.921Z"
+      "checkedAt": "2026-11-30T03:05:36.685Z"
     },
     {
       "id": "btaen",
@@ -93,10 +96,27 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T22:41:13.324Z"
+      "checkedAt": "2026-11-30T03:05:38.327Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-11-29-dnevnikbg-pobeda-za-konservatorite-v-ispani-kra-nata-8c9547",
+      "title": "Победа за консерваторите в Испания, крайната десница влиза във властта за пръв път от 50 години",
+      "summary": "Народната партия победи на парламентарните избори в Испания, премиерът Педро Санчес призна поражението си. Активността на избирателите от почти 80% е без прецедент в демократичната история на страната от началото на 80-те години на на ХХ век...",
+      "date": "2026-11-29T22:12:00.000Z",
+      "url": "https://www.dnevnik.bg/sviat/2026/11/30/4985994_pobeda_za_konservatorite_v_ispaniia_krainata_desnica/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1658"
+      ],
+      "author": "Петър Карабоев",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4986004.jpg",
+      "imageAlt": "Победа за консерваторите в Испания, крайната десница влиза във властта за пръв път от 50 години",
+      "addedAt": "2026-11-30T03:05:35.259Z"
+    },
     {
       "slug": "sofija-2026-11-29-dnevnikbg-pedro-sances-prizna-porazenieto-si-e01f69",
       "title": "Педро Санчес призна поражението си",

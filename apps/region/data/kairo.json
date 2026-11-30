@@ -4,7 +4,7 @@
   "lang": "ar",
   "city": "Kairo",
   "country": "Egipat",
-  "updatedAt": "2026-11-29T22:43:03.695Z",
+  "updatedAt": "2026-11-30T03:06:56.944Z",
   "sources": [
     {
       "id": "madamasr",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T22:42:26.153Z"
+      "checkedAt": "2026-11-30T03:06:50.336Z"
     },
     {
       "id": "egyptindependent",
@@ -24,7 +24,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T22:42:26.246Z"
+      "checkedAt": "2026-11-30T03:06:50.407Z"
     },
     {
       "id": "youm7",
@@ -36,7 +36,7 @@
       "errors": [
         "https://www.youm7.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T22:42:27.230Z"
+      "checkedAt": "2026-11-30T03:06:51.363Z"
     },
     {
       "id": "almasryalyoum",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.almasryalyoum.com/rss/: nije feed"
       ],
-      "checkedAt": "2026-11-29T22:42:27.461Z"
+      "checkedAt": "2026-11-30T03:06:51.454Z"
     },
     {
       "id": "aljazeera",
@@ -61,17 +61,17 @@
         "https://www.aljazeera.net/aljazeera/rss/ar: HTTP 404",
         "https://www.aljazeera.net/aljazeera/rss/all: HTTP 404"
       ],
-      "checkedAt": "2026-11-29T22:42:30.902Z"
+      "checkedAt": "2026-11-30T03:06:54.210Z"
     },
     {
       "id": "skynewsarabia",
       "name": "Sky News Arabia",
       "url": "https://www.skynewsarabia.com/rss",
       "ok": true,
-      "fetched": 70,
+      "fetched": 67,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-11-29T22:42:31.053Z"
+      "checkedAt": "2026-11-30T03:06:54.478Z"
     },
     {
       "id": "ahram",
@@ -83,7 +83,7 @@
       "errors": [
         "https://gate.ahram.org.eg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T22:42:32.125Z"
+      "checkedAt": "2026-11-30T03:06:55.323Z"
     },
     {
       "id": "ahramonline",
@@ -95,22 +95,95 @@
       "errors": [
         "https://english.ahram.org.eg/rss.aspx: HTTP 403"
       ],
-      "checkedAt": "2026-11-29T22:42:32.991Z"
+      "checkedAt": "2026-11-30T03:06:56.241Z"
     },
     {
       "id": "dailynewsegypt",
       "name": "Daily News Egypt (English)",
       "url": "https://www.dailynewsegypt.com/feed/",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.dailynewsegypt.com/feed/: This operation was aborted"
-      ],
-      "checkedAt": "2026-11-29T22:43:03.694Z"
+      "errors": [],
+      "checkedAt": "2026-11-30T03:06:56.943Z"
     }
   ],
   "items": [
+    {
+      "slug": "kairo-2026-11-30-skynewsarabia-osvrt-3078e3",
+      "title": "بالفيديو.. القوات الأميركية تعلن تدمير زورقا مسيرا إيرانيا",
+      "summary": "أعلنت القيادة الوسطى الأميركية (سنتكوم) أن قواتها استهدفت، زورقا مسيرا إيرانيا كان يحاول زرع ألغام بحرية في مضيق هرمز.",
+      "date": "2026-11-30T03:01:54.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1907985-%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%AF%D9%85%D9%8A%D8%B1-%D8%B2%D9%88%D8%B1%D9%82%D8%A7-%D9%85%D8%B3%D9%8A%D8%B1%D8%A7-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A7",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/30/1907984/95/53/1-1907984.jpg",
+      "imageAlt": "بالفيديو.. القوات الأميركية تعلن تدمير زورقا مسيرا إيرانيا",
+      "addedAt": "2026-11-30T03:06:54.479Z"
+    },
+    {
+      "slug": "kairo-2026-11-30-skynewsarabia-23-9bf9b5",
+      "title": "بعد مهمة تاريخية لباكستان.. هبوط مركبة الفضاء \"شنتشو-23\"",
+      "summary": "أفادت وكالة أنباء الصين الجديدة \"شينخوا\" بأن المركبة الفضائية الصينية \"شنتشو-23\"، التي تقل 3 رواد بينهم باكستاني، هبطت في موقع الهبوط دونغفنغ بشمال الصينن الاثنين.",
+      "date": "2026-11-30T00:31:12.000Z",
+      "url": "https://www.skynewsarabia.com/varieties/1907982-%D9%85%D9%87%D9%85%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D9%84%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%A8%D9%88%D8%B7-%D9%85%D8%B1%D9%83%D8%A8%D8%A9-%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1-%D8%B4%D9%86%D8%AA%D8%B4%D9%88-23",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/30/1907981/95/53/1-1907981.jpg",
+      "imageAlt": "بعد مهمة تاريخية لباكستان.. هبوط مركبة الفضاء \"شنتشو-23\"",
+      "addedAt": "2026-11-30T03:06:54.479Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-osvrt-6dc24c",
+      "title": "بضغط أميركي.. إسرائيل توقع اتفاقية \"قوة الاستقرار\" في غزة",
+      "summary": "وقعت إسرائيل اتفاقية وضع القوات الخاصة بقوة الاستقرار الدولية في غزة، وهو ما رحب به ممثل مجلس السلام نيكولاي ملادينوف، الذي كتب على منصة \"إكس\": \"أرحب بهذه الخطوة الحاسمة والمهمة على الطريق الطويل والصعب الذي ينتظرنا\".",
+      "date": "2026-11-29T23:58:39.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1907980-%D8%A8%D8%B6%D8%BA%D8%B7-%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D9%88%D9%82%D8%B9-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D9%82%D9%88%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%BA%D8%B2%D8%A9",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2025/12/28/1842818/95/53/1-1842818.jpg",
+      "imageAlt": "بضغط أميركي.. إسرائيل توقع اتفاقية \"قوة الاستقرار\" في غزة",
+      "addedAt": "2026-11-30T03:06:54.479Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-16-46ca2d",
+      "title": "رد عسكري.. السعودية تعلن تدمير 16 هدفا تابعا للحوثيين",
+      "summary": "أعلنت السعودية، تنفيذ رد عسكري على محاولة الحوثيين استهداف المنطقة الغربية من المملكة، مؤكدة تدمير 16 هدفاً عسكرياً للحوثيين في محافظات صنعاء وصعدة وعمران.",
+      "date": "2026-11-29T23:35:23.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1907979-%D8%B1%D8%AF-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%AF%D9%85%D9%8A%D8%B1-16-%D9%87%D8%AF%D9%81%D8%A7-%D8%AA%D8%A7%D8%A8%D8%B9%D8%A7-%D9%84%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v4/2019/06/20/1260949/95/53/1-1260949.jpg",
+      "imageAlt": "رد عسكري.. السعودية تعلن تدمير 16 هدفا تابعا للحوثيين",
+      "addedAt": "2026-11-30T03:06:54.479Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-skynewsarabia-osvrt-a720e0",
+      "title": "\"ليلة حزينة لإسبانيا\".. سانشيز يقر بالهزيمة بعد فوز اليمين",
+      "summary": "أقر رئيس الوزراء الإسباني المنتهية ولايته بيدرو سانشيز بهزيمته، ووصف الليلة، بأنها \"ليلة حزينة لإسبانيا\". واتصل شانشيز بزعيم الحزب الشعبي لتهنئته على فوزه،",
+      "date": "2026-11-29T23:23:31.000Z",
+      "url": "https://www.skynewsarabia.com/world/1907978-%D9%84%D9%8A%D9%84%D8%A9-%D8%AD%D8%B2%D9%8A%D9%86%D8%A9-%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%B3%D8%A7%D9%86%D8%B4%D9%8A%D8%B2-%D9%8A%D9%82%D8%B1-%D8%A8%D8%A7%D9%84%D9%87%D8%B2%D9%8A%D9%85%D8%A9-%D9%81%D9%88%D8%B2-%D8%A7%D9%84%D9%8A%D9%85%D9%8A%D9%86",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "politika",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/30/1907976/95/53/1-1907976.jpg",
+      "imageAlt": "\"ليلة حزينة لإسبانيا\".. سانشيز يقر بالهزيمة بعد فوز اليمين",
+      "addedAt": "2026-11-30T03:06:54.479Z"
+    },
     {
       "slug": "kairo-2026-11-29-skynewsarabia-imi-dfd35e",
       "title": "منى المري تزور مجموعة IMI وتوقع مذكرة تفاهم لتأهيل الكوادر",
@@ -185,6 +258,86 @@
       "image": "https://images.skynewsarabia.com/images/v1/2026/11/29/1907964/95/53/1-1907964.jpg",
       "imageAlt": "الدوري الإنجليزي.. تعادل مثير يحسم قمة أرسنال ومانشستر سيتي",
       "addedAt": "2026-11-29T22:42:31.054Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-dailynewsegypt-suez-canal-tows-saipem-s-perro-negro-4-rig-df74ad",
+      "title": "Suez Canal tows Saipem’s Perro Negro 4 rig to Port Said for first-of-its-kind repair",
+      "summary": "The Suez Canal Authority has towed the Perro Negro 4 drilling rig through the canal to Port Said Shipyard, where it will undergo repair and maintenance on the floating dock Fakhr El Qanah, SCA Chairperson Osama Rabie said on Sunday. Rabie said the rig, owned by Italian energy services group Saipem, arrived at the shipyard […] The post Suez Canal tows Saipem’s Perro Negro 4 rig to Port Said for first-of-its-kind repair first appeared on Dailynewsegypt .",
+      "date": "2026-11-29T19:10:54.000Z",
+      "url": "https://dailynewsegypt.com/2026/11/29/suez-canal-tows-saipems-perro-negro-4-rig-to-port-said-for-first-of-its-kind-repair/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Transport",
+        "Drilling Rig",
+        "Egypt"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "energija",
+      "image": "https://images.dailynewsegypt.com/2026/11/930668073_3105363876472758_323177868666092427_n.png.jpeg",
+      "imageAlt": "Suez Canal tows Saipem’s Perro Negro 4 rig to Port Said for first-of-its-kind repair",
+      "addedAt": "2026-11-30T03:06:56.943Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-dailynewsegypt-egypt-s-net-fdi-reaches-18bn-in-fy2025-26-94d1ed",
+      "title": "Egypt’s net FDI reaches $18bn in FY2025/26",
+      "summary": "Ahmed Kouchouk, Minister of Finance, said Egypt had led African countries in attracting foreign direct investment (FDI) over the past five years, highlighting the significant investment opportunities available across a wide range of productive and service sectors. Net FDI inflows reached $18bn in the last fiscal year, with the majority directed towards productive sectors, he […] The post Egypt’s net FDI reaches $18bn in FY2025/26 first appeared on Dailynewsegypt .",
+      "date": "2026-11-29T19:08:18.000Z",
+      "url": "https://dailynewsegypt.com/2026/11/29/egypts-net-fdi-reaches-18bn-in-fy2025-26/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Egypt",
+        "Ahmed Kouchouk",
+        "FDI"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "politika",
+      "image": "https://images.dailynewsegypt.com/2026/11/wRHjfAAw-2.jpg",
+      "imageAlt": "Egypt’s net FDI reaches $18bn in FY2025/26",
+      "addedAt": "2026-11-30T03:06:56.943Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-dailynewsegypt-al-sisi-discusses-stronger-parliamentary-e83f15",
+      "title": "Al-Sisi discusses stronger parliamentary cooperation with Arab Parliament speaker",
+      "summary": "Egyptian President Abdel Fattah Al-Sisi met Arab Parliament Speaker Saad bin Sulaib bin Mutlaq Al-Otaibi on Sunday to discuss strengthening institutional and technical cooperation between the Arab Parliament and Egypt’s House of Representatives, as well as enhancing coordination among Arab countries in addressing regional challenges. Egyptian House of Representatives Speaker Hisham Badawy and Foreign Minister […] The post Al-Sisi discusses stronger parliamentary cooperation with Arab Parliament speaker first appeared on Dailynewsegypt .",
+      "date": "2026-11-29T19:04:53.000Z",
+      "url": "https://dailynewsegypt.com/2026/11/29/al-sisi-discusses-stronger-parliamentary-cooperation-with-arab-parliament-speaker/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Politics",
+        "Abdel Fattah Al-Sisi",
+        "Al-sisi",
+        "Arab Parliament"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "politika",
+      "image": "https://images.dailynewsegypt.com/2026/11/937990072_1462769802499280_5904902825437619785_n.jpeg",
+      "imageAlt": "Al-Sisi discusses stronger parliamentary cooperation with Arab Parliament speaker",
+      "addedAt": "2026-11-30T03:06:56.943Z"
+    },
+    {
+      "slug": "kairo-2026-11-29-dailynewsegypt-madbouly-pledges-road-safety-strategy-as-44befa",
+      "title": "Madbouly pledges road safety strategy as Warraq crash driver tests positive for hashish",
+      "summary": "Egypt’s government will adopt a national strategy to curb road accidents and introduce any legislative amendments needed to support it, Prime Minister Mostafa Madbouly said on Sunday after chairing an extraordinary cabinet meeting in the New Capital called in response to the tanker fire on the Ring Road in Warraq. On the same day, the […] The post Madbouly pledges road safety strategy as Warraq crash driver tests positive for hashish first appeared on Dailynewsegypt .",
+      "date": "2026-11-29T19:02:00.000Z",
+      "url": "https://dailynewsegypt.com/2026/11/29/madbouly-pledges-road-safety-strategy-as-warraq-crash-driver-tests-positive-for-hashish/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Egypt",
+        "Politics",
+        "Abdel Fattah Al-Sisi",
+        "Drug Testing"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "rat",
+      "image": "https://images.dailynewsegypt.com/2026/11/935207338_2773337649790994_5199550161587058668_n.jpeg",
+      "imageAlt": "Madbouly pledges road safety strategy as Warraq crash driver tests positive for hashish",
+      "addedAt": "2026-11-30T03:06:56.944Z"
     },
     {
       "slug": "kairo-2026-11-29-madamasr-osvrt-4efaf2",
