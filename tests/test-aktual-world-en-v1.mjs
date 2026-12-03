@@ -11,6 +11,11 @@ test('201 English country editions are reproduced deterministically',()=>{
   const run=spawnSync(process.execPath,['scripts/build-aktual-world-en-v1.mjs'],{encoding:'utf8',env:{...process.env,AKTUAL_EN_OUT:temp}});
   assert.equal(run.status,0,run.stderr);
   assert.equal(readdirSync(temp,{withFileTypes:true}).filter(x=>x.isDirectory()).length,201);
+  for(const c of registry.countries){
+   const page=readFileSync(join(temp,c.slug,"index.html"),"utf8");
+   assert.equal((page.match(/href="https:\/\/aktualmedia\.netlify\.app\/"/g)||[]).length,1,`Netlify link for ${c.slug}`);
+   assert.match(page,/href="https:\/\/aktualmedia\.netlify\.app\/" target="_blank" rel="external noopener noreferrer"/);
+  }
   const html=readFileSync(join(temp,'hrvatska','index.html'),'utf8');
   const directory=readFileSync(join(temp,'index.html'),'utf8');
   assert.match(directory, /<meta property="og:image" /);
