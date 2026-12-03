@@ -1,0 +1,54 @@
+name: Materialize AKTUAL Netlify links (review branch only)
+on:
+  push:
+    branches:
+      - fix/aktual-netlify-external-link-20261203
+    paths:
+      - '.github/workflows/aktual-netlify-materialize-review-v1.yml'
+permissions:
+  contents: write
+concurrency:
+  group: aktual-netlify-materialize-review
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.ref == 'refs/heads/fix/aktual-netlify-external-link-20261203'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Materialize only the requested links
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/materialize-aktual-netlify-link-v1.mjs --apply
+          node scripts/materialize-aktual-netlify-link-v1.mjs --check
+          git diff --check
+          node --test tests/test-aktual-world-en-v1.mjs tests/test-aktual-world-v1.mjs
+      - name: Validate exact change scope and push only to review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, subprocess
+          paths = subprocess.check_output(['git','diff','--name-only','-z']).decode().split('\0')
+          for path in filter(None, paths):
+              if not re.fullmatch(r'apps/portal/(?:en/)?gnk-aktual/media/[a-z0-9-]+/index\.html',path):
+                  raise SystemExit('Unexpected path: '+path)
+              diff = subprocess.check_output(['git','diff','--',path]).decode().splitlines()
+              removed = [line for line in diff if line.startswith('-') and not line.startswith('---')]
+              added = [line for line in diff if line.startswith('+') and not line.startswith('+++')]
+              if removed or len(added)!=1 or 'https://aktualmedia.netlify.app/' not in added[0]:
+                  raise SystemExit('Unexpected patch: '+path)
+          PY
+          if git diff --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- apps/portal/gnk-aktual/media apps/portal/en/gnk-aktual/media
+          git commit -m 'Materialize remaining AKTUAL country links on review branch'
+          git push origin HEAD:refs/heads/fix/aktual-netlify-external-link-20261203
