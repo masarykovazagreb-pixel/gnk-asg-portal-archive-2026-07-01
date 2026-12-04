@@ -165,7 +165,10 @@ for (const gate of selected) {
   results.push(r);
   process.stdout.write(`${r.ok ? 'OK' : 'PAD'} (${(r.ms / 1000).toFixed(1)} s)\n`);
   if (!r.ok) {
-    const tail = r.output.split('\n').slice(-6).join('\n');
+    // Include assertion details rather than only the TAP summary.
+    const lines = r.output.split('\n');
+    const useful = lines.filter(line => /AssertionError|not ok\b|error:|failureType:|Inventar ne odgovara|^\s*✗/i.test(line));
+    const tail = [...new Set([...useful.slice(0, 12), ...lines.slice(-12)])].join('\n');
     process.stdout.write(tail.replace(/^/gm, '    ') + '\n');
   }
 }
