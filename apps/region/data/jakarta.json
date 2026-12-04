@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2026-12-04T14:12:24.154Z",
+  "updatedAt": "2026-12-04T14:45:20.151Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:12:18.796Z"
+      "checkedAt": "2026-12-04T14:45:12.123Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: HTTP 404",
-        "https://nasional.kompas.com/rss: HTTP 404"
+        "https://www.kompas.com/rss: empty response",
+        "https://nasional.kompas.com/rss: empty response"
       ],
-      "checkedAt": "2026-12-04T14:12:20.740Z"
+      "checkedAt": "2026-12-04T14:45:13.813Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2026-12-04T14:12:21.496Z"
+      "checkedAt": "2026-12-04T14:45:15.819Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T14:12:22.258Z"
+      "checkedAt": "2026-12-04T14:45:16.659Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:12:22.376Z"
+      "checkedAt": "2026-12-04T14:45:17.125Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:12:23.094Z"
+      "checkedAt": "2026-12-04T14:45:17.903Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:12:23.186Z"
+      "checkedAt": "2026-12-04T14:45:19.069Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,320 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2026-12-04T14:12:24.153Z"
+      "checkedAt": "2026-12-04T14:45:20.150Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2026-12-04-antara-pakar-umy-dorong-transformasi-industri-8ad699",
+      "title": "Pakar UMY dorong transformasi industri beralih dari persaingan upah",
+      "summary": "Pakar Ekonomi Pembangunan Berkelanjutan Universitas Muhammadiyah Yogyakarta (UMY) Susilo Nur Aji Cokro Darsono ...",
+      "date": "2026-12-04T14:44:33.000Z",
+      "url": "https://www.antaranews.com/berita/5899803/pakar-umy-dorong-transformasi-industri-beralih-dari-persaingan-upah",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/04/1000367023.jpg",
+      "imageAlt": "Pakar UMY dorong transformasi industri beralih dari persaingan upah",
+      "addedAt": "2026-12-04T14:45:12.123Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-komisi-pemilihan-tetapkan-calon-ketum-ffi-6b6d48",
+      "title": "Komisi Pemilihan Tetapkan Calon Ketum FFI Hanya 1 Calon",
+      "summary": "Farazandi Fidinansyah ditetapkan sebagai calon tunggal Ketua Umum FFI/AFI 2026-2030. Proses verifikasi dokumen telah selesai, KLB dijadwalkan 11 Desember 2026.",
+      "date": "2026-12-04T14:44:20.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261204195227-142-1435180/komisi-pemilihan-tetapkan-calon-ketum-ffi-hanya-1-calon",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/02/farazandi-fidinansyah-1796201891178_169.jpeg?w=360&q=90",
+      "imageAlt": "Komisi Pemilihan Tetapkan Calon Ketum FFI Hanya 1 Calon",
+      "addedAt": "2026-12-04T14:45:17.125Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-ekonom-noorsy-dukung-bibu-dengan-syarat-tak-2f7eb5",
+      "title": "Ekonom Noorsy dukung BIBU dengan syarat tak mengorbankan tata ruang",
+      "summary": "Ekonom Dr Ichsanuddin Noorsy mendukung pembangunan Bandara Internasional Bali Utara (BIBU), karena berpotensi mengatasi ...",
+      "date": "2026-12-04T14:40:10.000Z",
+      "url": "https://www.antaranews.com/berita/5899799/ekonom-noorsy-dukung-bibu-dengan-syarat-tak-mengorbankan-tata-ruang",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/04/1001801995.jpg",
+      "imageAlt": "Ekonom Noorsy dukung BIBU dengan syarat tak mengorbankan tata ruang",
+      "addedAt": "2026-12-04T14:45:12.123Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-temukan-logam-tanah-jarang-us-200-miliar-ri-182cef",
+      "title": "Temukan Logam Tanah Jarang US$ 200 Miliar, RI Bidik Investor Global",
+      "summary": "Presiden Prabowo Subianto menyatakan, satu temuan cadangan logam tanah jarang diperkirakan bernilai US$ 200 miliar.",
+      "date": "2026-12-04T14:40:05.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204193848-4-791291/temukan-logam-tanah-jarang-us--200-miliar-ri-bidik-investor-global",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/03/new-asia-forum-2026-1796266776356_169.png?w=1200&q=90",
+      "imageAlt": "Temukan Logam Tanah Jarang US$ 200 Miliar, RI Bidik Investor Global",
+      "addedAt": "2026-12-04T14:45:19.070Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-kings-pecat-doug-christie-tunjuk-mike-4240f1",
+      "title": "Kings pecat Doug Christie, tunjuk Mike Woodson sebagai pelatih interim",
+      "summary": "Sacramento Kings memecat pelatih kepala Doug Christie setelah memimpin tim tersebut selama dua tahun dan menunjuk Mike ...",
+      "date": "2026-12-04T14:38:55.000Z",
+      "url": "https://www.antaranews.com/berita/5899795/kings-pecat-doug-christie-tunjuk-mike-woodson-sebagai-pelatih-interim",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2023/01/04/20230104-ilustrasi-sacramento-kings-01.jpg",
+      "imageAlt": "Kings pecat Doug Christie, tunjuk Mike Woodson sebagai pelatih interim",
+      "addedAt": "2026-12-04T14:45:12.123Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-estonia-ancam-tutup-laut-baltik-jika-rusia-7fd7d2",
+      "title": "Estonia ancam tutup Laut Baltik jika Rusia serang EU atau NATO",
+      "summary": "Menteri Luar Negeri Estonia Margus Tsahkna berjanji akan menutup Laut Baltik bagi kapal-kapal Rusia jika Moskow ...",
+      "date": "2026-12-04T14:38:30.000Z",
+      "url": "https://www.antaranews.com/berita/5899791/estonia-ancam-tutup-laut-baltik-jika-rusia-serang-eu-atau-nato",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://img.antaranews.com/cache/800x533/2024/12/27/kabel-listrik-bawah-laut-lithuania-skandinavia.jpg",
+      "imageAlt": "Estonia ancam tutup Laut Baltik jika Rusia serang EU atau NATO",
+      "addedAt": "2026-12-04T14:45:12.124Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-ekonom-alih-kepemilikan-tanah-dinilai-ancam-bf2cb6",
+      "title": "Ekonom: Alih kepemilikan tanah dinilai ancam peradaban Bali",
+      "summary": "Peralihan kepemilikan dan penguasaan lahan di Bali berpotensi mengancam keberlangsungan peradaban serta identitas ...",
+      "date": "2026-12-04T14:38:17.000Z",
+      "url": "https://www.antaranews.com/berita/5899787/ekonom-alih-kepemilikan-tanah-dinilai-ancam-peradaban-bali",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/04/1001801999.jpg",
+      "imageAlt": "Ekonom: Alih kepemilikan tanah dinilai ancam peradaban Bali",
+      "addedAt": "2026-12-04T14:45:12.124Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-polri-ingatkan-larangan-total-vape-berisiko-312dff",
+      "title": "Polri Ingatkan Larangan Total Vape Berisiko Picu Peredaran Ilegal",
+      "summary": "JAKARTA – Pelarangan menyeluruh rokok elektronik atau vape dinilai tidak otomatis menghilangkan peredarannya. Kepolisian Negara Republik Indonesia (Polri) mengingatkan kebijakan tersebut justru berpotensi memunculkan pasar ilegal apabila tidak disertai...",
+      "date": "2026-12-04T14:36:44.000Z",
+      "url": "https://news.republika.co.id/berita/tpiz98522/polri-ingatkan-larangan-total-vape-berisiko-picu-peredaran-ilegal",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional News"
+      ],
+      "author": "Intan Pratiwi",
+      "theme": "ekonomija",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/050313600-1756109505-830-556.jpg",
+      "imageAlt": "Polri Ingatkan Larangan Total Vape Berisiko Picu Peredaran Ilegal",
+      "addedAt": "2026-12-04T14:45:17.904Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-pemerintah-siapkan-pemulihan-mental-dan-a0c349",
+      "title": "Pemerintah siapkan pemulihan mental dan pemulangan mahasiswa Papua",
+      "summary": "Ketua Komite Eksekutif Percepatan Pembangunan Otonomi Khusus Papua Velix Vernando Wanggai menyatakan pemerintah pusat ...",
+      "date": "2026-12-04T14:36:08.000Z",
+      "url": "https://www.antaranews.com/berita/5899783/pemerintah-siapkan-pemulihan-mental-dan-pemulangan-mahasiswa-papua",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/04/48c2b901-6b7d-4ccc-a448-4dac83b40bcd.jpeg",
+      "imageAlt": "Pemerintah siapkan pemulihan mental dan pemulangan mahasiswa Papua",
+      "addedAt": "2026-12-04T14:45:12.124Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-larangan-total-rokok-elektrik-dinilai-60307d",
+      "title": "Larangan Total Rokok Elektrik Dinilai Berisiko Ganggu Industri dan Tenaga Kerja",
+      "summary": "JAKARTA – Wacana pelarangan total rokok elektronik atau vape dinilai perlu mempertimbangkan dampaknya terhadap industri legal dan tenaga kerja. Pemerintah didorong memperketat pengawasan produk serta menindak peredaran cairan yang...",
+      "date": "2026-12-04T14:34:45.000Z",
+      "url": "https://news.republika.co.id/berita/tpiz5x522/larangan-total-rokok-elektrik-dinilai-berisiko-ganggu-industri-dan-tenaga-kerja",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional News"
+      ],
+      "author": "Intan Pratiwi",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/039941100-1756109521-830-556.jpg",
+      "imageAlt": "Larangan Total Rokok Elektrik Dinilai Berisiko Ganggu Industri dan Tenaga Kerja",
+      "addedAt": "2026-12-04T14:45:17.904Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-bentukan-perahu-tua-diduga-usia-ratusan-d8383b",
+      "title": "Bentukan Perahu Tua Diduga Usia Ratusan Tahun di Sungai Musi",
+      "summary": "Sebuah perahu tua ditemukan di perairan Sungai Musi di sekitar Pulau Kemaro, Palembang, pada Selasa (1/12).",
+      "date": "2026-12-04T14:34:01.000Z",
+      "url": "https://www.cnnindonesia.com/nasional/20261204180834-24-1435130/bentukan-perahu-tua-diduga-usia-ratusan-tahun-di-sungai-musi",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/thumbnail-video-1796382587501_169.jpeg?w=360&q=90",
+      "imageAlt": "Bentukan Perahu Tua Diduga Usia Ratusan Tahun di Sungai Musi",
+      "addedAt": "2026-12-04T14:45:17.126Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-kemendagri-tegaskan-rencana-insentif-fiskal-93deee",
+      "title": "Kemendagri Tegaskan Rencana Insentif Fiskal Rp 1 T Bukan buat MBG",
+      "summary": "Mendagri Tito Karnavian menegaskan anggaran Rp1 triliun untuk insentif fiskal Pemda bukan hanya untuk program MBG, melainkan apresiasi kinerja daerah.",
+      "date": "2026-12-04T14:34:00.000Z",
+      "url": "https://www.cnbcindonesia.com/lifestyle/20261204212930-33-791299/kemendagri-tegaskan-rencana-insentif-fiskal-rp-1-t-bukan-buat-mbg",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/04/menteri-dalam-negeri-muhammad-tito-karnavian-1796394814576_169.jpeg?w=1200&q=90",
+      "imageAlt": "Kemendagri Tegaskan Rencana Insentif Fiskal Rp 1 T Bukan buat MBG",
+      "addedAt": "2026-12-04T14:45:19.070Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-jokowi-buka-suara-soal-namanya-dikaitkan-f20416",
+      "title": "Jokowi Buka Suara soal Namanya Dikaitkan Kasus Makar Listyo dkk",
+      "summary": "Lewat unggahan di IG pada Jumat malam ini, Jokowi menanggapi tuduhan penyadapan ilegal dan makar. Dia menegaskan sama sekali tidak terkait.",
+      "date": "2026-12-04T14:33:34.000Z",
+      "url": "https://www.cnnindonesia.com/nasional/20261204211508-12-1435208/jokowi-saya-sama-sekali-tak-terkait-makar-penyadapan-dan-pembunuhan",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://akcdn.detik.net.id/visual/2026/11/05/jokowi-hadiri-sidang-sebagai-saksi-di-pn-jakarta-timur-1793878221651_169.jpeg?w=360&q=90",
+      "imageAlt": "Jokowi Buka Suara soal Namanya Dikaitkan Kasus Makar Listyo dkk",
+      "addedAt": "2026-12-04T14:45:17.126Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-video-andi-amran-dan-sugiono-tak-akan-df4865",
+      "title": "VIDEO: Andi Amran dan Sugiono Tak Akan Bergerilya Cari Dukungan MPR",
+      "summary": "Amran dan Sugiono Tak Akan Bergerilya Cari Dukungan MPR",
+      "date": "2026-12-04T14:30:57.000Z",
+      "url": "https://www.cnnindonesia.com/tv/20261204201146-400-1435192/video-andi-amran-dan-sugiono-tak-akan-bergerilya-cari-dukungan-mpr",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/sugiono-1796390472647_169.png?w=360&q=90",
+      "imageAlt": "VIDEO: Andi Amran dan Sugiono Tak Akan Bergerilya Cari Dukungan MPR",
+      "addedAt": "2026-12-04T14:45:17.126Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-bri-wealth-dialogues-2026-kupas-kiat-kelola-853920",
+      "title": "BRI Wealth Dialogues 2026 Kupas Kiat Kelola Kekayaan dan Hidup Sejahtera",
+      "summary": "BRI Wealth Dialogues 2026 akan membahas pengelolaan kekayaan dan kesejahteraan jangka panjang bagi generasi penerus.",
+      "date": "2026-12-04T14:30:39.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204212547-4-791298/bri-wealth-dialogues-2026-kupas-kiat-kelola-kekayaan-hidup-sejahtera",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2026/11/24/dok-bri-1795512357586_169.png?w=1200&q=90",
+      "imageAlt": "BRI Wealth Dialogues 2026 Kupas Kiat Kelola Kekayaan dan Hidup Sejahtera",
+      "addedAt": "2026-12-04T14:45:19.070Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-momen-kim-jong-un-nyusu-di-china-sebelum-16cbd4",
+      "title": "Momen Kim Jong Un \"Nyusu\" di China sebelum Pulang ke Korea Utara",
+      "summary": "Kim Jong Un mengunjungi Tianjin sebelum kembali ke Korea Utara, menandai rangkaian lawatan kenegaraan pertamanya ke China dalam lebih dari 40 tahun.",
+      "date": "2026-12-04T14:30:01.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204183635-7-791279/momen-kim-jong-un-nyusu-di-china-sebelum-pulang-ke-korea-utara",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/04/pemimpin-korea-utara-kim-jong-un-dan-ketua-konferensi-konsultatif-politik-rakyat-tiongkok-cppcc-wang-huning-memegang-produk-ol-1796382504284_169.jpeg?w=1200&q=90",
+      "imageAlt": "Momen Kim Jong Un \"Nyusu\" di China sebelum Pulang ke Korea Utara",
+      "addedAt": "2026-12-04T14:45:19.070Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-bluebird-berikan-beasiswa-kepada-4-585-anak-e89e60",
+      "title": "Bluebird Berikan Beasiswa kepada 4.585 Anak Pengemudi dan Karyawan pada 2026",
+      "summary": "JAKARTA -- PT Blue Bird Tbk memberikan bantuan beasiswa kepada 4.585 anak pengemudi dan karyawan sepanjang 2026. Bantuan tersebut menjadi bagian dari program Beasiswa Bluebird Peduli yang telah memberikan...",
+      "date": "2026-12-04T14:24:31.000Z",
+      "url": "https://esgnow.republika.co.id/berita/tpiyov349/bluebird-berikan-beasiswa-kepada-4585-anak-pengemudi-dan-karyawan-pada-2026",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Csr Esg Now"
+      ],
+      "author": "Ichsan Emrald Alamsyah",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/selain-memberikan-bantuan-pendidikan-bluebird-juga-memberikan-kesempatan-kepada_261204212401-833.JPG",
+      "imageAlt": "Bluebird Berikan Beasiswa kepada 4.585 Anak Pengemudi dan Karyawan pada 2026",
+      "addedAt": "2026-12-04T14:45:17.904Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-pusat-pelatihan-dan-manufaktur-bedah-5e9a0a",
+      "title": "Pusat Pelatihan dan Manufaktur Bedah Robotik Asia Tenggara akan Dibangun di Indonesia",
+      "summary": "DENPASAR — Pusat PT Ardia Perdana Indonesia (ARDIA) dan WEGO Medical International (WEGO) menandatangani Nota Kesepahaman (MoU) untuk membangun pusat unggulan bedah robotik bagi kawasan Asia Tenggara di Indonesia. Penandatanganan kerja...",
+      "date": "2026-12-04T14:22:33.000Z",
+      "url": "https://ameera.republika.co.id/berita/tpiyll483/pusat-pelatihan-dan-manufaktur-bedah-robotik-asia-tenggara-akan-dibangun-di-indonesia",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Health"
+      ],
+      "author": "A.Syalaby Ichsan",
+      "theme": "ai",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/bedah-robotik-_141203140044-543.jpg",
+      "imageAlt": "Pusat Pelatihan dan Manufaktur Bedah Robotik Asia Tenggara akan Dibangun di Indonesia",
+      "addedAt": "2026-12-04T14:45:17.904Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-lalu-lintas-truk-besar-dibatasi-saat-nataru-331484",
+      "title": "Lalu Lintas Truk Besar Dibatasi saat Nataru Kecuali Angkut Barang Ini",
+      "summary": "Kemenhub atur angkutan barang selama Nataru. Pembatasan tak berlaku untuk truk besar yang mengangkut barang ini.",
+      "date": "2026-12-04T14:20:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204172159-4-791255/lalu-lintas-truk-besar-dibatasi-saat-nataru-kecuali-angkut-barang-ini",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2025/05/19/truk-melintas-di-jalan-tol-lingkar-luar-jakarta-1952025-rencana-pemerintah-untuk-menertibkan-truk-over-dimension-over-load-odo-1747650970944_169.jpeg?w=1200&q=90",
+      "imageAlt": "Lalu Lintas Truk Besar Dibatasi saat Nataru Kecuali Angkut Barang Ini",
+      "addedAt": "2026-12-04T14:45:19.070Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-sopir-truk-babak-belur-dikeroyok-kru-bus-c0b121",
+      "title": "Sopir Truk Babak Belur Dikeroyok Kru Bus yang Lawan Arah di Indramayu",
+      "summary": "INDRAMAYU – Kasus pengeroyokan terhadap seorang sopir truk yang diduga melibatkan kru bus terjadi di Jalan Raya Pantura Kecamatan Kandanghaur, Kabupaten Indramayu. Polres Indramayu pun bergerak cepat menangani kasus...",
+      "date": "2026-12-04T14:18:50.000Z",
+      "url": "https://rejabar.republika.co.id/berita/tpiyfe282/sopir-truk-babak-belur-dikeroyok-kru-bus-yang-lawan-arah-di-indramayu",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Kabar Jabar Rejabar"
+      ],
+      "author": "Karta Raharja Ucu",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/seorang-sopir-truk-yang-diduga-melibatkan-kru-bus-terjadi_261204211813-439.jpeg",
+      "imageAlt": "Sopir Truk Babak Belur Dikeroyok Kru Bus yang Lawan Arah di Indramayu",
+      "addedAt": "2026-12-04T14:45:17.904Z"
+    },
     {
       "slug": "jakarta-2026-12-04-antara-dua-pria-positif-sabu-diringkus-dalam-fd61d0",
       "title": "Dua pria positif sabu diringkus dalam patroli di Kampung Bahari",
