@@ -36,9 +36,20 @@ let realTexts = 0;
 let channels = 0;
 for (const name of readdirSync(regionDir)) {
   if (!name.endsWith('.json') || name.startsWith('_')) continue;
-  const data = readJSON(join(regionDir, name), { items: [] });
-  realTexts += (data.items || []).length;
+  const data = readJSON(join(regionDir, name));
+  // The withdrawal registry is metadata, not an edition or an article archive.
+  // Exclude only the explicitly typed manifest; malformed files still fail.
+  if (name === 'withdrawn-content-v1.json' &&
+      data?.schema === 'AKTUAL_REGION_WITHDRAWN_V1' &&
+      data.publicContentExcluded === true && !Object.hasOwn(data, 'items')) continue;
+  check(Array.isArray(data?.items), `nevaljana arhiva kanala: ${name}`);
+  if (!Array.isArray(data?.items)) continue;
+  realTexts += data.items.length;
   channels += 1;
+  const id = name.slice(0, -5);
+  const channelCount = counts.channels?.filter((channel) => channel.id === id) || [];
+  check(channelCount.length === 1 && channelCount[0].count === data.items.length,
+    `netočan ili nedostajući zbroj kanala: ${id}`);
 }
 check(counts.texts === realTexts, `zapis kaže ${counts.texts} tekstova, podaci ${realTexts}`);
 check(counts.cities === channels, `zapis kaže ${counts.cities} gradova, podaci ${channels}`);

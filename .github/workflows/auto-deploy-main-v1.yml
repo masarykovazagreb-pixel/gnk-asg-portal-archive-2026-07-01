@@ -85,7 +85,7 @@ jobs:
             exit 0
           fi
 
-          if grep -Eq '/(in_progress|queued|waiting|requested|pending)(\||$)' <<<"$states"; then
+          if grep -Eq '(^|\|)(in_progress|queued|waiting|requested|pending)/' <<<"$states"; then
             echo "gate=waiting" >> "$GITHUB_OUTPUT"
             echo "::notice::Provjere još traju — čekam sljedeći ciklus."
             exit 0
