@@ -125,6 +125,8 @@ jobs:
           node scripts/materialize-world201-network-v1.mjs --self-test
           node scripts/materialize-world201-network-v1.mjs
           node scripts/materialize-world201-network-v1.mjs --check
+      - name: Normalize shared WebSite JSON-LD only in WORLD201 public editions
+        run: node scripts/ensure-website-jsonld-v1.mjs --world201 --write
       - name: Preserve update patch if PR creation fails
         shell: bash
         run: |
