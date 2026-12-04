@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2026-12-04T14:45:20.151Z",
+  "updatedAt": "2026-12-04T20:27:28.928Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:45:12.123Z"
+      "checkedAt": "2026-12-04T20:27:22.777Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: empty response",
-        "https://nasional.kompas.com/rss: empty response"
+        "https://www.kompas.com/rss: HTTP 403",
+        "https://nasional.kompas.com/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T14:45:13.813Z"
+      "checkedAt": "2026-12-04T20:27:24.526Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2026-12-04T14:45:15.819Z"
+      "checkedAt": "2026-12-04T20:27:25.370Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T14:45:16.659Z"
+      "checkedAt": "2026-12-04T20:27:26.225Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:45:17.125Z"
+      "checkedAt": "2026-12-04T20:27:26.665Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:45:17.903Z"
+      "checkedAt": "2026-12-04T20:27:27.505Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:45:19.069Z"
+      "checkedAt": "2026-12-04T20:27:27.926Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,335 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2026-12-04T14:45:20.150Z"
+      "checkedAt": "2026-12-04T20:27:28.927Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2026-12-04-antara-kkp-apresiasi-komitmen-donggala-progres-b17eb6",
+      "title": "KKP apresiasi komitmen Donggala, progres KNMP capai 38 persen",
+      "summary": "ANTARA - Kementerian Kelautan dan Perikanan (KKP) mengapresiasi komitmen Pemerintah Kabupaten Donggala dalam ...",
+      "date": "2026-12-04T20:24:45.000Z",
+      "url": "https://www.antaranews.com/video/5900111/kkp-apresiasi-komitmen-donggala-progres-knmp-capai-38-persen",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/AYM_KKP-APRESIASI-KOMITMEN-DONGGALA-PROGRES-KNMP-CAPAI-38-PERSEN.jpg",
+      "imageAlt": "KKP apresiasi komitmen Donggala, progres KNMP capai 38 persen",
+      "addedAt": "2026-12-04T20:27:22.777Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-new-asia-forum-capai-lebih-30-mou-dan-ec5c7c",
+      "title": "New Asia Forum capai lebih 30 MoU dan peluang investasi 194 miliar USD",
+      "summary": "ANTARA - &lrm;Badan Pengelola Investasi Daya Anagata Nusantara (Danantara Indonesia) mencatat peluang investasi selama ...",
+      "date": "2026-12-04T20:21:10.000Z",
+      "url": "https://www.antaranews.com/video/5900107/new-asia-forum-capai-lebih-30-mou-dan-peluang-investasi-194-miliar-usd",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/AYM_NEW-ASIA-FORUM-CAPAI-LEBIH-30-MOU-DAN-PELUANG-INVESTASI-194-MILIAR-USD.jpg",
+      "imageAlt": "New Asia Forum capai lebih 30 MoU dan peluang investasi 194 miliar USD",
+      "addedAt": "2026-12-04T20:27:22.777Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-terdakwa-kasus-tata-kelola-minyak-minta-f80e5b",
+      "title": "Terdakwa Kasus Tata Kelola Minyak Minta Hakim Batalkan Dakwaan Jaksa",
+      "summary": "Terdakwa kasus dugaan korupsi tata kelola minyak mentah dan produk kilang pada Petral, Irawan Prakoso, meminta hakim membatalkan surat dakwaan Penuntut Umum.",
+      "date": "2026-12-04T20:17:10.000Z",
+      "url": "https://www.cnnindonesia.com/nasional/20261204173654-12-1435117/terdakwa-kasus-tata-kelola-minyak-minta-hakim-batalkan-dakwaan-jaksa",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://akcdn.detik.net.id/visual/2026/04/12/kejagung-tahan-tersangka-kasus-dugaan-korupsi-minyak-mentah-1775987208352_169.jpeg?w=360&q=90",
+      "imageAlt": "Terdakwa Kasus Tata Kelola Minyak Minta Hakim Batalkan Dakwaan Jaksa",
+      "addedAt": "2026-12-04T20:27:26.666Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-kejari-sumedang-gelar-rampes-fest-inovasi-9fa08e",
+      "title": "Kejari Sumedang Gelar Rampes Fest, Inovasi Transparansi Lelang Barang Rampasan Negara",
+      "summary": "REPUBLIKA.CO.ID, SUMEDANG, – Kejaksaan Negeri (Kejari) Sumedang, Jawa Barat, meluncurkan inovasi sosialisasi pelelangan barang rampasan negara melalui kegiatan Rampasan Festival (Rampes Fest). Inovasi ini memanfaatkan ruang publik sebagai sarana...",
+      "date": "2026-12-04T20:16:47.000Z",
+      "url": "https://news.republika.co.id/berita/tpjezz7530000/kejari-sumedang-gelar-rampes-fest-inovasi-transparansi-lelang-barang-rampasan-negara",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/034358600-1796415407-654907jpg.jpg",
+      "imageAlt": "Kejari Sumedang Gelar Rampes Fest, Inovasi Transparansi Lelang Barang Rampasan Negara",
+      "addedAt": "2026-12-04T20:27:27.505Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-rusia-siapkan-langkah-lindungi-jalur-bf9834",
+      "title": "Rusia siapkan langkah lindungi jalur maritim di sekitar Kaliningrad",
+      "summary": "Rusia akan menggunakan semua kekuatan dan cara yang tersedia untuk melindungi navigasi maritim dan integritas ...",
+      "date": "2026-12-04T20:11:17.000Z",
+      "url": "https://www.antaranews.com/berita/5900123/rusia-siapkan-langkah-lindungi-jalur-maritim-di-sekitar-kaliningrad",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/05/CjkinzN000019_20261204_CBMFN0A001.jpg",
+      "imageAlt": "Rusia siapkan langkah lindungi jalur maritim di sekitar Kaliningrad",
+      "addedAt": "2026-12-04T20:27:22.777Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-esdm-perkuat-ekosistem-ketenagalistrikan-9ddc81",
+      "title": "ESDM Perkuat Ekosistem Ketenagalistrikan Lewat Penerapan SMK2",
+      "summary": "REPUBLIKA.CO.ID, JAKARTA, – Direktorat Jenderal Ketenagalistrikan Kementerian Energi dan Sumber Daya Mineral (ESDM) menegaskan komitmennya dalam menjaga keandalan ekosistem keselamatan ketenagalistrikan. Penegasan ini disampaikan melalui penerapan Sistem Manajemen Keselamatan...",
+      "date": "2026-12-04T19:45:15.000Z",
+      "url": "https://news.republika.co.id/berita/tpjdjf9430000/esdm-perkuat-ekosistem-ketenagalistrikan-lewat-penerapan-smk2",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "energija",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/064321800-1796413515-WhatsApp-Image-2026-12-04-at-1.jpeg",
+      "imageAlt": "ESDM Perkuat Ekosistem Ketenagalistrikan Lewat Penerapan SMK2",
+      "addedAt": "2026-12-04T20:27:27.505Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-esdm-tegaskan-komitmen-jaga-keandalan-c8c045",
+      "title": "ESDM tegaskan komitmen jaga keandalan ekosistem ketenagalistrikan",
+      "summary": "Direktorat Jenderal Ketenagalistrikan Kementerian Energi dan Sumber Daya Mineral (ESDM) menegaskan komitmen menjaga ...",
+      "date": "2026-12-04T19:34:57.000Z",
+      "url": "https://www.antaranews.com/berita/5900119/esdm-tegaskan-komitmen-jaga-keandalan-ekosistem-ketenagalistrikan",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/05/WhatsApp-Image-2026-12-04-at-13.55.07_1.jpeg",
+      "imageAlt": "ESDM tegaskan komitmen jaga keandalan ekosistem ketenagalistrikan",
+      "addedAt": "2026-12-04T20:27:22.777Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-pertamina-ajak-masyarakat-berpola-hidup-33db64",
+      "title": "Pertamina ajak masyarakat berpola hidup sehat lewat Eco RunFest 2026",
+      "summary": "PT Pertamina (Persero) mengajak masyarakat untuk menerapkan pola hidup sehat, termasuk mengurangi sampah, dengan ...",
+      "date": "2026-12-04T19:31:47.000Z",
+      "url": "https://www.antaranews.com/berita/5900115/pertamina-ajak-masyarakat-berpola-hidup-sehat-lewat-eco-runfest-2026",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/05/IMG_3723.jpg",
+      "imageAlt": "Pertamina ajak masyarakat berpola hidup sehat lewat Eco RunFest 2026",
+      "addedAt": "2026-12-04T20:27:22.777Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-dprd-jabar-pangkas-propemperda-2026-jadi-11-58f915",
+      "title": "DPRD Jabar Pangkas Propemperda 2026 Jadi 11 Raperda, Dua Usulan Gubernur Ditangguhkan",
+      "summary": "REPUBLIKA.CO.ID, BANDUNG, – Dewan Perwakilan Rakyat Daerah (DPRD) Provinsi Jawa Barat secara resmi menetapkan perubahan kedua Program Pembentukan Peraturan Daerah (Propemperda) Tahun 2026. Dalam revisi ini, jumlah rancangan peraturan...",
+      "date": "2026-12-04T19:31:02.000Z",
+      "url": "https://news.republika.co.id/berita/tpjcvq5530000/dprd-jabar-pangkas-propemperda-2026-jadi-11-raperda-dua-usulan-gubernur-ditangguhkan",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/012393200-1796412662-1000040627jpg.jpg",
+      "imageAlt": "DPRD Jabar Pangkas Propemperda 2026 Jadi 11 Raperda, Dua Usulan Gubernur Ditangguhkan",
+      "addedAt": "2026-12-04T20:27:27.505Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-jadwal-siaran-langsung-super-league-arema-75cc0e",
+      "title": "Jadwal Siaran Langsung Super League: Arema dan Borneo FC Main",
+      "summary": "Arema FC dan Borneo FC akan bertanding menghadapi lawan berbeda pada pekan ke-12 Super League 2026/2027. Berikut jadwal siaran langsung Arema dan Borneo.",
+      "date": "2026-12-04T19:30:32.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261204165635-142-1435100/jadwal-siaran-langsung-super-league-arema-dan-borneo-fc-main",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/11/21/arema-fc-menang-atas-pss-sleman-1795224522780_169.jpeg?w=360&q=90",
+      "imageAlt": "Jadwal Siaran Langsung Super League: Arema dan Borneo FC Main",
+      "addedAt": "2026-12-04T20:27:26.666Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-antara-yusril-pengibaran-dua-bendera-jadi-momentum-befb88",
+      "title": "Yusril: Pengibaran dua bendera jadi momentum perdamaian di Aceh",
+      "summary": "ANTARA - Pemerintah Pusat dan dan Pemerintah Aceh sepakat untuk mengibarkan Bendera Merah Putih dan Bendera Bulan ...",
+      "date": "2026-12-04T19:16:37.000Z",
+      "url": "https://www.antaranews.com/video/5900095/yusril-pengibaran-dua-bendera-jadi-momentum-perdamaian-di-aceh",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/YUSRIL-PENGIBARAN-DUA-BENDERA-JADI-MOMENTUM-PERDAMAIAN-DI-ACEH.jpg",
+      "imageAlt": "Yusril: Pengibaran dua bendera jadi momentum perdamaian di Aceh",
+      "addedAt": "2026-12-04T20:27:22.778Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-skk-migas-lifting-minyak-2026-tembus-600-439864",
+      "title": "SKK Migas: Lifting Minyak 2026 Tembus 600 Ribu Bph, Hampir Capai Target APBN",
+      "summary": "REPUBLIKA.CO.ID, JAKARTA, – Kepala Satuan Kerja Khusus Pelaksana Kegiatan Usaha Hulu Minyak dan Gas Bumi (SKK Migas) Djoko Siswanto mencatat lifting minyak dan kondensat nasional hingga November 2026 telah...",
+      "date": "2026-12-04T19:15:26.000Z",
+      "url": "https://news.republika.co.id/berita/tpjc5q6330000/skk-migas-lifting-minyak-2026-tembus-600-ribu-bph-hampir-capai-target-apbn",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "energija",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/038983600-1796411726-IMG_4926jpg.jpg",
+      "imageAlt": "SKK Migas: Lifting Minyak 2026 Tembus 600 Ribu Bph, Hampir Capai Target APBN",
+      "addedAt": "2026-12-04T20:27:27.506Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-kpai-ungkap-akar-masalah-kekerasan-remaja-442fe6",
+      "title": "KPAI Ungkap Akar Masalah Kekerasan Remaja, Keluarga hingga Pergaulan",
+      "summary": "KPAI mengingatkan kekerasan antarremaja bukan sekadar kenakalan, tetapi bisa berakar dari masalah pengasuhan dan lingkungan pergaulan.",
+      "date": "2026-12-04T19:00:14.000Z",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261201111322-284-1433561/kpai-ungkap-akar-masalah-kekerasan-remaja-keluarga-hingga-pergaulan",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2019/04/11/cd7f9b8f-737a-46c9-a24f-eb96329e0c49_169.jpeg?w=360&q=90",
+      "imageAlt": "KPAI Ungkap Akar Masalah Kekerasan Remaja, Keluarga hingga Pergaulan",
+      "addedAt": "2026-12-04T20:27:26.666Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-republika-bp-bumn-dan-danantara-dorong-transformasi-e8254a",
+      "title": "BP BUMN dan Danantara Dorong Transformasi Jasa Marga Demi Kualitas Layanan Tol",
+      "summary": "REPUBLIKA.CO.ID, JAKARTA, – Badan Pengelola (BP) BUMN dan Danantara Indonesia mendorong transformasi pelayanan publik di tubuh PT Jasa Marga (Persero) Tbk. Fokus utama dari transformasi ini adalah peningkatan kualitas...",
+      "date": "2026-12-04T19:00:14.000Z",
+      "url": "https://news.republika.co.id/berita/tpjbge330000/bp-bumn-dan-danantara-dorong-transformasi-jasa-marga-demi-kualitas-layanan-tol",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/003848100-1796410814-WhatsApp-Image-2026-12-03-at-1.jpeg",
+      "imageAlt": "BP BUMN dan Danantara Dorong Transformasi Jasa Marga Demi Kualitas Layanan Tol",
+      "addedAt": "2026-12-04T20:27:27.506Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-darije-kalezic-bongkar-taktik-psm-curi-poin-acc848",
+      "title": "Darije Kalezic Bongkar Taktik PSM Curi Poin di Kandang Bali United",
+      "summary": "PSM Makassar bermain imbang 1-1 melawan Bali United. Pelatih Darije Kalezic puas dengan performa tim meski kehilangan pemain kunci dan menargetkan perbaikan.",
+      "date": "2026-12-04T18:30:49.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261204225854-142-1435218/darije-kalezic-bongkar-taktik-psm-curi-poin-di-kandang-bali-united",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/bali-united-bermain-imbang-1-1-melawan-psm-makassar-1796400402676_169.jpeg?w=360&q=90",
+      "imageAlt": "Darije Kalezic Bongkar Taktik PSM Curi Poin di Kandang Bali United",
+      "addedAt": "2026-12-04T20:27:26.666Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnnindonesia-fraksi-pan-ikut-keputusan-prabowo-soal-ed772f",
+      "title": "Fraksi PAN Ikut Keputusan Prabowo soal Dukungan Cawapres",
+      "summary": "Fraksi PAN di MPR akan mengikuti keputusan ketua koalisi Prabowo Subianto terkait dukungan calon wapres.",
+      "date": "2026-12-04T18:16:52.000Z",
+      "url": "https://www.cnnindonesia.com/nasional/20261204182029-32-1435140/fraksi-pan-ikut-keputusan-prabowo-soal-dukungan-cawapres",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://akcdn.detik.net.id/visual/2014/10/07/d79d57e4-bc01-4010-aea8-55a519a24921_169.jpg?w=360&q=90",
+      "imageAlt": "Fraksi PAN Ikut Keputusan Prabowo soal Dukungan Cawapres",
+      "addedAt": "2026-12-04T20:27:26.666Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-jokowi-jawab-tuduhan-penyadapan-makar-dea73d",
+      "title": "Jokowi Jawab Tuduhan Penyadapan, Makar Hingga Pembunuhan",
+      "summary": "Mantan Presiden ke-7 RI Joko Widodo (Jokowi) buka suara terkait sejumlah tuduhan terkait kasus penyadapan, makar, hingga pembunuhan.",
+      "date": "2026-12-04T15:27:31.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204222252-4-791304/jokowi-jawab-tuduhan-penyadapan-makar-hingga-pembunuhan",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/04/presiden-ri-ke-7-joko-widodo-saat-menyampaikan-pesan-terkait-dugaan-penyadapan-dan-makar-telah-menimbulkan-kekhawatiran-dan-be-1796396638600_169.jpeg?w=1200&q=90",
+      "imageAlt": "Jokowi Jawab Tuduhan Penyadapan, Makar Hingga Pembunuhan",
+      "addedAt": "2026-12-04T20:27:27.927Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-bongkar-strategi-penjual-ekspor-shopee-e80761",
+      "title": "Bongkar Strategi Penjual Ekspor Shopee FLEXI Tembus Pasar Luar Negeri",
+      "summary": "Shopee fasilitasi 10 penjual untuk studi banding ke Malaysia, meningkatkan pemahaman pasar global dan potensi ekspor produk lokal. Dapatkan insight berharga!",
+      "date": "2026-12-04T15:01:28.000Z",
+      "url": "https://www.cnbcindonesia.com/tech/20261204225654-37-791305/bongkar-strategi-penjual-ekspor-shopee-flexi-tembus-pasar-luar-negeri",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/04/program-ekspor-shopee-flexi-dok-istimewa-1796400030440_169.jpeg?w=1200&q=90",
+      "imageAlt": "Bongkar Strategi Penjual Ekspor Shopee FLEXI Tembus Pasar Luar Negeri",
+      "addedAt": "2026-12-04T20:27:27.927Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-indonesia-dorong-3-agenda-prioritas-demi-c8f8a6",
+      "title": "Indonesia Dorong 3 Agenda Prioritas Demi Lindungi Kawasan Ini",
+      "summary": "Pemerintah Indonesia dorong tiga agenda utama dalam melindungi Segitiga Terumbu Karang di pertemuan CTI-CFF.",
+      "date": "2026-12-04T14:59:00.000Z",
+      "url": "https://www.cnbcindonesia.com/mymoney/20261204214636-72-791302/indonesia-dorong-3-agenda-prioritas-demi-lindungi-kawasan-ini",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/04/pertemuan-tingkat-menteri-ke-10-coral-triangle-initiative-on-coral-reefs-fisheries-and-food-security-cti-cff-1796396283885_169.jpeg?w=1200&q=90",
+      "imageAlt": "Indonesia Dorong 3 Agenda Prioritas Demi Lindungi Kawasan Ini",
+      "addedAt": "2026-12-04T20:27:27.927Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-as-mendadak-kirim-500-pasukan-asing-ke-gaza-d3b613",
+      "title": "AS Mendadak Kirim 500 Pasukan Asing ke Gaza, Mau Apa?",
+      "summary": "Militer AS rencanakan pengerahan 500 pasukan ke Gaza pada Januari. Namun, misi ini dinilai samar dan tidak cukup membantu warga Palestina yang menderita.",
+      "date": "2026-12-04T14:58:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204173025-4-791259/as-mendadak-kirim-500-pasukan-asing-ke-gaza-mau-apa",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://awsimages.detik.net.id/visual/2026/02/20/anggota-pasukan-keamanan-israel-berjaga-di-dekat-pos-pemeriksaan-qalandia-saat-warga-palestina-menuju-kompleks-al-aqsa-yang-ju-1771587823040_169.jpeg?w=1200&q=90",
+      "imageAlt": "AS Mendadak Kirim 500 Pasukan Asing ke Gaza, Mau Apa?",
+      "addedAt": "2026-12-04T20:27:27.927Z"
+    },
+    {
+      "slug": "jakarta-2026-12-04-cnbcindonesia-plbn-aruk-tutup-sementara-layanan-5393bc",
+      "title": "PLBN Aruk Tutup Sementara, Layanan Kepabeanan Terdampak?",
+      "summary": "PLBN Aruk kembali tutup sementara pada hari ini, Jumat (4/12/2026) hingga batas waktu yang belum ditentukan.",
+      "date": "2026-12-04T14:50:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261204195312-4-791293/plbn-aruk-tutup-sementara-layanan-kepabeanan-terdampak",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/04/pbln-aruk-1796389105580_169.webp?w=1200&q=90",
+      "imageAlt": "PLBN Aruk Tutup Sementara, Layanan Kepabeanan Terdampak?",
+      "addedAt": "2026-12-04T20:27:27.927Z"
+    },
     {
       "slug": "jakarta-2026-12-04-antara-pakar-umy-dorong-transformasi-industri-8ad699",
       "title": "Pakar UMY dorong transformasi industri beralih dari persaingan upah",

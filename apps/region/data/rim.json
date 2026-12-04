@@ -4,7 +4,7 @@
   "lang": "it",
   "city": "Rim",
   "country": "Italija",
-  "updatedAt": "2026-12-04T14:43:38.806Z",
+  "updatedAt": "2026-12-04T20:26:14.897Z",
   "sources": [
     {
       "id": "ansa",
@@ -14,17 +14,22 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:43:32.293Z"
+      "checkedAt": "2026-12-04T20:26:05.056Z"
     },
     {
       "id": "repubblica",
       "name": "la Repubblica",
       "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
-      "ok": true,
-      "fetched": 30,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-04T14:43:32.706Z"
+      "errors": [
+        "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTP 403",
+        "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTP 403",
+        "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTP 403",
+        "https://www.repubblica.it/rss/sport/rss2.0.xml: HTTP 403"
+      ],
+      "checkedAt": "2026-12-04T20:26:08.413Z"
     },
     {
       "id": "ilpost",
@@ -36,7 +41,7 @@
       "errors": [
         "https://www.ilpost.it/feed/: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T14:43:34.076Z"
+      "checkedAt": "2026-12-04T20:26:09.934Z"
     },
     {
       "id": "sole24",
@@ -46,7 +51,7 @@
       "fetched": 37,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:43:34.710Z"
+      "checkedAt": "2026-12-04T20:26:10.830Z"
     },
     {
       "id": "corriere",
@@ -56,17 +61,19 @@
       "fetched": 69,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T14:43:35.545Z"
+      "checkedAt": "2026-12-04T20:26:11.515Z"
     },
     {
       "id": "lastampa",
       "name": "La Stampa",
       "url": "https://www.lastampa.it/rss",
-      "ok": true,
-      "fetched": 62,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-04T14:43:36.599Z"
+      "errors": [
+        "https://www.lastampa.it/rss: HTTP 403"
+      ],
+      "checkedAt": "2026-12-04T20:26:12.551Z"
     },
     {
       "id": "fanpage",
@@ -78,7 +85,7 @@
       "errors": [
         "https://www.fanpage.it/feed/: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T14:43:37.634Z"
+      "checkedAt": "2026-12-04T20:26:13.663Z"
     },
     {
       "id": "adnkronos",
@@ -90,10 +97,134 @@
       "errors": [
         "https://www.adnkronos.com/rss: nije feed"
       ],
-      "checkedAt": "2026-12-04T14:43:38.806Z"
+      "checkedAt": "2026-12-04T20:26:14.896Z"
     }
   ],
   "items": [
+    {
+      "slug": "rim-2026-12-04-ansa-via-libera-della-corte-suprema-alla-f9620b",
+      "title": "Via libera della Corte Suprema alla fucilazione del killer di Fort Hood",
+      "summary": "L'esecuzione è in programma domani",
+      "date": "2026-12-04T19:40:06.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/via-libera-della-corte-suprema-alla-fucilazione-del-killer-di-fort_cb3f0bad-76ae-483e-8b91-964df659f626.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Via libera della Corte Suprema alla fucilazione del killer di Fort Hood",
+      "addedAt": "2026-12-04T20:26:05.056Z"
+    },
+    {
+      "slug": "rim-2026-12-04-ansa-ex-consigliere-alla-sicurezza-di-trump-25b21a",
+      "title": "Ex consigliere alla sicurezza di Trump condannato a 6 mesi di carcere",
+      "summary": "Per come ha gestito le informazioni riservate che aveva trattenuto per un libro",
+      "date": "2026-12-04T18:35:44.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/ex-consigliere-alla-sicurezza-di-trump-condannato-a-6-mesi-di-carcere_5d21cb1a-889d-43c2-9dcf-2fde361d7741.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Ex consigliere alla sicurezza di Trump condannato a 6 mesi di carcere",
+      "addedAt": "2026-12-04T20:26:05.056Z"
+    },
+    {
+      "slug": "rim-2026-12-04-ansa-bitcoin-scivola-sotto-i-50-000-dollari-per-64f11d",
+      "title": "Bitcoin scivola sotto i 50.000 dollari per la prima volta dal 2024",
+      "summary": "Sull'allarme per la crittografia",
+      "date": "2026-12-04T18:11:20.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/bitcoin-scivola-sotto-i-50.000-dollari-per-la-prima-volta-dal-2024_4440738f-ebcb-4052-8b18-96107d2c73cb.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Bitcoin scivola sotto i 50.000 dollari per la prima volta dal 2024",
+      "addedAt": "2026-12-04T20:26:05.056Z"
+    },
+    {
+      "slug": "rim-2026-12-04-ansa-christine-lagarde-nominata-per-la-guida-del-4578d8",
+      "title": "Christine Lagarde nominata per la guida del Forum di Davos",
+      "summary": "Il board del Wef unanime, il mandato dalla seconda metà di marzo",
+      "date": "2026-12-04T17:36:20.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/christine-lagarde-nominata-per-la-guida-del-forum-di-davos_0c2d1020-443a-40ad-8a97-0daf70156043.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Christine Lagarde nominata per la guida del Forum di Davos",
+      "addedAt": "2026-12-04T20:26:05.056Z"
+    },
+    {
+      "slug": "rim-2026-12-04-ansa-il-gas-risale-sopra-quota-80-euro-sulla-c78fee",
+      "title": "Il gas risale sopra quota 80 euro sulla piazza Ttf di Amsterdam",
+      "summary": "I contratti future sul mese di gennaio cedono lo 0,77% a 80,82 euro",
+      "date": "2026-12-04T17:11:39.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/il-gas-risale-sopra-quota-80-euro-sulla-piazza-ttf-di-amsterdam_b8d79a5c-b3ad-4211-be96-788881a7ccb7.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "",
+      "imageAlt": "Il gas risale sopra quota 80 euro sulla piazza Ttf di Amsterdam",
+      "addedAt": "2026-12-04T20:26:05.056Z"
+    },
+    {
+      "slug": "rim-2026-12-04-ansa-lo-spread-tra-btp-e-bund-tedeschi-chiude-a-06866c",
+      "title": "Lo spread tra Btp e Bund tedeschi chiude a 100,1 punti",
+      "summary": "Il rendimento annuo italiano perde 9,5 punti al 4,23%",
+      "date": "2026-12-04T17:08:57.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/lo-spread-tra-btp-e-bund-tedeschi-chiude-a-1001-punti_c2cccc45-9f7f-48b6-a110-01d5dbf7c373.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Lo spread tra Btp e Bund tedeschi chiude a 100,1 punti",
+      "addedAt": "2026-12-04T20:26:05.057Z"
+    },
+    {
+      "slug": "rim-2026-12-04-sole24-al-via-atreju-attesa-per-meloni-e-le-pen-81bdd3",
+      "title": "Al via Atreju, attesa per Meloni e Le Pen: debutta l’asse delle «eurodestre»",
+      "summary": "La festa di Fratelli d’Italia apre i battenti al Circo Massimo, tra showcooking , pista di pattinaggio e il panel identitario “Custodire la fiamma: storia della destra italiana”. Ma gli occhi...",
+      "date": "2026-12-04T16:53:10.000Z",
+      "url": "https://www.ilsole24ore.com/art/al-via-atreju-attesa-meloni-e-pen-debutta-l-asse-eurodestre-AJAv9EcC",
+      "source": "sole24",
+      "sourceName": "Il Sole 24 Ore",
+      "categories": [
+        "Italia/Politica"
+      ],
+      "author": "di Manuela Perrone",
+      "theme": "drustvo",
+      "image": "https://i2.res.24o.it/images2010/S24/Documenti/2026/12/05/Immagini/Ritagli/ilsolematera_20261204162657569_5935ddfc0b3b5ab0d84ff3433183b2cd-U21507715220WqG-1440x752@IlSole24Ore-Web.jpg",
+      "imageAlt": "Al via Atreju, attesa per Meloni e Le Pen: debutta l’asse delle «eurodestre»",
+      "addedAt": "2026-12-04T20:26:10.831Z"
+    },
+    {
+      "slug": "rim-2026-12-04-sole24-vannacci-punta-su-daniele-giannini-chi-e-il-49c0b5",
+      "title": "Vannacci punta su Daniele Giannini, chi è il candidato sindaco di Futuro Nazionale a Roma",
+      "summary": "«Non è un grande esponente della imprenditoria, dell’editoria, non è Marina Berlusconi. Però, è una persona che fa politica da 35 anni ed è partito dal nulla, ha battuto le...",
+      "date": "2026-12-04T14:47:04.000Z",
+      "url": "https://www.ilsole24ore.com/art/vannacci-punta-daniele-giannini-chi-e-candidato-sindaco-futuro-nazionale-roma-AJPmKCcC",
+      "source": "sole24",
+      "sourceName": "Il Sole 24 Ore",
+      "categories": [
+        "Italia/Politica"
+      ],
+      "author": "di Redazione Roma",
+      "theme": "drustvo",
+      "image": "https://i2.res.24o.it/images2010/S24/Documenti/2026/12/05/Immagini/Ritagli/foto_giannini-U82445538842hEv-1440x752@IlSole24Ore-Web.jpg",
+      "imageAlt": "Vannacci punta su Daniele Giannini, chi è il candidato sindaco di Futuro Nazionale a Roma",
+      "addedAt": "2026-12-04T20:26:10.831Z"
+    },
     {
       "slug": "rim-2026-12-04-ansa-wall-street-apre-contrastata-dj-0-10-nasdaq-edc2e4",
       "title": "Wall Street apre contrastata, Dj +0,10%, Nasdaq -1,48%",
