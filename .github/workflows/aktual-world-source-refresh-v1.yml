@@ -148,4 +148,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           UPDATE_BRANCH: ${{ steps.prepare_pr.outputs.branch }}
         run: |
-          gh pr create --base main --head "$UPDATE_BRANCH" --title 'AKTUAL World: osvježi poveznice na izvorne naslove' --body 'Automatski pripremljen skup poveznica i naslova vanjskih izvora. Bez kopiranja članaka i bez automatskog mergea/deploya. Provjeriti prava, svježinu, točnost naslova i CI prije objave.'
+          set -euo pipefail
+          if gh pr create --base main --head "$UPDATE_BRANCH" --title 'AKTUAL World: osvježi poveznice na izvorne naslove' --body 'Automatski pripremljen skup poveznica i naslova vanjskih izvora. Bez kopiranja članaka i bez automatskog mergea/deploya. Provjeriti prava, svježinu, točnost naslova i CI prije objave.'; then
+            echo 'PR created; review, merge and deploy remain separate steps.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            rc=$?
+            echo '::error::PR creation failed after the update branch was pushed. See the preceding gh error; check Actions pull-request permissions and repository/organization policy. Do not treat the update as published.'
+            {
+              echo '### Source-update PR failed'
+              echo 'The update branch was pushed; the patch artifact is also available. Review the gh error and repository or organization Actions pull-request permissions. Do not assume publication.'
+              echo "Branch: \`$UPDATE_BRANCH\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$rc"
+          fi

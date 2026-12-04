@@ -71,5 +71,7 @@ test('refresh workflow saves diagnostic artifacts and reports push and PR failur
  assert.ok(workflow.indexOf('Save update patch for recovery')<workflow.indexOf('Push source-update branch'));
  assert.ok(workflow.indexOf('Push source-update branch')<workflow.indexOf('Open source-update PR'));
  assert.match(workflow,/GITHUB_RUN_ID}-\$\{GITHUB_RUN_ATTEMPT}/);
+ assert.match(workflow,/PR creation failed after the update branch was pushed/);
+ assert.match(workflow,/rc=\$\?/);assert.match(workflow,/exit "\$rc"/);
  assert.doesNotMatch(workflow,/gh pr merge|--auto/);
 });
