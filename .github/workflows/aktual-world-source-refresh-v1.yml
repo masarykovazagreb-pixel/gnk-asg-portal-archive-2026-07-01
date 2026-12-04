@@ -120,6 +120,11 @@ jobs:
           node scripts/materialize-aktual-world-en-headlines-v1.mjs "${args[@]}"
           node scripts/materialize-aktual-world-en-headlines-v1.mjs "${args[@]}" --check
           node --test tests/test-aktual-world-en-v1.mjs tests/test-aktual-world-en-headlines-v1.mjs
+      - name: Connect national editions and add attributed international fallback
+        run: |
+          node scripts/materialize-world201-network-v1.mjs --self-test
+          node scripts/materialize-world201-network-v1.mjs
+          node scripts/materialize-world201-network-v1.mjs --check
       - name: Preserve update patch if PR creation fails
         shell: bash
         run: |
