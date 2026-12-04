@@ -4,17 +4,20 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-02T22:33:51.561Z",
+  "updatedAt": "2026-12-04T11:19:02.423Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
       "url": "https://www.agerpres.ro/rss",
-      "ok": true,
-      "fetched": 20,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-02T22:33:45.030Z"
+      "errors": [
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: This operation was aborted"
+      ],
+      "checkedAt": "2026-12-04T11:18:47.077Z"
     },
     {
       "id": "hotnews",
@@ -24,17 +27,17 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-02T22:33:45.070Z"
+      "checkedAt": "2026-12-04T11:18:47.780Z"
     },
     {
       "id": "zf",
       "name": "Ziarul Financiar",
       "url": "https://www.zf.ro/rss",
       "ok": true,
-      "fetched": 20,
+      "fetched": 19,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-02T22:33:46.447Z"
+      "checkedAt": "2026-12-04T11:18:56.743Z"
     },
     {
       "id": "profit",
@@ -44,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-02T22:33:46.533Z"
+      "checkedAt": "2026-12-04T11:18:56.958Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 263,
+      "fetched": 274,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-02T22:33:48.034Z"
+      "checkedAt": "2026-12-04T11:18:59.672Z"
     },
     {
       "id": "g4media",
@@ -64,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-02T22:33:49.573Z"
+      "checkedAt": "2026-12-04T11:19:01.471Z"
     },
     {
       "id": "newsro",
@@ -74,10 +77,593 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-02T22:33:51.559Z"
+      "checkedAt": "2026-12-04T11:19:02.421Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-04-digi24-razboiul-miruta-oprea-continua-ministrul-031542",
+      "title": "Războiul Miruță-Oprea continuă: ministrul Apărării, noi explicații privind contractul cu Rheinmetall și acuzații față de userist",
+      "summary": "Ministrul PSD al Apărării Radu Oprea vine cu noi explicaţii în legătură cu faptul că a semnat un contract subsecvent contractului cu Rheinmetall, deşi contractul iniţial a fost criticat de social-democraţi. Oprea susţine că, în absenţa contractului subsecvent, Rheinmetall ar fi fost exonerată de orice răspundere pentru neîndeplinirea angajamentelor de cooperare industrială. „Contractul de achiziţie ar fi rămas valid, obligaţia noastră de plată la fel, dar fără producţie în România”, spune ministrul Apărării.",
+      "date": "2026-12-04T11:17:23.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/politica/razboiul-miruta-oprea-continua-ministrul-apararii-noi-explicatii-privind-contractul-cu-rheinmetall-si-acuzatii-pentru-userist-4065149",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMCUyRjI5JTJGMzAzNjg0OV8zMDM2/ODQ5X3JhZHUtb3ByZWEtaW5xdWFtLWdl/b3JnZS1jYWxpbi0xLmpwZyZoYXNoPTY4/MjM3MWNlOWJkYTBkYzdhZWI2NzE1MzQ5MmM0ZTg1.jpg",
+      "imageAlt": "Războiul Miruță-Oprea continuă: ministrul Apărării, noi explicații privind contractul cu Rheinmetall și acuzații față de userist",
+      "addedAt": "2026-12-04T11:18:59.676Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-digi24-ministrul-agriculturii-sustine-ca-romania-216e16",
+      "title": "Ministrul Agriculturii susține că România are suficientă carne de porc pentru Crăciun: „Nu înțeleg agitația”. Ce arată însă cifrele",
+      "summary": "Ministrul Agriculturii, Florin Barbu, susține că România are suficiente resurse de carne de porc pentru aprovizionarea magazinelor înainte de Crăciun și respinge îngrijorările comercianților privind posibile sincope după intrarea în vigoare a noilor reguli. Ordinul care impune comercializarea cărnii proaspete de porc în cel mult opt zile de la sacrificare ar urma să se aplice din 19 decembrie, însă este contestat în instanță. Între timp, autoritățile anunță că toate loturile de carne de porc provenite din import vor fi testate pentru depistarea pestei porcine africane.",
+      "date": "2026-12-04T11:16:01.000Z",
+      "url": "https://www.digi24.ro/stiri/economie/agricultura/ministrul-agriculturii-sustine-ca-romania-are-suficienta-carne-de-porc-pentru-craciun-florin-barbu-nu-inteleg-de-ce-e-atata-agitatie-4065331",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYwNiUyRjEwJTJGMjI3OTQ4NF8yMjc5/NDg0X2Nhcm5lLWRlLXBvcmMuanBnJmhh/c2g9NmRhZTJjODQ0NzM2NDA1ZTgxMjllNmYzNDU3ZTY0ZTM=.jpg",
+      "imageAlt": "Ministrul Agriculturii susține că România are suficientă carne de porc pentru Crăciun: „Nu înțeleg agitația”. Ce arată însă cifrele",
+      "addedAt": "2026-12-04T11:18:59.676Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-digi24-reducerea-tva-solutia-comuna-pentru-facturi-9d2c6e",
+      "title": "Reducerea TVA, soluția comună pentru facturi mai mici la energie. Unde se despart opiniile furnizorilor de cele ale prosumatorilor",
+      "summary": "Reducerea temporară a TVA la energia electrică este măsura asupra căreia furnizorii și reprezentanții prosumatorilor au ajuns la un punct comun în discuțiile cu Guvernul pentru facturi mai mici în 2027. Opiniile se despart în privința contribuției pentru cogenerare, a certificatelor verzi și a altor componente: APCE cere eliminarea sau reducerea lor, în timp ce AFEER avertizează că modificarea acestor scheme ar putea afecta investițiile din sector.",
+      "date": "2026-12-04T11:13:43.000Z",
+      "url": "https://www.digi24.ro/stiri/economie/energie/reducerea-tva-solutia-comuna-pentru-facturi-mai-mici-la-energie-unde-se-despart-opiniile-furnizorilor-de-cele-ale-prosumatorilor-4065493",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYwOSUyRjAyJTJGMjM0MTU0N18yMzQx/NTQ3X1pERTNNVFkyWW1NM1lUaGhaR0U0/TW1JME9HRmtZell4WkRKaVpXRTJNRGdf/dGh1bWJfLmpwZyZoYXNoPTllOWNlZTk5ZjQ2NmIzMmJmYmUyNmI5NjIwOTZiYjJl.jpg",
+      "imageAlt": "Reducerea TVA, soluția comună pentru facturi mai mici la energie. Unde se despart opiniile furnizorilor de cele ale prosumatorilor",
+      "addedAt": "2026-12-04T11:18:59.677Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-g4media-decor-de-craciun-furat-din-centrul-sibiului-ecb1b2",
+      "title": "Decor de Crăciun, furat din centrul Sibiului / ”E greu să mai păstrezi entuziasmul când te lovești de astfel de gesturi” / ”La final de program, vom băga decorațiunile în interior”",
+      "summary": "O parte din decorul de Crăciun al unei cafenele din centrul Sibiului a dispărut peste noapte, iar proprietarii spun că au depus plângere la poliție, relatează Turnul Sfatului. Furtul a avut loc joi noaptea, iar imaginile arată că cel care a luat căluțul s-a chinuit ca să îl smulgă. ”La final de program, vom băga […] © G4Media.ro .",
+      "date": "2026-12-04T11:13:22.000Z",
+      "url": "https://www.g4media.ro/decor-de-craciun-furat-din-centrul-sibiului-e-greu-sa-mai-pastrezi-entuziasmul-cand-te-lovesti-de-astfel-de-gesturi-la-final-de-program-vom-baga-decoratiunile-in-inter.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Orașul meu",
+        "Sibiu",
+        "cum se fura decorul de craciun",
+        "decor de crăciun furat"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/furt-strafa-turnului1.jpeg",
+      "imageAlt": "Decor de Crăciun, furat din centrul Sibiului / ”E greu să mai păstrezi entuziasmul când te lovești de astfel de gesturi” / ”La final de program, vom băga decorațiunile în interior”",
+      "addedAt": "2026-12-04T11:19:01.472Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-newsro-nazare-am-transmis-investitorilor-elvetieni-9c9b16",
+      "title": "Nazare: Am transmis investitorilor elveţieni că România continuă parcursul consolidării finanţelor publice nu doar ca obiectiv de echilibrare bugetară, ci şi ca fundament pentru…",
+      "summary": "Ministrul Finanţelor, Alexandru Nazare, afirmă vineri că a transmis investitorilor elveţieni, la o reuniune importantă găzduită de Asociaţia de Afaceri Eleno-Elveţiană, la Atena, că România continuă parcursul consolidării finanţelor publice nu doar ca obiectiv de echilibrare bugetară, ci şi ca fundament pentru întărirea încrederii investitorilor, creşterea predictibilităţii şi asigurarea unui cadru economic stabil, favorabil investiţiilor pe termen lung.",
+      "date": "2026-12-04T11:11:21.000Z",
+      "url": "https://www.news.ro/economic/nazare-transmis-investitorilor-elvetieni-romania-continua-parcursul-consolidarii-finantelor-publice-obiectiv-echilibrare-bugetara-ci-fundament-intarirea-increderii-investitorilor-1922401104212026121323028910",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Nazare: Am transmis investitorilor elveţieni că România continuă parcursul consolidării finanţelor publice nu doar ca obiectiv de echilibrare bugetară, ci şi ca fundament pentru în",
+      "addedAt": "2026-12-04T11:19:02.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-hotnews-in-fata-congresului-american-jensen-huang-923e7f",
+      "title": "În fața Congresului american, Jensen Huang, șeful Nvidia, a fost nevoit să dea detalii intime despre relația cu Alice Huang",
+      "summary": "Directorul executiv al Nvidia, Jensen Huang, a fost chestionat insistent de către democrați și republicani în Congres și a oferit detalii despre relația sa extraconjugală de aproape doi ani cu Alice Huang, suspectată a fi spioană chineză, potrivit USA Today și Business Insider. Joi, în cadrul audierii de aproape 4 ore în fața Comisiei Bancare a …",
+      "date": "2026-12-04T11:09:20.000Z",
+      "url": "https://hotnews.ro/in-fata-congresului-american-jensen-huang-seful-nvidia-a-fost-nevoit-sa-dea-detalii-intime-despe-relatia-cu-alice-huang-2422110",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Ramona Ciobanu",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "În fața Congresului american, Jensen Huang, șeful Nvidia, a fost nevoit să dea detalii intime despre relația cu Alice Huang",
+      "addedAt": "2026-12-04T11:18:47.781Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-g4media-verstappen-cel-mai-rapid-piloti-ferrari-au-2236c4",
+      "title": "Verstappen, cel mai rapid – Piloți Ferrari au completat podiumul în primul antrenament din Abu Dhabi",
+      "summary": "Max Verstappen a stabilit cel mai bun timp în FP1 (primul antrenament liber) contând pentru Marele Premiu de Formula 1 de la Abu Dhabi. Următorii clasați au fost piloții Scuderiei Ferrari: Leclerc pe doi, iar Hamilton pe trei. Verstappen a parcurs 24 de tururi cronometrate, iar cel mai bun timp a fost de 1:26.381. La […] © G4Media.ro .",
+      "date": "2026-12-04T11:07:31.000Z",
+      "url": "https://www.g4media.ro/verstappen-cel-mai-rapid-piloti-ferrari-au-completat-podiumul-in-primul-antrenament-din-abu-dhabi.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "charles leclerc",
+        "formula 1 2026",
+        "Lewis Hamilton"
+      ],
+      "author": "Adrian Ilincescu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/11/8047153-Mediafax_Foto-ZUMA_Press_Hepta.jpg",
+      "imageAlt": "Verstappen, cel mai rapid – Piloți Ferrari au completat podiumul în primul antrenament din Abu Dhabi",
+      "addedAt": "2026-12-04T11:19:01.472Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-zf-ce-s-ar-intampla-daca-inteligenta-ed5780",
+      "title": "Ce s-ar întâmpla dacă inteligenţa artificială ar găsi cheia de la seiful Bitcoin? O avere de 1.100 mld. dolari ar putea fi pusă în pericol, avertizează experţii în securitate…",
+      "summary": "",
+      "date": "2026-12-04T11:06:56.000Z",
+      "url": "https://www.zf.ro/zf-24/ce-s-ar-intampla-daca-inteligenta-artificiala-ar-gasi-cheia-de-la-seiful-bitcoin-o-avere-de-1-100-mld-dolari-ar-putea-fi-pusa-in-pericol-avertizeaza-expertii-in-securitate-cibernetica-23295434",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF 24"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/25589/23295434/1/profimedia-0621930485.jpg?width=700",
+      "imageAlt": "Ce s-ar întâmpla dacă inteligenţa artificială ar găsi cheia de la seiful Bitcoin? O avere de 1.100 mld. dolari ar putea fi pusă în pericol, avertizează experţii în securitate ciber",
+      "addedAt": "2026-12-04T11:18:56.743Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-g4media-primaria-craiova-cumpara-peste-350-de-lampi-fdc873",
+      "title": "Primăria Craiova cumpără peste 350 de lămpi pentru fotosinteza gazonului de pe „Ion Oblemenco” / Licitație de 160.000 de lei",
+      "summary": "Primăria Craiova vrea să schimbe lămpile folosite pentru gazonul Stadionului Ion Oblemenco, anunță Agenția de presă Rador, care citează Radio Craiova. Municipalitatea a primit o singură ofertă pentru cele 358 de lămpi, la valoarea estimată de 164.680 de lei fără TVA. Oferta este în analiză. Lămpile sunt destinate sistemului care suplimentează lumina naturală de pe […] © G4Media.ro .",
+      "date": "2026-12-04T11:06:55.000Z",
+      "url": "https://www.g4media.ro/primaria-craiova-cumpara-peste-350-de-lampi-pentru-fotosinteza-gazonului-de-pe-ion-oblemenco-licitatie-de-160-000-de-lei.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "350 de lămpi pentru fotosinteză",
+        "licitația la Craiova"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/lampi-de-stadion.jpg",
+      "imageAlt": "Primăria Craiova cumpără peste 350 de lămpi pentru fotosinteza gazonului de pe „Ion Oblemenco” / Licitație de 160.000 de lei",
+      "addedAt": "2026-12-04T11:19:01.472Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-digi24-rados-aw-sikorski-putin-isi-doreste-ceea-ce-8aa4b1",
+      "title": "Radosław Sikorski: „Putin își dorește ceea ce a râvnit fiecare lider rus de la Ivan cel Groaznic încoace - teritoriile altor țări”",
+      "summary": "Polonia nu dorește extinderea războiului declanșat de Rusia în Ucraina, însă consideră că NATO trebuie să fie pregătită să-și protejeze granițele. Ministrul polonez de Externe, Radosław Sikorski, a apărat propunerea Varșoviei ca aliații să intercepteze rachetele rusești deasupra teritoriului ucrainean, înainte ca acestea să ajungă în spațiul aerian al Alianței. Oficialul i-a cerut lui Vladimir Putin să pună capăt agresiunii și a avertizat că un atac asupra NATO ar fi „extrem de imprudent”, anunță TVP World.",
+      "date": "2026-12-04T11:04:37.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/rusia/radoslaw-sikorski-putin-isi-doreste-ceea-ce-a-ravnit-fiecare-lider-rus-de-la-ivan-cel-groaznic-incoace-teritoriile-altor-tari-4065463",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjMl/MkYwNSUyRjAzJTJGMTcyMzU3OF8xNzIz/NTc4X1JhZG9zbGF3LVNpa29yc2tpLmpw/ZyZoYXNoPTYyOGJmNjk4MjY2YTNiYWM1YmM0OWUzYmRkMGQzNTFi.jpg",
+      "imageAlt": "Radosław Sikorski: „Putin își dorește ceea ce a râvnit fiecare lider rus de la Ivan cel Groaznic încoace - teritoriile altor țări”",
+      "addedAt": "2026-12-04T11:18:59.677Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-digi24-criticat-la-washington-jensen-huang-f0e64a",
+      "title": "Criticat la Washington, Jensen Huang, directorul executiv al Nvidia, se bucură de simpatie în China",
+      "summary": "Interogatoriul dur la care a fost supus joi Jensen Huang, directorul executiv al Nvidia, de către legislatorii americani a stârnit simpatia spectatorilor din China, care îl consideră un titan al tehnologiei americane pedepsit pentru disponibilitatea sa de a face afaceri cu țara lor, relatează Reuters.",
+      "date": "2026-12-04T11:03:49.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/criticat-la-washington-jensen-huang-directorul-executiv-al-nvidia-se-bucura-de-simpatie-in-china-4065469",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA0JTJGMzEwNTcyN18zMTA1/NzI3X3Byb2ZpbWVkaWEtMTE1NzM4NTU3/OS5qcGcmaGFzaD0wYzc5ZWNmMzkxYzhmNmU5OTI3ZjdlMWZmODA2M2I5Mw==.jpg",
+      "imageAlt": "Criticat la Washington, Jensen Huang, directorul executiv al Nvidia, se bucură de simpatie în China",
+      "addedAt": "2026-12-04T11:18:59.677Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-hotnews-moment-de-cotitura-pentru-wall-street-care-d1f26f",
+      "title": "Moment de cotitură pentru Wall Street, care de luni trece la programul „23/5”. Care sunt argumentele „pro” și de ce unii traderi rămân sceptici",
+      "summary": "Tranzacționarea aproape non-stop este pe cale să devină realitate pe bursele din SUA, dar nu toată lumea de pe Wall Street întinde covorul roșu pentru această schimbare istorică, scrie Reuters. Trecerea la un program de tranzacționare de 23 de ore pe zi, cinci zile pe săptămână — cunoscut sub denumirea de „23/5” — va începe …",
+      "date": "2026-12-04T11:02:25.000Z",
+      "url": "https://hotnews.ro/moment-de-cotitura-pentru-wall-street-care-de-luni-trece-la-programul-23-5-care-sunt-argumentele-pro-si-de-ce-unii-traderi-raman-sceptici-2422141",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "Burse",
+        "Economie",
+        "International"
+      ],
+      "author": "George Sîrbu",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "Moment de cotitură pentru Wall Street, care de luni trece la programul „23/5”. Care sunt argumentele „pro” și de ce unii traderi rămân sceptici",
+      "addedAt": "2026-12-04T11:18:47.781Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-g4media-breaking-baronul-pnl-de-iasi-costel-alexe-658d52",
+      "title": "BREAKING Baronul PNL de Iași Costel Alexe, condamnat la 3 ani de închisoare cu suspendare / Sentința nu e definitivă / El a fost judecat pentru luare de mită",
+      "summary": "Înalta Curte de Casație și Justiție l-a condamnat vineri pe șeful Consiliului Județean Iași, Costel Alexe (PNL), la 3 ani de închisoare cu suspendare pentru luare de mită în dosarul Tabla de la Sidex, potrivit portalului ÎCCJ. Sentința nu e definitivă, iar Alexe poate face apel. Costel Alexe este prim-vicepreședinte al organizației PNL Iași. G4Media […] © G4Media.ro .",
+      "date": "2026-12-04T11:00:35.000Z",
+      "url": "https://www.g4media.ro/breaking-baronul-pnl-de-iasi-costel-alexe-condamnat-la-3-ani-de-inchisoare-cu-suspendare-sentinta-nu-e-definitiva-el-a-fost-judecat-pentru-luare-de-mita.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Anchete",
+        "costel alexe",
+        "dosarul tabla",
+        "fost ministru al Mediului"
+      ],
+      "author": "Alin Ionescu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/02/FB1A6388.jpg",
+      "imageAlt": "BREAKING Baronul PNL de Iași Costel Alexe, condamnat la 3 ani de închisoare cu suspendare / Sentința nu e definitivă / El a fost judecat pentru luare de mită",
+      "addedAt": "2026-12-04T11:19:01.472Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-zf-aproape-50-din-datoria-publica-a-romaniei-26f37d",
+      "title": "Aproape 50% din datoria publică a României este la creditori străini, cea mai mare pondere din regiunea Europei Centrale şi de Est. Iar structura pe valute arată că peste 55% din…",
+      "summary": "Datoria publică a Româ­niei a tot crescut în ultimii ani, depăşind 1.200 mld. lei (61% din PIB). Însă, dincolo de nivelul la care a ajuns şi de ritmul rapid de creştere, îngrijorează şi structura datoriei statului după rezidenţa creditorilor şi după valute.",
+      "date": "2026-12-04T11:00:00.000Z",
+      "url": "https://www.zf.ro/banci-si-asigurari/aproape-50-datoria-publica-romaniei-creditori-straini-cea-mare-pondere-regiunea-europei-centrale-est-iar-structura-valute-arata-peste-55-datoria-publica-euro-dolari-valute-vulnerabila-cresteri-curs-23295007",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Bănci și Asigurări"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22466/23295007/1/5-tabel-main.jpg?width=700",
+      "imageAlt": "Aproape 50% din datoria publică a României este la creditori străini, cea mai mare pondere din regiunea Europei Centrale şi de Est. Iar structura pe valute arată că peste 55% din d",
+      "addedAt": "2026-12-04T11:18:56.744Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-hotnews-costel-alexe-condamnat-la-3-ani-de-b3d2a9",
+      "title": "Costel Alexe, condamnat la 3 ani de închisoare cu suspendare în dosarul în care e acuzat că a primit mită 22 de tone de tablă",
+      "summary": "Înalta Curte de Casație și Justiție l-a condamnat vineri, 4 decembrie, la 3 ani de închisoare cu suspendare pe președintele Consiliului Județean Iași, Costel Alexe, în dosarul în care acesta a fost acuzat că, în 2020 pe când era ministru al Mediului, a primit mită materiale în valoare de aproape 100.000 de lei de la …",
+      "date": "2026-12-04T10:58:25.000Z",
+      "url": "https://hotnews.ro/decizia-instantei-supreme-in-dosarul-in-care-presedintele-cj-iasi-costel-alexe-este-acuzat-ca-a-primit-mita-22-de-tone-de-tabla-2422144",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "Costel Alexe",
+        "Iași",
+        "mită"
+      ],
+      "author": "Sebastian Pricop",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Costel Alexe, condamnat la 3 ani de închisoare cu suspendare în dosarul în care e acuzat că a primit mită 22 de tone de tablă",
+      "addedAt": "2026-12-04T11:18:47.781Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-g4media-microbuze-scolare-oprite-de-politisti-in-ca7e85",
+      "title": "Microbuze școlare, oprite de polițiști în Giurgiu: Nu aveau licență de transport / Amendă de 20.000 de lei și s-au luat plăcuţele de înmatriculare",
+      "summary": "Două microbuze destinate transportului elevilor au fost scoase din trafic de către poliţiştii giurgiuveni, pentru o perioadă de şase luni, după ce s-a constatat, în urma unor controale pe DN 6, la Mihăileşti, că nu aveau certificat de transport în cont propriu sau licenţă de transport, a informat IPJ Giurgiu, relatează Agerpres. Ambii şoferi au […] © G4Media.ro .",
+      "date": "2026-12-04T10:55:41.000Z",
+      "url": "https://www.g4media.ro/microbuze-scolare-oprite-de-politisti-in-giurgiu-nu-aveau-licenta-de-transport-amenda-de-20-000-de-lei-si-s-au-luat-placutele-de-inmatriculare.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "microbuze scolare fara licebta de transport",
+        "microbuze școlare oprite în trafic"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "sigurnost",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/02/microbuz-scolar-transport-elevi-caras-severin-ipj-e1676402087959.jpg",
+      "imageAlt": "Microbuze școlare, oprite de polițiști în Giurgiu: Nu aveau licență de transport / Amendă de 20.000 de lei și s-au luat plăcuţele de înmatriculare",
+      "addedAt": "2026-12-04T11:19:01.472Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-newsro-jorginho-justifica-rezultatul-pozitiv-la-a5232d",
+      "title": "Jorginho justifică rezultatul pozitiv la controlul antidoping prin faptul că ar fi luat un medicament al soţiei sale",
+      "summary": "Mijlocaşul Jorginho, în vârstă de 34 de ani, a fost depistat pozitiv la un diuretic în luna octombrie, înaintea semifinalelor din Copa Libertadores dintre echipa sa, Flamengo, şi Estudiantes. În apărarea sa, cu mai puţin de o săptămână înainte de a-şi afla sancţiunea, fotbalistul susţine că a luat din greşeală un medicament al soţiei sale, relatează RMC Sport.",
+      "date": "2026-12-04T10:52:25.000Z",
+      "url": "https://www.news.ro/sport/jorginho-justifica-rezultatul-pozitiv-la-controlul-antidoping-prin-faptul-ca-ar-fi-luat-un-medicament-al-sotiei-sale-1922405204252026121223028864",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Jorginho justifică rezultatul pozitiv la controlul antidoping prin faptul că ar fi luat un medicament al soţiei sale",
+      "addedAt": "2026-12-04T11:19:02.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-digi24-verdict-in-cazul-modelului-abby-choi-fostul-f696e6",
+      "title": "Verdict în cazul modelului Abby Choi. Fostul soț, tatăl și fratele lui, condamnați pe viață pentru crima care a șocat Hong Kong-ul",
+      "summary": "Un juriu din Hong Kong i-a găsit vinovați de crimă pe fostul soț al modelului din Hong Kong Abby Choi, tatăl și fratele lui, la aproape patru ani după ce descoperirea unor părți din corpul ei dezmembrat într-o casă a șocat orașul, informează The Guardian.",
+      "date": "2026-12-04T10:52:12.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/mapamond/verdict-in-cazul-modelului-abby-choi-fostul-sot-tatal-si-fratele-lui-condamnati-pe-viata-pentru-crima-care-a-socat-hong-kong-ul-4064997",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA0JTJGMzEwMTQxNF8zMTAx/NDE0X2FiYnktY2hvaS5qcGcmaGFzaD1j/NTkzNTI0MTM5Njc5MzMxOWYyZTYyYmZlNWY0YzBhYQ==.jpg",
+      "imageAlt": "Verdict în cazul modelului Abby Choi. Fostul soț, tatăl și fratele lui, condamnați pe viață pentru crima care a șocat Hong Kong-ul",
+      "addedAt": "2026-12-04T11:18:59.677Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-zf-bcr-desemnata-banca-anului-2026-in-romania-10c3f0",
+      "title": "BCR, desemnată banca anului 2026 în România de The Banker, publicaţie a grupului FT. Au contat performanţa financiară, serviciile digitale, inclusiv creditul ipotecar 100% digital…",
+      "summary": "",
+      "date": "2026-12-04T10:46:33.000Z",
+      "url": "https://www.zf.ro/banci-si-asigurari/bcr-desemnata-banca-anului-2026-romania-the-banker-publicatie-grupului-ft-au-contat-performanta-financiara-serviciile-digitale-inclusiv-creditul-ipotecar-100-digital-platforma-george-business-23295408",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Bănci și Asigurări"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22466/23295408/1/bcr-sediu.jpg?width=700",
+      "imageAlt": "BCR, desemnată banca anului 2026 în România de The Banker, publicaţie a grupului FT. Au contat performanţa financiară, serviciile digitale, inclusiv creditul ipotecar 100% digital ",
+      "addedAt": "2026-12-04T11:18:56.744Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-profit-meta-pregateste-o-aplicatie-dedicata-f614c1",
+      "title": "Meta pregătește o aplicație dedicată evenimentelor locale",
+      "summary": "O nouă aplicație cu implicații sociale, concentrară pe evenimentele locale, se află pe masa de lucru a gigantului american Meta și aproape de lansare.",
+      "date": "2026-12-04T10:46:00.000Z",
+      "url": "https://www.profit.ro/romania-conectata/meta-pregateste-o-aplicatie-dedicata-evenimentelor-locale-23028434?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "România Conectată"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/41186/23028434/1/meta-irl.jpg?width=800",
+      "imageAlt": "Meta pregătește o aplicație dedicată evenimentelor locale",
+      "addedAt": "2026-12-04T11:18:56.958Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-newsro-tulcea-un-cargou-incarcat-cu-porumb-a-a99eb1",
+      "title": "Tulcea: Un cargou încărcat cu porumb a intrat în coliziune cu un tanc alimentar şi a raportat o gaură de apă / Şenalul navigabil nu este blocat şi nu sunt urme de poluare /…",
+      "summary": "Un cargou încărcat cu porumb a intrat în coliziune, vineri, cu un tanc alimentar încărcat cu ulei de floarea soarelui şi a raportat o gaură de apă. Căpitănia Zonală Tulcea a început cercetările. Conform primelor informaţii, şenalul navigabil nu este blocat şi nu sunt urme de poluare.",
+      "date": "2026-12-04T10:46:00.000Z",
+      "url": "https://www.news.ro/eveniment/tulcea-cargou-incarcat-porumb-intrat-coliziune-tanc-alimentar-raportat-gaura-apa-senalul-navigabil-blocat-urme-poluare-capitania-tulcea-face-cercetari-video-1922404604002026121223028887",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Tulcea: Un cargou încărcat cu porumb a intrat în coliziune cu un tanc alimentar şi a raportat o gaură de apă / Şenalul navigabil nu este blocat şi nu sunt urme de poluare / Căpităn",
+      "addedAt": "2026-12-04T11:19:02.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-g4media-trump-sustine-ca-premiul-nobel-pentru-pace-023b33",
+      "title": "Trump susține că premiul Nobel pentru Pace este „controlat politic” și spune că el ar fi trebuit să-l primească",
+      "summary": "Președintele american Donald Trump afirmă că înlocuirea actualului președinte al Comitetului Nobel pentru Pace demonstrează că premiul este influențat politic și nu este acordat independent, relatează Reuters. Liderul de la Casa Albă a sugerat din nou că el ar fi meritat distincția, invocând conflictele pe care susține că le-a încheiat sau a împiedicat să izbucnească. […] © G4Media.ro .",
+      "date": "2026-12-04T10:45:12.000Z",
+      "url": "https://www.g4media.ro/trump-sustine-ca-premiul-nobel-pentru-pace-este-controlat-politic-si-spune-ca-el-ar-fi-trebuit-sa-l-primeasca.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Analize",
+        "control politic",
+        "donald trump",
+        "premiul nobel"
+      ],
+      "author": "Ștefan Munteanu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/10/Premiul-Nobel.jpeg",
+      "imageAlt": "Trump susține că premiul Nobel pentru Pace este „controlat politic” și spune că el ar fi trebuit să-l primească",
+      "addedAt": "2026-12-04T11:19:01.472Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-zf-emisiunea-zf-generatia-pilon-ii-radu-hanga-ceb948",
+      "title": "Emisiunea ZF Generaţia Pilon II: Radu Hanga, preşedintele BVB: Numărul conturilor de la bursă a crescut de peste şase ori în şapte ani, la aproximativ 345.000. Fondurile de pensii…",
+      "summary": "",
+      "date": "2026-12-04T10:43:26.000Z",
+      "url": "https://www.zf.ro/zf-generatia-pilon-ii/emisiunea-zf-generatia-pilon-ii-radu-hanga-presedintele-bvb-numarul-conturilor-bursa-crescut-peste-sase-ori-sapte-ani-aproximativ-345-000-fondurile-pensii-au-ajutat-bursa-devina-vizibila-23295406",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF Generaţia Pilon II"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/42746/23295406/24/radu-hanga.png?width=700",
+      "imageAlt": "Emisiunea ZF Generaţia Pilon II: Radu Hanga, preşedintele BVB: Numărul conturilor de la bursă a crescut de peste şase ori în şapte ani, la aproximativ 345.000. Fondurile de pensii ",
+      "addedAt": "2026-12-04T11:18:56.744Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-newsro-reuters-rusia-isi-extinde-bazele-militare-2151c6",
+      "title": "Reuters: Rusia îşi extinde bazele militare din apropierea Finlandei, pe fondul intensificării tensiunilor cu Europa",
+      "summary": "Rusia a extins rapid mai multe baze militare de-a lungul flancului nord-estic al NATO de când Finlanda şi Suedia au aderat la alianţă, arată imaginile sateliţilor comerciali, în timp ce repercusiunile războiului din Ucraina alimentează tensiunile dintre Moscova şi Europa, relatează Reuters.",
+      "date": "2026-12-04T10:39:37.000Z",
+      "url": "https://www.news.ro/externe/reuters-rusia-isi-extinde-bazele-militare-din-apropierea-finlandei-pe-fondul-intensificarii-tensiunilor-cu-europa-1922403904372026121223028611",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Reuters: Rusia îşi extinde bazele militare din apropierea Finlandei, pe fondul intensificării tensiunilor cu Europa",
+      "addedAt": "2026-12-04T11:19:02.422Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-hotnews-cercetatorii-au-gasit-urme-ale-unui-lant-0ce04c",
+      "title": "Cercetătorii au găsit urme ale unui lanț muntos mai mare decât orice există pe Pământ astăzi",
+      "summary": "Munți peste munți albi, până la orizontul estic, și întrerupți doar de aripa avionului. Aceasta este priveliștea pe care o ai atunci când zbori deasupra celor mai înalți munți ai lanțului Himalaya, în apropierea nordului Pakistanului. Este cea mai înaltă regiune de pe Pământ în zilele noastre. Dar nu a fost dintotdeauna așa, scrie The …",
+      "date": "2026-12-04T10:30:41.000Z",
+      "url": "https://hotnews.ro/cercetatorii-au-gasit-urme-ale-unui-lant-muntos-mai-mare-decat-orice-exista-pe-pamant-astazi-2422075",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "Terra",
+        "cerceatori",
+        "munti"
+      ],
+      "author": "Sebastian Jucan",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Cercetătorii au găsit urme ale unui lanț muntos mai mare decât orice există pe Pământ astăzi",
+      "addedAt": "2026-12-04T11:18:47.781Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-newsro-consiliul-concurentei-analizeaza-preluarea-dca1a5",
+      "title": "Consiliul Concurenţei analizează preluarea CLN Slovakia sro de către Nippon Steel Trading Austria GmbH, companii care au vânzări în România",
+      "summary": "Consiliul Concurenţei anunţă că analizează preluarea CLN Slovakia sro, din Republica Slovacă de către Nippon Steel Trading Austria GmbH (Austria), companii cu activităţi în domeniul siderurgic, şi care au înregistrat vânzări în România.",
+      "date": "2026-12-04T10:26:00.000Z",
+      "url": "https://www.news.ro/economic/consiliul-concurentei-analizeaza-preluarea-cln-slovakia-sro-de-catre-nippon-steel-trading-austria-gmbh-companii-care-au-vanzari-in-romania-1922402604002026121223028855",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Consiliul Concurenţei analizează preluarea CLN Slovakia sro de către Nippon Steel Trading Austria GmbH, companii care au vânzări în România",
+      "addedAt": "2026-12-04T11:19:02.422Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-hotnews-decizie-istorica-luata-de-justitie-in-40d4f8",
+      "title": "Decizie istorică luată de justiție în singura țară G7 care nu recunoaște căsătoriile persoanelor de același sex",
+      "summary": "Un tribunal japonez a recunoscut căsătoria unui cuplu homosexual celebrată în Franța, decizie salutată vineri drept un posibil mare pas către egalitatea în materie de căsătorie în arhipelagul nipon, singura țară din G7 care nu recunoaște uniunile între persoane de același sex, potrivit AFP. Japoneza Rei Watanabe și partenera sa franceză, Coralie Prosper, au depus …",
+      "date": "2026-12-04T10:24:46.000Z",
+      "url": "https://hotnews.ro/decizie-istorica-luata-de-justitie-in-singura-tara-g7-care-nu-recunoaste-casatoriile-persoanelor-de-acelasi-sex-2422088",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "George Sîrbu",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Decizie istorică luată de justiție în singura țară G7 care nu recunoaște căsătoriile persoanelor de același sex",
+      "addedAt": "2026-12-04T11:18:47.781Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-profit-laude-reut-lanseaza-programul-de-burse-o-fedc39",
+      "title": "Laude-Reut lansează Programul de Burse „O șansă pentru viitorul tău” – 12 burse de excelență pentru admiterea la liceu în anul școlar 2027–2028",
+      "summary": "Complexul Educațional Laude-Reut anunță lansarea unei noi ediții a Programului de Burse „O șansă pentru viitorul tău”, oferind 12 burse integrale și parțiale elevilor de clasa a VIII-a care își doresc să își continue studiile liceale într-un mediu educațional de excelență, orientat spre performanță academică, leadership și deschidere internațională.",
+      "date": "2026-12-04T10:23:22.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/laude-reut-lanseaza-programul-de-burse-o-sansa-pentru-viitorul-tau-12-burse-de-excelenta-pentru-admiterea-la-liceu-in-anul-scolar-2027-2028-23028851?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Povești cu Profit"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33209/23028851/1/liceul-laude-reut-cladirea-academician-nicolae-cajal-4.jpg?width=800",
+      "imageAlt": "Laude-Reut lansează Programul de Burse „O șansă pentru viitorul tău” – 12 burse de excelență pentru admiterea la liceu în anul școlar 2027–2028",
+      "addedAt": "2026-12-04T11:18:56.959Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-zf-o-lume-mai-buna-se-construieste-din-d0e9d7",
+      "title": "O lume mai bună se construieşte din generaţie în generaţie. Ce spune regizorul Cristian Mungiu despre tinerii de astăzi? „Dacă vrem ca lumea să se îndrepte mai mult, va trebui în…",
+      "summary": "",
+      "date": "2026-12-04T10:23:00.000Z",
+      "url": "https://www.zf.ro/zf-gen-z/lifestyle/lume-buna-construieste-generatie-generatie-spune-regizorul-cristian-mungiu-tinerii-astazi-vrem-lumea-indrepte-mult-trebui-mare-masura-facem-ceva-inainte-le-dam-aceasta-lume-copiilor-nostri-jucarie-23295389",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Lifestyle"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/41806/23295389/1/cristian-mungiu.jpg?width=700",
+      "imageAlt": "O lume mai bună se construieşte din generaţie în generaţie. Ce spune regizorul Cristian Mungiu despre tinerii de astăzi? „Dacă vrem ca lumea să se îndrepte mai mult, va trebui în m",
+      "addedAt": "2026-12-04T11:18:56.744Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-hotnews-lideri-ai-dreptei-radicale-din-ue-inclusiv-c3b1dd",
+      "title": "Lideri ai dreptei radicale din UE, inclusiv George Simion, merg la Roma, la chemarea lui Meloni. O prezență surprinzătoare a atras atenția",
+      "summary": "Reuniunea de la Roma îi permite prim-ministrei italiene să se poziționeze ca o figură unificatoare a diverselor facțiuni politice în perspectiva unei serii de alegeri decisive de anul viitor. Liderii europeni de extremă dreapta se întâlnesc începând de vineri în capitala Italiei pentru Atreju, reuniunea politică anuală organizată de partidul Frații Italiei al Giorgiei Meloni. …",
+      "date": "2026-12-04T10:22:08.000Z",
+      "url": "https://hotnews.ro/lideri-ai-dreptei-radicale-din-ue-inclusiv-george-simion-merg-la-roma-la-chemarea-lui-meloni-o-prezenta-surprinzatoare-a-atras-atentia-2422076",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "George Simion",
+        "giorgia meloni"
+      ],
+      "author": "Adrian Cochino",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Lideri ai dreptei radicale din UE, inclusiv George Simion, merg la Roma, la chemarea lui Meloni. O prezență surprinzătoare a atras atenția",
+      "addedAt": "2026-12-04T11:18:47.782Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-newsro-popa-demaram-comasarile-unor-societati-din-576e6b",
+      "title": "Popa: Demarăm comasările unor societăţi din coordonarea Ministerului Transporturilor. Guvernul a aprobat propunerea pentru fuziunea dintre CFR S.A, Telecomunicaţii CFR S.A şi…",
+      "summary": "Ministrul Transporturilor, Ştefan Ovidiu Popa, anunţă demararea comasărilor unor societăţi aflate în coordonarea Ministerului Transporturilor, Guvernul aprobând propunerea pentru fuziunea dintre Societăţile CFR S.A, Telecomunicaţii CFR S.A şi Tipografica Filaret S.A. Prin memorandumul aprobat în Guvern se prevede creşterea numărului de personal cu 528 de salariaţi al Companiei Naţionale de Căi Ferate ”CFR” – S.A. prin preluarea acestora de la cele două societăţi, pentru anul 2026.",
+      "date": "2026-12-04T10:20:56.000Z",
+      "url": "https://www.news.ro/economic/popa-demaram-comasarile-unor-societati-coordonarea-ministerului-transporturilor-guvernul-aprobat-propunerea-fuziunea-dintre-cfr-s-telecomunicatii-cfr-s-tipografica-filaret-s-personalul-cfr-majorat-1922402004562026121223028845",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Popa: Demarăm comasările unor societăţi din coordonarea Ministerului Transporturilor. Guvernul a aprobat propunerea pentru fuziunea dintre CFR S.A, Telecomunicaţii CFR S.A şi Tipog",
+      "addedAt": "2026-12-04T11:19:02.422Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-profit-reforma-companiilor-de-stat-luca-niculescu-90bfcc",
+      "title": "Reforma companiilor de stat. Luca Niculescu anunță că vor fi aprobate primele măsuri în Comitetul interministerial pentru eficientizarea administrației centrale și companiilor de…",
+      "summary": "Premierul Luca Niculescu a anunțat că au fost aprobate primele măsuri în Comitetul interministerial pentru eficientizarea administrației centrale și companiilor de stat.",
+      "date": "2026-12-04T10:13:42.000Z",
+      "url": "https://www.profit.ro/stiri/economie/reforma-companiilor-de-stat-luca-niculescu-anunta-ca-vor-fi-aprobate-primele-masuri-in-comitetul-interministerial-pentru-eficientizarea-administratiei-centrale-si-companiilor-de-stat-23028839?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Economie"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33237/23028839/2/1792752295original-4.jpg?width=800",
+      "imageAlt": "Reforma companiilor de stat. Luca Niculescu anunță că vor fi aprobate primele măsuri în Comitetul interministerial pentru eficientizarea administrației centrale și companiilor de s",
+      "addedAt": "2026-12-04T11:18:56.959Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-profit-i-am-sunat-pe-grindeanu-pe-neacsu-nu-mi-6225e9",
+      "title": "”I-am sunat pe Grindeanu, pe Neacșu, nu-mi răspunde nimeni....”. Guvernul alocă acum de urgență 20 milioane lei pentru municipiul Drobeta-Turnu Severin, rămas fără căldură chiar…",
+      "summary": "Guvernul urmează să aloce, de la Fondul de rezervă, bugetului local al municipiului Drobeta Turnu Severin suma de 20 milioane lei, după ce orașul a rămas fără căldură, iar primăria nu mai are bani să cumpere păcură. Primăria solicitase în octombrie Guvernului alocarea a peste 100 milioane lei, pentru a acoperi costurile cu utilitățile publice. „Am sunat peste tot: și la domnul Neacșu, și la domnul Nazare, și pe domnul Grindeanu, am sunat pe toată lumea, nu-mi răspunde nimeni”, a reclamat anterior primarul din Drobeta-Turnu Severin, Marius Screciu (PSD).",
+      "date": "2026-12-04T10:06:00.000Z",
+      "url": "https://www.profit.ro/stiri/social/i-sunat-grindeanu-neacsu-mi-raspunde-nimeni-guvernul-aloca-acum-urgenta-20-milioane-lei-municipiul-drobeta-turnu-severin-ramas-caldura-ziua-nationala-primarul-reclamat-lipsa-comunicarii-23028760?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Social"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://i0.1616.ro/media/2/2621/33239/23028760/1/calorifer-inghetat.jpg?width=800",
+      "imageAlt": "”I-am sunat pe Grindeanu, pe Neacșu, nu-mi răspunde nimeni....”. Guvernul alocă acum de urgență 20 milioane lei pentru municipiul Drobeta-Turnu Severin, rămas fără căldură chiar de",
+      "addedAt": "2026-12-04T11:18:56.959Z"
+    },
+    {
+      "slug": "bukurest-2026-12-04-profit-anunt-meteo-temperaturi-mai-mici-dar-de-6df96f",
+      "title": "Anunț Meteo. Temperaturi mai mici, dar de Crăciun și de Anul Nou va fi mai cald",
+      "summary": "ANM anunță vreme mai rece decât în mod normal până în 21 decembrie, în întreaga țară. De Crăciun și de Anul Nou, temperaturile vor fi mai ridicate decât cele specifice perioadei.",
+      "date": "2026-12-04T09:57:00.000Z",
+      "url": "https://www.profit.ro/stiri/anunt-meteo-temperaturi-mai-mici-dar-de-craciun-si-de-anul-nou-va-fi-mai-cald-23028432?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Știri"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33206/23028432/1/pexels-ruveyda-140435227-16303087.jpg?width=800",
+      "imageAlt": "Anunț Meteo. Temperaturi mai mici, dar de Crăciun și de Anul Nou va fi mai cald",
+      "addedAt": "2026-12-04T11:18:56.959Z"
+    },
     {
       "slug": "bukurest-2026-12-02-agerpres-handbal-masculin-cs-dinamo-bucuresti-a-4430fe",
       "title": "Handbal masculin: CS Dinamo București a pierdut la Magdeburg, în Liga Campionilor",
