@@ -4,7 +4,7 @@
   "lang": "sr",
   "city": "Beograd",
   "country": "Srbija",
-  "updatedAt": "2026-12-04T11:16:52.583Z",
+  "updatedAt": "2026-12-04T14:09:53.151Z",
   "sources": [
     {
       "id": "n1",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T11:16:47.296Z"
+      "checkedAt": "2026-12-04T14:09:46.423Z"
     },
     {
       "id": "danas",
@@ -24,7 +24,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T11:16:48.227Z"
+      "checkedAt": "2026-12-04T14:09:47.504Z"
     },
     {
       "id": "nova",
@@ -34,17 +34,20 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T11:16:48.858Z"
+      "checkedAt": "2026-12-04T14:09:48.078Z"
     },
     {
       "id": "politika",
       "name": "Politika",
       "url": "https://www.politika.rs/rss",
-      "ok": true,
-      "fetched": 20,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-04T11:16:49.242Z"
+      "errors": [
+        "https://www.politika.rs/rss: HTTP 403",
+        "https://www.politika.rs/rss/: HTTP 403"
+      ],
+      "checkedAt": "2026-12-04T14:09:49.656Z"
     },
     {
       "id": "rts",
@@ -56,7 +59,7 @@
       "errors": [
         "https://www.rts.rs/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T11:16:51.481Z"
+      "checkedAt": "2026-12-04T14:09:51.826Z"
     },
     {
       "id": "b92",
@@ -68,10 +71,361 @@
       "errors": [
         "https://www.b92.net/rss: nije feed"
       ],
-      "checkedAt": "2026-12-04T11:16:52.582Z"
+      "checkedAt": "2026-12-04T14:09:53.150Z"
     }
   ],
   "items": [
+    {
+      "slug": "beograd-2026-12-04-n1-toplana-trazi-povecanje-cena-grejanja-u-12e696",
+      "title": "Toplana traži povećanje cena grejanja u Valjevu za 25 do 27 odsto",
+      "summary": "JKP \"Toplana Valjevo\" uputilo je Gradskoj upravi Valjeva zahtev za odobravanje novih cena toplotne energije, kojima je predviđeno povećanje svih tarif",
+      "date": "2026-12-04T14:08:46.000Z",
+      "url": "https://n1info.rs/vesti/kuzmanovic-ekspo-ne-kasni-zbog-drustvenih-okolnosti-vec-zbog-korupcije-i-nespobnosti-bivse-vlasti/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Vesti",
+        "toplana valjevo",
+        "cena grejanja"
+      ],
+      "author": "",
+      "theme": "energija",
+      "image": "https://n1info.rs/media/images/1655114040-Valjevo-Toplana-4-Valjevskaposla-768x576.width-1200.jpg",
+      "imageAlt": "Toplana traži povećanje cena grejanja u Valjevu za 25 do 27 odsto",
+      "addedAt": "2026-12-04T14:09:46.652Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-nova-povratak-kultne-komedije-m-j-esoviti-brak-018d84",
+      "title": "Povratak kultne komedije: „M(j)ešoviti brak“ ponovo nasmejao publiku posle dve decenije - Suzana Lukić i Petar Strugar ispraćeni ovacijama",
+      "summary": "Sinoć je u punoj sali Doma omladine Beograda uspešno održana premijera obnovljene pozorišne predstave „M(j)ešoviti brak“, po tekstu Stevana Koprivice",
+      "date": "2026-12-04T14:08:00.000Z",
+      "url": "https://nova.rs/zabava/showbiz/povratak-kultne-komedije-mjesoviti-brak-ponovo-nasmejao-publiku-posle-dve-decenije-suzana-lukic-i-petar-strugar-ispraceni-ovacijama/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Showbiz",
+        "petar strugar",
+        "suzana lukić",
+        "mješoviti brak"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://nova.rs/media/images/2026/12/4/1796393206_2F0A2891_Mjesoviti_brak_foto_Lidija_Lazic.width-1200.jpg",
+      "imageAlt": "Povratak kultne komedije: „M(j)ešoviti brak“ ponovo nasmejao publiku posle dve decenije - Suzana Lukić i Petar Strugar ispraćeni ovacijama",
+      "addedAt": "2026-12-04T14:09:48.079Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-nova-dvojica-radnika-stradala-prilikom-d8a0a6",
+      "title": "Dvojica radnika stradala prilikom obrušavanja veće količine zemlje na gradilištu na Bežanijskoj kosi",
+      "summary": "Dve osobe stradale su danas kada se na gradilištu u Stopićevoj ulici na Bežanijskoj kosi iznenada obrušila veća količina zemlje, nezvanično saznaje No",
+      "date": "2026-12-04T14:07:43.000Z",
+      "url": "https://nova.rs/vesti/hronika/dvojica-radnika-stradala-prilikom-obrusavanja-vece-kolicine-zemlje-na-gradilistu-na-bezanijskoj-kosi/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Hronika"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/original_images/1778482850_1770025981_Najnovija_vest_XSexw5.format-avif.width-1.avif",
+      "imageAlt": "Dvojica radnika stradala prilikom obrušavanja veće količine zemlje na gradilištu na Bežanijskoj kosi",
+      "addedAt": "2026-12-04T14:09:48.079Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-n1-n1-serbia-named-best-regional-news-portal-4e1f74",
+      "title": "N1 Serbia named best regional news portal for 2026",
+      "summary": "N1 Serbia has been named the best regional news portal for 2026 in the annual Media Daily awards.",
+      "date": "2026-12-04T14:07:03.000Z",
+      "url": "https://n1info.rs/english/news/n1-serbia-named-best-regional-news-portal-for-2026/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "News",
+        "best regional news portal",
+        "n1 serbia",
+        "media daily awards"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://n1info.rs/media/images/2026/12/4/1796382353_n1_najbolji_regionalni_news_portal.width-1200.jpg",
+      "imageAlt": "N1 Serbia named best regional news portal for 2026",
+      "addedAt": "2026-12-04T14:09:46.653Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-danas-toplana-trazi-povecanje-cena-grejanja-u-d3f130",
+      "title": "Toplana traži povećanje cena grejanja u Valjevu za 25 do 27 odsto",
+      "summary": "JKP \"Toplana Valjevo\" uputilo je Gradskoj upravi Valjeva zahtev za odobravanje novih cena toplotne energije, kojima je predviđeno povećanje svih tarifnih elemenata za korisnike stambenog i poslovnog prostora, prenosi portal Kolubarske.",
+      "date": "2026-12-04T14:05:54.000Z",
+      "url": "https://www.danas.rs/vesti/ekonomija/toplana-trazi-povecanje-cena-grejanja-u-valjevu-za-25-do-27-odsto/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Ekonomija",
+        "Poskupljenje",
+        "toplana",
+        "Valjevo"
+      ],
+      "author": "Milos Obradovic",
+      "theme": "energija",
+      "image": "https://www.danas.rs/wp-content/uploads/2022/11/Valjevo-Toplana-poskupljenje-e1668415848538-300x169.jpg",
+      "imageAlt": "Toplana traži povećanje cena grejanja u Valjevu za 25 do 27 odsto",
+      "addedAt": "2026-12-04T14:09:47.505Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-n1-kuzmanovic-ekspo-ne-kasni-zbog-drustvenih-6b401a",
+      "title": "Kuzmanović: Ekspo ne kasni zbog društvenih okolnosti, već zbog korupcije i nespobnosti bivše vlasti",
+      "summary": "Profesor Građevinskog fakulteta u Beogradu sa Studentske liste Vladan Kuzmanović izjavio je da projekat Ekspo ne kasni zbog društvenih okolnosti, već",
+      "date": "2026-12-04T14:05:16.000Z",
+      "url": "https://n1info.rs/vesti/kuzmanovic-expo-kasni-drustvene-okolnosti-korupcija-vlast/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Vesti",
+        "expo 2027",
+        "infrastrukturni projekti",
+        "korupcija"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://n1info.rs/media/images/2025/10/1761672006_Vladan_Kuzmanovic.width-1200.jpg",
+      "imageAlt": "Kuzmanović: Ekspo ne kasni zbog društvenih okolnosti, već zbog korupcije i nespobnosti bivše vlasti",
+      "addedAt": "2026-12-04T14:09:46.653Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-nova-ljudi-napustaju-svoje-domove-jer-nemaju-0162b4",
+      "title": "\"Ljudi napuštaju svoje domove jer nemaju drugu mogućnost\": Beogradska premijera Ršumovićevog filma \"Među bogovima\" 8. decembra",
+      "summary": "Beogradska premijera filma \"Među bogovima\" Vuka Ršumovića biće održana 8. decembra u bioskopu Cineplexx Galerija s početkom u 20.15 sati.",
+      "date": "2026-12-04T14:04:27.000Z",
+      "url": "https://nova.rs/kultura/beogradska-premijera-filma-medju-bogovima-8-decembra/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Kultura",
+        "Društvo",
+        "vuk ršumović",
+        "među bogovima"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://nova.rs/media/images/2026/12/4/1796391033_medju_bogovima._foto_Maja_Medic.width-1200.jpg",
+      "imageAlt": "\"Ljudi napuštaju svoje domove jer nemaju drugu mogućnost\": Beogradska premijera Ršumovićevog filma \"Među bogovima\" 8. decembra",
+      "addedAt": "2026-12-04T14:09:48.079Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-n1-n1-told-student-list-considering-four-e20a7a",
+      "title": "N1 told Student List considering Four candidates for prime minister",
+      "summary": "The Student List is considering 4 possible candidates to head the new Serbian government, N1 was told off the record by sources.",
+      "date": "2026-12-04T14:02:20.000Z",
+      "url": "https://n1info.rs/english/news/n1-told-student-list-considering-four-candidates-for-prime-minister/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "News",
+        "student list",
+        "politics",
+        "prime minister"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://n1info.rs/media/images/2026/12/4/1796391720_kandidati_za_mandatara_n1.width-1200.png",
+      "imageAlt": "N1 told Student List considering Four candidates for prime minister",
+      "addedAt": "2026-12-04T14:09:46.653Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-nova-obrusila-se-veca-kolicina-zemlje-i-zatrpala-780f00",
+      "title": "Obrušila se veća količina zemlje i zatrpala dvojicu radnika na Bežanijskoj kosi",
+      "summary": "Teška nesreća dogodila se danas na jednom gradilištu na Bežanijskoj kosi, kada se iznenada obrušila veća količina zemlje i zatrpala dvojicu radnika, p",
+      "date": "2026-12-04T14:01:07.000Z",
+      "url": "https://nova.rs/vesti/hronika/obrusila-veca-kolicina-zemlje-i-zatrpala-dvojicu-radnika-na-bezanijskoj-kosi/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Hronika",
+        "zemlja",
+        "bežanijska kosa"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/original_images/2026/2/1771492615_1770025981_Najnovija_vest_XSexw5.format-avif.width-1200.avif",
+      "imageAlt": "Obrušila se veća količina zemlje i zatrpala dvojicu radnika na Bežanijskoj kosi",
+      "addedAt": "2026-12-04T14:09:48.079Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-danas-kuzmanovic-ekspo-ne-kasni-zbog-drustvenih-3dd7cc",
+      "title": "Kuzmanović: EKSPO ne kasni zbog društvenih okolnosti, već zbog korupcije i nespobnosti bivše vlasti",
+      "summary": "Profesor Građevinskog fakulteta u Beogradu sa Studentske liste Vladan Kuzmanović izjavio je da projekat Ekspo ne kasni zbog društvenih okolnosti, već isključivo zbog nesposobnosti i korupcije bivše vlasti.",
+      "date": "2026-12-04T14:00:02.000Z",
+      "url": "https://www.danas.rs/vesti/ekonomija/kuzmanovic-ekspo-ne-kasni-zbog-drustvenih-okolnosti-vec-zbog-korupcije-i-nespobnosti-bivse-vlasti/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Ekonomija",
+        "EKSPO",
+        "građevinski fakultet",
+        "Vladan Kuzmanović"
+      ],
+      "author": "Milos Obradovic",
+      "theme": "politika",
+      "image": "https://www.danas.rs/wp-content/uploads/2025/10/0802foto-BETAPHOTO-MILAN-ILIC-e1796392754820-300x169.jpg",
+      "imageAlt": "Kuzmanović: EKSPO ne kasni zbog društvenih okolnosti, već zbog korupcije i nespobnosti bivše vlasti",
+      "addedAt": "2026-12-04T14:09:47.505Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-nova-nosa-ili-posuda-za-mleko-u-emisiji-kes-ili-bf2d85",
+      "title": "Noša ili posuda za mleko? U emisiji „Keš ili treš“ nastala potpuna zabuna oko predmeta koje je donela Željka",
+      "summary": "U emisiji „Keš ili treš“ na TV Nova ponovo nije nedostajalo zanimljivih predmeta, ali ni neočekivanih obrta. Željka Pekez iz Novog Sada donela je na p",
+      "date": "2026-12-04T14:00:00.000Z",
+      "url": "https://nova.rs/zabava/showbiz/nosa-ili-posuda-za-mleko-u-emisiji-kes-ili-tres-nastala-potpuna-zabuna-oko-predmeta-koje-je-donela-zeljka/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Showbiz",
+        "tv nova",
+        "keš ili treš"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/images/2026/12/4/1796382688_DSC_1253.width-1200.jpg",
+      "imageAlt": "Noša ili posuda za mleko? U emisiji „Keš ili treš“ nastala potpuna zabuna oko predmeta koje je donela Željka",
+      "addedAt": "2026-12-04T14:09:48.079Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-danas-prirodna-pomoc-kod-upornog-kaslja-tri-678c79",
+      "title": "Prirodna pomoć kod upornog kašlja: Tri recepta za domaće sirupe koja su koristile naše bake",
+      "summary": "Za ublažavanje kašlja, pored unosa vode i biljnih čajeva, možete koristiti sirupe koje ćete sami pripremiti. Osnova za ove domaće sirupe su čaj i med.",
+      "date": "2026-12-04T13:59:37.000Z",
+      "url": "https://www.danas.rs/zivot/domaci-sirupi-za-isksljavanje/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Život",
+        "Zdravlje",
+        "Bokvica",
+        "čajevi"
+      ],
+      "author": "Marija Arsic",
+      "theme": "drustvo",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/12/shutterstock_2418676193-e1796293814889-300x169.jpg",
+      "imageAlt": "Prirodna pomoć kod upornog kašlja: Tri recepta za domaće sirupe koja su koristile naše bake",
+      "addedAt": "2026-12-04T14:09:47.505Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-n1-dugalic-dobro-je-sto-je-srbija-odustala-od-9c0777",
+      "title": "Dugalić: Dobro je što je Srbija odustala od prevremene otplate duga UAE, nije bilo razloga za takvu odluku",
+      "summary": "Profesor u penziji Veroljub Dugalić ocenio je za N1 da je dobra vest što je Srbija odustala od namere da prevremeno otplati milijardu dolara kredita F",
+      "date": "2026-12-04T13:57:35.000Z",
+      "url": "https://n1info.rs/biznis/dugalic-dobro-je-sto-je-srbija-odustala-od-prevremene-otplate-duga-uae/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Ekonomija",
+        "ujedinjeni arapski emirati",
+        "isplata",
+        "veroljub dugalić"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://n1info.rs/media/images/2026/12/4/1796388964_sagovornik_zekic.width-1200.png",
+      "imageAlt": "Dugalić: Dobro je što je Srbija odustala od prevremene otplate duga UAE, nije bilo razloga za takvu odluku",
+      "addedAt": "2026-12-04T14:09:46.653Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-danas-ministarstvo-prosvete-trazi-da-se-pronadu-62e3da",
+      "title": "Ministarstvo prosvete traži da se pronađu napadači na nastavnika OŠ „Danilo Kiš“",
+      "summary": "Ministarstvo prosvete saopštilo je da najoštrije osuđuje fizički napad na nastavnika Osnovne škole „Danilo Kiš“ u Beogradu, koji se dogodio u petak ujutru u neposrednoj blizini škole, dok je dolazio na posao.",
+      "date": "2026-12-04T13:57:17.000Z",
+      "url": "https://www.danas.rs/vesti/drustvo/ministarstvo-prosvete-trazi-da-se-pronadju-napadaci-na-nastavnika-os-danilo-kis/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Društvo",
+        "Ministarstvo prosvete",
+        "napadnut nastavnik",
+        "OŠ \"Danilo Kiš\""
+      ],
+      "author": "Katarina Zivanovic",
+      "theme": "rat",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/10/2-39-e1792070849961.jpg",
+      "imageAlt": "Ministarstvo prosvete traži da se pronađu napadači na nastavnika OŠ „Danilo Kiš“",
+      "addedAt": "2026-12-04T14:09:47.505Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-danas-bojkot-protest-ili-politicko-ignorisanje-4dd087",
+      "title": "Bojkot, protest ili političko ignorisanje: Šta stoji iza odluke SNS",
+      "summary": "SNS neće izlaziti na predstojeće predsedničke izbore. Da li je reč o bojkotu ili političkoj taktici?",
+      "date": "2026-12-04T13:50:18.000Z",
+      "url": "https://www.danas.rs/bbc-news-serbian/bojkot-protest-ili-politicko-ignorisanje-sta-stoji-iza-odluke-sns/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "BBC News na srpskom"
+      ],
+      "author": "BBC News na srpskom",
+      "theme": "politika",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/12/f94b55a0-efe1-11f1-a14b-41252eb5a417-300x169.jpg",
+      "imageAlt": "Bojkot, protest ili političko ignorisanje: Šta stoji iza odluke SNS",
+      "addedAt": "2026-12-04T14:09:47.505Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-nova-poznata-imena-cetiri-kandidata-studentske-093392",
+      "title": "Poznata imena četiri kandidata Studentske liste za novog premijera Srbije",
+      "summary": "Studentska lista će mandatara birati između Vesne Spasojević Brkić, Jugoslava Gašića, Milice Vasiljević Blagojević i Sanje Fric, nezvanično saznaje N1",
+      "date": "2026-12-04T13:49:54.000Z",
+      "url": "https://nova.rs/vesti/politika/poznata-imena-cetiri-kandidata-studentske-liste-za-novog-premijera-srbije/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Politika",
+        "mandatar",
+        "studentska lista",
+        "kandidati"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/images/2025/11/1764148241_1665919354-FIL_9749-02-1-vlada.width-1200.jpg",
+      "imageAlt": "Poznata imena četiri kandidata Studentske liste za novog premijera Srbije",
+      "addedAt": "2026-12-04T14:09:48.079Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-danas-strucnjaci-za-poljoprivredu-ministar-081760",
+      "title": "Stručnjaci za poljoprivredu: Ministar Glamočić da objasni kako je planirao subvencije bez para",
+      "summary": "Poljoprivredni stručnjaci upitali su danas ministra poljoprivrede Srbije u tehničkom mandatu Dragana Glamočića, pošto je saopštio da nema novca za određene podsticaje, da li su te mere planirane i, ako jesu, da li je novac bio obezbeđen.",
+      "date": "2026-12-04T13:46:46.000Z",
+      "url": "https://www.danas.rs/vesti/ekonomija/strucnjaci-za-poljoprivredu-ministar-glamocic-da-objasni-kako-je-planirao-subvencije-bez-para/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Ekonomija",
+        "Dragan Glamočić",
+        "Poljoprivreda",
+        "poljoprivrednici"
+      ],
+      "author": "Milos Obradovic",
+      "theme": "politika",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/05/2-66-e1779389573775-300x169.jpg",
+      "imageAlt": "Stručnjaci za poljoprivredu: Ministar Glamočić da objasni kako je planirao subvencije bez para",
+      "addedAt": "2026-12-04T14:09:47.505Z"
+    },
+    {
+      "slug": "beograd-2026-12-04-n1-dri-iz-budzeta-dato-700-miliona-dinara-za-d9950a",
+      "title": "DRI: Iz budžeta dato 700 miliona dinara za naknadu štete zbog povrede prava na suđenje u razumnom roku",
+      "summary": "Za naknadu štete zbog povrede prava na suđenje u razumnom roku u osnovnim sudovima iz budžeta Republike Srbije samo od 2023. do 2025. godine isplaćeno",
+      "date": "2026-12-04T13:44:30.000Z",
+      "url": "https://n1info.rs/biznis/dri-iz-budzeta-dato-700-miliona-dinara-za-naknadu-stete-zbog-povrede-prava-na-sudjenje-u-razumnom-roku/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Ekonomija",
+        "suđenje u razumnom roku",
+        "državna revizorska institucija",
+        "dri"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://n1info.rs/media/images/1783206476_sudski_cekic_novac_kovanice_sud_placanje_penala_S.width-1200.jpg",
+      "imageAlt": "DRI: Iz budžeta dato 700 miliona dinara za naknadu štete zbog povrede prava na suđenje u razumnom roku",
+      "addedAt": "2026-12-04T14:09:46.653Z"
+    },
     {
       "slug": "beograd-2026-12-04-danas-vlada-usvojila-propise-o-smanjenju-akcize-c1cc15",
       "title": "Vlada usvojila propise o smanjenju akcize na gorivo i prometu belog hleba",
