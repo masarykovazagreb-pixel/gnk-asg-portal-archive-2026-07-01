@@ -18,7 +18,13 @@ name: Auto deploy main
 
 on:
   workflow_run:
-    workflows: ["Site Functional Readiness"]
+    # Retry dispatch when a relevant main check finishes, not only readiness.
+    # Keep one dispatcher and the existing exact-SHA and duplicate guards.
+    workflows:
+      - "Site Functional Readiness"
+      - "Check AKTUAL Media World Edition"
+      - "Check AKTUAL Meta Matrix"
+      - "Check AKTUAL MEDIA Weekly V1"
     types: [completed]
     branches: [main]
   schedule:
@@ -73,8 +79,9 @@ jobs:
           fi
 
           states=$(
-            gh api "repos/$GITHUB_REPOSITORY/commits/$current/check-runs?per_page=100" \
-              --jq '[.check_runs[] | "\(.status)/\(.conclusion // "-")"] | join("|")' 2>/dev/null
+            gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$current/check-runs?per_page=100" \
+              --jq '.check_runs[] | "\(.status)/\(.conclusion // "-")"' 2>/dev/null \
+              | paste -sd '|' -
           ) || states=""
           echo "checks: ${states:-<nedostupno>}"
 
@@ -85,13 +92,68 @@ jobs:
             exit 0
           fi
 
-          if grep -Eq '/(in_progress|queued|waiting|requested|pending)(\||$)' <<<"$states"; then
+          if grep -Eq '(^|\|)(in_progress|queued|waiting|requested|pending)/' <<<"$states"; then
             echo "gate=waiting" >> "$GITHUB_OUTPUT"
             echo "::notice::Provjere još traju — čekam sljedeći ciklus."
             exit 0
           fi
 
-          if grep -Eq '/(failure|timed_out|cancelled|action_required|startup_failure)(\||$)' <<<"$states"; then
+          # Fail closed for any unknown status or conclusion as well as red checks.
+          if printf '%s\n' "$states" | tr '|' '\n' | grep -Eqv '^completed/(success|skipped|neutral)
+            echo "gate=red" >> "$GITHUB_OUTPUT"
+            echo "::error::Postoje crvene provjere za $current — objava je zaustavljena."
+            exit 0
+          fi
+
+          readiness=$(
+            gh run list --workflow site-functional-readiness.yml --commit "$current" --limit 10 \
+              --json status,conclusion \
+              --jq '[.[] | select(.status=="completed") | .conclusion] | join(",")' 2>/dev/null
+          ) || readiness=""
+          echo "readiness: ${readiness:-<nema>}"
+
+          if [ -z "$readiness" ] || ! grep -q 'success' <<<"$readiness"; then
+            echo "gate=no-readiness" >> "$GITHUB_OUTPUT"
+            echo "::notice::Nema uspješne Site Functional Readiness za točan main SHA $current — deploy nije pokrenut."
+            exit 0
+          fi
+
+          echo "gate=ready" >> "$GITHUB_OUTPUT"
+
+      - name: Pokreni jedan exact-SHA deploy nakon potvrđenih testova
+        if: steps.state.outputs.gate == 'ready'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_SHA: ${{ steps.state.outputs.main }}
+        run: |
+          set -euo pipefail
+          export GH_REPO="$GITHUB_REPOSITORY"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$current" != "$APPROVED_SHA" ]; then
+            echo "::notice::main se promijenio nakon provjere ($APPROVED_SHA -> $current). Novi exact-SHA CI ciklus preuzet će objavu."
+            exit 0
+          fi
+
+          active="$(gh run list --workflow deploy-admin-auth-v6.yml --branch main --limit 30 \
+            --json headSha,status \
+            --jq '[.[] | select(.headSha=="'${APPROVED_SHA}'" and .status!="completed")] | length' 2>/dev/null)" || active=""
+          if [ -z "$active" ]; then
+            echo "::warning::Ne mogu provjeriti je li deploy već aktivan. Ne pokrećem duplikat."
+            exit 0
+          fi
+          if [ "$active" -gt 0 ]; then
+            echo "::notice::Exact-SHA deploy za $APPROVED_SHA već je aktivan; ne pokrećem duplikat."
+            exit 0
+          fi
+
+          gh workflow run deploy-admin-auth-v6.yml --ref main \
+            -f confirm_production_deploy=DEPLOY_ADMIN_AUTH_V6 \
+            -f approved_sha="$APPROVED_SHA" \
+            -F notify_search_engines=false
+          echo "::notice::Exact-SHA deploy poslan za $APPROVED_SHA. Status LIVE ovisi o uspjehu zasebnog deploy workflowa i provjeri javne adrese."
+          echo "Deploy dispatched for commit \`$APPROVED_SHA\`; not yet confirmed live." >> "$GITHUB_STEP_SUMMARY"
+; then
             echo "gate=red" >> "$GITHUB_OUTPUT"
             echo "::error::Postoje crvene provjere za $current — objava je zaustavljena."
             exit 0

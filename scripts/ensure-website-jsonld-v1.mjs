@@ -14,6 +14,8 @@ import { isProtectedEditorialRoute } from './lib/editorial-route-protection-v1.m
 
 const ROOT = 'apps/portal';
 const WRITE = process.argv.includes('--write');
+// Optional narrow scope for the existing WORLD201 refresh, not a second writer.
+const WORLD_ONLY = process.argv.includes('--world201');
 const SKIP_ROOTS = new Set([
   'admin', 'admin-center', 'admin-login', 'control', 'automation-status',
   'webmail', 'mail-studio', 'campaign-mailer', 'email-status', 'worker-ops',
@@ -143,7 +145,17 @@ const files = [];
       files.push(file);
     }
   }
-})(ROOT);
+})(WORLD_ONLY ? path.join(ROOT, 'gnk-aktual', 'media') : ROOT);
+if (WORLD_ONLY) {
+  // Include EN with the same public-route and noindex protections below.
+  const enRoot = path.join(ROOT, 'en', 'gnk-aktual', 'media');
+  for (const name of fs.readdirSync(enRoot)) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) continue;
+    const file = path.join(enRoot, name, 'index.html');
+    if (fs.existsSync(file)) files.push(file);
+  }
+  files.push(path.join(enRoot, 'index.html'));
+}
 
 const stats = {
   mode: WRITE ? 'write' : 'check',

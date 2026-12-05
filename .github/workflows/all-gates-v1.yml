@@ -58,8 +58,17 @@ jobs:
       - name: Alati za slike (ImageMagick + WebP delegat, za test slika izdanja)
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq imagemagick webp
+          # Hosted runners often already provide these tools. Verify capabilities
+          # before installing; never skip the image contract when they are absent.
+          if ! (command -v convert >/dev/null && command -v identify >/dev/null && \
+                command -v cwebp >/dev/null && command -v dwebp >/dev/null && \
+                convert -list format | grep -i webp >/dev/null); then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick webp
+          fi
+          command -v identify
+          command -v cwebp
+          command -v dwebp
           convert -version | head -1
           convert -list format | grep -i webp
 

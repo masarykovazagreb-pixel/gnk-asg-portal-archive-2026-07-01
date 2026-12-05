@@ -7,7 +7,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '23 1,7,13,19 * * *'
 permissions:
   contents: write
   pull-requests: write
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test registry and builder
-        run: node --test tests/test-aktual-world-v1.mjs
+        run: node --test tests/test-aktual-world-v1.mjs tests/test-aktual-world-en-headlines-v1.mjs
       - name: Fetch external headlines as links only
         id: fetch_headlines
         env:
@@ -108,11 +108,30 @@ jobs:
           if [ -n "$COUNTRY" ]; then args+=(--country "$COUNTRY"); fi
           node scripts/build-aktual-world-v1.mjs --base https://gnk-asg.hr/gnk-aktual/ "${args[@]}"
           node --test tests/test-aktual-world-v1.mjs
+      - name: Materialize English source-linked headlines from the same cache
+        env:
+          COUNTRY: ${{ inputs.country }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$COUNTRY" ]; then args+=(--country "$COUNTRY"); fi
+          node scripts/build-aktual-world-en-v1.mjs
+          node scripts/materialize-aktual-world-en-headlines-v1.mjs "${args[@]}"
+          node scripts/materialize-aktual-world-en-headlines-v1.mjs "${args[@]}" --check
+          node --test tests/test-aktual-world-en-v1.mjs tests/test-aktual-world-en-headlines-v1.mjs
+      - name: Connect national editions and add attributed international fallback
+        run: |
+          node scripts/materialize-world201-network-v1.mjs --self-test
+          node scripts/materialize-world201-network-v1.mjs
+          node scripts/materialize-world201-network-v1.mjs --check
+      - name: Normalize shared WebSite JSON-LD only in WORLD201 public editions
+        run: node scripts/ensure-website-jsonld-v1.mjs --world201 --write
       - name: Preserve update patch if PR creation fails
         shell: bash
         run: |
-          git add apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad
-          git diff --cached --binary -- apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad > "$RUNNER_TEMP/world-source-update.patch"
+          git add apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad apps/portal/en/gnk-aktual/media
+          git diff --cached --binary -- apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad apps/portal/en/gnk-aktual/media > "$RUNNER_TEMP/world-source-update.patch"
       - name: Save update patch for recovery
         uses: actions/upload-artifact@v4
         with:

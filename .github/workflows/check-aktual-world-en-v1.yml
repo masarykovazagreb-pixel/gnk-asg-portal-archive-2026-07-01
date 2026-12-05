@@ -3,6 +3,12 @@ on:
   pull_request:
     paths:
       - 'scripts/build-aktual-world-en-v1.mjs'
+      - 'scripts/materialize-aktual-world-en-headlines-v1.mjs'
+      - 'scripts/materialize-world201-network-v1.mjs'
+      - 'tests/test-aktual-world-en-headlines-v1.mjs'
+      - 'apps/agents/world201/coordinator-v1.mjs'
+      - 'scripts/lib/aktual-world-selection-v1.mjs'
+      - 'scripts/lib/aktual-world-feed-http-v1.mjs'
       - 'apps/shared/aktual-world-meta-v1.mjs'
       - 'apps/shared/aktual-world-hashtags-v1.mjs'
       - 'scripts/ensure-aktual-world-en-hashtags-v1.mjs'
@@ -40,5 +46,8 @@ jobs:
       - name: Check managed source blocks without rewriting protected layers
         run: |
           node --check scripts/build-aktual-world-en-v1.mjs
-          node --test tests/test-aktual-world-en-v1.mjs
+          node --check scripts/materialize-aktual-world-en-headlines-v1.mjs
+          node --check scripts/materialize-world201-network-v1.mjs
+          node scripts/materialize-world201-network-v1.mjs --self-test
+          node --test tests/test-aktual-world-en-v1.mjs tests/test-aktual-world-en-headlines-v1.mjs
           node scripts/build-aktual-world-en-v1.mjs --check
