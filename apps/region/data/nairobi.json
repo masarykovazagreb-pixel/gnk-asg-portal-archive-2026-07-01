@@ -4,7 +4,7 @@
   "lang": "en",
   "city": "Nairobi",
   "country": "Kenija",
-  "updatedAt": "2026-12-04T08:18:28.983Z",
+  "updatedAt": "2026-12-05T17:04:06.949Z",
   "sources": [
     {
       "id": "capitalfm",
@@ -14,19 +14,20 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T08:18:14.389Z"
+      "checkedAt": "2026-12-05T17:03:51.518Z"
     },
     {
       "id": "nation",
       "name": "Daily Nation",
-      "url": "https://nation.africa/kenya/rss.xml",
-      "ok": true,
-      "fetched": 25,
+      "url": "https://nation.africa/kenya/rss",
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://nation.africa/kenya/rss: HTTP 403"
+        "https://nation.africa/kenya/rss: HTTP 403",
+        "https://nation.africa/kenya/rss.xml: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T08:18:15.317Z"
+      "checkedAt": "2026-12-05T17:03:53.171Z"
     },
     {
       "id": "standard",
@@ -36,7 +37,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T08:18:15.778Z"
+      "checkedAt": "2026-12-05T17:03:53.632Z"
     },
     {
       "id": "star",
@@ -48,7 +49,7 @@
       "errors": [
         "https://www.the-star.co.ke/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T08:18:17.507Z"
+      "checkedAt": "2026-12-05T17:03:55.601Z"
     },
     {
       "id": "businessdaily",
@@ -60,7 +61,7 @@
       "errors": [
         "https://www.businessdailyafrica.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T08:18:18.499Z"
+      "checkedAt": "2026-12-05T17:03:56.422Z"
     },
     {
       "id": "citizen",
@@ -72,17 +73,17 @@
       "errors": [
         "https://www.citizen.digital/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T08:18:26.058Z"
+      "checkedAt": "2026-12-05T17:04:03.831Z"
     },
     {
       "id": "kbc",
       "name": "KBC",
       "url": "https://www.kbc.co.ke/feed/",
       "ok": true,
-      "fetched": 9,
+      "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T08:18:27.810Z"
+      "checkedAt": "2026-12-05T17:04:05.675Z"
     },
     {
       "id": "eastafrican",
@@ -94,10 +95,254 @@
       "errors": [
         "https://www.theeastafrican.co.ke/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T08:18:28.982Z"
+      "checkedAt": "2026-12-05T17:04:06.948Z"
     }
   ],
   "items": [
+    {
+      "slug": "nairobi-2026-12-05-standard-gachagua-questions-mudavadi-s-expanded-c337e9",
+      "title": "Gachagua questions Mudavadi's expanded Executive Office role",
+      "summary": "Gachagua argued that the latest appointment would not necessarily win Ruto the support of the Mulembe community.",
+      "date": "2026-12-05T15:31:55.000Z",
+      "url": "https://www.standardmedia.co.ke/article/2001563720/gachagua-questions-mudavadi-s-expanded-executive-office-role",
+      "source": "standard",
+      "sourceName": "The Standard",
+      "categories": [],
+      "author": "Standard Digital",
+      "theme": "drustvo",
+      "image": "https://cdn.standardmedia.co.ke/images/articles/thumbnails/ol43PnPSf0wUJbmWALjwMppNS3f0xQ1HWbASzemk.jpg",
+      "imageAlt": "Gachagua questions Mudavadi's expanded Executive Office role",
+      "addedAt": "2026-12-05T17:03:53.632Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-kbc-uganda-s-chekwemoi-reclaims-10km-chepsaita-182a05",
+      "title": "Uganda’s Chekwemoi reclaims 10km Chepsaita title",
+      "summary": "2024 champion Loice Chekwomoi from Uganda won back her 10km title at the fourth edition of the annual Chepsaita Cross Country Run held on Saturday in Uasin Gishu county. The 20-year-old sensetional overcame strong competition from Kenyan runners to cross the finish line in 34:45 for gold medal. Kenyans Zena Jemutai and defending champion Dorcas […] The post Uganda’s Chekwemoi reclaims 10km Chepsaita title appeared first on KBC Digital .",
+      "date": "2026-12-05T15:18:10.000Z",
+      "url": "https://www.kbc.co.ke/ugandas-chekwemoi-reclaims-10km-chepsaita-title/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "Athletics",
+        "Sports",
+        "Chepsaita",
+        "Chepsaita Cross Country"
+      ],
+      "author": "Dismas Otuke",
+      "theme": "sport",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/Screenshot-2026-12-05-at-6.17.03-PM.png",
+      "imageAlt": "Uganda’s Chekwemoi reclaims 10km Chepsaita title",
+      "addedAt": "2026-12-05T17:04:05.675Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-kbc-ruto-takes-on-gachagua-over-political-5419f1",
+      "title": "Ruto takes on Gachagua over political control of Mt Kenya",
+      "summary": "Ruto says Mount Kenya voters will judge his administration by its development record as he rolls out projects worth billions of shillings during his 10-day tour of the region. The post Ruto takes on Gachagua over political control of Mt Kenya appeared first on KBC Digital .",
+      "date": "2026-12-05T14:58:22.000Z",
+      "url": "https://www.kbc.co.ke/ruto-takes-on-gachagua-over-political-control-of-mt-kenya/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "Local News",
+        "Mt Kenya development tour",
+        "President William Ruto",
+        "Rigathi Gachagua"
+      ],
+      "author": "Prudence Wanza",
+      "theme": "drustvo",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/Ruto1-scaled.jpeg",
+      "imageAlt": "Ruto takes on Gachagua over political control of Mt Kenya",
+      "addedAt": "2026-12-05T17:04:05.675Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-capitalfm-naivasha-s-growing-concrete-jungle-rising-62f734",
+      "title": "Naivasha’s Growing Concrete Jungle, Rising Lake Waters Fuel Human-Wildlife Conflict",
+      "summary": "Friends of Lake Naivasha Chairman Francis Muthui says more than 70 per cent of pastureland around the lake has been submerged by rising water levels over the past six years.",
+      "date": "2026-12-05T13:17:00.000Z",
+      "url": "https://capitalfm.africa/naivashas-growing-concrete-jungle-rising-lake-waters-fuel-human-wildlife-conflict/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "Counties",
+        "Environmental Conservation",
+        "Fifth Estate",
+        "News"
+      ],
+      "author": "WANJIRU MACHARIA",
+      "theme": "drustvo",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/12/IMG-20261205-WA0009-1200x630.jpg",
+      "imageAlt": "Naivasha’s Growing Concrete Jungle, Rising Lake Waters Fuel Human-Wildlife Conflict",
+      "addedAt": "2026-12-05T17:03:51.518Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-kbc-kirinyaga-sets-benchmark-in-public-87a0a5",
+      "title": "Kirinyaga sets benchmark in public procurement",
+      "summary": "Kirinyaga Governor Anne Waiguru's Waiguru's procurement reforms earn Kirinyaga national recognition. The post Kirinyaga sets benchmark in public procurement appeared first on KBC Digital .",
+      "date": "2026-12-05T12:41:35.000Z",
+      "url": "https://www.kbc.co.ke/kirinyaga-sets-benchmark-in-public-procurement/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "County News",
+        "NEWS",
+        "Kirinyaga County Governor Anne Waiguru",
+        "Public procurement"
+      ],
+      "author": "KBC Digital",
+      "theme": "politika",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/IMG-20261205-WA0041.jpg",
+      "imageAlt": "Kirinyaga sets benchmark in public procurement",
+      "addedAt": "2026-12-05T17:04:05.675Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-kbc-ruto-kicks-off-seven-day-mt-kenya-tour-with-dc5d27",
+      "title": "Ruto kicks off seven-day Mt Kenya tour with Ksh15B development projects in Tharaka Nithi",
+      "summary": "President William Ruto launched construction of the 47km Murika Ngage-Mukothima-Turima-Tweru-Nkodi-Gatunga, Gaciongo-Makutano-Ura Gate roads, including access to Tharaka University. The post Ruto kicks off seven-day Mt Kenya tour with Ksh15B development projects in Tharaka Nithi appeared first on KBC Digital .",
+      "date": "2026-12-05T12:26:16.000Z",
+      "url": "https://www.kbc.co.ke/ruto-kicks-off-seven-day-mt-kenya-tour-with-ksh15b-development-projects-in-tharaka-nithi/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "Local News",
+        "NEWS",
+        "President William Ruto"
+      ],
+      "author": "PCS",
+      "theme": "politika",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/HYxKXjhWYAA9LWJ-scaled.jpg",
+      "imageAlt": "Ruto kicks off seven-day Mt Kenya tour with Ksh15B development projects in Tharaka Nithi",
+      "addedAt": "2026-12-05T17:04:05.675Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-capitalfm-kenyan-woman-sentenced-to-100-lashes-in-027392",
+      "title": "Kenyan Woman Sentenced to 100 Lashes in Saudi Arabia Returns Home",
+      "summary": "\"Pleased to inform that Esther Wanja Muthoni, the Kenyan lady who was sentenced to corporal punishment by 100 lashes by a Saudi Court together with her baby, landed back home today,\" Sing'Oei said.",
+      "date": "2026-12-05T12:15:00.000Z",
+      "url": "https://capitalfm.africa/kenyan-woman-sentenced-to-100-lashes-in-saudi-arabia-returns-home/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "Middle East",
+        "News",
+        "Esther Wanja Muthoni",
+        "JKIA"
+      ],
+      "author": "LABAN WANAMBISI",
+      "theme": "drustvo",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/07/korir-singoei.jpg",
+      "imageAlt": "Kenyan Woman Sentenced to 100 Lashes in Saudi Arabia Returns Home",
+      "addedAt": "2026-12-05T17:03:51.518Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-kbc-kenya-reaffirms-commitment-to-global-drug-7d99e1",
+      "title": "Kenya reaffirms commitment to global drug control at UN session",
+      "summary": "Delegation highlights the importance of international cooperation and sustained support for UNODC The post Kenya reaffirms commitment to global drug control at UN session appeared first on KBC Digital .",
+      "date": "2026-12-05T12:00:56.000Z",
+      "url": "https://www.kbc.co.ke/kenya-reaffirms-commitment-to-global-drug-control-at-un-session/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "County News",
+        "NEWS"
+      ],
+      "author": "KBC Digital",
+      "theme": "drustvo",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/IMG-20261205-WA0017-1.jpg",
+      "imageAlt": "Kenya reaffirms commitment to global drug control at UN session",
+      "addedAt": "2026-12-05T17:04:05.675Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-capitalfm-ruto-challenges-mount-kenya-voters-to-judge-c89964",
+      "title": "Ruto challenges Mount Kenya voters to judge leaders by performance, not tribe",
+      "summary": "Addressing residents during rallies in Tharaka, the President repeatedly asked the crowds whether they judged leaders by their appearance, tribe or the work they delivered, with residents responding that performance should take precedence.",
+      "date": "2026-12-05T11:32:34.000Z",
+      "url": "https://capitalfm.africa/ruto-challenges-mount-kenya-voters-to-judge-leaders-by-performance-not-tribe/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "Counties",
+        "Elections",
+        "News",
+        "Politics"
+      ],
+      "author": "Nicholas Opiyo",
+      "theme": "politika",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/12/President-Ruto-and-DP-Kindiki-during-a-rally-in-Tharaka-1200x630.jpg",
+      "imageAlt": "Ruto challenges Mount Kenya voters to judge leaders by performance, not tribe",
+      "addedAt": "2026-12-05T17:03:51.518Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-capitalfm-ruto-to-meet-trump-at-miami-g20-summit-as-32bcb2",
+      "title": "Ruto to meet Trump at Miami G20 summit as Kenya seeks investment opportunities",
+      "summary": "NAIROBI, Kenya,Dec 5 – President William Ruto is set to attend the United States-hosted G20 Leaders’ Summit in Miami on December 14–15, where economic growth, energy security and emerging technologies…",
+      "date": "2026-12-05T11:27:26.000Z",
+      "url": "https://capitalfm.africa/ruto-to-meet-trump-at-miami-g20-summit-as-kenya-seeks-investment-opportunities/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "News",
+        "Bola Tinubu",
+        "business",
+        "Diplomacy"
+      ],
+      "author": "PHIDEL KIZITO",
+      "theme": "politika",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/06/Ruto-boarding-a-plane.jpg",
+      "imageAlt": "Ruto to meet Trump at Miami G20 summit as Kenya seeks investment opportunities",
+      "addedAt": "2026-12-05T17:03:51.518Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-capitalfm-jakakimba-unveils-luxury-mv-raila-oo1-89f00a",
+      "title": "Jakakimba unveils luxury MV Raila-OO1 speedboat to boost Lake Victoria tourism",
+      "summary": "NAIROBI, Kenya Dec 5- Silas Jakakimba, Chairman of The GI Group of Resorts, has unveiled a new luxury sportfishing speedboat, MV Raila-OO1, in an investment aimed at expanding premium tourism…",
+      "date": "2026-12-05T10:05:55.000Z",
+      "url": "https://capitalfm.africa/jakakimba-unveils-luxury-mv-raila-oo1-speedboat-to-boost-lake-victoria-tourism/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "News"
+      ],
+      "author": "CORRESPONDENT",
+      "theme": "ai",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/12/IMG_5358-1200x630.jpeg",
+      "imageAlt": "Jakakimba unveils luxury MV Raila-OO1 speedboat to boost Lake Victoria tourism",
+      "addedAt": "2026-12-05T17:03:51.518Z"
+    },
+    {
+      "slug": "nairobi-2026-12-05-capitalfm-mdg-threatens-to-quit-kenya-kwanza-over-uda-ab57f4",
+      "title": "MDG Threatens to Quit Kenya Kwanza Over UDA-ODM Zoning Deal",
+      "summary": "NAIROBI, Kenya Dec 5 – Movement for Democracy and Growth (MDG) party leader David Ochieng has declared that his party will resist any attempts to lock out smaller political parties…",
+      "date": "2026-12-05T09:35:55.000Z",
+      "url": "https://capitalfm.africa/mdg-threatens-to-quit-kenya-kwanza-over-uda-odm-zoning-deal/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "News",
+        "Politics",
+        "2027 Kenya Elections",
+        "Broadbased"
+      ],
+      "author": "OJWANG JOE",
+      "theme": "drustvo",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/12/IMG-20261205-WA0007-1200x630.jpg",
+      "imageAlt": "MDG Threatens to Quit Kenya Kwanza Over UDA-ODM Zoning Deal",
+      "addedAt": "2026-12-05T17:03:51.518Z"
+    },
+    {
+      "slug": "nairobi-2026-12-04-standard-sifuna-breaks-silence-on-miru-systems-d2214d",
+      "title": "Sifuna breaks silence on Miru Systems tender",
+      "summary": "Sifuna said Kenyans had a legitimate right to scrutinise companies entrusted with managing critical aspects of the country's electoral process.",
+      "date": "2026-12-04T16:00:00.000Z",
+      "url": "https://www.standardmedia.co.ke/article/2001563670/sifuna-breaks-silence-on-miru-systems-tender",
+      "source": "standard",
+      "sourceName": "The Standard",
+      "categories": [],
+      "author": "Standard Digital",
+      "theme": "drustvo",
+      "image": "https://cdn.standardmedia.co.ke/images/articles/thumbnails/rm4W428jsHKbRgkxWYJNLnsdlJRD8LYrp2hAQzQe.jpg",
+      "imageAlt": "Sifuna breaks silence on Miru Systems tender",
+      "addedAt": "2026-12-05T17:03:53.632Z"
+    },
     {
       "slug": "nairobi-2026-12-04-kbc-kenya-catalytic-jobs-fund-opens-investor-227f76",
       "title": "Kenya Catalytic Jobs Fund opens investor nomination call for startups",

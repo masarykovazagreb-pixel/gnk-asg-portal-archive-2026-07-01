@@ -4,7 +4,7 @@
   "lang": "ar",
   "city": "Kairo",
   "country": "Egipat",
-  "updatedAt": "2026-12-04T08:19:25.894Z",
+  "updatedAt": "2026-12-05T17:05:28.160Z",
   "sources": [
     {
       "id": "madamasr",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T08:19:19.126Z"
+      "checkedAt": "2026-12-05T17:04:51.855Z"
     },
     {
       "id": "egyptindependent",
@@ -24,7 +24,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T08:19:19.260Z"
+      "checkedAt": "2026-12-05T17:04:51.950Z"
     },
     {
       "id": "youm7",
@@ -36,7 +36,7 @@
       "errors": [
         "https://www.youm7.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T08:19:20.300Z"
+      "checkedAt": "2026-12-05T17:04:52.950Z"
     },
     {
       "id": "almasryalyoum",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.almasryalyoum.com/rss/: nije feed"
       ],
-      "checkedAt": "2026-12-04T08:19:20.366Z"
+      "checkedAt": "2026-12-05T17:04:53.043Z"
     },
     {
       "id": "aljazeera",
@@ -61,17 +61,17 @@
         "https://www.aljazeera.net/aljazeera/rss/ar: HTTP 404",
         "https://www.aljazeera.net/aljazeera/rss/all: HTTP 404"
       ],
-      "checkedAt": "2026-12-04T08:19:23.192Z"
+      "checkedAt": "2026-12-05T17:04:55.428Z"
     },
     {
       "id": "skynewsarabia",
       "name": "Sky News Arabia",
       "url": "https://www.skynewsarabia.com/rss",
       "ok": true,
-      "fetched": 81,
+      "fetched": 61,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T08:19:23.342Z"
+      "checkedAt": "2026-12-05T17:04:55.754Z"
     },
     {
       "id": "ahram",
@@ -83,7 +83,7 @@
       "errors": [
         "https://gate.ahram.org.eg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T08:19:24.190Z"
+      "checkedAt": "2026-12-05T17:04:56.600Z"
     },
     {
       "id": "ahramonline",
@@ -95,20 +95,213 @@
       "errors": [
         "https://english.ahram.org.eg/rss.aspx: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T08:19:25.029Z"
+      "checkedAt": "2026-12-05T17:04:57.458Z"
     },
     {
       "id": "dailynewsegypt",
       "name": "Daily News Egypt (English)",
       "url": "https://www.dailynewsegypt.com/feed/",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-04T08:19:25.894Z"
+      "errors": [
+        "https://www.dailynewsegypt.com/feed/: This operation was aborted"
+      ],
+      "checkedAt": "2026-12-05T17:05:28.159Z"
     }
   ],
   "items": [
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-0cdefc",
+      "title": "كردستان يتهم بغداد بالتراجع عن تزويده بحصص الوقود",
+      "summary": "اتهمت حكومة إقليم كردستان العراق، السبت، الحكومة الاتحادية بالتراجع عن قرار تزويد الإقليم بحصصه المقررة من النفط الأبيض (الكيروسين) والغاز المسال والوقود الثقيل، معتبرة أن الخطوة تخل بالتزامات سابقة وتأتي مع حلول فصل الشتاء.",
+      "date": "2026-12-05T16:13:51.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909225-%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%D9%8A%D8%AA%D9%87%D9%85-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%87-%D8%A8%D8%AD%D8%B5%D8%B5-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "politika",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909224/95/53/1-1909224.png",
+      "imageAlt": "كردستان يتهم بغداد بالتراجع عن تزويده بحصص الوقود",
+      "addedAt": "2026-12-05T17:04:55.754Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-1d23c5",
+      "title": "حجار يتفوق على بطل العالم وينطلق أولا بأبوظبي",
+      "summary": "انتزع الفرنسي إسحاق حجار، سائق رد بول، مركز الانطلاق الأول للمرة الأولى في مسيرته ببطولة العالم لفورمولا 1، بعدما تصدر التجارب التأهيلية لجائزة أبوظبي الكبرى، السبت، على حلبة مرسى ياس، في ختام الموسم.",
+      "date": "2026-12-05T15:50:02.000Z",
+      "url": "https://www.skynewsarabia.com/sport/1909222-%D8%AD%D8%AC%D8%A7%D8%B1-%D9%8A%D8%AA%D9%81%D9%88%D9%82-%D8%A8%D8%B7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%88%D9%8A%D9%86%D8%B7%D9%84%D9%82-%D8%A3%D9%88%D9%84%D8%A7-%D8%A8%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909221/95/53/1-1909221.jpg",
+      "imageAlt": "حجار يتفوق على بطل العالم وينطلق أولا بأبوظبي",
+      "addedAt": "2026-12-05T17:04:55.754Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-c393fa",
+      "title": "الشرع يشترط انسحاب إسرائيل للتوصل إلى اتفاق أمني",
+      "summary": "قال الرئيس السوري أحمد الشرع، السبت، إن دمشق تنتظر تشكيل حكومة جديدة في إسرائيل لمواصلة المساعي للتوصل إلى اتفاق أمني، مؤكدا أن أي اتفاق مرهون بانسحاب القوات الإسرائيلية من المناطق التي توغلت فيها منذ سقوط حكم بشار الأسد في ديسمبر 2024.",
+      "date": "2026-12-05T15:41:35.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909220-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%8A%D8%B4%D8%AA%D8%B1%D8%B7-%D8%A7%D9%86%D8%B3%D8%AD%D8%A7%D8%A8-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%84%D9%84%D8%AA%D9%88%D8%B5%D9%84-%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%A3%D9%85%D9%86%D9%8A",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sigurnost",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909219/95/53/1-1909219.jpeg",
+      "imageAlt": "الشرع يشترط انسحاب إسرائيل للتوصل إلى اتفاق أمني",
+      "addedAt": "2026-12-05T17:04:55.754Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-3c7ccb",
+      "title": "من بيروت إلى البقاع.. أنصار حزب الله يقطعون الطرق",
+      "summary": "قطع محتجون، السبت، طرقا في بيروت الكبرى والبقاع، غداة مواجهات بين مناصرين لحزب الله والجيش وقوى الأمن في العاصمة اللبنانية، على خلفية إحالة قضية \"متفجرات ضهر البيدر\" إلى المجلس العدلي.",
+      "date": "2026-12-05T15:21:33.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909218-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D8%A7%D9%84%D8%A8%D9%82%D8%A7%D8%B9-%D8%A3%D9%86%D8%B5%D8%A7%D8%B1-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D9%82%D8%B7%D8%B9%D9%88%D9%86-%D8%A7%D9%84%D8%B7%D8%B1%D9%82",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sigurnost",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909216/95/53/1-1909216.png",
+      "imageAlt": "من بيروت إلى البقاع.. أنصار حزب الله يقطعون الطرق",
+      "addedAt": "2026-12-05T17:04:55.754Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-559573",
+      "title": "إسرائيل تتأهب لمواجهة مختلفة مع إيران.. ما الذي تغير؟",
+      "summary": "رفع الجيش الإسرائيلي مستوى جاهزيته العسكرية، وعزز قدرات مراكز عملياته الرئيسية، وسط تقديرات أمنية بأن أي مواجهة جديدة مع إيران قد تختلف عن سابقاتها، سواء من حيث حجم الهجمات الصاروخية المحتملة أو القدرات العسكرية التي تمكنت طهران من استعادتها منذ المواجهات السابقة.",
+      "date": "2026-12-05T14:41:09.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909212-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%AA%D8%A3%D9%87%D8%A8-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%B0%D9%8A-%D8%AA%D8%BA%D9%8A%D8%B1",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sigurnost",
+      "image": "https://images.skynewsarabia.com/images/v3/2026/09/16/1892463/95/53/1-1892463.jpg",
+      "imageAlt": "إسرائيل تتأهب لمواجهة مختلفة مع إيران.. ما الذي تغير؟",
+      "addedAt": "2026-12-05T17:04:55.754Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-egyptindependent-netanyahu-s-hold-on-power-hinges-on-the-0ecfc5",
+      "title": "Netanyahu’s hold on power hinges on the anti-Arab sentiment he stoked",
+      "summary": "As ominous music set the tone, Prime Minister Benjamin Netanyahu warned of what would happen if his tenure ended. The grave threat, he made clear in the video message, was that a new government in Israel would rely on the backing of Arab parties. “You know to what depths our country will fall if, God … The post Netanyahu’s hold on power hinges on the anti-Arab sentiment he stoked appeared first on Egypt Independent .",
+      "date": "2026-12-05T14:26:17.000Z",
+      "url": "https://www.egyptindependent.com/netanyahus-hold-on-power-hinges-on-the-anti-arab-sentiment-he-stoked/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "Middle East",
+        "Benjamin Netanyahu",
+        "Israel",
+        "Israeli prime minister"
+      ],
+      "author": "CNN",
+      "theme": "politika",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2307214805.jpg?c=original&q=w_860,c_fill",
+      "imageAlt": "Netanyahu’s hold on power hinges on the anti-Arab sentiment he stoked",
+      "addedAt": "2026-12-05T17:04:51.950Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-egyptindependent-thousands-missing-after-nepal-s-ab0572",
+      "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
+      "summary": "The official death toll from the catastrophic floods that ravaged Nepal in August has risen above 5000, after the country’s government officially declared dead 3,915 people who were previously listed as missing. The head of the country’s National Disaster Risk Reduction and Management Authority (NDRRMA) confirmed the declaration to CNN, saying it would allow local … The post Thousands missing after Nepal’s catastrophic August floods officially declared dead appeared first on Egypt Independent .",
+      "date": "2026-12-05T14:07:48.000Z",
+      "url": "https://www.egyptindependent.com/thousands-missing-after-nepals-catastrophic-august-floods-officially-declared-dead/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "World",
+        "Asia",
+        "disaster",
+        "flooding"
+      ],
+      "author": "CNN",
+      "theme": "potres",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2292393083.jpg?c=original&q=w_780,c_fill",
+      "imageAlt": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
+      "addedAt": "2026-12-05T17:04:51.950Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-egyptindependent-more-than-600-000-russian-troops-killed-in-48d2f6",
+      "title": "More than 600,000 Russian troops killed in Ukraine war, Mi6 chief says in rare speech",
+      "summary": "Doha, Qatar — More than 600,000 Russian troops have been killed in the invasion of Ukraine, the head of Britain’s foreign intelligence service Mi6 said Saturday in a rare public speech. It is the highest Russian death toll from the war in Ukraine reported by a western official, with Blaise Metreweli’s adding that more than one … The post More than 600,000 Russian troops killed in Ukraine war, Mi6 chief says in rare speech appeared first on Egypt Independent .",
+      "date": "2026-12-05T14:02:54.000Z",
+      "url": "https://www.egyptindependent.com/more-than-600000-russian-troops-killed-in-ukraine-war-mi6-chief-says-in-rare-speech/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "World",
+        "europe",
+        "Russia",
+        "Russia-Ukraine conflict"
+      ],
+      "author": "CNN",
+      "theme": "rat",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/ap26339448216121.jpg?c=original&q=w_860,c_fill",
+      "imageAlt": "More than 600,000 Russian troops killed in Ukraine war, Mi6 chief says in rare speech",
+      "addedAt": "2026-12-05T17:04:51.950Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-egyptindependent-blacklisted-chinese-ai-firm-trained-models-a1ed4c",
+      "title": "Blacklisted Chinese AI firm trained models using company reliant on Nvidia chips, researchers say",
+      "summary": "A Chinese AI firm blacklisted by the Commerce Department trains its AI models using computing power that appears to draw heavily on Nvidia chips, according to new research shared exclusively with CNN. The findings raise further questions about Nvidia’s export-control practices following a torrid week on Capitol Hill for the company’s CEO Jensen Huang. The … The post Blacklisted Chinese AI firm trained models using company reliant on Nvidia chips, researchers say appeared first on Egypt Independent .",
+      "date": "2026-12-05T13:33:19.000Z",
+      "url": "https://www.egyptindependent.com/blacklisted-chinese-ai-firm-trained-models-using-company-reliant-on-nvidia-chips-researchers-say/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "Technology",
+        "AI",
+        "China",
+        "NVIDIA"
+      ],
+      "author": "CNN",
+      "theme": "ai",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/04-gettyimages-2308121001.JPG?c=original&q=w_860,c_fill",
+      "imageAlt": "Blacklisted Chinese AI firm trained models using company reliant on Nvidia chips, researchers say",
+      "addedAt": "2026-12-05T17:04:51.951Z"
+    },
+    {
+      "slug": "kairo-2026-12-04-madamasr-osvrt-5f7d97",
+      "title": "تقدّم «الدعم السريع» نحو الدمازين يدفع الجيش إلى تعظيم تعزيزاته.. تفاقم تفشي الأمراض في دارفور وكردفان.. خروج الإمارات من «الرباعية» هل يمهّد لتصعيد الحرب؟",
+      "summary": "منذ آخر ما نشرناه لكم عن تطورات السودان في نهاية أكتوبر الماضي، لم تهدأ المعارك في جنوب البلاد وغربها، فيما تواصل الحرب استنزاف الاقتصاد والإمدادات الغذائية، وتمعن في تفكيك نسيج البلاد. يسعدنا أن نعود إلى العمل ومواصلة مهمتنا في إطلاعكم أسبوعيًا على تطورات الأحداث، كبيرها وصغيرها، وإن كان الأفق لا يزال ملبّدًا بالأخبار القاتمة. في هذه النشرة، نغطي مساحة زمنية أوسع من المعتاد، تعويضًا عن فترة غيابنا، ولا سيما في […] The post تقدّم «الدعم السريع» نحو الدمازين يدفع الجيش إلى تعظيم تعزيزاته.. تفاقم تفشي الأمراض في دارفور وكردفان.. خروج الإمارات من «الرباعية» هل يمهّد لتصعيد الحرب؟ first appeared on Mada Masr .",
+      "date": "2026-12-04T13:46:10.000Z",
+      "url": "https://www.madamasr.com/2026/12/04/news/%d8%b3%d9%8a%d8%a7%d8%b3%d8%a9/%d8%aa%d9%82%d8%af%d9%91%d9%85-%d8%a7%d9%84%d8%af%d8%b9%d9%85-%d8%a7%d9%84%d8%b3%d8%b1%d9%8a%d8%b9-%d9%86%d8%ad%d9%88-%d8%a7%d9%84%d8%af%d9%85%d8%a7%d8%b2%d9%8a%d9%86-%d9%8a%d8%af%d9%81/",
+      "source": "madamasr",
+      "sourceName": "Mada Masr",
+      "categories": [
+        "سياسة",
+        "نشرة السودان"
+      ],
+      "author": "محمد الأقرع, مشاعر إدريس, حسان الناصر",
+      "theme": "rat",
+      "image": "https://www.madamasr.com/wp-content/uploads/2026/03/%D9%86%D8%B4%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-1-150x150.jpg",
+      "imageAlt": "تقدّم «الدعم السريع» نحو الدمازين يدفع الجيش إلى تعظيم تعزيزاته.. تفاقم تفشي الأمراض في دارفور وكردفان.. خروج الإمارات من «الرباعية» هل يمهّد لتصعيد الحرب؟",
+      "addedAt": "2026-12-05T17:04:51.855Z"
+    },
+    {
+      "slug": "kairo-2026-12-04-madamasr-osvrt-75606f",
+      "title": "بـ سبع أرواح",
+      "summary": "#287| دليل يصدر في الويك إند للتخلص من أعباء الأسبوع The post بـ سبع أرواح first appeared on Mada Masr .",
+      "date": "2026-12-04T10:21:58.000Z",
+      "url": "https://www.madamasr.com/2026/12/04/feature/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d8%a8%d9%80-%d8%b3%d8%a8%d8%b9-%d8%a3%d8%b1%d9%88%d8%a7%d8%ad/",
+      "source": "madamasr",
+      "sourceName": "Mada Masr",
+      "categories": [
+        "ثقافة",
+        "ديتوكس"
+      ],
+      "author": "مدى مصر",
+      "theme": "drustvo",
+      "image": "https://www.madamasr.com/wp-content/uploads/2026/12/website5-150x150.png",
+      "imageAlt": "بـ سبع أرواح",
+      "addedAt": "2026-12-05T17:04:51.856Z"
+    },
     {
       "slug": "kairo-2026-12-04-skynewsarabia-osvrt-b8016e",
       "title": "روسيا تعلن استهداف سفينة أسلحة ومحطات طاقة أوكرانية",
