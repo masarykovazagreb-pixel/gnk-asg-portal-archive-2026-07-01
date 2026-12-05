@@ -4,7 +4,7 @@
   "lang": "ar",
   "city": "Kairo",
   "country": "Egipat",
-  "updatedAt": "2026-12-05T17:05:28.160Z",
+  "updatedAt": "2026-12-05T21:34:54.642Z",
   "sources": [
     {
       "id": "madamasr",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-05T17:04:51.855Z"
+      "checkedAt": "2026-12-05T21:34:47.833Z"
     },
     {
       "id": "egyptindependent",
@@ -24,7 +24,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-05T17:04:51.950Z"
+      "checkedAt": "2026-12-05T21:34:47.919Z"
     },
     {
       "id": "youm7",
@@ -36,7 +36,7 @@
       "errors": [
         "https://www.youm7.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-05T17:04:52.950Z"
+      "checkedAt": "2026-12-05T21:34:48.877Z"
     },
     {
       "id": "almasryalyoum",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.almasryalyoum.com/rss/: nije feed"
       ],
-      "checkedAt": "2026-12-05T17:04:53.043Z"
+      "checkedAt": "2026-12-05T21:34:48.962Z"
     },
     {
       "id": "aljazeera",
@@ -61,17 +61,17 @@
         "https://www.aljazeera.net/aljazeera/rss/ar: HTTP 404",
         "https://www.aljazeera.net/aljazeera/rss/all: HTTP 404"
       ],
-      "checkedAt": "2026-12-05T17:04:55.428Z"
+      "checkedAt": "2026-12-05T21:34:51.652Z"
     },
     {
       "id": "skynewsarabia",
       "name": "Sky News Arabia",
       "url": "https://www.skynewsarabia.com/rss",
       "ok": true,
-      "fetched": 61,
+      "fetched": 59,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-05T17:04:55.754Z"
+      "checkedAt": "2026-12-05T21:34:51.857Z"
     },
     {
       "id": "ahram",
@@ -83,7 +83,7 @@
       "errors": [
         "https://gate.ahram.org.eg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-05T17:04:56.600Z"
+      "checkedAt": "2026-12-05T21:34:52.721Z"
     },
     {
       "id": "ahramonline",
@@ -95,22 +95,175 @@
       "errors": [
         "https://english.ahram.org.eg/rss.aspx: HTTP 403"
       ],
-      "checkedAt": "2026-12-05T17:04:57.458Z"
+      "checkedAt": "2026-12-05T21:34:53.959Z"
     },
     {
       "id": "dailynewsegypt",
       "name": "Daily News Egypt (English)",
       "url": "https://www.dailynewsegypt.com/feed/",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.dailynewsegypt.com/feed/: This operation was aborted"
-      ],
-      "checkedAt": "2026-12-05T17:05:28.159Z"
+      "errors": [],
+      "checkedAt": "2026-12-05T21:34:54.640Z"
     }
   ],
   "items": [
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-3-62e808",
+      "title": "الظاهري يحمل علم الإمارات إلى الفورمولا 3",
+      "summary": "أعلنت شركة بترول أبوظبي الوطنية \"أدنوك\" رعايتها لسائق السباقات الإماراتي راشد الظاهري، البالغ 18 عاما، الذي يستعد ليصبح أول سائق إماراتي يشارك في بطولة الفورمولا 3 التابعة للاتحاد الدولي للسيارات.",
+      "date": "2026-12-05T21:20:29.000Z",
+      "url": "https://www.skynewsarabia.com/sport/1909247-%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1%D9%8A-%D9%8A%D8%AD%D9%85%D9%84-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D9%88%D8%B1%D9%85%D9%88%D9%84%D8%A7-3",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/06/1909246/95/53/1-1909246.jpeg",
+      "imageAlt": "الظاهري يحمل علم الإمارات إلى الفورمولا 3",
+      "addedAt": "2026-12-05T21:34:51.857Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-2ae9e4",
+      "title": "تفجيرات روما تثير مخاوف من صراع بين العصابات",
+      "summary": "تبحث الشرطة الإيطالية في احتمال ارتباط سلسلة تفجيرات هزت روما ومحيطها منذ أغسطس بصراع على النفوذ بين عصابات إجرامية. واستهدفت التفجيرات، التي بلغ عددها 44 على الأقل وفق تقديرات أوردتها شبكة \"سي إن إن\"، حانات ومخابز ومقاهي ومداخل مبان سكنية، إضافة إلى معرض للسيارات الفارهة.",
+      "date": "2026-12-05T20:52:16.000Z",
+      "url": "https://www.skynewsarabia.com/world/1909217-%D8%AA%D9%81%D8%AC%D9%8A%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%85%D8%A7-%D8%AA%D8%AB%D9%8A%D8%B1-%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D8%B5%D8%B1%D8%A7%D8%B9-%D8%A7%D9%84%D8%B9%D8%B5%D8%A7%D8%A8%D8%A7%D8%AA",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909215/95/53/1-1909215.jpeg",
+      "imageAlt": "تفجيرات روما تثير مخاوف من صراع بين العصابات",
+      "addedAt": "2026-12-05T21:34:51.857Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-2a9d1b",
+      "title": "باكستان.. مقتل مهاجمي المنجم وكشف جنسيات الضحايا",
+      "summary": "أعلنت الحكومة الباكستانية، السبت، مقتل 8 رهائن، بينهم ثلاثة موظفين أجانب، في هجوم مسلح على مخيم تابع لمنجم \"ريكو ديك\" للذهب والنحاس في إقليم بلوشستان.",
+      "date": "2026-12-05T20:38:05.000Z",
+      "url": "https://www.skynewsarabia.com/world/1909237-%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86-%D9%85%D9%82%D8%AA%D9%84-%D9%85%D9%87%D8%A7%D8%AC%D9%85%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%AC%D9%85-%D9%88%D9%83%D8%B4%D9%81-%D8%AC%D9%86%D8%B3%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "rat",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909236/95/53/1-1909236.JPG",
+      "imageAlt": "باكستان.. مقتل مهاجمي المنجم وكشف جنسيات الضحايا",
+      "addedAt": "2026-12-05T21:34:51.857Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-4271f8",
+      "title": "بيروت.. إصابة عشرات من الأمن باحتجاجات حزب الله",
+      "summary": "أعلنت قوى الأمن الداخلي اللبنانية إصابة 29 من أفرادها، بينهم ثلاثة ضباط، مساء السبت في منطقة بشارة الخوري ببيروت، خلال احتجاجات لأنصار حزب الله على إحالة قضية \"متفجرات ضهر البيدر\" إلى المجلس العدلي. وقالت إن المصابين نقلوا إلى المستشفيات لتلقي العلاج.",
+      "date": "2026-12-05T20:02:19.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909244-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%B9%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A8%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D8%A7%D8%AA-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sigurnost",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/05/1909243/95/53/1-1909243.png",
+      "imageAlt": "بيروت.. إصابة عشرات من الأمن باحتجاجات حزب الله",
+      "addedAt": "2026-12-05T21:34:51.857Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-skynewsarabia-osvrt-34725a",
+      "title": "الجيش الأميركي يعدم نضال حسن رميا بالرصاص",
+      "summary": "أعلن الجيش الأميركي أن فرقة عسكرية نفذت حكم الإعدام رميا بالرصاص بحق نضال حسن السبت في قاعدة فورت هود بولاية تكساس، بعد إدانته بتنفيذ هجوم دامٍ فيها عام 2009.",
+      "date": "2026-12-05T19:36:45.000Z",
+      "url": "https://www.skynewsarabia.com/world/1909242-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D8%B9%D8%AF%D9%85-%D9%86%D8%B6%D8%A7%D9%84-%D8%AD%D8%B3%D9%86-%D8%B1%D9%85%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%B1%D8%B5%D8%A7%D8%B5",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "rat",
+      "image": "https://images.skynewsarabia.com/images/v3/2026/10/09/1897298/95/53/1-1897298.JPG",
+      "imageAlt": "الجيش الأميركي يعدم نضال حسن رميا بالرصاص",
+      "addedAt": "2026-12-05T21:34:51.857Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-dailynewsegypt-egypt-libya-seek-to-deepen-cooperation-in-6d602c",
+      "title": "Egypt, Libya seek to deepen cooperation in financial, tax and customs systems: Kouchouk",
+      "summary": "Minister of Finance Ahmed Kouchouk affirmed Egypt’s readiness to share its experience in digitalising and strengthening the governance of public financial management, as well as improving fiscal policy performance, with Libya. During a meeting with his Libyan counterpart, Rashid Abu Ghafa, Kouchouk said Egypt seeks to deepen cooperation in developing financial, tax and customs systems, […] The post Egypt, Libya seek to deepen cooperation in financial, tax and customs systems: Kouchouk first appeared on Dailynewsegypt .",
+      "date": "2026-12-05T18:07:37.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/05/egypt-libya-seek-to-deepen-cooperation-in-financial-tax-and-customs-systems-kouchouk/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Egypt",
+        "Ahmed Kouchouk",
+        "AI"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "ekonomija",
+      "image": "https://images.dailynewsegypt.com/2026/12/FB_IMG_1796464967434.jpg",
+      "imageAlt": "Egypt, Libya seek to deepen cooperation in financial, tax and customs systems: Kouchouk",
+      "addedAt": "2026-12-05T21:34:54.641Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-dailynewsegypt-planning-minister-discusses-cooperation-ca433f",
+      "title": "Planning minister discusses cooperation with GGGI on green finance, investment",
+      "summary": "Minister of Planning and Economic Development Ahmed Rostom met Sang-Hyup Kim, Director-General of the Global Green Growth Institute (GGGI), to discuss opportunities for cooperation in green investment, green finance and carbon market development, in support of Egypt’s sustainable development goals. The meeting forms part of efforts to strengthen international partnerships supporting Egypt’s transition towards a […] The post Planning minister discusses cooperation with GGGI on green finance, investment first appeared on Dailynewsegypt .",
+      "date": "2026-12-05T17:55:23.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/05/planning-minister-discusses-cooperation-with-gggi-on-green-finance-investment/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Economy",
+        "Ahmed Rostom",
+        "GGGI"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "politika",
+      "image": "https://images.dailynewsegypt.com/2026/12/IMG-20261205-WA0012.jpg",
+      "imageAlt": "Planning minister discusses cooperation with GGGI on green finance, investment",
+      "addedAt": "2026-12-05T21:34:54.641Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-dailynewsegypt-al-sisi-and-ireland-s-martin-discuss-bb2d43",
+      "title": "Al- Sisi and Ireland’s Martin discuss recruiting trained Egyptian workers",
+      "summary": "President Abdel Fattah Al-Sisi and Irish Taoiseach Micheál Martin discussed opportunities to bring trained Egyptian workers to Ireland when Martin phoned Sisi on Saturday, presidential spokesperson Mohamed El-Shenawy said. The call reviewed bilateral relations and political consultation on regional and international issues, particularly as Ireland currently holds the rotating presidency of the Council of the […] The post Al- Sisi and Ireland’s Martin discuss recruiting trained Egyptian workers first appeared on Dailynewsegypt .",
+      "date": "2026-12-05T17:47:55.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/05/al-sisi-and-irelands-martin-discuss-recruiting-trained-egyptian-workers/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Politics",
+        "Abdel Fattah Al-Sisi",
+        "Al-sisi",
+        "Egyptian workers"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "politika",
+      "image": "https://images.dailynewsegypt.com/2026/12/IMG_4173.jpeg",
+      "imageAlt": "Al- Sisi and Ireland’s Martin discuss recruiting trained Egyptian workers",
+      "addedAt": "2026-12-05T21:34:54.641Z"
+    },
+    {
+      "slug": "kairo-2026-12-05-dailynewsegypt-egypt-s-fm-urges-resumption-of-us-iran-b3a6da",
+      "title": "Egypt’s FM urges resumption of US-Iran talks, warns against Red Sea militarisation",
+      "summary": "Egyptian Foreign Minister Badr Abdelatty on Saturday called for the resumption of negotiations between the United States and Iran to break the diplomatic deadlock, warning that military escalation could threaten maritime security, international trade and energy and fertiliser supply chains. Abdelatty made the remarks during his participation in the Doha Forum, where he held meetings […] The post Egypt’s FM urges resumption of US-Iran talks, warns against Red Sea militarisation first appeared on Dailynewsegypt .",
+      "date": "2026-12-05T17:42:28.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/05/egypts-fm-urges-resumption-of-us-iran-talks-warns-against-red-sea-militarisation/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Politics",
+        "Abbas Araghchi",
+        "africa",
+        "Badr Abdelatty"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "rat",
+      "image": "https://images.dailynewsegypt.com/2026/12/934877047_3012899022399823_8012769980991032729_n.jpeg",
+      "imageAlt": "Egypt’s FM urges resumption of US-Iran talks, warns against Red Sea militarisation",
+      "addedAt": "2026-12-05T21:34:54.641Z"
+    },
     {
       "slug": "kairo-2026-12-05-skynewsarabia-osvrt-0cdefc",
       "title": "كردستان يتهم بغداد بالتراجع عن تزويده بحصص الوقود",
