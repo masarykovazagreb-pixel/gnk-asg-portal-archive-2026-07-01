@@ -1,0 +1,48 @@
+# Aktual Media — Apache config for gnk-asg.hr/aktual-media/
+# Generated 2026-12-05
+
+# Index page (svjetska-mreza.html is the portal; index.html may already exist on server)
+DirectoryIndex svjetska-mreza.html index.html
+
+# Force HTTPS (Cloudflare also enforces this, but defense-in-depth)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Short-route redirects (canonical paths)
+RewriteRule ^ideje$ /aktual-media/pro-ideje.html [L,R=301]
+RewriteRule ^pro-ideje$ /aktual-media/pro-ideje.html [L,R=301]
+RewriteRule ^100-ideja$ /aktual-media/pro-ideje.html [L,R=301]
+RewriteRule ^mreza$ /aktual-media/network.html [L,R=301]
+RewriteRule ^portal$ /aktual-media/svjetska-mreza.html [L,R=301]
+RewriteRule ^rss$ /aktual-media/rss-feeds/rss-feeds.csv [L,R=301]
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data:; font-src 'self' https: data:;"
+</IfModule>
+
+# Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType text/csv "access plus 1 hour"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json text/csv image/svg+xml
+</IfModule>
+
+# UTF-8 charset
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .csv .xml
