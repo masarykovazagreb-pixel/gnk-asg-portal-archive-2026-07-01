@@ -3,6 +3,10 @@ name: P0.2 - Test Image Validator (jednokratno)
 on:
   workflow_dispatch:
 
+# Samo čitanje: jednokratna provjera validatora slika.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest

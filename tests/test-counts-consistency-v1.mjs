@@ -14,8 +14,8 @@
  *      razlikuje od izračunatog (dopušten je regionalni podskup, ali mora
  *      pisati da je podskup).
  */
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,15 +31,21 @@ check(Boolean(counts), 'network-counts-v1.json nedostaje — pokreni scripts/bui
 if (!counts) { console.log(JSON.stringify({ ok: false, failures: fails.length })); process.exit(1); }
 
 /* --- 1. zapis odgovara podacima --- */
+/* Kanali se broje iz registra `apps/region/channels.json` — istog izvora koji
+   koristi `scripts/build-network-counts-v1.mjs` — a ne iz svakog `.json` u
+   `apps/region/data`. Ondje žive i datoteke koje nisu kanali (npr.
+   `withdrawn-content-v1.json`, registar povučenog sadržaja), pa ih je stari
+   filter (`!name.startsWith('_')`) brojio kao 18. grad iako mreža ima 17
+   kanala. */
 const regionDir = join(ROOT, 'apps/region/data');
+const registry = readJSON(join(ROOT, 'apps/region/channels.json'), { channels: [] });
+const CHANNELS = Array.isArray(registry.channels) ? registry.channels : [];
 let realTexts = 0;
-let channels = 0;
-for (const name of readdirSync(regionDir)) {
-  if (!name.endsWith('.json') || name.startsWith('_')) continue;
-  const data = readJSON(join(regionDir, name), { items: [] });
+for (const channel of CHANNELS) {
+  const data = readJSON(join(regionDir, `${channel.id}.json`), { items: [] });
   realTexts += (data.items || []).length;
-  channels += 1;
 }
+const channels = CHANNELS.length;
 check(counts.texts === realTexts, `zapis kaže ${counts.texts} tekstova, podaci ${realTexts}`);
 check(counts.cities === channels, `zapis kaže ${counts.cities} gradova, podaci ${channels}`);
 check(Array.isArray(counts.channels) && counts.channels.length === channels, 'po kanalu nema svih zapisa');

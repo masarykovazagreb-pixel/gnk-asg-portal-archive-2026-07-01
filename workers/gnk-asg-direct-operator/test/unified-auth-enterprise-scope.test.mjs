@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import app from '../src/index-unified-auth-v14.js';
+// `cloudflare:email` hook mora biti registriran prije razrješavanja Worker
+// izvora, pa se oni uvoze dinamički (statički import bi bio prekasno).
+import './cloudflare-email-node-mock.mjs';
+const {default:app}=await import('../src/index-unified-auth-v14.js');
 
 const origin='https://gnk-asg.hr';
 const token='review-test-token-not-a-secret';

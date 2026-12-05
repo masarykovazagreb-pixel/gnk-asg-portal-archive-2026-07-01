@@ -23,6 +23,8 @@ const ALLOWED_HOSTS = new Set([
   'img.youtube.com',
   'i.guim.co.uk',
   'ichef.bbci.co.uk',
+  // BBC iste slike poslužuje i s `ychef` CDN-a (pojavio se u feedu 2026-12).
+  'ychef.files.bbci.co.uk',
   'static01.nyt.com',
   'www.tportal.hr',
   'bl-i.thgim.com',

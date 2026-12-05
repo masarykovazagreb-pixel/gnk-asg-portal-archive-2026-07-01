@@ -14,6 +14,17 @@ import { isProtectedEditorialRoute } from './lib/editorial-route-protection-v1.m
 
 const ROOT = 'apps/portal';
 const WRITE = process.argv.includes('--write');
+/* `--only=<putanja>` (može više puta) ograničava prolaz na pojedine mape ili
+   datoteke, npr. `--only=en/publications --only=objave`. Bez toga `--write`
+   normalizira svih ~50 000 stranica portala, pa jedna nova objava kojoj
+   nedostaje WebSite čvor nepotrebno mijenja cijeli portal (48 684 datoteke u
+   jednom prolazu). Filter vrijedi i za `--write` i za provjeru. */
+const ONLY = process.argv
+  .filter((arg) => arg.startsWith('--only='))
+  .map((arg) => arg.slice('--only='.length).replace(/^\/+|\/+$/g, ''))
+  .filter(Boolean);
+const inScope = (relative) => !ONLY.length
+  || ONLY.some((prefix) => relative === prefix || relative.startsWith(`${prefix}/`));
 const SKIP_ROOTS = new Set([
   'admin', 'admin-center', 'admin-login', 'control', 'automation-status',
   'webmail', 'mail-studio', 'campaign-mailer', 'email-status', 'worker-ops',
@@ -147,6 +158,7 @@ const files = [];
 
 const stats = {
   mode: WRITE ? 'write' : 'check',
+  ...(ONLY.length ? { only: ONLY } : {}),
   scannedHtml: files.length,
   eligiblePublicPages: 0,
   protectedSkipped: 0,
@@ -159,6 +171,7 @@ const stats = {
 
 for (const file of files) {
   const relative = path.relative(ROOT, file).split(path.sep).join('/');
+  if (!inScope(relative)) continue;
   const route = pageRoute(relative);
   if (isProtectedEditorialRoute(route)) {
     stats.protectedSkipped++;

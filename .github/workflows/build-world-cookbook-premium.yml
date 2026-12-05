@@ -8,6 +8,10 @@ on:
       - .github/workflows/build-world-cookbook-premium.yml
   workflow_dispatch:
 
+# Samo čitanje: build ne commit-a i ne deploy-a.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest

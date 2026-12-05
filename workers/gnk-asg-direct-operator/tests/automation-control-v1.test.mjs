@@ -32,7 +32,15 @@ const activeGuard=await readSource('index-unified-auth-v16.js');
 assert.match(authSource,/function safeNext\(/,'shared login next values must remain sanitized');
 assert.ok(!authSource.includes("'/worker-ops'"),'shared V14 auth logic must remain unchanged by the Worker Ops fix');
 assert.match(activeGuard,/WORKER_OPS_LOGIN_NEXT='\/operator-dashboard\/\?workerOpsReturn=1'/,'V16 must use a safe allowed intermediate login target');
-assert.match(activeGuard,/target\.searchParams\.set\('next',WORKER_OPS_LOGIN_NEXT\)/,'the login form must preserve the isolated return marker');
+/* Ugovor je ponašanje, a ne oblik koda: login obrazac mora kao `next` dobiti
+   izolirani Worker Ops marker. V16 je refaktoriran (2026-07) pa se marker
+   sada prosljeđuje kroz `nextPath`, a prije je bio upisan izravno. Prihvaćamo
+   oba oblika, ali ne i treći: ako se izgubi veza prema WORKER_OPS_LOGIN_NEXT,
+   test pada. */
+const directMarker=/target\.searchParams\.set\('next',WORKER_OPS_LOGIN_NEXT\)/.test(activeGuard);
+const forwardedMarker=/target\.searchParams\.set\('next',nextPath\)/.test(activeGuard)
+  &&/const next=isWorkerOpsPath\(path\)\?WORKER_OPS_LOGIN_NEXT:/.test(activeGuard);
+assert.ok(directMarker||forwardedMarker,'the login form must preserve the isolated return marker');
 assert.match(activeGuard,/target\.searchParams\.get\('workerOpsReturn'\)!=='1'/,'only the explicit Worker Ops return marker may be rewritten');
 assert.match(activeGuard,/headers\.set\('location',WORKER_OPS_PATH\)/,'successful login must return to /worker-ops/');
 assert.match(activeGuard,/path\.startsWith\('\/worker-ops\/'\)/,'direct Worker Ops assets must stay behind the entry guard');
@@ -57,11 +65,20 @@ const trackingV2=await readSource('email-status-tracking-v2.js');
 const trackingV3=await readSource('email-status-tracking-v3.js');
 const trackingSchema=await readSource('email-status-tracking-v1.js');
 assert.match(trackingFacade,/export \* from '.\/email-status-tracking-v6\.js'/,'V5 facade must resolve to V6');
-assert.match(trackingV6,/GNK_ASG_EMAIL_STATUS_TRACKING_V6_20260710_/,'V6 tracking marker must reflect the restored deployment');
-assert.match(trackingV6,/email-status-dashboard-v2\.js\?v=20260710-3/,'Email Status dashboard enhancer must use the current cache key');
+/* Datoteka `email-status-tracking-v6.js` je živa fasada: u njoj je marker
+   narastao na V8 (2026-07-15, click tracking), a cache ključ dashboarda na
+   `?v=20260715-`. Stari test je pinjao točan datum pa je trajno padao i zato
+   nije bio uključen u CI. Ugovor koji je bitan ostaje: ista generacijska
+   linija (V6+) i datirani cache ključ (inače preglednik drži staru skriptu). */
+assert.match(trackingV6,/GNK_ASG_EMAIL_STATUS_TRACKING_V[6-9]_/,'tracking marker must stay in the V6+ facade line');
+assert.match(trackingV6,/email-status-dashboard-v2\.js\?v=\d{8}-/,'Email Status dashboard enhancer must carry a dated cache key');
 assert.match(trackingV6,/import \* as base from '.\/email-status-tracking-v5-core\.js'/);
 assert.match(trackingV6,/export const API_PREFIX=base\.API_PREFIX/);
-assert.match(trackingV6,/export const withEmailStatusTracking=base\.withEmailStatusTracking/);
+/* V6 fasada od 2026-07-15 omata osnovni proxy s click trackingom
+   (`env=>base.withEmailStatusTracking(withEmailClickTracking(env))`), pa
+   pinjanje točnog desnog kraja više ne odgovara kodu. Bitno je da fasada
+   i dalje instalira osnovni outbound tracking proxy. */
+assert.match(trackingV6,/export const withEmailStatusTracking=.*base\.withEmailStatusTracking/,'V6 facade must install the core outbound tracking proxy');
 assert.match(trackingV6,/export const syncCloudflareEmailStatuses=base\.syncCloudflareEmailStatuses/);
 assert.match(trackingV5Core,/import \* as base from '.\/email-status-tracking-v4\.js'/);
 assert.match(trackingV4,/import \* as rawTracking from '.\/email-status-tracking-v2\.js'/);

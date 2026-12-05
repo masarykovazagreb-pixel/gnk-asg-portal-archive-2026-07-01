@@ -16,6 +16,8 @@ Idempotent: a second run changes nothing. Touches only the two lines it adds
 Usage:
   python3 scripts/factory/apply_standard.py            # apply
   python3 scripts/factory/apply_standard.py --check    # report only, exit 1 if drift
+  python3 scripts/factory/apply_standard.py --only=autonomija --only=en/autonomy
+                                                       # only these portal paths, lines only
 """
 import html as htmlmod
 import os
@@ -26,6 +28,10 @@ import zlib
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PORTAL = os.path.join(ROOT, "apps", "portal")
+# `--only=<putanja>` (može više puta) ograničava prolaz na pojedine mape ili
+# datoteke portala. U ograničenom prolazu dodaju se samo standardne crte;
+# normalizator meta opisa i radio blok rade nad cijelim portalom pa se preskaču.
+ONLY = [a.split("=", 1)[1].strip().strip("/") for a in sys.argv if a.startswith("--only=")]
 
 ENTITIES = {
     "Nermin Sefić": r"Nermin Sefi[cć]",
@@ -107,7 +113,12 @@ def iter_pages():
     for dp, _dn, fn in os.walk(PORTAL):
         if "/." in dp or "podijeli" in dp or "index.html" not in fn:
             continue
-        yield os.path.join(dp, "index.html")
+        path = os.path.join(dp, "index.html")
+        if ONLY:
+            rel = os.path.relpath(path, PORTAL).replace(os.sep, "/")
+            if not any(rel == p or rel.startswith(p + "/") for p in ONLY):
+                continue
+        yield path
 
 
 def stamp(path, src):
@@ -140,6 +151,14 @@ def main():
             if not check:
                 with open(path, "w", encoding="utf-8", newline="") as f:
                     f.write(new)
+    if ONLY:
+        print(f"{'CHECK' if check else 'APPLY'}: standard lines {len(changed)} page(s); "
+              "meta: preskočeno (--only); radio: preskočeno (--only)")
+        if check and changed:
+            for c in changed[:20]:
+                print("  drift:", c)
+            return 1
+        return 0
     # meta descriptions: delegate to the normalizer (same rules, same results)
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "factory", "normalize_meta.py")]
     if not check:

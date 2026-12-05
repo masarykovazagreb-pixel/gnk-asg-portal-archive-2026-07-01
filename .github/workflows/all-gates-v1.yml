@@ -20,6 +20,9 @@ on:
       - 'tests/**'
       - 'scripts/**'
       - 'ops/**'
+      # Worker je produkcijski runtime, a do sada nije bio okidač za gate:
+      # izmjena u workers/** nije pokretala nijednu obaveznu provjeru.
+      - 'workers/**'
       - '.github/workflows/**'
   workflow_dispatch:
 
