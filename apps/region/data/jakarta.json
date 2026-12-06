@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2026-12-06T03:18:14.289Z",
+  "updatedAt": "2026-12-06T15:37:37.309Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:18:08.837Z"
+      "checkedAt": "2026-12-06T15:37:30.736Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: empty response",
-        "https://nasional.kompas.com/rss: empty response"
+        "https://www.kompas.com/rss: HTTP 404",
+        "https://nasional.kompas.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-06T03:18:10.503Z"
+      "checkedAt": "2026-12-06T15:37:33.130Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2026-12-06T03:18:11.378Z"
+      "checkedAt": "2026-12-06T15:37:34.348Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-06T03:18:12.123Z"
+      "checkedAt": "2026-12-06T15:37:35.147Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:18:12.450Z"
+      "checkedAt": "2026-12-06T15:37:35.519Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:18:12.871Z"
+      "checkedAt": "2026-12-06T15:37:36.231Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:18:12.965Z"
+      "checkedAt": "2026-12-06T15:37:36.351Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,335 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2026-12-06T03:18:14.288Z"
+      "checkedAt": "2026-12-06T15:37:37.308Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2026-12-06-republika-ryno-maskot-world-esports-championship-2026-45aa9e",
+      "title": "Ryno, Maskot World Esports Championship 2026 yang Terinspirasi Badak Jawa",
+      "summary": "JAKARTA — Badak Jawa yang selama ini menjadi salah satu simbol kekayaan alam Indonesia kini mendapat panggung di arena esports dunia. Satwa langka yang menjadi ikon Banten itu diangkat...",
+      "date": "2026-12-06T15:36:46.000Z",
+      "url": "https://news.republika.co.id/berita/tpmrda348/ryno-maskot-world-esports-championship-2026-yang-terinspirasi-badak-jawa",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Sport"
+      ],
+      "author": "Israr Itah",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/ryno-maskot-resmi-world-esports-championship-2026-wec26-yang_261206223343-551.jpeg",
+      "imageAlt": "Ryno, Maskot World Esports Championship 2026 yang Terinspirasi Badak Jawa",
+      "addedAt": "2026-12-06T15:37:36.231Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-anggota-dpr-dorong-peran-destana-untuk-28425e",
+      "title": "Anggota DPR dorong peran Destana untuk mitigasi bencana di Cirebon",
+      "summary": "Anggota Komisi VIII DPR RI Selly Andriany Gantina mendorong Pemerintah Kabupaten Cirebon, Jawa Barat, mengoptimalkan ...",
+      "date": "2026-12-06T15:31:23.000Z",
+      "url": "https://www.antaranews.com/berita/5902779/anggota-dpr-dorong-peran-destana-untuk-mitigasi-bencana-di-cirebon",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/1001707200.jpg",
+      "imageAlt": "Anggota DPR dorong peran Destana untuk mitigasi bencana di Cirebon",
+      "addedAt": "2026-12-06T15:37:30.737Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-gubernur-sumut-minta-golkar-dukung-cfd88a",
+      "title": "Gubernur Sumut minta Golkar dukung pecepatan pembangunan di daerah",
+      "summary": "Gubernur Sumatera Utara (Sumut) Bobby Afif Nasution meminta Partai Golkar mendukung program pembangunan seluruh daerah ...",
+      "date": "2026-12-06T15:31:13.000Z",
+      "url": "https://www.antaranews.com/berita/5902775/gubernur-sumut-minta-golkar-dukung-pecepatan-pembangunan-di-daerah",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/1001213533.jpg",
+      "imageAlt": "Gubernur Sumut minta Golkar dukung pecepatan pembangunan di daerah",
+      "addedAt": "2026-12-06T15:37:30.737Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-video-18-damkar-dikerahkan-menjinakkan-api-600553",
+      "title": "VIDEO: 18 Damkar Dikerahkan Menjinakkan Api dan Tidak Ada Korban Jiwa",
+      "summary": "Sebuah pabrik penggilingan biji plastik di kawasan Cikarang Barat, Kabupaten Bekasi, terbakar hebat pada Minggu pagi.",
+      "date": "2026-12-06T15:30:29.000Z",
+      "url": "https://www.cnnindonesia.com/tv/20261206215128-410-1435654/video-18-damkar-dikerahkan-menjinakkan-api-dan-tidak-ada-korban-jiwa",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/06/thumbnail-video-1796568780565_169.jpeg?w=360&q=90",
+      "imageAlt": "VIDEO: 18 Damkar Dikerahkan Menjinakkan Api dan Tidak Ada Korban Jiwa",
+      "addedAt": "2026-12-06T15:37:35.520Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-hasil-liga-belanda-maarten-paes-cleansheet-017bfd",
+      "title": "Hasil Liga Belanda: Maarten Paes Cleansheet, Ajax Gebuk Utrecht 4-0",
+      "summary": "Maarten Paes mencatatkan cleansheet saat membela Ajax menghadapi FC Utrecht di Stadion Johann Cruyff Arena, Minggu (6/12) malam.",
+      "date": "2026-12-06T15:27:49.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261206222309-142-1435656/hasil-liga-belanda-maarten-paes-cleansheet-ajax-gebuk-utrecht-4-0",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/05/24/maarten-paes-merayakan-kemenangan-ajax-1779633423886_169.jpeg?w=360&q=90",
+      "imageAlt": "Hasil Liga Belanda: Maarten Paes Cleansheet, Ajax Gebuk Utrecht 4-0",
+      "addedAt": "2026-12-06T15:37:35.520Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-krakatau-steel-kolaborasi-perluas-akses-ce58a7",
+      "title": "Krakatau Steel kolaborasi perluas akses kerja penyandang disabilitas",
+      "summary": "PT Krakatau Steel (Persero) Tbk berkolaborasi dengan PT Permodalan Nasional Madani (PNM) dan Pemerintah Provinsi Banten ...",
+      "date": "2026-12-06T15:27:01.000Z",
+      "url": "https://www.antaranews.com/berita/5902771/krakatau-steel-kolaborasi-perluas-akses-kerja-penyandang-disabilitas",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/1000242812.jpg",
+      "imageAlt": "Krakatau Steel kolaborasi perluas akses kerja penyandang disabilitas",
+      "addedAt": "2026-12-06T15:37:30.737Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-salju-pertama-pada-musim-dingin-otoritas-1d8bbf",
+      "title": "Salju pertama pada musim dingin, otoritas Beijing keluarkan sinyal peringatan",
+      "summary": "Warga berjalan saat hujan salju turun pertama kali pada musim dingin 2026 di kawasan perbelanjaan Sanlitun Taikoo Li, ...",
+      "date": "2026-12-06T15:22:29.000Z",
+      "url": "https://www.antaranews.com/foto/5902767/salju-pertama-pada-musim-dingin-otoritas-beijing-keluarkan-sinyal-peringatan",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/Salju-perdana-musim-dingin-2026-turun-di-Beijing-061226-dln-12A.jpg",
+      "imageAlt": "Salju pertama pada musim dingin, otoritas Beijing keluarkan sinyal peringatan",
+      "addedAt": "2026-12-06T15:37:30.737Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-koalisi-arab-saudi-klaim-cegat-6-drone-2865d4",
+      "title": "Koalisi Arab Saudi Klaim Cegat 6 Drone Houthi di Riyadh dan Selatan",
+      "summary": "Koalisi militer pimpinan Arab Saudi yang memerangi kelompok Houthi di Yaman menyatakan sistem pertahanan udaranya berhasil cegat dan menghancurkan enam drone.",
+      "date": "2026-12-06T15:20:39.000Z",
+      "url": "https://www.cnnindonesia.com/internasional/20261206204108-120-1435652/koalisi-arab-saudi-klaim-cegat-6-drone-houthi-di-riyadh-dan-selatan",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://akcdn.detik.net.id/visual/2026/10/04/milisi-houthi-gempur-fasilitas-minyak-arab-saudi-1791098540638_169.jpeg?w=360&q=90",
+      "imageAlt": "Koalisi Arab Saudi Klaim Cegat 6 Drone Houthi di Riyadh dan Selatan",
+      "addedAt": "2026-12-06T15:37:35.520Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pln-teken-ppa-dua-proyek-pltb-di-jeneponto-aa797f",
+      "title": "PLN teken PPA dua proyek PLTB di Jeneponto, Sulsel",
+      "summary": "PT PLN (Persero) meneken Power Purchase Agreement (PPA) atau Perjanjian Jual Beli Listrik untuk dua proyek Pembangkit ...",
+      "date": "2026-12-06T15:16:58.000Z",
+      "url": "https://www.antaranews.com/berita/5902763/pln-teken-ppa-dua-proyek-pltb-di-jeneponto-sulsel",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/1003403881.jpg",
+      "imageAlt": "PLN teken PPA dua proyek PLTB di Jeneponto, Sulsel",
+      "addedAt": "2026-12-06T15:37:30.737Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pss-sleman-tumbangkan-persita-3-2-di-9ec49c",
+      "title": "PSS Sleman tumbangkan Persita 3-2 di Maguwoharjo",
+      "summary": "PSS Sleman menumbangkan Persita Tangerang dengan skor 3-2 dalam pertandingan pekan ke-12 BRI Super League 2026/2027 di ...",
+      "date": "2026-12-06T15:16:50.000Z",
+      "url": "https://www.antaranews.com/berita/5902759/pss-sleman-tumbangkan-persita-3-2-di-maguwoharjo",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/274701.jpg",
+      "imageAlt": "PSS Sleman tumbangkan Persita 3-2 di Maguwoharjo",
+      "addedAt": "2026-12-06T15:37:30.737Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-peringatkan-petugas-haji-menhaj-keluarkan-8c77ed",
+      "title": "Peringatkan Petugas Haji Menhaj Keluarkan Kalau Tak Siap",
+      "summary": "Menteri Haji dan Umrah Mochamad Irfan Yusuf berharap seluruh petugas haji 1448 H/2027 M memiliki kesiapan, kemampuan, dan dedikasi tinggi dalam melayani jamaah. Dia menegaskan, tugas melayani tamu Allah...",
+      "date": "2026-12-06T15:15:01.000Z",
+      "url": "https://republika.co.id/page/shorts/yt-tpmqd1351552942/peringatkan-petugas-haji-menhaj-keluarkan-kalau-tak-siap",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Dailynews"
+      ],
+      "author": "tim video",
+      "theme": "politika",
+      "image": "https://static.republika.co.id/uploads/images/medium_portrait/040327500-1796570103-oardefaultjpg.jpg",
+      "imageAlt": "Peringatkan Petugas Haji Menhaj Keluarkan Kalau Tak Siap",
+      "addedAt": "2026-12-06T15:37:36.231Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-musyawarah-dalam-pengangkatan-wakil-88c3e2",
+      "title": "Musyawarah dalam Pengangkatan Wakil Presiden",
+      "summary": "Setelah mundurnya Gibran Rakabuming Raka dari posisi Wakil Presiden Republik Indonesia, Presiden Prabowo Subianto sesuai konstitusi mengajukan dua nama calon Wakil Presiden. Sosok yang diajukan adalah Andi Amran Sulaiman, Menteri...",
+      "date": "2026-12-06T15:11:00.000Z",
+      "url": "https://opini.republika.co.id/berita/tpk1bh320/musyawarah-dalam-pengangkatan-wakil-presiden",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Kolom"
+      ],
+      "author": "Nashih Nashrullah",
+      "theme": "politika",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/041661700-1794292115-830-556.jpg",
+      "imageAlt": "Musyawarah dalam Pengangkatan Wakil Presiden",
+      "addedAt": "2026-12-06T15:37:36.231Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-foto-mahakarya-arkeologi-raksasa-tarapaca-c4bbf4",
+      "title": "FOTO: Mahakarya Arkeologi Raksasa Tarapaca di Gurun Atacama Chile",
+      "summary": "Raksasa Tarapaca atau Tarapacá Giant di Chile dikenal sebagai destinasi wisata sejarah pemegang rekor geoglif figur manusia prasejarah terbesar di dunia.",
+      "date": "2026-12-06T15:00:11.000Z",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261204175927-272-1435126/foto-mahakarya-arkeologi-raksasa-tarapaca-di-gurun-atacama-chile",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/lukisan-tanah-prasejarah-terbesar-di-dunia-yang-tersembunyi-di-gurun-atacama-1796381953519_169.jpeg?w=360&q=90",
+      "imageAlt": "FOTO: Mahakarya Arkeologi Raksasa Tarapaca di Gurun Atacama Chile",
+      "addedAt": "2026-12-06T15:37:35.520Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-indonesia-raih-empat-emas-leani-ratri-62ca5f",
+      "title": "Indonesia Raih Empat Emas, Leani Ratri Oktila Penyumbang Prestasi Terbesar di Para Badminton International 2026",
+      "summary": "Indonesia meraih empat medali emas di Polytron Indonesia Para Badminton International 2026 dari nomor Tunggal Putri SL 4, Ganda Putra SL 3 - SU 5, Ganda Putri SL 3...",
+      "date": "2026-12-06T15:00:01.000Z",
+      "url": "https://skor.id/posts/796188/indonesia-raih-empat-emas-leani-ratri-oktila-penyumbang-prestasi-terbesar-di-para-badminton-international-2026",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "rat",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/014405000-1796569201-261206205944-351jpeg.jpeg",
+      "imageAlt": "Indonesia Raih Empat Emas, Leani Ratri Oktila Penyumbang Prestasi Terbesar di Para Badminton International 2026",
+      "addedAt": "2026-12-06T15:37:36.232Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-politik-israel-masih-runyem-pengganti-359a6a",
+      "title": "Politik Israel Masih Runyem, Pengganti Netanyahu Sibuk Cari-Cari Ini",
+      "summary": "Ini dia kabar terbaru politik Israel yang makin runyem.",
+      "date": "2026-12-06T15:00:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261206162515-4-791494/politik-israel-masih-runyem-pengganti-netanyahu-sibuk-cari-cari-ini",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://awsimages.detik.net.id/visual/2026/10/28/pemilihan-umum-israel-yang-digelar-di-tengah-situasi-perang-berakhir-tanpa-pemenang-yang-jelas-berdasarkan-hasil-hitung-cepat--1793149823256_169.jpeg?w=1200&q=90",
+      "imageAlt": "Politik Israel Masih Runyem, Pengganti Netanyahu Sibuk Cari-Cari Ini",
+      "addedAt": "2026-12-06T15:37:36.351Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-video-menanti-wapres-dampingi-prabowo-5662c0",
+      "title": "VIDEO: Menanti Wapres Dampingi Prabowo, Sugiono atau Amran?",
+      "summary": "Hanya menghitung hari, Indonesia akhirnya memiliki wapres baru mendampingi Presiden Prabowo.",
+      "date": "2026-12-06T14:45:02.000Z",
+      "url": "https://www.cnnindonesia.com/tv/20261206210311-410-1435648/video-menanti-wapres-dampingi-prabowo-sugiono-atau-amran",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/06/thumbnail-video-1796567322415_169.jpeg?w=360&q=90",
+      "imageAlt": "VIDEO: Menanti Wapres Dampingi Prabowo, Sugiono atau Amran?",
+      "addedAt": "2026-12-06T15:37:35.520Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-jepang-pangkas-10-000-personel-angkatan-9cd985",
+      "title": "Jepang Pangkas 10.000 Personel Angkatan Darat, Beralih ke AI dan Drone",
+      "summary": "Kementerian Pertahanan Jepang rencanakan pemangkasan 10.000 personel GSDF dalam 10 tahun akibat kekurangan tenaga. Fokus pada teknologi dan anggaran pertahanan.",
+      "date": "2026-12-06T14:45:00.000Z",
+      "url": "https://www.cnbcindonesia.com/research/20261206133815-128-791475/jepang-pangkas-10000-personel-angkatan-darat-beralih-ke-ai-dan-drone",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://awsimages.detik.net.id/visual/2022/11/07/ilustrasi-bendera-jepang_169.jpeg?w=1200&q=90",
+      "imageAlt": "Jepang Pangkas 10.000 Personel Angkatan Darat, Beralih ke AI dan Drone",
+      "addedAt": "2026-12-06T15:37:36.351Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-kemenangan-persib-di-kandang-persebaya-b6c3a2",
+      "title": "Kemenangan Persib di Kandang Persebaya Diwarnai Insiden, Thom Haye Mengaku Jadi Korban Pemukulan",
+      "summary": "Gelandang Persib Bandung, Thom Haye. Sumber:(Grafis: Skor.id)SKOR.id - Kemenangan Persib Bandung atas Persebaya Surabaya dalam lanjutan Super League 2026-2027 diwarnai insiden kurang terpuji. Gelandang Maung Bandung, Thom Haye, mengaku...",
+      "date": "2026-12-06T14:35:01.000Z",
+      "url": "https://skor.id/posts/796192/kemenangan-persib-di-kandang-persebaya-diwarnai-insiden-thom-haye-mengaku-jadi-korban-pemukulan",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "sport",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/031887400-1796567701-medium_Skor_id_f0429275eb_1764.jpeg",
+      "imageAlt": "Kemenangan Persib di Kandang Persebaya Diwarnai Insiden, Thom Haye Mengaku Jadi Korban Pemukulan",
+      "addedAt": "2026-12-06T15:37:36.232Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-putin-pamer-kapal-nuklir-raksasa-pemecah-es-d3f542",
+      "title": "Putin Pamer Kapal Nuklir Raksasa Pemecah Es, Ini Penampakannya",
+      "summary": "Presiden Rusia Vladimir Putin menyaksikan langsung peluncuran kapal pemecah es bertenaga nuklir bernama Leningrad.",
+      "date": "2026-12-06T14:30:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261206152124-7-791484/putin-pamer-kapal-nuklir-raksasa-pemecah-es-ini-penampakannya",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/06/presiden-rusia-vladimir-putin-menyaksikan-langsung-peluncuran-kapal-pemecah-es-bertenaga-nuklir-bernama-leningrad-di-galangan--1796545119939_169.jpeg?w=1200&q=90",
+      "imageAlt": "Putin Pamer Kapal Nuklir Raksasa Pemecah Es, Ini Penampakannya",
+      "addedAt": "2026-12-06T15:37:36.351Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-ini-kabar-terbaru-proyek-krl-surabaya-b08259",
+      "title": "Ini Kabar Terbaru Proyek KRL Surabaya-Sidoarjo",
+      "summary": "Proyek Surabaya Regional Railway Line (SRRL) bertujuan meningkatkan transportasi massal. Ini bocoran terbarunya.",
+      "date": "2026-12-06T14:15:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261206123413-4-791466/ini-kabar-terbaru-proyek-krl-surabaya-sidoarjo",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2026/02/03/commuter-line-melintas-di-kawasan-stasiun-manggarai-jakarta-selasa-322026-cnbc-iindonesiamuhammad-sabki-1770117196549_169.jpeg?w=1200&q=90",
+      "imageAlt": "Ini Kabar Terbaru Proyek KRL Surabaya-Sidoarjo",
+      "addedAt": "2026-12-06T15:37:36.352Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-muka-air-danau-toba-rata-rata-turun-2-6-cm-07f857",
+      "title": "Muka Air Danau Toba Rata-rata Turun 2,6 Cm/Tahun, Ada Fenomena Apa?",
+      "summary": "Penurunan muka air Danau Toba mencapai 1,6 meter dalam sembilan bulan. Ini biang keroknya.",
+      "date": "2026-12-06T14:00:00.000Z",
+      "url": "https://www.cnbcindonesia.com/tech/20261206165931-37-791498/muka-air-danau-toba-rata-rata-turun-26-cm-tahun-ada-fenomena-apa",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "https://awsimages.detik.net.id/visual/2024/05/18/danau-toba-dok-kementerian-pupr_169.jpeg?w=1200&q=90",
+      "imageAlt": "Muka Air Danau Toba Rata-rata Turun 2,6 Cm/Tahun, Ada Fenomena Apa?",
+      "addedAt": "2026-12-06T15:37:36.352Z"
+    },
     {
       "slug": "jakarta-2026-12-06-antara-sering-sembelit-waspadai-7-jenis-makanan-f963a5",
       "title": "Sering sembelit? Waspadai 7 jenis makanan yang perlu dibatasi",

@@ -4,23 +4,17 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-06T03:16:54.582Z",
+  "updatedAt": "2026-12-06T15:35:19.591Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 50,
       "corrupt": 0,
-      "errors": [
-        "https://telex.hu/rss: HTTP 403",
-        "https://telex.hu/rss/belfold: HTTP 403",
-        "https://telex.hu/rss/kulfold: HTTP 403",
-        "https://telex.hu/rss/gazdasag: HTTP 403",
-        "https://telex.hu/rss/sport: HTTP 403"
-      ],
-      "checkedAt": "2026-12-06T03:16:51.507Z"
+      "errors": [],
+      "checkedAt": "2026-12-06T15:35:16.050Z"
     },
     {
       "id": "444",
@@ -30,7 +24,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:16:51.667Z"
+      "checkedAt": "2026-12-06T15:35:16.284Z"
     },
     {
       "id": "hvg",
@@ -40,7 +34,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:16:51.809Z"
+      "checkedAt": "2026-12-06T15:35:16.360Z"
     },
     {
       "id": "portfolio",
@@ -50,7 +44,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:16:52.376Z"
+      "checkedAt": "2026-12-06T15:35:17.064Z"
     },
     {
       "id": "index",
@@ -62,7 +56,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-06T03:16:54.169Z"
+      "checkedAt": "2026-12-06T15:35:18.920Z"
     },
     {
       "id": "24hu",
@@ -72,7 +66,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T03:16:54.311Z"
+      "checkedAt": "2026-12-06T15:35:18.987Z"
     },
     {
       "id": "mandiner",
@@ -84,10 +78,536 @@
       "errors": [
         "https://mandiner.hu/rss: prazan feed"
       ],
-      "checkedAt": "2026-12-06T03:16:54.581Z"
+      "checkedAt": "2026-12-06T15:35:19.591Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-06-telex-mar-latszik-az-adatokbol-hogy-kiknek-a-d9d63d",
+      "title": "Már látszik az adatokból, hogy kiknek a munkalehetőségeit veszélyezteti leginkább az MI",
+      "summary": "A mesterséges intelligencia első áldozatai azok lehetnek, akik még el sem kezdték a karrierjüket.",
+      "date": "2026-12-06T15:31:54.000Z",
+      "url": "https://telex.hu/gazdasag/2026/12/06/munka-elvesz-mesterseges-intelligencia-hol-felmeres-adatok",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "Angel Marianna",
+      "theme": "ai",
+      "image": "https://assets.telex.hu/images/20261206/1796569304-temp-7jhojanpjmgk2hiepnk_cimlap-normal.jpg",
+      "imageAlt": "Már látszik az adatokból, hogy kiknek a munkalehetőségeit veszélyezteti leginkább az MI",
+      "addedAt": "2026-12-06T15:35:16.050Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-portfolio-indul-az-alkotmanyozas-all-a-bal-a-894d8e",
+      "title": "Indul az alkotmányozás, áll a bál a honvédség missziója körül - Percről percre a Tisza-kormány lépéseiről vasárnap",
+      "summary": "Elindult az új magyar alkotmány kidolgozásának folyamata, amelybe a kormányzat a társadalom széles rétegeit, a civil szervezeteket és a politikai pártokat is be kívánja vonni – jelentette be Magyar Péter miniszterelnök egy Facebook-videóban. A miniszterelnök Török Gábor politikai elemzővel találkozott. A Fidesz azzal vádolja Ruszin-Szendi Romulusz honvédelmi minisztert, hogy vezérkari főnökként még ő javasolta a csádi missziót a honvédség döntéshozóinak, a miniszter mindent tagad és szégyenteljesnek nevezte a missziót. Cikkünk folyamatosan frissül a Tisza-kormány vasárnapi döntéseivel.",
+      "date": "2026-12-06T15:28:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20261206/indul-az-alkotmanyozas-all-a-bal-a-honvedseg-misszioja-korul-percrol-percre-a-tisza-kormany-lepeseirol-vasarnap-881678",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/m/a/g/magyar-peter-875674.jpg",
+      "imageAlt": "Indul az alkotmányozás, áll a bál a honvédség missziója körül - Percről percre a Tisza-kormány lépéseiről vasárnap",
+      "addedAt": "2026-12-06T15:35:17.064Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-portfolio-orszagos-konyhaellenorzest-jelentett-be-a-c75a54",
+      "title": "Országos konyhaellenőrzést jelentett be a kormány",
+      "summary": "Országos ellenőrzés indult a közétkeztetésben, amelynek során jövő év április 30-ig több mint ezer konyhát vizsgálnak át a hatóságok. Az akciót a Nébih és a népegészségügyi hatóság szakemberei irányítják.",
+      "date": "2026-12-06T15:28:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20261206/orszagos-konyhaellenorzest-jelentett-be-a-kormany-881720",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/i/s/k/iskola-gyerek-ebed-menza-476348.jpg",
+      "imageAlt": "Országos konyhaellenőrzést jelentett be a kormány",
+      "addedAt": "2026-12-06T15:35:17.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-hvg-reszkessetek-betorok-helyett-magyar-peter-cbe6fb",
+      "title": "„Reszkessetek, betörők! helyett” – Magyar Péter és Kapitány István is ezt a filmet ajánlja karácsonyra",
+      "summary": "A gazdasági és energetikai miniszter az idei év egyik legjobb karácsonyi filmjének tartja Herendi Gábor „Karácsonyra megjövök” című vígjátékát, a kormányfő szerint kötelező ünnepi program.",
+      "date": "2026-12-06T15:26:43.000Z",
+      "url": "https://hvg.hu/kultura/20261206_magyar-peter-kapitany-istvan-filmajanlo-karacsonyra-megjovok-herendi-gabor",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Kult",
+        "mozi - film - sorozatok",
+        "Magyar Péter",
+        "Kapitány István"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "politika",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/feb264cc-0123-4608-823e-1f7bafe702ae.jpg",
+      "imageAlt": "„Reszkessetek, betörők! helyett” – Magyar Péter és Kapitány István is ezt a filmet ajánlja karácsonyra",
+      "addedAt": "2026-12-06T15:35:16.361Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-24hu-micsoda-gyonyoru-tundermese-baratom-f881af",
+      "title": "„Micsoda gyönyörű tündérmese, barátom” – Verstappen futamgyőzelemmel búcsúzott versenymérnökétől",
+      "summary": "Érzelmekkel teli futam volt Verstappen számára, aki a győzelmet a napokban elhunyt nagybátyjának ajánlotta. The post „Micsoda gyönyörű tündérmese, barátom” – Verstappen futamgyőzelemmel búcsúzott versenymérnökétől first appeared on 24.hu .",
+      "date": "2026-12-06T15:24:57.000Z",
+      "url": "https://24.hu/sport/forma-1/2026/12/06/max-verstappen-abu-dzabi-nagydij-gianpiero-lambiase/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Forma-1",
+        "forma-1",
+        "forma 1",
+        "abu-dzabi nagydíj"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/maxiabu-1024x576.jpg",
+      "imageAlt": "„Micsoda gyönyörű tündérmese, barátom” – Verstappen futamgyőzelemmel búcsúzott versenymérnökétől",
+      "addedAt": "2026-12-06T15:35:18.988Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-444-magyar-rendszamu-autoval-gazoltak-el-egy-ba3966",
+      "title": "Magyar rendszámú autóval gázoltak el egy osztrák nyugdíjast, miután elraboltak tőle 5000 eurót",
+      "summary": "A tettesek Pornóapáti irányába menekültek.",
+      "date": "2026-12-06T15:22:29.000Z",
+      "url": "https://444.hu/2026/12/06/magyar-rendszamu-autoval-gazoltak-el-egy-osztrak-nyugdijast-miutan-elraboltak-tole-5000-eurot?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "Németlövő",
+        "burgenland",
+        "Magyarország",
+        "rablás"
+      ],
+      "author": "Jelinek Anna",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8IrARIE7cfpGG4A7s.png",
+      "imageAlt": "Magyar rendszámú autóval gázoltak el egy osztrák nyugdíjast, miután elraboltak tőle 5000 eurót",
+      "addedAt": "2026-12-06T15:35:16.285Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-telex-megneztek-mi-tortenik-ha-megfizetik-a-jo-373f62",
+      "title": "Megnézték, mi történik, ha megfizetik a jó tanárokat: a lemaradó iskolák felzárkóztak az átlaghoz",
+      "summary": "Jelentős bérpótlékkal csábították a legjobb tanárokat a lemaradó iskolákba, a diákok eredményei pedig ugrásszerűen javultak. Aztán megvágták a pótlékokat, és a folyamat megfordult.",
+      "date": "2026-12-06T15:14:29.000Z",
+      "url": "https://telex.hu/gazdasag/2026/12/06/iskola-felzarkoztatas-kutatas-texas-defacto",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "Molnár Tímea Laura",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261110/1794316333-temp-dhs8g4kpq4picjldicd_cimlap-normal.jpg",
+      "imageAlt": "Megnézték, mi történik, ha megfizetik a jó tanárokat: a lemaradó iskolák felzárkóztak az átlaghoz",
+      "addedAt": "2026-12-06T15:35:16.051Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-24hu-megoltek-a-hamasz-katonai-vezetojet-gazaban-6b5a16",
+      "title": "Megölték a Hamász katonai vezetőjét Gázában",
+      "summary": "Szábih a Hamász katonai szárnyának már az ötödik parancsnoka, akivel a gázai háború kirobbanása óta végeztek. The post Megölték a Hamász katonai vezetőjét Gázában first appeared on 24.hu .",
+      "date": "2026-12-06T15:08:34.000Z",
+      "url": "https://24.hu/kulfold/2026/12/06/megoltek-hamasz-katonai-vezeto-gaza/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "hamász",
+        "gázai övezet",
+        "izraeli-hamász háború"
+      ],
+      "author": "Kovács Barna",
+      "theme": "rat",
+      "image": "https://s.24.hu/app/uploads/2026/12/gaza-1-e1796569435809-1024x577.jpg",
+      "imageAlt": "Megölték a Hamász katonai vezetőjét Gázában",
+      "addedAt": "2026-12-06T15:35:18.988Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-24hu-vasarnapi-hatos-lotto-itt-vannak-a-december-e4cba0",
+      "title": "Vasárnapi hatos lottó: itt vannak a december 6-i nyerőszámok – ismét volt telitalálat",
+      "summary": "Ez a hat szám ért 60 millió forintot. The post Vasárnapi hatos lottó: itt vannak a december 6-i nyerőszámok – ismét volt telitalálat first appeared on 24.hu .",
+      "date": "2026-12-06T15:06:39.000Z",
+      "url": "https://24.hu/belfold/2026/12/06/hatos-lotto-szamok-2026-49-het/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "hatos lottó",
+        "szerencsejáték",
+        "nyerőszámok"
+      ],
+      "author": "Polák Zsóka",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-0499908040-e1796568966914-1024x577.jpg",
+      "imageAlt": "Vasárnapi hatos lottó: itt vannak a december 6-i nyerőszámok – ismét volt telitalálat",
+      "addedAt": "2026-12-06T15:35:18.988Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-444-hatalmas-erokkel-kerestek-a-borzsonyben-7da61c",
+      "title": "Hatalmas erőkkel keresték a Börzsönyben kiránduló párt a hegyimentők, aztán vasárnap kiderült, hogy nem is tűntek el",
+      "summary": "Tömegek kutattak utánuk egész éjszaka.",
+      "date": "2026-12-06T15:05:54.000Z",
+      "url": "https://444.hu/2026/12/06/hatalmas-erokkel-kerestek-a-borzsonyben-kirandulo-part-a-hegyimentok-aztan-vasarnap-kiderult-hogy-nem-is-tuntek-el?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "Pest Megyei Kutató-Mentő Szolgálat",
+        "hegyimentés",
+        "Börzsönyi Hegyimentő Szolgálat",
+        "börzsöny"
+      ],
+      "author": "Jelinek Anna",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/7qoo67j3Sp3hciPos.jpeg",
+      "imageAlt": "Hatalmas erőkkel keresték a Börzsönyben kiránduló párt a hegyimentők, aztán vasárnap kiderült, hogy nem is tűntek el",
+      "addedAt": "2026-12-06T15:35:16.285Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-hvg-akinek-megtelt-a-google-drive-vagy-elege-469b8e",
+      "title": "Akinek megtelt a Google Drive, vagy elege van belőle, pillanatok alatt áttérhet a Proton Drive-ra",
+      "summary": "Mindinkább magához csábítaná a svájci székhelyű Proton a felhasználókat: az e-mail migrációs funkciók bevezetése után most egy igen egyszerű módszert kínál az adatok Google Drive-ról történő áthelyezéséhez.",
+      "date": "2026-12-06T15:03:00.000Z",
+      "url": "https://hvg.hu/tudomany/20261206_easy-switch-for-proton-adatmentes-google-sriverol-proton-drivera",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Tech",
+        "tech",
+        "Google Drive",
+        "proton"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/1f5be8fc-3ea3-4986-8364-073f77a51243.jpg",
+      "imageAlt": "Akinek megtelt a Google Drive, vagy elege van belőle, pillanatok alatt áttérhet a Proton Drive-ra",
+      "addedAt": "2026-12-06T15:35:16.361Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-hvg-ho-havas-eso-onos-eso-eso-kod-szel-minden-a42cef",
+      "title": "Hó, havas eső, ónos eső, eső, köd, szél – minden lesz jövő héten",
+      "summary": "Változékonnyá válik az időjárás, csütörtökig lassú melegedés jön, hétvégére viszont megint megérkezik a lehűlés.",
+      "date": "2026-12-06T15:02:51.000Z",
+      "url": "https://hvg.hu/elet/20261206_heti-idojaras-elorejelzes-hungaromet",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Élet+Stílus",
+        "időjárás",
+        "meteorológia",
+        "HungaroMet"
+      ],
+      "author": "szerzo@hvg.hu (MTI)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/7e41749d-7e87-46cb-a3f6-d0e9d8256121.jpg",
+      "imageAlt": "Hó, havas eső, ónos eső, eső, köd, szél – minden lesz jövő héten",
+      "addedAt": "2026-12-06T15:35:16.361Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-24hu-a-felpuposodas-kulonosen-komoly-e4116c",
+      "title": "„A felpúposodás különösen komoly figyelmeztetés” – ezért potenciális veszélyforrás a powerbank a repülőgépen",
+      "summary": "Mekkora az esélye annak, hogy a mellettünk helyet foglaló utas előtt szikrázni kezd egy ilyen eszköz? És mivel veszélyesebb a powerbank egy mobiltelefonnál vagy egy laptopnál? Szakértőt kérdeztünk. The post „A felpúposodás különösen komoly figyelmeztetés” – ezért potenciális veszélyforrás a powerbank a repülőgépen first appeared on 24.hu .",
+      "date": "2026-12-06T15:01:52.000Z",
+      "url": "https://24.hu/kulfold/2026/12/06/repulogep-powerbank-veszelyforras-kun-robert/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "légiforgalom",
+        "légiközlekedés",
+        "powerbank"
+      ],
+      "author": "Vaskor Máté",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/gettyimages-2191105088-1024x576.jpg",
+      "imageAlt": "„A felpúposodás különösen komoly figyelmeztetés” – ezért potenciális veszélyforrás a powerbank a repülőgépen",
+      "addedAt": "2026-12-06T15:35:18.988Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-hvg-uristen-ezt-mi-is-ugyanigy-ejtjuk-magyar-627a59",
+      "title": "„Úristen, ezt mi is ugyanígy ejtjük!” – magyar követői miatt kezdett el nyelvet tanítani egy finn influenszer",
+      "summary": "A kommentekből vette észre Mimmumacrame finn tartalomgyártó, hogy tömegével kezdték el követni őt a magyarok a TikTokon és az Instagramon. A finn és a magyar nyelv hasonlóságai és a skandináv életstílus különleges közösséget hozott össze a közöségi médiában, amelyről az influenszert, Minna-Mari Kujalát kérdeztük.",
+      "date": "2026-12-06T15:00:00.000Z",
+      "url": "https://hvg.hu/360/20261206_mimmumacrame-finn-magyar-nyelv-influenszer-tiktok-instagram-minna-mari-kujala",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "hvg360",
+        "életmód",
+        "Finnország",
+        "magyar nyelv"
+      ],
+      "author": "szerzo@hvg.hu (Horváth Sára)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/d2eca4c5-b8ca-440c-a12b-08810ac5603a.jpg",
+      "imageAlt": "„Úristen, ezt mi is ugyanígy ejtjük!” – magyar követői miatt kezdett el nyelvet tanítani egy finn influenszer",
+      "addedAt": "2026-12-06T15:35:16.361Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-portfolio-a-parlamenti-munka-kilencven-szazaleka-nem-daa90f",
+      "title": "„A parlamenti munka kilencven százaléka nem látszik a kamerákon” – tiszás képviselő a frakcióülésekről, a Lex-Kubatovról és Szijjártó Péter kicsekkolásáról",
+      "summary": "Helyesen tette Magyar Péter, hogy miniszterelnökként sem váltott stílust - mondta a Portfolio-nak adott interjújában Veres Ádám, a Tisza Párt országgyűlési képviselője, aki a párt kommunikációs stábjában dolgozott. A kormánypárti politikus örül, hogy a Lex Kubatov az Alkotmánybírósághoz került, de azt mondta, Kubatov Gábor nem marad a Fradi elnöke. Veres Ádám a Tisza frakcióüléseiről azt mondta, lényegtelen, hogy milyen viták során jutnak el a közös álláspontig.",
+      "date": "2026-12-06T15:00:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20261206/a-parlamenti-munka-kilencven-szazaleka-nem-latszik-a-kamerakon-tiszas-kepviselo-a-frakcioulesekrol-a-lex-kubatovrol-es-szijjarto-peter-kicsekkolasarol-881280",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/i/m/a/image0-875254.jpg",
+      "imageAlt": "„A parlamenti munka kilencven százaléka nem látszik a kamerákon” – tiszás képviselő a frakcióülésekről, a Lex-Kubatovról és Szijjártó Péter kicsekkolásáról",
+      "addedAt": "2026-12-06T15:35:17.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-hvg-ertetlenul-alltak-a-nagy-felhajtas-elott-a-025586",
+      "title": "„Értetlenül álltak a nagy felhajtás előtt” – a Börzsönyben eltűnt fiataloknak fogalmuk sem volt róla, mekkora erőkkel keresik őket",
+      "summary": "Megtalálásukkor a hegyimentőknek azt mondták, hogy rájuk sötétedett, irányt tévesztettek és menedéket kerestek. A telefonjaik merültek, térerő pedig alig van a környéken. Nem voltak felkészülve egy börzsönyi éjszakai túrázásra, még egy elemlámpa sem volt náluk, egy kulcsosházba húzódtak be éjszakára.",
+      "date": "2026-12-06T14:58:32.000Z",
+      "url": "https://hvg.hu/itthon/20261206_borzsonyben-eltunt-fiatalok-nem-tudtak-mekkora-erokkel-keresik-oket",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "Magyarország",
+        "Börzsöny",
+        "eltűnés"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/a8844f3c-bce0-448b-b3ff-9524ace955a9.jpg",
+      "imageAlt": "„Értetlenül álltak a nagy felhajtás előtt” – a Börzsönyben eltűnt fiataloknak fogalmuk sem volt róla, mekkora erőkkel keresik őket",
+      "addedAt": "2026-12-06T15:35:16.361Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-telex-orult-csataban-nyerte-verstappen-a-9e5ebc",
+      "title": "Őrült csatában nyerte Verstappen a szezonzáró futamot",
+      "summary": "Hatalmas taktikai csatározásokat és több szoros előzést is hozott az Abu-dzabi Nagydíj. Az utolsó körökben dőlt el a verseny, és a konstruktőri világbajnokság harmadik helyének a sorsa.",
+      "date": "2026-12-06T14:55:50.000Z",
+      "url": "https://telex.hu/sport/2026/12/06/forma-1-abu-dzabi-nagydij",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Sport"
+      ],
+      "author": "Gulyás Ádám",
+      "theme": "sigurnost",
+      "image": "https://assets.telex.hu/images/20261206/1796567902-temp-4j3ben3hron15gihmgg_cimlap-normal.jpg",
+      "imageAlt": "Őrült csatában nyerte Verstappen a szezonzáró futamot",
+      "addedAt": "2026-12-06T15:35:16.051Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-hvg-magyar-peter-egy-vegkimerulesig-tolt-76afa4",
+      "title": "Magyar Péter egy végkimerülésig tolt maratoni befutóhoz hasonlítja a rendszerváltást",
+      "summary": "Egy a bostoni maratonon készült videó ihlette a miniszterelnök újabb bejegyzését.",
+      "date": "2026-12-06T14:53:26.000Z",
+      "url": "https://hvg.hu/elet/20261206_magyar-peter-maraton-befuto-video",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Élet+Stílus",
+        "politika",
+        "Magyar Péter",
+        "bostoni maraton"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "politika",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/de7273e0-d408-4e4e-8c46-da8ddb3e021a.jpg",
+      "imageAlt": "Magyar Péter egy végkimerülésig tolt maratoni befutóhoz hasonlítja a rendszerváltást",
+      "addedAt": "2026-12-06T15:35:16.361Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-24hu-elapadt-a-magyarorszagrol-erkezo-tamogatas-671397",
+      "title": "Elapadt a Magyarországról érkező támogatás, távozik a szlovén klubtól Mészáros Lőrinc üzlettársa",
+      "summary": "Szlovén sajtóinformáció szerint távozik a Nafta Lendava elnöki posztjáról Végh Gábor, NER-közeli üzletember, aki korábban a ZTE tulajdonosa volt. The post Elapadt a Magyarországról érkező támogatás, távozik a szlovén klubtól Mészáros Lőrinc üzlettársa first appeared on 24.hu .",
+      "date": "2026-12-06T14:49:24.000Z",
+      "url": "https://24.hu/sport/foci/2026/12/06/vegh-gabor-tavozik-nafta-lendava-szloven-focibajnoksag/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Foci",
+        "nk nafta",
+        "végh gábor",
+        "szlovénia"
+      ],
+      "author": "24.hu",
+      "theme": "sport",
+      "image": "https://s.24.hu/app/uploads/2026/12/afp__20260822__dpa-pa_260822-99-409931_dpai__v1__highres__tsv1860munichvsholsteinkie-1024x576.jpg",
+      "imageAlt": "Elapadt a Magyarországról érkező támogatás, távozik a szlovén klubtól Mészáros Lőrinc üzlettársa",
+      "addedAt": "2026-12-06T15:35:18.988Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-telex-cianmergezesben-halt-meg-egy-brit-ferfi-egy-1a47f7",
+      "title": "Ciánmérgezésben halt meg egy brit férfi egy sárgabarackmag-kivonatot tartalmazó étrend-kiegészítőtől",
+      "summary": "A férfi apja most betiltaná az ilyen termékek árusítását az Egyesült Királyságban.",
+      "date": "2026-12-06T14:47:40.000Z",
+      "url": "https://telex.hu/techtud/2026/12/06/sargabarackmag-kivonat-etrend-kiegeszito-halaleset-cianmergezes",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Techtud"
+      ],
+      "author": "Nagy Nikoletta",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261206/1796568438-temp-7oo9h06t6hcg4olfemo_cimlap-normal.jpg",
+      "imageAlt": "Ciánmérgezésben halt meg egy brit férfi egy sárgabarackmag-kivonatot tartalmazó étrend-kiegészítőtől",
+      "addedAt": "2026-12-06T15:35:16.051Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-telex-zelenszkij-trumpot-biralta-mert-putyint-fc48ba",
+      "title": "Zelenszkij Trumpot bírálta, mert Putyint meghívta a G20-ak floridai csúcstalálkozójára, Ukrajnát viszont nem",
+      "summary": "Ki a főnök itt, tette fel a kérdést az ukrán elnök. Putyin pedig jelezte, nem megy el a találkozóra.",
+      "date": "2026-12-06T14:47:30.000Z",
+      "url": "https://telex.hu/kulfold/2026/12/06/zelenszkij-trump-biralata-g20-tanacskozas-nincs-meghivas",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Külföld"
+      ],
+      "author": "Ághassi Attila",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261206/1796567088-temp-oqulg4pcilic5kilokn_cimlap-normal.jpg",
+      "imageAlt": "Zelenszkij Trumpot bírálta, mert Putyint meghívta a G20-ak floridai csúcstalálkozójára, Ukrajnát viszont nem",
+      "addedAt": "2026-12-06T15:35:16.051Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-24hu-orizetbe-vettek-egy-ferfit-a-bondi-beach-i-6ba511",
+      "title": "Őrizetbe vettek egy férfit a Bondi Beach-i megemlékezés előtt, fejszét és kést találtak nála",
+      "summary": "Tavaly 15 ember halt meg abban a terrortámadásban, amely során egy apa és a fia tüzet nyitott a hanukát ünneplő tömegre. The post Őrizetbe vettek egy férfit a Bondi Beach-i megemlékezés előtt, fejszét és kést találtak nála first appeared on 24.hu .",
+      "date": "2026-12-06T14:45:47.000Z",
+      "url": "https://24.hu/kulfold/2026/12/06/bondi-beach-megemlekezes-orizetbe-vettek/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "bondi beach",
+        "sydney"
+      ],
+      "author": "Polák Zsóka",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/afp__20261206__d9m99md__v1__highres__australiabondiattackanniversary-e1796567682440-1024x577.jpg",
+      "imageAlt": "Őrizetbe vettek egy férfit a Bondi Beach-i megemlékezés előtt, fejszét és kést találtak nála",
+      "addedAt": "2026-12-06T15:35:18.988Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-444-meghalt-a-leslie-mandoki-fele-dschinghis-ffa649",
+      "title": "Meghalt a Leslie Mandoki-féle Dschinghis Khan együttes alapítója és slágereinek szerzője",
+      "summary": "Ralph Siegel 81 éves volt.",
+      "date": "2026-12-06T14:19:45.000Z",
+      "url": "https://444.hu/2026/12/06/meghalt-a-leslie-mandoki-fele-dschighis-khan-egyuttes-alapitoja-es-slagereinek-szerzoje?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "eurovíziós dalfesztivál",
+        "Leslie Mandoki",
+        "Ralph Siegel",
+        "Dschinghis Khan"
+      ],
+      "author": "Jelinek Anna",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8QOf5ZT7xdkv1Xx1Dss.jpeg",
+      "imageAlt": "Meghalt a Leslie Mandoki-féle Dschinghis Khan együttes alapítója és slágereinek szerzője",
+      "addedAt": "2026-12-06T15:35:16.285Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-portfolio-fegyveresek-tamadtak-a-vilag-egyik-252065",
+      "title": "Fegyveresek támadtak a világ egyik legnagyobb kiaknázatlan aranylelőhelyére",
+      "summary": "Fegyveresek támadták meg a kanadai Barrick Mining Reko Diq-i réz- és aranybánya-projektjét a pakisztáni Beludzsisztán tartományban, és több embert, köztük külföldieket is túszul ejtettek. A pakisztáni biztonsági erők azonnal megkezdték a túszok kiszabadítását, egy névtelen katonai forrás szerint a támadók három vagy négy embert tartanak fogva.",
+      "date": "2026-12-06T14:17:00.000Z",
+      "url": "https://www.portfolio.hu/global/20261206/fegyveresek-tamadtak-a-vilag-egyik-legnagyobb-kiaknazatlan-aranylelohelyere-881716",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/a/r/a/aranybanya-afrika-590214.jpg",
+      "imageAlt": "Fegyveresek támadtak a világ egyik legnagyobb kiaknázatlan aranylelőhelyére",
+      "addedAt": "2026-12-06T15:35:17.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-portfolio-igy-kezdj-bele-a-tozsdei-grafikonelemzesbe-7ea5f5",
+      "title": "Így kezdj bele a tőzsdei grafikonelemzésbe! - díjmentes, interaktív előadás",
+      "summary": "Szeretnél eligazodni a tőzsdei árfolyamok világában, de nem tudod, hol kezdd el? A technikai elemzés az egyik legfontosabb eszköz, amivel megtanulhatod felismerni a piaci lehetőségeket. Ha szeretnél magabiztosan mozogni a grafikonok között, és stabil alapokra építeni befektetési stratégiádat, akkor soron következő online előadásunk neked szól!",
+      "date": "2026-12-06T14:15:00.000Z",
+      "url": "https://www.portfolio.hu/befektetes/20261206/igy-kezdj-bele-a-tozsdei-grafikonelemzesbe-dijmentes-interaktiv-eloadas-427828",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Befektetés"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-1600287357-707893.jpg",
+      "imageAlt": "Így kezdj bele a tőzsdei grafikonelemzésbe! - díjmentes, interaktív előadás",
+      "addedAt": "2026-12-06T15:35:17.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-telex-visszaterne-a-pedofil-kepek-miatt-elitelt-5369cb",
+      "title": "Visszatérne a pedofil képek miatt elítélt műsorvezető, de a brit nyilvánosság nem hagyja",
+      "summary": "Huw Edwardsot két éve ítélték el, de most interjú, podcast, dokumentumfilm is készült róla. Az utóbbit a társadalmi és politikai nyomás miatt végül az adásba kerülés előtt két órával levették a műsorról.",
+      "date": "2026-12-06T14:13:08.000Z",
+      "url": "https://telex.hu/after/2026/12/06/huw-edwards-bbc-dokumentumfilm",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "After"
+      ],
+      "author": "Klág Dávid",
+      "theme": "politika",
+      "image": "https://assets.telex.hu/images/20261204/1796393903-temp-26qmv4aiktq6egepepg_cimlap-normal.jpg",
+      "imageAlt": "Visszatérne a pedofil képek miatt elítélt műsorvezető, de a brit nyilvánosság nem hagyja",
+      "addedAt": "2026-12-06T15:35:16.051Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-444-eszkalalodik-a-csad-haboru-csapasokat-adnak-20d1cc",
+      "title": "Eszkalálódik a Csád-háború, csapásokat adnak és csapásokat kapnak, videó közleményt, közlemény videót követ",
+      "summary": "A miniszterelnök Orbán Gáspár szerepét, a Fidesz Ruszin-Szendi Romulusz felelősségét firtatja.",
+      "date": "2026-12-06T14:08:18.000Z",
+      "url": "https://444.hu/2026/12/06/eszkalalodik-a-csad-haboru-csapasokat-adnak-es-csapasokat-kapnak-video-kozlemenyt-kozlemeny-videot-kovet?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "orbán gáspár",
+        "Ruszin-Szendi Romulusz",
+        "csádi misszió",
+        "magyar péter"
+      ],
+      "author": "Jelinek Anna",
+      "theme": "rat",
+      "image": "https://assets.4cdn.hu/kraken/85qSs5DE1sYw12Wh1s.jpeg",
+      "imageAlt": "Eszkalálódik a Csád-háború, csapásokat adnak és csapásokat kapnak, videó közleményt, közlemény videót követ",
+      "addedAt": "2026-12-06T15:35:16.285Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-06-444-g20-miamiban-putyinnak-esze-agaban-sincs-a41eaa",
+      "title": "G20 Miamiban – Putyinnak esze ágában sincs elmenni, Zelenszkijt pedig meg sem hívták",
+      "summary": "Idén ebből nem lesz béke.",
+      "date": "2026-12-06T13:56:12.000Z",
+      "url": "https://444.hu/2026/12/06/g20-miamiban-putyinnak-esze-agaban-sincs-elmenni-zelenszkijt-pedig-meg-sem-hivtak?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "orosz-ukrán háború",
+        "g20 csúcs",
+        "Volodimir Zelenszkij",
+        "vlagyimir putyin"
+      ],
+      "author": "Gazda Albert",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8JEcuqnPXnJ2iQTcs.jpeg",
+      "imageAlt": "G20 Miamiban – Putyinnak esze ágában sincs elmenni, Zelenszkijt pedig meg sem hívták",
+      "addedAt": "2026-12-06T15:35:16.285Z"
+    },
     {
       "slug": "budimpesta-2026-12-06-24hu-debrecen-eleg-nagy-varos-ahhoz-hogy-tobben-0be642",
       "title": "„Debrecen elég nagy város ahhoz, hogy többen legyenek a stadionban”",
