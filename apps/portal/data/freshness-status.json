@@ -1,14 +1,14 @@
 {
   "version": "GNK_ASG_FRESHNESS_V2",
-  "generatedAt": "2026-12-06T10:13:16.826Z",
-  "overall": "fresh",
+  "generatedAt": "2026-12-06T13:20:16.575Z",
+  "overall": "stale",
   "resources": {
     "weather": {
       "name": "Weather",
       "state": "fresh",
       "path": "apps/portal/data/weather-zagreb.json",
       "observedAt": "2026-12-06T10:13:16.787Z",
-      "ageMinutes": 0,
+      "ageMinutes": 187,
       "maxAgeMinutes": 420,
       "sourceState": "live"
     },
@@ -16,17 +16,17 @@
       "name": "News/AKTUAL",
       "state": "fresh",
       "path": "apps/portal/data/news-automation-status.json",
-      "observedAt": "2026-12-06T09:28:09.000Z",
-      "ageMinutes": 45,
+      "observedAt": "2026-12-06T13:20:16.000Z",
+      "ageMinutes": 0,
       "maxAgeMinutes": 290,
       "sourceState": true
     },
     "digitalAssets": {
       "name": "Digital Assets",
-      "state": "fresh",
+      "state": "stale",
       "path": "apps/portal/data/fast_market_status.json",
       "observedAt": "2026-12-05T16:17:46.986Z",
-      "ageMinutes": 1075,
+      "ageMinutes": 1262,
       "maxAgeMinutes": 1080,
       "sourceState": "ok"
     }
