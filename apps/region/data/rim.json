@@ -4,7 +4,7 @@
   "lang": "it",
   "city": "Rim",
   "country": "Italija",
-  "updatedAt": "2026-12-04T20:26:14.897Z",
+  "updatedAt": "2026-12-06T01:14:52.521Z",
   "sources": [
     {
       "id": "ansa",
@@ -14,22 +14,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:05.056Z"
+      "checkedAt": "2026-12-06T01:14:45.250Z"
     },
     {
       "id": "repubblica",
       "name": "la Repubblica",
       "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 30,
       "corrupt": 0,
-      "errors": [
-        "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTP 403",
-        "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTP 403",
-        "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTP 403",
-        "https://www.repubblica.it/rss/sport/rss2.0.xml: HTTP 403"
-      ],
-      "checkedAt": "2026-12-04T20:26:08.413Z"
+      "errors": [],
+      "checkedAt": "2026-12-06T01:14:45.704Z"
     },
     {
       "id": "ilpost",
@@ -41,7 +36,7 @@
       "errors": [
         "https://www.ilpost.it/feed/: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T20:26:09.934Z"
+      "checkedAt": "2026-12-06T01:14:47.622Z"
     },
     {
       "id": "sole24",
@@ -51,7 +46,7 @@
       "fetched": 37,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:10.830Z"
+      "checkedAt": "2026-12-06T01:14:48.539Z"
     },
     {
       "id": "corriere",
@@ -61,19 +56,17 @@
       "fetched": 69,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:11.515Z"
+      "checkedAt": "2026-12-06T01:14:49.187Z"
     },
     {
       "id": "lastampa",
       "name": "La Stampa",
       "url": "https://www.lastampa.it/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 49,
       "corrupt": 0,
-      "errors": [
-        "https://www.lastampa.it/rss: HTTP 403"
-      ],
-      "checkedAt": "2026-12-04T20:26:12.551Z"
+      "errors": [],
+      "checkedAt": "2026-12-06T01:14:50.263Z"
     },
     {
       "id": "fanpage",
@@ -85,7 +78,7 @@
       "errors": [
         "https://www.fanpage.it/feed/: HTTP 403"
       ],
-      "checkedAt": "2026-12-04T20:26:13.663Z"
+      "checkedAt": "2026-12-06T01:14:51.303Z"
     },
     {
       "id": "adnkronos",
@@ -97,10 +90,321 @@
       "errors": [
         "https://www.adnkronos.com/rss: nije feed"
       ],
-      "checkedAt": "2026-12-04T20:26:14.896Z"
+      "checkedAt": "2026-12-06T01:14:52.521Z"
     }
   ],
   "items": [
+    {
+      "slug": "rim-2026-12-06-lastampa-sala-si-al-polo-degli-scali-per-il-nord-eb7d2a",
+      "title": "Sala: “Sì al polo degli scali per il Nord Ovest, all’Italia serve il ministero dell’Energia”",
+      "summary": "Il sindaco di Milano: la casa è un’emergenza ma del piano del governo si sono perse le tracce",
+      "date": "2026-12-06T03:00:00.000Z",
+      "url": "https://www.lastampa.it/economia/2026/12/06/news/milano_sala_si_al_polo_degli_scali_per_il_nord_ovest-15819811/",
+      "source": "lastampa",
+      "sourceName": "La Stampa",
+      "categories": [
+        "/lastampa/economia"
+      ],
+      "author": "Giuseppe Bottero",
+      "theme": "politika",
+      "image": "https://www.gedistatic.it/content/gnn/img/lastampa/2026/12/05/215602585-b8fbd56a-26c3-48ca-a75f-8dc0c57c8234.jpg",
+      "imageAlt": "Sala: “Sì al polo degli scali per il Nord Ovest, all’Italia serve il ministero dell’Energia”",
+      "addedAt": "2026-12-06T01:14:50.263Z"
+    },
+    {
+      "slug": "rim-2026-12-06-ansa-allerta-a-singapore-per-virus-delle-zecche-21ce08",
+      "title": "Allerta a Singapore per virus delle zecche in espansione in Asia",
+      "summary": "Ricercatori ASTAR e Cina studiano patogeno Sftsv senza vaccino",
+      "date": "2026-12-06T00:11:40.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/06/allerta-a-singapore-per-virus-delle-zecche-in-espansione-in-asia_c8aea369-30d4-4b8c-bd62-bfcb1675b78d.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Allerta a Singapore per virus delle zecche in espansione in Asia",
+      "addedAt": "2026-12-06T01:14:45.250Z"
+    },
+    {
+      "slug": "rim-2026-12-06-repubblica-buffett-i-soldi-di-mio-padre-saranno-14abd6",
+      "title": "Buffett: “I soldi di mio padre saranno liberati dal dolore, andranno a chi ne ha bisogno”",
+      "summary": "Mio padre sapeva che il suo successo era un dono ricevuto in prestito: un dono che doveva essere restituito",
+      "date": "2026-12-06T00:00:00.000Z",
+      "url": "https://www.repubblica.it/esteri/2026/12/06/news/figlio_miliardario_buffett_soldi_di_mio_padre_andranno_a_chi_ne_ha_bisogno-425774694/",
+      "source": "repubblica",
+      "sourceName": "la Repubblica",
+      "categories": [
+        "Esteri"
+      ],
+      "author": "repubblicawww@repubblica.it (Redazione Repubblica.it)",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Buffett: “I soldi di mio padre saranno liberati dal dolore, andranno a chi ne ha bisogno”",
+      "addedAt": "2026-12-06T01:14:45.705Z"
+    },
+    {
+      "slug": "rim-2026-12-05-lastampa-zuncheddu-in-carcere-da-innocente-ora-5acde6",
+      "title": "Zuncheddu:“In carcere da innocente, ora chiedo 16 milioni. La gente sappia che cosa fanno i giudici”",
+      "summary": "Libero dopo 33 anni: “Adesso mi basta stare all’aria aperta. Vorrei lavorare, ma sono vecchio. Chi mi prende?”",
+      "date": "2026-12-05T23:00:00.000Z",
+      "url": "https://www.lastampa.it/cronaca/2026/12/06/news/zunchedduin_carcere_da_innocente_ora_chiedo_16_milioni_la_gente_sappia_che_cosa_fanno_i_giudici-15819814/",
+      "source": "lastampa",
+      "sourceName": "La Stampa",
+      "categories": [
+        "/lastampa/cronaca"
+      ],
+      "author": "Simonetta Selloni",
+      "theme": "drustvo",
+      "image": "https://www.gedistatic.it/content/gnn/img/lastampa/2026/12/05/213654769-50d57d98-2ed0-4f01-9af8-c02db0089b16.jpg",
+      "imageAlt": "Zuncheddu:“In carcere da innocente, ora chiedo 16 milioni. La gente sappia che cosa fanno i giudici”",
+      "addedAt": "2026-12-06T01:14:50.263Z"
+    },
+    {
+      "slug": "rim-2026-12-05-lastampa-huang-l-ombra-del-ricatto-di-pechino-con-4c4fae",
+      "title": "Huang, l’ombra del ricatto di Pechino: “Con Alice ho fatto sesso anche in Cina”",
+      "summary": "Dalle audizioni del Ceo di Nvidia nuovi dubbi sulla sicurezza Usa e Ue: «I servizi del Dragone sorvegliano gli hotel»",
+      "date": "2026-12-05T23:00:00.000Z",
+      "url": "https://www.lastampa.it/esteri/2026/12/06/news/huang_usa_cina_pechino_nvidia_sesso-15819836/",
+      "source": "lastampa",
+      "sourceName": "La Stampa",
+      "categories": [
+        "/lastampa/esteri"
+      ],
+      "author": "Jacopo Iacoboni",
+      "theme": "sigurnost",
+      "image": "https://www.gedistatic.it/content/gnn/img/lastampa/2026/12/05/220837611-f45ce1d5-a3a2-4141-aac3-838ad80bc52b.jpg",
+      "imageAlt": "Huang, l’ombra del ricatto di Pechino: “Con Alice ho fatto sesso anche in Cina”",
+      "addedAt": "2026-12-06T01:14:50.263Z"
+    },
+    {
+      "slug": "rim-2026-12-05-lastampa-tappeto-rosso-per-stalin-cosi-il-putinismo-104c00",
+      "title": "Tappeto rosso per “Stalin”. Così il putinismo riscrive la storia del leader sovietico",
+      "summary": "L’opera di Vladimir Bortko finanziata per compiacere il padrone del Cremlino",
+      "date": "2026-12-05T23:00:00.000Z",
+      "url": "https://www.lastampa.it/specchio/rubriche/il-reportage/2026/12/06/news/tappeto_rosso_per_stalin_cosi_il_putinismo_riscrive_la_storia_del_leader-15817500/",
+      "source": "lastampa",
+      "sourceName": "La Stampa",
+      "categories": [
+        "/lastampa/specchio/rubriche/il-reportage"
+      ],
+      "author": "Anna Zafesova",
+      "theme": "politika",
+      "image": "https://www.gedistatic.it/content/gnn/img/lastampa/2026/12/03/171502514-eddb0001-98fc-430d-9f2c-f0691ed5b052.jpg",
+      "imageAlt": "Tappeto rosso per “Stalin”. Così il putinismo riscrive la storia del leader sovietico",
+      "addedAt": "2026-12-06T01:14:50.263Z"
+    },
+    {
+      "slug": "rim-2026-12-05-lastampa-il-mistero-diabolich-un-delitto-insoluto-c1dc12",
+      "title": "Il “Mistero Diabolich”, un delitto insoluto nella Torino degli Anni ’50",
+      "summary": "Mario Giliberti venne ucciso con 18 coltellate. L’assassino chiamò La Stampa",
+      "date": "2026-12-05T23:00:00.000Z",
+      "url": "https://www.lastampa.it/specchio/rubriche/i-grandi-gialli/2026/12/06/news/il_mistero_diabolich_un_delitto_insoluto_nella_torino_degli_anni__50-15816725/",
+      "source": "lastampa",
+      "sourceName": "La Stampa",
+      "categories": [
+        "/lastampa/specchio/rubriche/i-grandi-gialli"
+      ],
+      "author": "Pierangelo Sapegno",
+      "theme": "drustvo",
+      "image": "https://www.gedistatic.it/content/gnn/img/lastampa/2026/12/02/223604942-d364b0fc-e963-461f-80e3-1ccf70bb1550.jpg",
+      "imageAlt": "Il “Mistero Diabolich”, un delitto insoluto nella Torino degli Anni ’50",
+      "addedAt": "2026-12-06T01:14:50.263Z"
+    },
+    {
+      "slug": "rim-2026-12-05-lastampa-cara-maria-a-30-anni-inizio-a-sentirmi-la-7ae799",
+      "title": "Cara Maria, a 30 anni inizio a sentirmi la cara amica zitella",
+      "summary": "Cara Maria,ho appena compiuto 30 anni, pochi ma nello stesso tempo moltissimi nella mia percezione, un traguardo oltre il quale c’è veramente l’età adulta e ho iniziato, anche se ...",
+      "date": "2026-12-05T23:00:00.000Z",
+      "url": "https://www.lastampa.it/specchio/rubriche/amore-moderno/2026/12/06/news/l_amore_moderno-15816696/",
+      "source": "lastampa",
+      "sourceName": "La Stampa",
+      "categories": [
+        "/lastampa/specchio/rubriche/amore-moderno"
+      ],
+      "author": "Maria Corbi",
+      "theme": "drustvo",
+      "image": "https://www.gedistatic.it/content/gnn/img/lastampa/2026/12/02/222153707-0cd76ae9-e805-4708-8a35-4dfd61604ae1.jpg",
+      "imageAlt": "Cara Maria, a 30 anni inizio a sentirmi la cara amica zitella",
+      "addedAt": "2026-12-06T01:14:50.263Z"
+    },
+    {
+      "slug": "rim-2026-12-05-ansa-allegri-non-ci-aspettavamo-sconfitta-girone-3edf8e",
+      "title": "Allegri, 'non ci aspettavamo sconfitta, girone d'andata disastroso'",
+      "summary": "Il tecnico del Napoli: \"Non ci sono scuse e alibi, dobbiamo fare tutti di più\"",
+      "date": "2026-12-05T22:45:14.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/05/allegri-non-ci-aspettavamo-sconfitta-girone-dandata-disastroso_d5f3b72b-821a-4a03-990a-06c34a58787f.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Allegri, 'non ci aspettavamo sconfitta, girone d'andata disastroso'",
+      "addedAt": "2026-12-06T01:14:45.250Z"
+    },
+    {
+      "slug": "rim-2026-12-05-ansa-calcio-italdonne-ai-mondiali-malago-mancava-21519f",
+      "title": "Calcio: Italdonne ai Mondiali, Malagò 'mancava questo tassello, chiuso un cerchio'",
+      "summary": "Commissario Figc su elezioni: 'competizione non prevista, specchio del Paese'",
+      "date": "2026-12-05T22:27:42.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/05/calcio-italdonne-ai-mondiali-malago-mancava-questo-tassello-chiuso-un-cerchio_cd1e30cf-db4d-45ff-ac60-daacbb20221b.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Calcio: Italdonne ai Mondiali, Malagò 'mancava questo tassello, chiuso un cerchio'",
+      "addedAt": "2026-12-06T01:14:45.250Z"
+    },
+    {
+      "slug": "rim-2026-12-05-ansa-calcio-italdonne-ai-mondiali-soncin-ci-4f548f",
+      "title": "Calcio: Italdonne ai Mondiali, Soncin 'ci aspetta un'estate di passione azzurra'",
+      "summary": "Ct azzurre: 'Mondiale è qualcosa di magico, le ragazze sono state fantastiche'",
+      "date": "2026-12-05T22:20:01.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/05/calcio-italdonne-ai-mondiali-soncin-ci-aspetta-unestate-di-passione-azzurra_37670b5e-20a8-4e8b-ade8-6742d7dda95a.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Calcio: Italdonne ai Mondiali, Soncin 'ci aspetta un'estate di passione azzurra'",
+      "addedAt": "2026-12-06T01:14:45.250Z"
+    },
+    {
+      "slug": "rim-2026-12-05-repubblica-mctominay-sbaglia-geubbels-no-il-lecce-ba8199",
+      "title": "McTominay sbaglia, Geubbels no: il Lecce affonda il Napoli, Allegri verso l’esonero",
+      "summary": "Il Maradona fischia la squadra e contesta le scelte del tecnico. Martedì in Champions contro il Bruges l’ultima spiaggia",
+      "date": "2026-12-05T22:06:09.000Z",
+      "url": "https://www.repubblica.it/sport/calcio/serie-a/napoli/2026/12/05/news/napoli_lecce_allegri_esonero-425775671/",
+      "source": "repubblica",
+      "sourceName": "la Repubblica",
+      "categories": [
+        "Napoli"
+      ],
+      "author": "repubblicawww@repubblica.it (Redazione Repubblica.it)",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "McTominay sbaglia, Geubbels no: il Lecce affonda il Napoli, Allegri verso l’esonero",
+      "addedAt": "2026-12-06T01:14:45.705Z"
+    },
+    {
+      "slug": "rim-2026-12-05-ansa-calcio-2-0-alla-finlandia-azzurre-cbf793",
+      "title": "Calcio: 2-0 alla Finlandia, azzurre qualificate ai Mondiali",
+      "summary": "I gol dell'Italia tutti nella ripresa: apre Caruso e chiude Cantore",
+      "date": "2026-12-05T22:03:50.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/05/calcio-2-0-alla-finlandia-azzurre-qualificate-ai-mondiali_41d4f389-7b2d-4014-a50b-da164dcc466e.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Calcio: 2-0 alla Finlandia, azzurre qualificate ai Mondiali",
+      "addedAt": "2026-12-06T01:14:45.250Z"
+    },
+    {
+      "slug": "rim-2026-12-05-repubblica-l-italia-femminile-vola-ai-mondiali-in-5734cf",
+      "title": "L’Italia femminile vola ai Mondiali in Brasile: Finlandia ko 2-0 nel ritorno della finale playoff",
+      "summary": "Le azzurre di Soncin vincono anche a Taranto dopo l’1-0 di Helsinki. Terza qualificazione consecutiva alla Coppa del Mondo",
+      "date": "2026-12-05T22:03:27.000Z",
+      "url": "https://www.repubblica.it/sport/calcio/nazionale/2026/12/05/news/italia_femminile_finlandia_qualificazione_mondiali-425775666/",
+      "source": "repubblica",
+      "sourceName": "la Repubblica",
+      "categories": [
+        "Nazionale"
+      ],
+      "author": "repubblicawww@repubblica.it (Redazione Repubblica.it)",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "L’Italia femminile vola ai Mondiali in Brasile: Finlandia ko 2-0 nel ritorno della finale playoff",
+      "addedAt": "2026-12-06T01:14:45.705Z"
+    },
+    {
+      "slug": "rim-2026-12-05-ansa-serie-a-napoli-lecce-0-1-e94b2d",
+      "title": "Serie A: Napoli-Lecce 0-1",
+      "summary": "Decisivo il gol di Geubbels ad inizio partita",
+      "date": "2026-12-05T21:39:47.000Z",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/05/serie-a-napoli-lecce-0-1_f885ac4d-5577-49c0-81ce-c6f2e1fb5424.html",
+      "source": "ansa",
+      "sourceName": "ANSA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Serie A: Napoli-Lecce 0-1",
+      "addedAt": "2026-12-06T01:14:45.250Z"
+    },
+    {
+      "slug": "rim-2026-12-05-repubblica-il-mondo-della-sanita-in-piazza-ci-svendono-53cf9e",
+      "title": "Il mondo della Sanità in piazza: “Ci svendono ai privati. Ora il governo deve ascoltarci”",
+      "summary": "Per la prima volta sfilano insieme 65 sigle: siamo pronti allo sciopero generale. I sindacati: “Soldi e riforme per salvare il sistema”. Landini: investire sul territorio",
+      "date": "2026-12-05T21:00:00.000Z",
+      "url": "https://www.repubblica.it/economia/2026/12/06/news/il_mondo_della_sanita_in_piazza_ci_svendono_ai_privati_ora_il_governo_deve_ascoltarci-425775598/",
+      "source": "repubblica",
+      "sourceName": "la Repubblica",
+      "categories": [
+        "Economia"
+      ],
+      "author": "repubblicawww@repubblica.it (Redazione Repubblica.it)",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Il mondo della Sanità in piazza: “Ci svendono ai privati. Ora il governo deve ascoltarci”",
+      "addedAt": "2026-12-06T01:14:45.705Z"
+    },
+    {
+      "slug": "rim-2026-12-05-repubblica-l-inter-si-salva-a-frosinone-4-4-chivu-236545",
+      "title": "L’Inter si salva a Frosinone: 4-4. Chivu nervoso: “Noi presuntuosi? Cazzate”",
+      "summary": "La rimonta allo Stirpe dal 4-1 del primo tempo non nasconde le crepe in difesa. Esposito: “Non va bene prendere quattro gol”. Ma il tecnico respinge le critiche: “Mettete sempre noi nel mirino”",
+      "date": "2026-12-05T20:25:27.000Z",
+      "url": "https://www.repubblica.it/sport/calcio/serie-a/inter/2026/12/05/news/inter_frosinone_gol_chivu_polemica-425775508/",
+      "source": "repubblica",
+      "sourceName": "la Repubblica",
+      "categories": [
+        "Inter"
+      ],
+      "author": "repubblicawww@repubblica.it (Redazione Repubblica.it)",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "L’Inter si salva a Frosinone: 4-4. Chivu nervoso: “Noi presuntuosi? Cazzate”",
+      "addedAt": "2026-12-06T01:14:45.705Z"
+    },
+    {
+      "slug": "rim-2026-12-05-repubblica-slovik-il-disertore-che-ispiro-sinatra-film-13ce9d",
+      "title": "Slovik, il disertore che ispirò Sinatra, film e libri è l’ultimo militare Usa fucilato (nel ‘45)",
+      "summary": "Ottantuno anni fa il soldato si era rifiutato di combattere in Francia: ignaro firmò la confessione sul modulo della mensa",
+      "date": "2026-12-05T20:02:53.000Z",
+      "url": "https://www.repubblica.it/esteri/2026/12/05/news/fucilazione_storia_hasan_slovik_sinatra_film-425775445/",
+      "source": "repubblica",
+      "sourceName": "la Repubblica",
+      "categories": [
+        "Esteri"
+      ],
+      "author": "repubblicawww@repubblica.it (Redazione Repubblica.it)",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Slovik, il disertore che ispirò Sinatra, film e libri è l’ultimo militare Usa fucilato (nel ‘45)",
+      "addedAt": "2026-12-06T01:14:45.705Z"
+    },
+    {
+      "slug": "rim-2026-12-05-sole24-meloni-a-fine-legislatura-l-italia-fuori-061c68",
+      "title": "Meloni: a fine legislatura l’Italia fuori dalla procedura Ue. Presto 2,5 miliardi contro il caro bollette",
+      "summary": "«Quando questa legislatura finirà l’Italia sarà fuori dalla procedura per deficit eccessivo e sarà più libera perché non dovrà più rendere conto a Bruxelles di ogni euro ogni sei mesi....",
+      "date": "2026-12-05T17:49:00.000Z",
+      "url": "https://www.ilsole24ore.com/art/meloni-fine-legislatura-l-italia-fuori-procedura-ue-deficit-eccessivo-AJUIBOdC",
+      "source": "sole24",
+      "sourceName": "Il Sole 24 Ore",
+      "categories": [
+        "Italia/Politica"
+      ],
+      "author": "di Redazione Roma",
+      "theme": "politika",
+      "image": "https://i2.res.24o.it/images2010/S24/Documenti/2026/12/06/Immagini/Ritagli/LP_25004807-U54038044884fAt-1440x752@IlSole24Ore-Web.jpg",
+      "imageAlt": "Meloni: a fine legislatura l’Italia fuori dalla procedura Ue. Presto 2,5 miliardi contro il caro bollette",
+      "addedAt": "2026-12-06T01:14:48.540Z"
+    },
     {
       "slug": "rim-2026-12-04-ansa-via-libera-della-corte-suprema-alla-f9620b",
       "title": "Via libera della Corte Suprema alla fucilazione del killer di Fort Hood",

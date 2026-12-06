@@ -4,19 +4,20 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-04T20:26:55.300Z",
+  "updatedAt": "2026-12-06T01:15:56.147Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
-      "url": "https://www.agerpres.ro/rss/",
-      "ok": true,
-      "fetched": 20,
+      "url": "https://www.agerpres.ro/rss",
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.agerpres.ro/rss: HTTP 500"
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: HTTP 502"
       ],
-      "checkedAt": "2026-12-04T20:26:48.031Z"
+      "checkedAt": "2026-12-06T01:15:48.140Z"
     },
     {
       "id": "hotnews",
@@ -26,17 +27,17 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:48.154Z"
+      "checkedAt": "2026-12-06T01:15:48.368Z"
     },
     {
       "id": "zf",
       "name": "Ziarul Financiar",
       "url": "https://www.zf.ro/rss",
       "ok": true,
-      "fetched": 18,
+      "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:49.752Z"
+      "checkedAt": "2026-12-06T01:15:50.627Z"
     },
     {
       "id": "profit",
@@ -46,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:50.163Z"
+      "checkedAt": "2026-12-06T01:15:50.847Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 278,
+      "fetched": 224,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:53.478Z"
+      "checkedAt": "2026-12-06T01:15:54.118Z"
     },
     {
       "id": "g4media",
@@ -66,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:55.007Z"
+      "checkedAt": "2026-12-06T01:15:55.749Z"
     },
     {
       "id": "newsro",
@@ -76,10 +77,580 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-04T20:26:55.298Z"
+      "checkedAt": "2026-12-06T01:15:56.145Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-06-newsro-presedintele-brazilian-lula-da-silva-a-fost-d20e8a",
+      "title": "Preşedintele brazilian Lula da Silva a fost operat din cauza unei leziuni cutanate canceroase la braţul drept",
+      "summary": "Preşedintele Braziliei, Luiz Inácio Lula da Silva, a suferit sâmbătă o intervenţie chirurgicală pentru îndepărtarea unei leziuni canceroase de pe piele, a anunţat Spitalul Siro-Libanese din São Paulo, relatează AFP.",
+      "date": "2026-12-06T00:12:11.000Z",
+      "url": "https://www.news.ro/externe/presedintele-brazilian-lula-da-silva-a-fost-operat-din-cauza-unei-leziuni-cutanate-canceroase-la-bratul-drept-1922401206112026120223032683",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Preşedintele brazilian Lula da Silva a fost operat din cauza unei leziuni cutanate canceroase la braţul drept",
+      "addedAt": "2026-12-06T01:15:56.145Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-newsro-irlanda-propune-relaxarea-normelor-ue-4311a8",
+      "title": "Irlanda propune relaxarea normelor UE privind emisiile auto şi extinderea criteriilor ”Made in Europe”",
+      "summary": "Irlanda a propus sâmbătă relaxarea obiectivelor privind reducerea emisiilor de dioxid de carbon ale automobilelor noi şi includerea vehiculelor electrice fabricate în Marea Britanie şi a componentelor produse în Japonia şi Coreea de Sud în categoria produselor ”Made in Europe”, transmite Reuters.",
+      "date": "2026-12-05T22:51:08.000Z",
+      "url": "https://www.news.ro/economic/irlanda-propune-relaxarea-normelor-ue-privind-emisiile-auto-si-extinderea-criteriilor-made-in-europe-1922405106082026120023032583",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Irlanda propune relaxarea normelor UE privind emisiile auto şi extinderea criteriilor ”Made in Europe”",
+      "addedAt": "2026-12-06T01:15:56.146Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-digi24-aproape-50-dintre-cazurile-de-cancer-care-fa6b87",
+      "title": "Aproape 50% dintre cazurile de cancer care pot fi prevenite sunt legate de două obiceiuri nesănătoase",
+      "summary": "O analiză recentă realizată de Organizația Mondială a Sănătății la nivel global arată mai mult de o treime din totalul cazurilor de cancer la nivel global pot fi prevenite. Cancerele pulmonare, gastrice și de col uterin reprezintă aproape jumătate dintre aceste cazuri, relatează Live Science.",
+      "date": "2026-12-05T22:18:50.000Z",
+      "url": "https://www.digi24.ro/stiri/sci-tech/descoperiri/aproape-50-dintre-cazurile-de-cancer-care-pot-fi-prevenite-sunt-legate-de-doua-obiceiuri-nesanatoase-4059605",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYxMSUyRjAxJTJGMjQxMzQ2Ml8yNDEz/NDYyX0dldHR5SW1hZ2VzLTE0NDE3MDc2/NTEuanBnJmhhc2g9M2ZiMThmNmRlYTg3NjgzYWQzZDNmMmIyZTFjOTNkMDI=.jpg",
+      "imageAlt": "Aproape 50% dintre cazurile de cancer care pot fi prevenite sunt legate de două obiceiuri nesănătoase",
+      "addedAt": "2026-12-06T01:15:54.120Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-newsro-laliga-fc-barcelona-victorie-categorica-in-7e99ae",
+      "title": "LaLiga: FC Barcelona, victorie categorică în faţa echipei lu Ionuţ Radu, Celta Vigo: 4-1",
+      "summary": "Formaţia FC Barcelona a învins, sâmbătă seară, pe teren propriu, cu scorul de 4-1, echipa lui Ionuţ Radu, Celta Vigo, într-un meci din etapa a 15-a a campionatului Spaniei.",
+      "date": "2026-12-05T22:17:19.000Z",
+      "url": "https://www.news.ro/sport/laliga-fc-barcelona-victorie-categorica-in-fata-echipei-lu-ionut-radu-celta-vigo-4-1-1922401706192026120023032504",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "LaLiga: FC Barcelona, victorie categorică în faţa echipei lu Ionuţ Radu, Celta Vigo: 4-1",
+      "addedAt": "2026-12-06T01:15:56.146Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-newsro-premier-league-manchester-city-a-remizat-cu-d51b8d",
+      "title": "Premier League: Manchester City a remizat cu Brentford, scor 1-1 / Rezultate înregistrate sâmbătă",
+      "summary": "Formaţia Manchester City a remizat, sâmbătă seară, în deplasare, scor 1-1, cu echipa Brentford, într-un meci din etapa a 14-a a campionatului Angliei.",
+      "date": "2026-12-05T22:05:53.000Z",
+      "url": "https://www.news.ro/sport/premier-league-manchester-city-a-remizat-cu-brentford-scor-1-1-rezultate-inregistrate-sambata-1922400506532026120023032484",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Premier League: Manchester City a remizat cu Brentford, scor 1-1 / Rezultate înregistrate sâmbătă",
+      "addedAt": "2026-12-06T01:15:56.146Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-profit-exclusivitatile-saptamanii-familia-emirului-38d3b7",
+      "title": "Exclusivitățile săptămânii: Familia emirului din Qatar trimite în România emisari. FOTO Lidl va deschide în România cel mai mare supermarket al său. Ungurii discută în România…",
+      "summary": "Profit.ro vă prezintă principalele informații exclusive din săptămâna care tocmai se încheie. 1) Reprezentanți ai familiei emirului din Qatar vor veni în România pentru a inspecta mai multe zone de turism balnear, în care vor deja să investească. 2) Lidl se pregătește să deschidă cel mai mare magazin al său din România, în zona Obor, din capitală, în cadrul SkyLight Residence. 3) Fondurile ungare Adventum și Habaita discută cu investitorul sud-african MAS achiziția unui pachet format din centrele comerciale Dâmbovița Mall din Târgoviște - amenajat în locul unității militare unde au fost împușcați Nicolae și Elena Ceaușescu - Carolina Mall din Alba Iulia și Atrium Mall din Arad, evaluat la…",
+      "date": "2026-12-05T22:04:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/exclusivitatile-saptamanii-familia-emirului-qatar-trimite-romania-emisari-foto-lidl-deschide-romania-cel-mare-supermarket-ungurii-discuta-romania-cumpararea-mall-uri-inclusiv-unde-au-impuscati-23032443?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Povești cu Profit"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://i0.1616.ro/media/2/2621/33209/23032443/54/skyscrapers-3850732-1280.jpg?width=800",
+      "imageAlt": "Exclusivitățile săptămânii: Familia emirului din Qatar trimite în România emisari. FOTO Lidl va deschide în România cel mai mare supermarket al său. Ungurii discută în România cump",
+      "addedAt": "2026-12-06T01:15:50.847Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-profit-exclusiv-umbrarescu-vrea-sa-cumpere-o-mare-9d2272",
+      "title": "EXCLUSIV Umbrărescu vrea să cumpere o mare uzină. A depus deja oferta",
+      "summary": "Firma prin care familia Umbrărescu a câștigat licitația de achiziționare a termocentralei Romag Termo din Halânga, județul Mehedinți, unitate de producție de energie electrică și termică a Regiei Autonome pentru Activități Nucleare (RAAN) din portofoliul Ministerului Energiei, aflată de peste 10 ani în faliment, așteaptă acum avizul Consiliului Suprem de Apărare a Țării (CSAT) pentru a deveni proprietară pe termocentrală, relevă date analizate de Profit.ro.",
+      "date": "2026-12-05T22:02:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/energie/familia-umbrarescu-asteapta-avizul-csat-pentru-a-deveni-proprietara-pe-termocentrala-halanga-va-continua-sa-o-inchirieze-pentru-incalzirea-severinului-tocmai-ramas-fara-caldura-in-intregul-oras-23027827?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Energie"
+      ],
+      "author": "",
+      "theme": "energija",
+      "image": "https://i0.1616.ro/media/2/2621/33214/23027827/2/halanga.png?width=800",
+      "imageAlt": "EXCLUSIV Umbrărescu vrea să cumpere o mare uzină. A depus deja oferta",
+      "addedAt": "2026-12-06T01:15:50.848Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-g4media-ce-nu-se-face-pe-6-decembrie-de-sfantul-883c4b",
+      "title": "Ce ”nu se face” pe 6 decembrie, de Sfântul Nicolae. Credințe și obiceiuri autentice dedicate acestei zile versus superstiții recente, promovate pe Internet",
+      "summary": "Ce ”nu se face” pe 6 decembrie, de Sfântul Nicolae: În fiecare an, la această dată, creștinii îl sărbătoresc pe Sfântul Ierarh Nicolae. Este unul dintre cei mai importanți sfinți pentru români, asociat cu generozitatea și ajutorul oferit celor aflați în nevoie. În calendarul popular românesc, sărbătoarea este cunoscută și sub denumirea de Sânnicoară, fiind […] © G4Media.ro .",
+      "date": "2026-12-05T22:01:53.000Z",
+      "url": "https://www.g4media.ro/ce-nu-se-face-pe-6-decembrie-de-sfantul-nicolae-credinte-si-obiceiuri-autentice-dedicate-acestei-zile-versus-superstitii-recente-promovate-pe-internet.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Analize",
+        "ce nu se face de Sfântul Nicolae",
+        "Ce nu se face pe 6 decembrie",
+        "credințe populare"
+      ],
+      "author": "Redacția",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/12/IARNA_TRADITII_PARADA_000_INQUAM_Photos_Octav_Ganea.jpg",
+      "imageAlt": "Ce ”nu se face” pe 6 decembrie, de Sfântul Nicolae. Credințe și obiceiuri autentice dedicate acestei zile versus superstiții recente, promovate pe Internet",
+      "addedAt": "2026-12-06T01:15:55.749Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-digi24-cum-s-a-dat-de-gol-un-barbat-care-a-furat-o-e7356c",
+      "title": "Cum s-a dat de gol un bărbat care a furat o pereche de ochelari inteligenți: „Suspectul și-a documentat singur fapta”",
+      "summary": "Poliția din Canada a identificat cu ajutorul unor „imagini clare” un bărbat al cărui plan de a fura o pereche de ochelari inteligenți Meta a dat greș. Asta, pentru că individul a înregistrat accidental un videoclip cu propria față, relatează The Guardian.",
+      "date": "2026-12-05T22:01:16.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/cum-s-a-dat-de-gol-un-barbat-care-a-furat-o-pereche-de-ochelari-inteligenti-suspectul-si-a-documentat-singur-fapta-4059631",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjAxJTJGMzA5NDA5Ml8zMDk0/MDkyX29jaGVsYXJpLWZ1cnQtZm90by1T/b3V0aC1TaW1jb2UtUG9saWNlLnBuZyZo/YXNoPWQ0ODJjZTA2MmEyMzdlMTc1MWMxYWNkYjU4ZDhkOTVh.png",
+      "imageAlt": "Cum s-a dat de gol un bărbat care a furat o pereche de ochelari inteligenți: „Suspectul și-a documentat singur fapta”",
+      "addedAt": "2026-12-06T01:15:54.120Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-newsro-serie-a-napoli-invinsa-acasa-de-lecce-326727",
+      "title": "Serie A: Napoli, învinsă acasă de Lecce",
+      "summary": "Formaţia Napoli a fost învinsă, sâmbătă seară, pe teren propriu, cu scorul de 1-0, de echipa Lecce, într-un meci din etapa a 14-a din Serie A.",
+      "date": "2026-12-05T21:56:17.000Z",
+      "url": "https://www.news.ro/sport/serie-a-napoli-invinsa-acasa-de-lecce-1922405605172026122323032448",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Serie A: Napoli, învinsă acasă de Lecce",
+      "addedAt": "2026-12-06T01:15:56.146Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-newsro-donald-trump-saluta-executia-lui-nidal-2725ca",
+      "title": "Donald Trump salută execuţia lui Nidal Hasan de către Armata SUA ca fiind un „act de justiţie”",
+      "summary": "Preşedintele american Donald Trump a reacţionat în social media după execuţia lui Nidal Hasan de către Armata SUA. Autorul atacului armat în masă de la Fort Hood din 2009 a fost executat prin împuşcare, sâmbătă, în aceeaşi bază din Texas unde a ucis 13 persoane şi a rănit 32.",
+      "date": "2026-12-05T21:48:16.000Z",
+      "url": "https://www.news.ro/externe/donald-trump-saluta-executia-lui-nidal-hasan-de-catre-armata-sua-ca-fiind-un-act-de-justitie-1922404805162026122323032446",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Donald Trump salută execuţia lui Nidal Hasan de către Armata SUA ca fiind un „act de justiţie”",
+      "addedAt": "2026-12-06T01:15:56.146Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-digi24-china-in-cursa-pentru-independenta-448e4f",
+      "title": "China, în cursa pentru independența tehnologică. De ce nu poate renunța încă la cipurile americane pentru inteligența artificială",
+      "summary": "Restricțiile impuse de Statele Unite exporturilor de cipuri avansate Nvidia pun la încercare ambiția Chinei de a deveni independentă din punct de vedere tehnologic. Exemplul Huawei arată că sancțiunile americane pot stimula dezvoltarea industriei autohtone, însă specialiștii avertizează că producția de cipuri pentru inteligența artificială presupune un lanț global de aprovizionare pe care nicio țară nu îl poate reproduce de una singură. În ciuda investițiilor masive, China continuă să depindă de tehnologia occidentală pentru a avea acces la cele mai performante sisteme de inteligență artificială, arată The New York Times într-o analiză.",
+      "date": "2026-12-05T21:42:12.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/mapamond/china-in-cursa-pentru-independenta-tehnologica-de-ce-nu-poate-renunta-inca-la-cipurile-americane-pentru-inteligenta-artificiala-4063737",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwNiUyRjI1JTJGMjgwNzgxM18yODA3/ODEzX3Byb2ZpbWVkaWEtMDgwNjYyMTc2/Ny5qcGcmaGFzaD02ZjBkMDg3YTViOWM3OThmNWU5M2VmZGYyNmFmN2I5Nw==.jpg",
+      "imageAlt": "China, în cursa pentru independența tehnologică. De ce nu poate renunța încă la cipurile americane pentru inteligența artificială",
+      "addedAt": "2026-12-06T01:15:54.121Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-zf-de-ce-polonia-cu-un-pib-dublu-si-un-salariu-1518aa",
+      "title": "De ce Polonia, cu un PIB dublu şi un salariu mediu net mai mare cu doar 38% decât România, are tranzacţii de 30 de ori mai mari la bursa de la Varşovia faţă de Bucureşti?",
+      "summary": "Cu un PIB de 922 mld. euro în 2025, mai mare cu 140% decât al României şi unul pe cap de locuitor mai mare cu 27%, un salariu mediu net de 1.600 de euro, mai mare cu 38%, Polonia rulează zilnic la bursa de valori de la Varşovia acţiuni de circa 600 mil. euro.",
+      "date": "2026-12-05T21:35:00.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/de-ce-polonia-cu-un-pib-dublu-si-un-salariu-mediu-net-mai-mare-cu-doar-38-decat-romania-are-tranzactii-de-30-de-ori-mai-mari-la-bursa-de-la-varsovia-fata-de-bucuresti-23295064",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22467/23295064/1/bursavarsovia.jpg?width=700",
+      "imageAlt": "De ce Polonia, cu un PIB dublu şi un salariu mediu net mai mare cu doar 38% decât România, are tranzacţii de 30 de ori mai mari la bursa de la Varşovia faţă de Bucureşti?",
+      "addedAt": "2026-12-06T01:15:50.628Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-hotnews-sistemele-informatice-ale-mai-multor-625352",
+      "title": "Sistemele informatice ale mai multor agenţii americane, sparte cu instrumente AI de hackeri afiliaţi Chinei",
+      "summary": "Hackeri cu legături cu China sunt suspectaţi că au utilizat instrumente avansate de inteligenţă artificială pentru a pătrunde în sistemele informatice ale mai multor agenţii guvernamentale americane, inclusiv în reţele sensibile folosite de CIA şi FBI, a relatat New York Times, citând oficiali americani. Atacurile au implicat un instrument de hacking bazat pe inteligenţă artificială, …",
+      "date": "2026-12-05T21:18:24.000Z",
+      "url": "https://hotnews.ro/sistemele-informatice-ale-mai-multor-agentii-americane-sparte-cu-instrumente-ai-de-hackeri-afiliati-chinei-2423370",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Viorela Marin",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Sistemele informatice ale mai multor agenţii americane, sparte cu instrumente AI de hackeri afiliaţi Chinei",
+      "addedAt": "2026-12-06T01:15:48.368Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-digi24-un-muschi-considerat-pana-acum-inutil-ar-e798f9",
+      "title": "Un mușchi considerat până acum „inutil” ar putea juca, de fapt, un rol crucial pentru sănătatea femeilor",
+      "summary": "Un mușchi trecut în mare parte cu vederea, situat în partea inferioară a abdomenului și despre care se credea că are un rol neînsemnat, ar putea juca un rol esențial în sănătatea femeilor, potrivit unui nou studiu.",
+      "date": "2026-12-05T21:16:28.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/sanatate/un-muschi-considerat-pana-acum-inutil-ar-putea-juca-de-fapt-un-rol-crucial-pentru-sanatatea-femeilor-4064719",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjAzJTJGMzEwMTA3N18zMTAx/MDc3X2ZlbWVpZS1hYmRvbWVucHJvZmlt/ZWRpYS0xMTU3MTk5ODY1LmpwZyZoYXNo/PTBjNDAyY2ZmMGFlY2NlYTYzMWYzNDFhYmQ4NDUzN2Qw.jpg",
+      "imageAlt": "Un mușchi considerat până acum „inutil” ar putea juca, de fapt, un rol crucial pentru sănătatea femeilor",
+      "addedAt": "2026-12-06T01:15:54.121Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-hotnews-convoiul-liderei-opozitiei-din-venezuela-2b8ad1",
+      "title": "Convoiul liderei opoziției din Venezuela, Corina Machado, a fost atacat cu bețe și pietre de simpatizanți ai lui Nicolas Maduro",
+      "summary": "Convoiul de vehicule care o însoţea pe opozanta venezueleană Maria Corina Machado la „Pelerinajul Speranţei” din Guanare (centrul Venezuelei) a fost atacat de grupuri chaviste şi persoane cu cagule care strigau „Afară!”, informează EFE, care menţionează că nimeni nu a fost rănit. La ieşirea din statul Lara (vest), mai multe grupuri de persoane îmbrăcate în …",
+      "date": "2026-12-05T20:49:02.000Z",
+      "url": "https://hotnews.ro/convoiul-liderei-opozitiei-din-venezuela-corina-machado-a-fost-atacat-cu-bete-si-pietre-de-simpatizanti-ai-lui-nicolas-maduro-2423361",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Adrian Ilie",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Convoiul liderei opoziției din Venezuela, Corina Machado, a fost atacat cu bețe și pietre de simpatizanți ai lui Nicolas Maduro",
+      "addedAt": "2026-12-06T01:15:48.368Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-g4media-pazza-inter-echipa-lui-chivu-a-revenit-de-166df0",
+      "title": "Pazza Inter: echipa lui Chivu a revenit de la 4-1 și a egalat la 4-4 pe Frosinone / Spence a fost la un pas de a aduce victoria în minutul 95 / „Sunt unii care stau mai rău decât…",
+      "summary": "„Pazza Inter” e un termen extrem de cunoscut în Italia. Așa e alintată echipa antrenată de românul Cristian Chivu, capabilă să facă răsturnări de scor atunci când nimeni nu se mai aștepta. ”Inter Nebuna” și-a făcut apariția și sâmbătă seară într-un meci care a început dezastruos pentru milanezi. Dar în urma unui deficit de trei […] © G4Media.ro .",
+      "date": "2026-12-05T20:46:50.000Z",
+      "url": "https://www.g4media.ro/pazza-inter-echipa-lui-chivu-a-revenit-de-la-4-1-si-a-egalat-la-4-4-pe-frosinone-spence-a-fost-la-un-pas-de-a-aduce-victoria-in-minutul-95-sunt-unii-care-stau-mai-rau-decat-noi.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "cand joaca inter",
+        "ce a făcut inter cu frosinone",
+        "ce spune chivu despre inter"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/11/inter-milano-fotbal-e1699300675302.jpg",
+      "imageAlt": "Pazza Inter: echipa lui Chivu a revenit de la 4-1 și a egalat la 4-4 pe Frosinone / Spence a fost la un pas de a aduce victoria în minutul 95 / „Sunt unii care stau mai rău decât n",
+      "addedAt": "2026-12-06T01:15:55.749Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-digi24-ucraina-are-nevoie-de-82-4-miliarde-de-euro-81422a",
+      "title": "Ucraina are nevoie de 82,4 miliarde de euro în 2027 de la partenerii europeni, spune guvernatorul Băncii Naţionale",
+      "summary": "Guvernatorul Băncii Naţionale a Ucrainei, Andrii Pîşnîi, a declarat sâmbătă că se aşteaptă la un sprijin financiar previzibil și suficient pentru Ucraina din partea partenerilor europeni ai ţării sale, relatează EFE, citată de Agerpres. Acesta estimează că nevoile de finanţare până în 2027 se ridică la 89 de miliarde de dolari (aproximativ 82,4 miliarde de euro).",
+      "date": "2026-12-05T20:43:30.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/ucraina-are-nevoie-de-824-miliarde-de-euro-in-2027-de-la-partenerii-europeni-spune-guvernatorul-bancii-nationale-4067247",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYwNyUyRjI3JTJGMjMxNDc1MV8yMzE0/NzUxX3Byb2ZpbWVkaWEtMDc1Mzc1Njky/NC5qcGcmaGFzaD1hNzExZmEzZmJlODk3ZGZlNDc3ZjUzY2EzZmIzYjY2ZQ==.jpg",
+      "imageAlt": "Ucraina are nevoie de 82,4 miliarde de euro în 2027 de la partenerii europeni, spune guvernatorul Băncii Naţionale",
+      "addedAt": "2026-12-06T01:15:54.121Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-g4media-nidal-hasan-autorul-atacului-de-la-fort-2bc155",
+      "title": "Nidal Hasan, autorul atacului de la Fort Hood, a fost executat de un pluton militar",
+      "summary": "Fostul psihiatru militar american de origine palestiniană Nidal Hasan, autorul unui atac letal împotriva unor soldaţi americani la baza militară Fort Hood din Texas în 2009, a fost executat sâmbătă de un pluton, aceasta fiind prima execuţie efectuată de armata americană din 1961, informează AFP preluată de Agerpres. Hasan, în vârstă de 56 de ani, […] © G4Media.ro .",
+      "date": "2026-12-05T20:39:52.000Z",
+      "url": "https://www.g4media.ro/nidal-hasan-autorul-atacului-de-la-fort-hood-a-fost-executat-de-un-pluton-militar.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "execuție nidal hasan",
+        "fort hood",
+        "Nidal Hasan"
+      ],
+      "author": "Redacția",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/10/profimedia-0587861750.jpg",
+      "imageAlt": "Nidal Hasan, autorul atacului de la Fort Hood, a fost executat de un pluton militar",
+      "addedAt": "2026-12-06T01:15:55.750Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-digi24-hezbollah-anunta-o-campanie-politica-de-58e360",
+      "title": "Hezbollah anunță o campanie politică de amploare în Liban pentru a-și „apăra existența” și refuză să renunțe la arme",
+      "summary": "Hezbollah anunță lansarea unei campanii politice și de mobilizare populară pe termen nedeterminat, pe fondul presiunilor tot mai mari ale autorităților libaneze pentru dezarmarea grupării susținute de Iran. Liderul Hezbollah, Naim Qassem, a declarat că organizația își va apăra existența prin proteste și manifestații, dar a susținut că nu dorește o confruntare cu armata libaneză sau declanșarea unui război civil.",
+      "date": "2026-12-05T20:36:24.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/mapamond/hezbollah-anunta-o-campanie-politica-de-amploare-in-liban-pentru-a-si-apara-existenta-si-refuza-sa-renunte-la-arme-4067249",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA1JTJGMzExMjQwNF8zMTEy/NDA0X3Byb2ZpbWVkaWEtMDkyODI4MzU2/My5qcGcmaGFzaD0xMDJmNmU2NjkxZjczODg2ODhmYzYzMWVjNGI3ZDllZQ==.jpg",
+      "imageAlt": "Hezbollah anunță o campanie politică de amploare în Liban pentru a-și „apăra existența” și refuză să renunțe la arme",
+      "addedAt": "2026-12-06T01:15:54.121Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-hotnews-promisiunea-legata-de-migranti-facuta-de-2492bb",
+      "title": "Promisiunea legată de migranți făcută de Giorgia Meloni, dacă va fi realeasă în 2027",
+      "summary": "Prim-ministrul italian Giorgia Meloni a dat asigurări sâmbătă că, dacă va reuşi să-şi păstreze funcţia după alegerile generale din 2027, va înmulţi acordurile cu ţări terţe pentru a deschide centre de repatriere a migranților, urmând modelul celor înfiinţate în Albania. Meloni a vorbit la „Atreju”, festivalul tradițional de tineret al partidului său, Frații Italiei (FdI), …",
+      "date": "2026-12-05T20:30:43.000Z",
+      "url": "https://hotnews.ro/promisiunea-legata-de-migranti-facuta-de-giorgia-meloni-daca-va-fi-realeasa-in-2027-2423350",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Viorela Marin",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Promisiunea legată de migranți făcută de Giorgia Meloni, dacă va fi realeasă în 2027",
+      "addedAt": "2026-12-06T01:15:48.368Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-hotnews-nidal-hasan-a-fost-executat-pentru-atacul-8a3c74",
+      "title": "Nidal Hasan a fost executat pentru atacul de la Fort Hood. Este prima execuție prin împușcare în armata SUA de la Al Doilea Război Mondial",
+      "summary": "Un pluton de execuţie l-a împuşcat sâmbătă pe Nidal Hasan, autorul atacului armat sângeros din 2009 de la Fort Hood, a declarat un purtător de cuvânt al Armatei SUA. Acesta este primul caz în care armata americană execută un soldat în ultimii 65 de ani, scrie Reuters, preluată de Agerpres. Execuţia – prima realizată de …",
+      "date": "2026-12-05T20:11:00.000Z",
+      "url": "https://hotnews.ro/nidal-hasan-a-fost-executat-pentru-atacul-de-la-fort-hood-este-prima-executie-prin-impuscare-in-armata-sua-de-la-al-doilea-razboi-mondial-2423336",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Adrian Ilie",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Nidal Hasan a fost executat pentru atacul de la Fort Hood. Este prima execuție prin împușcare în armata SUA de la Al Doilea Război Mondial",
+      "addedAt": "2026-12-06T01:15:48.369Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-hotnews-liiceanu-mesaj-dur-incompetenta-este-la-a01238",
+      "title": "Liiceanu, mesaj dur: „Incompetența este la vârful societății pentru că toată clientela politică adusă de Iliescu există în continuare. E canalul prin care se scurg toți banii”",
+      "summary": "România este pe ultimul loc din Europa la toți parametrii economici, educaționali pentru că „nu s-a lămurit lumea, nu s-a făcut lumină în ea” după Revoluția din 1989, consideră filosoful Gabriel Liiceanu. Liiceanu a avut un mesaj dur, sâmbătă, la lansarea cărţii „Nimic de negociat! 18 decembrie 2006. 20 de ani de la condamnarea comunismului …",
+      "date": "2026-12-05T20:06:33.000Z",
+      "url": "https://hotnews.ro/liiceanu-mesaj-dur-incompetenta-este-la-varful-societatii-pentru-ca-toata-clientela-politica-adusa-de-iliescu-exista-in-continuare-e-canalul-prin-care-se-scurg-toti-banii-2423318",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Adrian Ilie",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Liiceanu, mesaj dur: „Incompetența este la vârful societății pentru că toată clientela politică adusă de Iliescu există în continuare. E canalul prin care se scurg toți banii”",
+      "addedAt": "2026-12-06T01:15:48.369Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-g4media-partidul-de-extrema-dreapta-vox-vrea-6d6b74",
+      "title": "Partidul de extremă-dreapta Vox vrea deportări, dar patronii din Spania se opun: „E nevoie de sute de mii de muncitori străini” / Partidul Popular şi formaţiunea Vox au început…",
+      "summary": "Vox are în programul de guvernare inclusiv „remigrația”, adică deportarea unor migranți. Dar planurile celor de la Vox, care au obținut 52 de mandate în Parlament și se pregătesc de guvernarea alături de Partidul Popular, întâmpină deja opoziție. Primii care s-au declarat împotrivă sunt cei din mediul de afaceri, scrie MEDIAFAX Spania. Antonio Garamendi, președintele principalei […] © G4Media.ro .",
+      "date": "2026-12-05T19:40:00.000Z",
+      "url": "https://www.g4media.ro/partidul-de-extrema-dreapta-vox-vrea-deportari-dar-patronii-din-spania-se-opun-e-nevoie-de-sute-de-mii-de-muncitori-straini-partidul-popular-si-formatiunea-vox-au-inceput-d.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Redacția",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/profimedia-1157630113.jpg",
+      "imageAlt": "Partidul de extremă-dreapta Vox vrea deportări, dar patronii din Spania se opun: „E nevoie de sute de mii de muncitori străini” / Partidul Popular şi formaţiunea Vox au început dis",
+      "addedAt": "2026-12-06T01:15:55.750Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-zf-tudor-ungurean-ceo-ul-grupului-iulius-f32dbb",
+      "title": "Tudor Ungurean, CEO-ul grupului Iulius: „Viitorul oraşelor din România va depinde tot mai mult de capacitatea de a transforma zonele subutilizate în locuri care generează valoare…",
+      "summary": "Readucerea la viaţă a zonelor mai puţin exploatate este strategia pe care mizează grupul imobiliar Iulius, creat de omul de afaceri Iulian Dascălu. Acesta este şi modelul pe baza căruia s-a dezvoltat portofoliul de real estate al Iulius până acum.",
+      "date": "2026-12-05T19:31:00.000Z",
+      "url": "https://www.zf.ro/companii/tudor-ungurean-ceo-ul-grupului-iulius-viitorul-oraselor-din-romania-va-depinde-tot-mai-mult-de-capacitatea-de-a-transforma-zonele-subutilizate-in-locuri-care-genereaza-valoare-economica-23293455",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Companii"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21328/23293455/1/6-palas-iasi.jpg?width=700",
+      "imageAlt": "Tudor Ungurean, CEO-ul grupului Iulius: „Viitorul oraşelor din România va depinde tot mai mult de capacitatea de a transforma zonele subutilizate în locuri care generează valoare e",
+      "addedAt": "2026-12-06T01:15:50.628Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-g4media-pasaportul-targurilor-de-craciun-concurs-ac3f00",
+      "title": "„Pașaportul Târgurilor de Crăciun”. Concurs lansat de târgurile Brașov, Sibiu, Oradea și Timișoara pentru vizitatori. Bifezi cel puțin două dintre ele și poți câștiga opt city…",
+      "summary": "Brașov, Sibiu, Oradea și Timișoara, orașele care au câștigat pe rând categoria „Orașe care inspiră” la ultimele patru ediții Destinația Anului, și-au unit târgurile într-o campanie comună, „Pașaportul Târgurilor de Crăciun”. Premierul care poate fi câștigat constă în opt city break-uri pentru două persoane pentru cei care vizitează cel puțin două dintre cele patru târguri […] © G4Media.ro .",
+      "date": "2026-12-05T19:27:18.000Z",
+      "url": "https://www.g4media.ro/pasaportul-targurilor-de-craciun-concurs-lansat-de-targurile-brasov-sibiu-oradea-si-timisoara-pentru-vizitatori-bifezi-cel-putin-doua-dintre-ele-si-poti-castiga-opt-city-break-ur.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Travel",
+        "Pașaportul Târgurilor de Crăciun"
+      ],
+      "author": "Maia Ungureanu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/11/targ-de-craciun-sibiu-primaria-fb-jpg.jpg",
+      "imageAlt": "„Pașaportul Târgurilor de Crăciun”. Concurs lansat de târgurile Brașov, Sibiu, Oradea și Timișoara pentru vizitatori. Bifezi cel puțin două dintre ele și poți câștiga opt city brea",
+      "addedAt": "2026-12-06T01:15:55.750Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-hotnews-putin-despre-dronele-ucrainene-ei-produc-19a31a",
+      "title": "Putin, despre dronele ucrainene: Ei produc puţin, totul le e furnizat din străinătate, iar personalul calificat e din perioada sovietică",
+      "summary": "Ucraina utilizează un număr mare de drone, însă componentele acestora provin în principal din străinătate, a declarat preşedintele rus Vladimir Putin Liderul de la Kremlin a făcut aceste declarații, sâmbătă, în cadrul unei întâlniri cu tineri oameni de ştiinţă şi câştigători ai unui concurs intitulat „Profesioniştii”, conform agenției ruse de știri Tass, preluată de News.ro. …",
+      "date": "2026-12-05T19:25:32.000Z",
+      "url": "https://hotnews.ro/vladimir-putin-despre-dronele-ucrainene-ei-produc-putin-pe-cont-propriu-totul-le-este-furnizat-din-strainatate-2423319",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "Război în Ucraina"
+      ],
+      "author": "Viorela Marin",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Putin, despre dronele ucrainene: Ei produc puţin, totul le e furnizat din străinătate, iar personalul calificat e din perioada sovietică",
+      "addedAt": "2026-12-06T01:15:48.369Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-profit-video-oameni-in-jurul-bradului-atacati-de-o-cd3a77",
+      "title": "VIDEO Oameni în jurul bradului, atacați de o dronă rusească. Atac neașteptat în centrul orașului Zaporojie, chiar în momentul în care mai multe persoane civile se aflau în jurul…",
+      "summary": "O dronă rusească a atacat Piața Artiștilor, din centrul orașului Zaporojie, atacul fiind declanșat chiar în momentul în care mai multe persoane civile se aflau în jurul bradului de Crăciun, cu steagul ucrainean.",
+      "date": "2026-12-05T19:16:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/vecini/video-oameni-jurul-bradului-atacati-drona-ruseasca-atac-neasteptat-centrul-orasului-zaporojie-momentul-multe-persoane-civile-aflau-jurul-bradului-craciun-steagul-ucrainean-23032167?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "VECINI"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://i0.1616.ro/media/2/2621/35706/23032167/3/drona-ucraineana-up-1.jpg?width=800",
+      "imageAlt": "VIDEO Oameni în jurul bradului, atacați de o dronă rusească. Atac neașteptat în centrul orașului Zaporojie, chiar în momentul în care mai multe persoane civile se aflau în jurul br",
+      "addedAt": "2026-12-06T01:15:50.848Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-profit-operatiunea-autostrada-in-romania-sume-de-cacc61",
+      "title": "Operațiunea „Autostrada” în România. Sume de bani în numerar, un ceas de lux, un dispozitiv de stocare a criptomonedelor și telefoane mobile au fost ridicate acum în perchezițiile…",
+      "summary": "Sume de bani în numerar, un ceas de lux, un dispozitiv de stocare a criptomonedelor și telefoane mobile au fost ridicate acum în perchezițiile declanșate de Parchetul European, în România și în Olanda, într-o anchetă privind o schemă de fraudă cu TVA în domeniul vânzărilor de autoturisme second-hand.",
+      "date": "2026-12-05T19:10:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/auto-transporturi/operatiunea-autostrada-romania-sume-bani-numerar-ceas-lux-dispozitiv-stocare-criptomonedelor-telefoane-mobile-au-ridicate-acum-perchezitiile-declansate-parchetul-european-23032165?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Auto/Transporturi"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33217/23032165/2/img.jpg?width=800",
+      "imageAlt": "Operațiunea „Autostrada” în România. Sume de bani în numerar, un ceas de lux, un dispozitiv de stocare a criptomonedelor și telefoane mobile au fost ridicate acum în perchezițiile ",
+      "addedAt": "2026-12-06T01:15:50.848Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-g4media-ofiteri-de-politie-anchetati-intr-un-dosar-4bc8b4",
+      "title": "Ofițeri de poliție, anchetați într-un dosar de contrabandă cu țigarete. Procurorii îi acuză de constituirea unui grup infracțional organizat, contrabandă, darea de mită în formă…",
+      "summary": "Procurorii DIICOT au dispus reținerea a trei inculpați, într-un dosar de constituire a unui grup infracțional organizat și contrabandă, în care 12 persoane fuseseră deja arestate preventiv pe 30 noiembrie după ce au fost prinse în flagrant descărcând peste 9 milioane de țigarete de contrabandă. Printre cei reținuți se află un ofițer de poliție și […] © G4Media.ro .",
+      "date": "2026-12-05T18:41:53.000Z",
+      "url": "https://www.g4media.ro/ofiteri-de-politie-anchetati-intr-un-dosar-de-contrabanda-cu-tigarete-procurorii-ii-acuza-de-constituirea-unui-grup-infractional-organizat-contrabanda-darea-de-mita-in-forma-continuata-si-divulgar.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Damian Matei",
+      "theme": "sigurnost",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-05-at-20.33.32.jpeg",
+      "imageAlt": "Ofițeri de poliție, anchetați într-un dosar de contrabandă cu țigarete. Procurorii îi acuză de constituirea unui grup infracțional organizat, contrabandă, darea de mită în formă co",
+      "addedAt": "2026-12-06T01:15:55.750Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-zf-de-la-falimente-si-pierderi-de-miliarde-la-fc07a4",
+      "title": "De la falimente şi pierderi de miliarde la profituri şi triplare a subscrierilor. Cum şi-a schimbat faţa piaţa asigurărilor în ultimul deceniu",
+      "summary": "Piaţa asigurărilor din România a trecut printr-o transformare importantă în ultimul deceniu, volumul pri­melor brute subscrise a crescut de la 7,8 mld. lei în anul 2015 la 25,8 mld. lei în anul 2025, în timp ce industria a ieşit din perioada pierderilor şi a ajuns la profituri nete de peste un miliard de lei pe an.",
+      "date": "2026-12-05T18:41:00.000Z",
+      "url": "https://www.zf.ro/banci-si-asigurari/de-la-falimente-si-pierderi-de-miliarde-la-profituri-si-triplare-a-subscrierilor-cum-si-a-schimbat-fata-piata-asigurarilor-in-ultimul-deceniu-23293456",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Bănci și Asigurări"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22466/23293456/1/calin-matei-ceo-groupama.jpg?width=700",
+      "imageAlt": "De la falimente şi pierderi de miliarde la profituri şi triplare a subscrierilor. Cum şi-a schimbat faţa piaţa asigurărilor în ultimul deceniu",
+      "addedAt": "2026-12-06T01:15:50.628Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-zf-ministrul-rus-de-externe-spune-ca-moscova-93b176",
+      "title": "Ministrul rus de Externe spune că Moscova nu va accepta „niciodată” aderarea Ucrainei la NATO",
+      "summary": "Serghei Lavrov, ministrul de Externe al Rusiei, a declarat că ţara sa nu ar accepta „niciodată, sub nicio formă” aderarea Ucrainei la NATO. Oficialul a citat o declaraţie făcută de Trump, pentru a arăta că preşedintele SUA a susţinut poziţia de lungă durată a Kremlinului.",
+      "date": "2026-12-05T17:49:53.000Z",
+      "url": "https://www.zf.ro/business-international/ministrul-rus-de-externe-spune-ca-moscova-nu-va-accepta-niciodata-aderarea-ucrainei-la-nato-23296053",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Internaţional"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21450/23296053/1/profimedia-0657773354.jpg?width=700",
+      "imageAlt": "Ministrul rus de Externe spune că Moscova nu va accepta „niciodată” aderarea Ucrainei la NATO",
+      "addedAt": "2026-12-06T01:15:50.629Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-zf-vicepresedintele-parlamentului-european-84029d",
+      "title": "Vicepreşedintele Parlamentului European, Victor Negrescu, întâlnire cu premierul Lituaniei înainte ca ţara să preia preşedinţia Consiliului UE",
+      "summary": "Vicepreşedintele Parlamentului European, Victor Negrescu, s-a întâlnit cu premierul Lituaniei, Mindaugas Sinkevičius, pentru a discuta despre interesele comune ale României şi Lituaniei înainte ca ţara baltică să preia preşedinţia Consiliului UE.",
+      "date": "2026-12-05T17:06:16.000Z",
+      "url": "https://www.zf.ro/business-international/vicepresedintele-parlamentului-european-victor-negrescu-intalnire-cu-premierul-lituaniei-inainte-ca-tara-sa-preia-presedintia-consiliului-ue-23296050",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Internaţional"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21448/23296050/1/victor-negrescu-bun.png?width=700",
+      "imageAlt": "Vicepreşedintele Parlamentului European, Victor Negrescu, întâlnire cu premierul Lituaniei înainte ca ţara să preia preşedinţia Consiliului UE",
+      "addedAt": "2026-12-06T01:15:50.629Z"
+    },
+    {
+      "slug": "bukurest-2026-12-05-profit-olx-anunta-in-romania-noi-conditii-de-8d01ad",
+      "title": "OLX anunță în România noi condiții de utilizare. Clarifică limitarea aplicării serviciul “Exportul Anunțurilor către Autovit.ro” și responsabilitatea Utilizatorilor în cadrul…",
+      "summary": "Platforma de anunțuri online OLX anunță în România că, începând cu 19 decembrie, aplică unele noi condiții de utilizare.",
+      "date": "2026-12-05T16:14:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/olx-anunta-romania-conditii-utilizare-clarifica-limitarea-aplicarii-serviciul-exportul-anunturilor-catre-autovit-responsabilitatea-utilizatorilor-cadrul-serviciului-privind-siguranta-achizitiei-23031763?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23031763/1/olx1.jpg?width=800",
+      "imageAlt": "OLX anunță în România noi condiții de utilizare. Clarifică limitarea aplicării serviciul “Exportul Anunțurilor către Autovit.ro” și responsabilitatea Utilizatorilor în cadrul Servi",
+      "addedAt": "2026-12-06T01:15:50.848Z"
+    },
     {
       "slug": "bukurest-2026-12-04-agerpres-justitia-americana-autorizeaza-inchiderea-ff048a",
       "title": "Justiția americană autorizează închiderea Centrului Kennedy, cerută de Trump",
