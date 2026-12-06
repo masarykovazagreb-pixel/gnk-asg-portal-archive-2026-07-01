@@ -1,19 +1,19 @@
 {
   "ok": true,
   "status": "refreshed",
-  "updated_at": "2026-12-06T03:42:52+01:00",
+  "updated_at": "2026-12-06T10:28:09+01:00",
   "engine": "single_publication_engine_v14_github_actions",
   "cadence": "six times daily at 01:37, 05:37, 09:37, 13:37, 17:37 and 21:37 UTC; watchdog recovery if stale",
   "timezone": "Europe/Zagreb",
   "scheduled_interval_hours": 4,
   "max_items_per_source": 6,
   "feeds_configured": 84,
-  "feeds_http_ok": 73,
-  "feeds_usable": 49,
-  "feeds_empty": 24,
-  "feeds_failed": 11,
-  "current_cycle_validated_items": 1318,
-  "current_cycle_distinct_sources": 49,
+  "feeds_http_ok": 74,
+  "feeds_usable": 48,
+  "feeds_empty": 26,
+  "feeds_failed": 10,
+  "current_cycle_validated_items": 1319,
+  "current_cycle_distinct_sources": 48,
   "source_diversity_floor": 6,
   "public_items_target": 300,
   "public_items_written": 300,
@@ -41,14 +41,14 @@
       "source": "BBC Business",
       "ok": true,
       "usable": true,
-      "items": 51,
+      "items": 52,
       "error": null
     },
     {
       "source": "The Guardian Business",
       "ok": true,
       "usable": true,
-      "items": 36,
+      "items": 40,
       "error": null
     },
     {
@@ -202,7 +202,7 @@
       "source": "The Hindu BusinessLine",
       "ok": true,
       "usable": true,
-      "items": 48,
+      "items": 47,
       "error": null
     },
     {
@@ -244,7 +244,7 @@
       "source": "Channel News Asia",
       "ok": true,
       "usable": true,
-      "items": 11,
+      "items": 14,
       "error": null
     },
     {
@@ -284,16 +284,16 @@
     },
     {
       "source": "Arab News Business",
-      "ok": false,
+      "ok": true,
       "usable": false,
       "items": 0,
-      "error": "HTTP 403"
+      "error": null
     },
     {
       "source": "BBC News",
       "ok": true,
       "usable": true,
-      "items": 23,
+      "items": 26,
       "error": null
     },
     {
@@ -370,14 +370,14 @@
       "source": "Poslovni dnevnik",
       "ok": true,
       "usable": true,
-      "items": 17,
+      "items": 19,
       "error": null
     },
     {
       "source": "tportal",
       "ok": true,
       "usable": true,
-      "items": 20,
+      "items": 19,
       "error": null
     },
     {
@@ -397,8 +397,8 @@
     {
       "source": "Netokracija",
       "ok": true,
-      "usable": true,
-      "items": 10,
+      "usable": false,
+      "items": 0,
       "error": null
     },
     {
@@ -461,7 +461,7 @@
       "source": "BBC News Entertainment & Arts",
       "ok": true,
       "usable": true,
-      "items": 16,
+      "items": 19,
       "error": null
     },
     {
@@ -517,7 +517,7 @@
       "source": "BBC Nature",
       "ok": true,
       "usable": true,
-      "items": 38,
+      "items": 36,
       "error": null
     },
     {
@@ -545,14 +545,14 @@
       "source": "BBC Sport",
       "ok": true,
       "usable": true,
-      "items": 59,
+      "items": 65,
       "error": null
     },
     {
       "source": "The Guardian Sport",
       "ok": true,
       "usable": true,
-      "items": 27,
+      "items": 26,
       "error": null
     },
     {
