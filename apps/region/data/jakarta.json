@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2026-12-06T01:16:23.340Z",
+  "updatedAt": "2026-12-06T03:18:14.289Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T01:16:15.584Z"
+      "checkedAt": "2026-12-06T03:18:08.837Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: HTTP 404",
-        "https://nasional.kompas.com/rss: HTTP 404"
+        "https://www.kompas.com/rss: empty response",
+        "https://nasional.kompas.com/rss: empty response"
       ],
-      "checkedAt": "2026-12-06T01:16:18.275Z"
+      "checkedAt": "2026-12-06T03:18:10.503Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2026-12-06T01:16:19.964Z"
+      "checkedAt": "2026-12-06T03:18:11.378Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-06T01:16:20.788Z"
+      "checkedAt": "2026-12-06T03:18:12.123Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T01:16:21.125Z"
+      "checkedAt": "2026-12-06T03:18:12.450Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T01:16:21.983Z"
+      "checkedAt": "2026-12-06T03:18:12.871Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T01:16:22.366Z"
+      "checkedAt": "2026-12-06T03:18:12.965Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,335 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2026-12-06T01:16:23.339Z"
+      "checkedAt": "2026-12-06T03:18:14.288Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2026-12-06-antara-sering-sembelit-waspadai-7-jenis-makanan-f963a5",
+      "title": "Sering sembelit? Waspadai 7 jenis makanan yang perlu dibatasi",
+      "summary": "Sembelit menjadi masalah pencernaan yang umum terjadi dan bisa disebabkan oleh kurangnya asupan serat. Saat mengalami ...",
+      "date": "2026-12-06T03:15:28.000Z",
+      "url": "https://www.antaranews.com/berita/5901775/sering-sembelit-waspadai-7-jenis-makanan-yang-perlu-dibatasi",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2023/06/21/steak.png",
+      "imageAlt": "Sering sembelit? Waspadai 7 jenis makanan yang perlu dibatasi",
+      "addedAt": "2026-12-06T03:18:08.838Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-senilai-rp3-680-t-ini-daftar-harta-karun-ri-0cdef9",
+      "title": "Senilai Rp3.680 T, Ini Daftar Harta Karun RI yang Diungkap Prabowo",
+      "summary": "Cadangan kekayaan alam baru berupa emas, tembaga hingga logam tanah jarang (LTJ) atau rare earth.",
+      "date": "2026-12-06T03:15:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261206082007-4-791419/senilai-rp3680-t-ini-daftar-harta-karun-ri-yang-diungkap-prabowo",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2022/10/31/gali-tanah-tak-sengaja-dapat-guci-ternyata-isi-harta-karun-1_169.jpeg?w=1200&q=90",
+      "imageAlt": "Senilai Rp3.680 T, Ini Daftar Harta Karun RI yang Diungkap Prabowo",
+      "addedAt": "2026-12-06T03:18:12.966Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-harga-batu-bara-kian-terbang-tinggi-india-74f32d",
+      "title": "Harga Batu Bara Kian Terbang Tinggi, India-China Jadi Penentu!",
+      "summary": "Harga batubara NCFmc2 naik tipis di awal Desember 2026, didorong oleh permintaan dari India dan penurunan stok di China.",
+      "date": "2026-12-06T03:15:00.000Z",
+      "url": "https://www.cnbcindonesia.com/research/20261206075348-128-791416/harga-batu-bara-kian-terbang-tinggi-india-china-jadi-penentu",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2023/11/17/aktivitas-pertambangan-batubara-milik-bayan-resources-di-tabangpakar-kalimantan-jumat-17112023-cnbc-indonesiamuhammad-sabki-28_169.jpeg?w=1200&q=90",
+      "imageAlt": "Harga Batu Bara Kian Terbang Tinggi, India-China Jadi Penentu!",
+      "addedAt": "2026-12-06T03:18:12.966Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-jet-tempur-as-di-dekat-iran-dilaporkan-f256bd",
+      "title": "Jet tempur AS di dekat Iran dilaporkan tertembak pasukan sendiri",
+      "summary": "Jet tempur F-16 milik Amerika Serikat yang berada di dekat Iran diduga ditembak jatuh oleh pesawat lain dari jenis yang ...",
+      "date": "2026-12-06T03:12:33.000Z",
+      "url": "https://www.antaranews.com/berita/5901771/jet-tempur-as-di-dekat-iran-dilaporkan-tertembak-pasukan-sendiri",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/11/07/Iran-vs-Amerika-Serikat.jpg",
+      "imageAlt": "Jet tempur AS di dekat Iran dilaporkan tertembak pasukan sendiri",
+      "addedAt": "2026-12-06T03:18:08.838Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-rudal-fakta-bougainville-mau-pisah-dari-png-70aa49",
+      "title": "RUDAL: Fakta Bougainville Mau Pisah dari PNG, Luasnya Setara Banten",
+      "summary": "Bougainville sudah lama menginginkan pisah dari Papua Nugini, namun ditolak parlemen PNG.",
+      "date": "2026-12-06T03:10:10.000Z",
+      "url": "https://www.cnnindonesia.com/internasional/20261206091849-116-1435464/rudal-fakta-bougainville-mau-pisah-dari-png-luasnya-setara-banten",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/rudal-bougainville-mau-pisah-dari-png-luasnya-setara-banten-1796392073707_169.jpeg?w=360&q=90",
+      "imageAlt": "RUDAL: Fakta Bougainville Mau Pisah dari PNG, Luasnya Setara Banten",
+      "addedAt": "2026-12-06T03:18:12.451Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pochettino-puji-profesionalisme-pemain-mu-8f17d1",
+      "title": "Pochettino puji profesionalisme pemain MU usai tekuk Coventry 3-1",
+      "summary": "Pelatih Manchester United (MU) Mauricio Pochettino memuji ketenangan dan profesionalisme para pemainnya setelah ...",
+      "date": "2026-12-06T03:09:48.000Z",
+      "url": "https://www.antaranews.com/berita/5901767/pochettino-puji-profesionalisme-pemain-mu-usai-tekuk-coventry-3-1",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/02/media_136704026_136330644_compressed.jpg",
+      "imageAlt": "Pochettino puji profesionalisme pemain MU usai tekuk Coventry 3-1",
+      "addedAt": "2026-12-06T03:18:08.838Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-jarang-diketahui-7-bahan-makanan-ini-lebih-736fae",
+      "title": "Jarang diketahui, 7 bahan makanan ini lebih baik disimpan di freezer",
+      "summary": "Pernah membeli makanan dalam jumlah banyak, tetapi justru terbuang karena sudah keburu basi? Agar bahan makanan tidak ...",
+      "date": "2026-12-06T03:09:30.000Z",
+      "url": "https://www.antaranews.com/berita/5901763/jarang-diketahui-7-bahan-makanan-ini-lebih-baik-disimpan-di-freezer",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/04/1000046337.jpg",
+      "imageAlt": "Jarang diketahui, 7 bahan makanan ini lebih baik disimpan di freezer",
+      "addedAt": "2026-12-06T03:18:08.838Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-bapanas-minta-importir-distributor-jaga-ee649b",
+      "title": "Bapanas minta importir-distributor jaga harga kedelai dan tak menimbun",
+      "summary": "Badan Pangan Nasional (Bapanas) meminta importir dan distributor menjaga kewajaran harga kedelai serta tidak melakukan ...",
+      "date": "2026-12-06T03:06:54.000Z",
+      "url": "https://www.antaranews.com/berita/5901759/bapanas-minta-importir-distributor-jaga-harga-kedelai-dan-tak-menimbun",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/CB15DE36-DFBB-4F37-9791-3BD84EC2DFD5.jpeg",
+      "imageAlt": "Bapanas minta importir-distributor jaga harga kedelai dan tak menimbun",
+      "addedAt": "2026-12-06T03:18:08.838Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-dari-aceh-hingga-papua-ini-7-kopi-khas-1f3c56",
+      "title": "Dari Aceh hingga Papua, ini 7 kopi khas Indonesia yang mendunia",
+      "summary": "Indonesia dikenal sebagai salah satu negara penghasil kopi yang memiliki kekayaan cita rasa dan karakteristik unik. ...",
+      "date": "2026-12-06T03:06:34.000Z",
+      "url": "https://www.antaranews.com/berita/5901755/dari-aceh-hingga-papua-ini-7-kopi-khas-indonesia-yang-mendunia",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/11/08/perluasan-perkebunan-kopi-pascabencana-di-bener-meriah-2901919.jpg",
+      "imageAlt": "Dari Aceh hingga Papua, ini 7 kopi khas Indonesia yang mendunia",
+      "addedAt": "2026-12-06T03:18:08.838Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-andreas-von-bechtolsheim-sosok-berharta-332df5",
+      "title": "Andreas von Bechtolsheim, Sosok Berharta Rp722 T di Balik Cek Google",
+      "summary": "Andreas von Bechtolsheim miliarder teknologi dengan kekayaan US$39,3 miliar setara Rp722 T, dikenal sebagai pendiri Sun Microsystems dan investor awal Google.",
+      "date": "2026-12-06T03:01:57.000Z",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261206001904-92-1435432/andreas-von-bechtolsheim-sosok-berharta-rp722-t-di-balik-cek-google",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/taipan-andreas-von-bechtolsheim-1796374034232_169.jpeg?w=360&q=90",
+      "imageAlt": "Andreas von Bechtolsheim, Sosok Berharta Rp722 T di Balik Cek Google",
+      "addedAt": "2026-12-06T03:18:12.451Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-alwi-farhan-format-3x15-untungkan-pemain-96b903",
+      "title": "Alwi Farhan: Format 3x15 Untungkan Pemain Agresif",
+      "summary": "Pebulutangkis tunggal putra Indonesia, Alwi Farhan menilai format baru turnamen BWF yang menggunakan 3x15 akan menguntungkan pemain-pemain agresif.",
+      "date": "2026-12-06T03:00:56.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261206092643-170-1435466/alwi-farhan-format-3x15-untungkan-pemain-agresif",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/11/13/alwi-farhan-1794541536270_169.jpeg?w=360&q=90",
+      "imageAlt": "Alwi Farhan: Format 3x15 Untungkan Pemain Agresif",
+      "addedAt": "2026-12-06T03:18:12.451Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-sebastien-loeb-dan-kevin-hansen-jaga-asa-cfc9d7",
+      "title": "Sebastien Loeb dan Kevin Hansen Jaga Asa Juara Tim SARGA MOTORSPORT di FIA Rallycross World Cup Indonesia 2026",
+      "summary": "SARGA MOTORSPORT pada FIA Rallycross World Cup Indonesia 2026 di Jakarta. (Sarga Motorsport)SKOR.id – Dua pembalap andalan Tim SARGA MOTORSPORT di kelas RX1, Sebastien Loeb dan Kevin Hansen, sukses...",
+      "date": "2026-12-06T03:00:01.000Z",
+      "url": "https://skor.id/posts/796107/sebastien-loeb-dan-kevin-hansen-jaga-asa-juara-tim-sarga-motorsport-di-fia-rallycross-world-cup-indonesia-2026",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "sport",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/056513300-1796526001-261206094951-107jpeg.jpeg",
+      "imageAlt": "Sebastien Loeb dan Kevin Hansen Jaga Asa Juara Tim SARGA MOTORSPORT di FIA Rallycross World Cup Indonesia 2026",
+      "addedAt": "2026-12-06T03:18:12.872Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-lagi-promo-awal-bulan-beli-ac-dan-tv-di-fb03b3",
+      "title": "Lagi Promo Awal Bulan, Beli AC dan TV di Transmart Full Day Sale Aja!",
+      "summary": "Transmart Full Day Sale berlangsung hari ini, Minggu (6/12), bawa diskon gede-gedean 50 persen plus 20 persen. Serbu Transmart terdekat sekarang.",
+      "date": "2026-12-06T03:00:00.000Z",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261204135154-97-1434988/lagi-promo-awal-bulan-beli-ac-tv-di-transmart-full-day-sale-aja",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2023/05/20/transmart-full-day-sale-27_169.jpeg?w=360&q=90",
+      "imageAlt": "Lagi Promo Awal Bulan, Beli AC dan TV di Transmart Full Day Sale Aja!",
+      "addedAt": "2026-12-06T03:18:12.451Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-arif-satria-kembali-terpilih-sebagai-ketua-68514f",
+      "title": "Arif Satria Kembali Terpilih sebagai Ketua Umum ICMI",
+      "summary": "JAKARTA — Muktamar VIII Ikatan Cendekiawan Muslim se-Indonesia (ICMI) memutuskan Arif Satria kembali menjabat sebagai Ketua Umum ICMI periode 2026-2031. Keputusan tersebut diambil melalui musyawarah mufakat dalam sidang pleno...",
+      "date": "2026-12-06T03:00:00.000Z",
+      "url": "https://news.republika.co.id/berita/tplrup416/arif-satria-kembali-terpilih-sebagai-ketua-umum-icmi",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional News"
+      ],
+      "author": "Satria K Yudha",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/muktamar-viii-icmi-menetapkan-arif-satria-kembali-menjabat-sebagai_261206094911-109.jpeg",
+      "imageAlt": "Arif Satria Kembali Terpilih sebagai Ketua Umum ICMI",
+      "addedAt": "2026-12-06T03:18:12.872Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-di-bawah-vietnam-kenapa-pengusaha-gerah-28f1bd",
+      "title": "Di Bawah Vietnam, Kenapa Pengusaha Gerah Lihat UMP Naik di Jabar-Bali?",
+      "summary": "Kenaikan upah minimum provinsi (UMP) 2027 di sejumlah daerah menjadi sorotan pengusaha",
+      "date": "2026-12-06T03:00:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261206081408-4-791418/di-bawah-vietnam-kenapa-pengusaha-gerah-lihat-ump-naik-di-jabar-bali",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2025/02/06/infografis-daftar-ump-2025_169.jpeg?w=1200&q=90",
+      "imageAlt": "Di Bawah Vietnam, Kenapa Pengusaha Gerah Lihat UMP Naik di Jabar-Bali?",
+      "addedAt": "2026-12-06T03:18:12.966Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-sepekan-perdagangan-nilai-transaksi-harian-f1137b",
+      "title": "Sepekan Perdagangan, Nilai Transaksi Harian BEI Tumbuh 23,3 Persen",
+      "summary": "JAKARTA — Bursa Efek Indonesia (BEI) mencatatkan kinerja positif selama sepekan perdagangan periode 30 November hingga 4 Desember 2026. Indeks Harga Saham Gabungan (IHSG) menguat 1,35 persen ke level...",
+      "date": "2026-12-06T02:53:54.000Z",
+      "url": "https://ekonomi.republika.co.id/berita/tpls1u416/sepekan-perdagangan-nilai-transaksi-harian-bei-tumbuh-233-persen",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Bisnis"
+      ],
+      "author": "Satria K Yudha",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/038542500-1792756106-830-556.jpg",
+      "imageAlt": "Sepekan Perdagangan, Nilai Transaksi Harian BEI Tumbuh 23,3 Persen",
+      "addedAt": "2026-12-06T03:18:12.872Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-tetap-fit-di-usia-61-pemeran-bibi-may-di-fe1446",
+      "title": "Tetap Fit di Usia 61, Pemeran Bibi May di Spider-Man Ini Bagi Tipsnya",
+      "summary": "Memasuki usia 61 tahun, Marissa Tomei tetap tampak bugar. Ternyata, rahasianya di olahraga low-impact.",
+      "date": "2026-12-06T02:50:05.000Z",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261203144500-255-1434621/tetap-fit-di-usia-61-pemeran-bibi-may-di-spider-man-ini-bagi-tipsnya",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/03/marissa-tomei-1796286063044_169.jpeg?w=360&q=90",
+      "imageAlt": "Tetap Fit di Usia 61, Pemeran Bibi May di Spider-Man Ini Bagi Tipsnya",
+      "addedAt": "2026-12-06T03:18:12.451Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-bukan-cuma-lawan-dolar-rupiah-keok-hadapi-49549f",
+      "title": "Bukan Cuma Lawan Dolar, Rupiah Keok Hadapi Mata Uang Negara Tetangga",
+      "summary": "Tak hanya terhadap Dolar Amerika Serikat, Rupiah juga babak belur terhadap negara tetangga, termasuk menghadapi dolar Singapura.",
+      "date": "2026-12-06T02:45:00.000Z",
+      "url": "https://www.cnbcindonesia.com/market/20261206080604-17-791417/bukan-cuma-lawan-dolar-rupiah-keok-hadapi-mata-uang-negara-tetangga",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2025/08/19/ini-peta-kekuatan-mata-uang-asean-usai-krisis-1998-rupiah-kalah-telak-1755597396574_169.jpeg?w=1200&q=90",
+      "imageAlt": "Bukan Cuma Lawan Dolar, Rupiah Keok Hadapi Mata Uang Negara Tetangga",
+      "addedAt": "2026-12-06T03:18:12.966Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-garap-potensi-ekonomi-halal-ri-butuh-4-bank-1c35a6",
+      "title": "Garap Potensi Ekonomi Halal, RI Butuh 4 Bank Syariah Besar",
+      "summary": "Direktur KNEKS, Sholahudin, mendukung pengembangan bank syariah besar di Indonesia untuk memenuhi potensi ekonomi syariah yang luas dan meningkatkan efisiensi.",
+      "date": "2026-12-06T02:36:13.000Z",
+      "url": "https://www.cnbcindonesia.com/syariah/20261206092012-29-791434/garap-potensi-ekonomi-halal-ri-butuh-4-bank-syariah-besar",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://awsimages.detik.net.id/visual/2026/11/26/direktur-eksekutif-komite-nasional-ekonomi-dan-keuangan-syariah-kneks-sholahudin-al-aiyub-menyampaikan-pemaparan-dalam-acara-b-1795675193074_169.jpeg?w=1200&q=90",
+      "imageAlt": "Garap Potensi Ekonomi Halal, RI Butuh 4 Bank Syariah Besar",
+      "addedAt": "2026-12-06T03:18:12.966Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-kemendes-dan-icmi-sepakati-kerja-sama-f571f3",
+      "title": "Kemendes dan ICMI Sepakati Kerja Sama Pembangunan Desa dan Daerah Tertinggal",
+      "summary": "JAKARTA — Kementerian Desa dan Pembangunan Daerah Tertinggal (Kemendes PDT) menjalin kerja sama dengan Ikatan Cendekiawan Muslim se-Indonesia (ICMI) untuk mempercepat pembangunan desa dan daerah tertinggal. Kerja sama tersebut...",
+      "date": "2026-12-06T02:35:02.000Z",
+      "url": "https://ekonomi.republika.co.id/berita/tplr6e416/kemendes-dan-icmi-sepakati-kerja-sama-pembangunan-desa-dan-daerah-tertinggal",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Bisnis"
+      ],
+      "author": "Satria K Yudha",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/kemendes-dan-icmi-sepakat-bekerja-sama-mempercepat-pembangunan-dan_261206093444-288.jpeg",
+      "imageAlt": "Kemendes dan ICMI Sepakati Kerja Sama Pembangunan Desa dan Daerah Tertinggal",
+      "addedAt": "2026-12-06T03:18:12.872Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-indonesia-malaysia-siapkan-pembentukan-f03877",
+      "title": "Indonesia-Malaysia Siapkan Pembentukan Dewan Halal",
+      "summary": "JAKARTA — Indonesia dan Malaysia mendorong pembentukan Dewan Halal Malaysia-Indonesia atau Malaysia-Indonesia Halal Council (MINDHaC) untuk memperluas perdagangan produk halal kedua negara. Kerja sama ini juga mencakup upaya mempermudah...",
+      "date": "2026-12-06T02:31:58.000Z",
+      "url": "https://halalhub.republika.co.id/berita/tplr1a416/indonesiamalaysia-siapkan-pembentukan-dewan-halal",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Industri Halal Sharia"
+      ],
+      "author": "Satria K Yudha",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/072408600-1791987705-830-556.jpg",
+      "imageAlt": "Indonesia-Malaysia Siapkan Pembentukan Dewan Halal",
+      "addedAt": "2026-12-06T03:18:12.872Z"
+    },
     {
       "slug": "jakarta-2026-12-06-cnbcindonesia-kebakaran-pasar-kripto-tak-kunjung-padam-0e60bf",
       "title": "Kebakaran Pasar Kripto Tak Kunjung Padam, Bitcoin Anjlok 4,32%",
