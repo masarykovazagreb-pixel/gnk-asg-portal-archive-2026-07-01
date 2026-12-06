@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2026-12-06T15:37:37.309Z",
+  "updatedAt": "2026-12-06T18:46:26.063Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T15:37:30.736Z"
+      "checkedAt": "2026-12-06T18:46:20.005Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: HTTP 404",
-        "https://nasional.kompas.com/rss: HTTP 404"
+        "https://www.kompas.com/rss: empty response",
+        "https://nasional.kompas.com/rss: empty response"
       ],
-      "checkedAt": "2026-12-06T15:37:33.130Z"
+      "checkedAt": "2026-12-06T18:46:21.648Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2026-12-06T15:37:34.348Z"
+      "checkedAt": "2026-12-06T18:46:22.820Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-06T15:37:35.147Z"
+      "checkedAt": "2026-12-06T18:46:23.656Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T15:37:35.519Z"
+      "checkedAt": "2026-12-06T18:46:23.963Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T15:37:36.231Z"
+      "checkedAt": "2026-12-06T18:46:24.923Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T15:37:36.351Z"
+      "checkedAt": "2026-12-06T18:46:25.113Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,275 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2026-12-06T15:37:37.308Z"
+      "checkedAt": "2026-12-06T18:46:26.062Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2026-12-06-republika-kodaeral-ix-dan-iarmi-maluku-perkuat-ac1d62",
+      "title": "Kodaeral IX dan IARMI Maluku Perkuat Wawasan Kebangsaan dan Bela Negara",
+      "summary": "REPUBLIKA.CO.ID, AMBON, – Komando Daerah TNI Angkatan Laut (Kodaeral) IX bersama Ikatan Alumni Resimen Mahasiswa Indonesia (IARMI) Maluku berkomitmen memperkuat wawasan kebangsaan dan semangat bela negara. Sinergi ini bertujuan...",
+      "date": "2026-12-06T18:45:18.000Z",
+      "url": "https://news.republika.co.id/berita/tpn03i1530000/kodaeral-ix-dan-iarmi-maluku-perkuat-wawasan-kebangsaan-dan-bela-negara",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/040533800-1796582718-PHOTO-2026-12-06-17-15-13jpg.jpg",
+      "imageAlt": "Kodaeral IX dan IARMI Maluku Perkuat Wawasan Kebangsaan dan Bela Negara",
+      "addedAt": "2026-12-06T18:46:24.924Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-nasdem-tegaskan-dukung-wapres-baru-dari-31934d",
+      "title": "NasDem tegaskan dukung wapres baru dari kalangan partai",
+      "summary": "ANTARA - Partai NasDem menegaskan dukungan calon wakil presiden baru dari kalangan partai. Hal itu seperti diungkapkan ...",
+      "date": "2026-12-06T18:37:36.000Z",
+      "url": "https://www.antaranews.com/video/5902879/nasdem-tegaskan-dukung-wapres-baru-dari-kalangan-partai",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/AB_NASDEM-TEGASKAN-DUKUNG-WAPRES-BARU-DARI-KALANGAN-PARTAI.jpg",
+      "imageAlt": "NasDem tegaskan dukung wapres baru dari kalangan partai",
+      "addedAt": "2026-12-06T18:46:20.005Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-polda-papua-barat-catat-16-korban-jiwa-ac06cf",
+      "title": "Polda Papua Barat Catat 16 Korban Jiwa dalam Insiden Manokwari, 4 Meninggal",
+      "summary": "REPUBLIKA.CO.ID, MANOKWARI, – Kepolisian Daerah Papua Barat mencatat total 16 korban jiwa dalam rangkaian insiden yang terjadi di Kabupaten Manokwari pada 2–3 Desember 2026. Dari jumlah tersebut, empat orang...",
+      "date": "2026-12-06T18:30:18.000Z",
+      "url": "https://news.republika.co.id/berita/tpmzei3530000/polda-papua-barat-catat-16-korban-jiwa-dalam-insiden-manokwari-4-meninggal",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/093347900-1796581818-FotoJet-18jpg.jpg",
+      "imageAlt": "Polda Papua Barat Catat 16 Korban Jiwa dalam Insiden Manokwari, 4 Meninggal",
+      "addedAt": "2026-12-06T18:46:24.924Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-jadwal-kb-insurance-stars-vs-kepco-vixtorm-47e7a3",
+      "title": "Jadwal KB Insurance Stars vs Kepco Vixtorm: Menunggu Kejutan Boy Arnez",
+      "summary": "Berikut jadwal Boy Arnez Arabi dalam membela KB Insurance Stars di lanjutan liga voli Korea.",
+      "date": "2026-12-06T18:30:00.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261206151303-178-1435574/jadwal-kb-insurance-stars-vs-kepco-vixtorm-menunggu-kejutan-boy-arnez",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/01/boy-arnez-arabi-kedua-dari-kiri-menjalani-debut-bersama-kb-insurance-stars-selasa-112-1796131493908_169.png?w=360&q=90",
+      "imageAlt": "Jadwal KB Insurance Stars vs Kepco Vixtorm: Menunggu Kejutan Boy Arnez",
+      "addedAt": "2026-12-06T18:46:23.964Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-persib-soroti-insiden-pemukulan-pemain-usai-165070",
+      "title": "Persib soroti insiden pemukulan pemain usai laga lawan Persebaya",
+      "summary": "ANTARA - Pemain Persib terlibat perseteruan dengan salah satu pemain dan oknum official Persebaya saat berjalan di ...",
+      "date": "2026-12-06T18:16:09.000Z",
+      "url": "https://www.antaranews.com/video/5902875/persib-soroti-insiden-pemukulan-pemain-usai-laga-lawan-persebaya",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/AB_PERSIB-SOROTI-INSIDEN-PEMUKULAN-PEMAIN-USAI-LAGA-LAWAN-PERSEBAYA.jpg",
+      "imageAlt": "Persib soroti insiden pemukulan pemain usai laga lawan Persebaya",
+      "addedAt": "2026-12-06T18:46:20.005Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-anemia-remaja-putri-di-bulungan-capai-43-e8f59c",
+      "title": "Anemia Remaja Putri di Bulungan Capai 43 Persen, Pemkab Soroti Stunting",
+      "summary": "REPUBLIKA.CO.ID, TANJUNG SELOR, – Pemerintah Kabupaten Bulungan, Kalimantan Utara, menyoroti tingginya prevalensi anemia remaja putri yang mencapai 43 persen. Angka ini diungkap dalam peringatan Hari Kesehatan Nasional (HKN) ke-62...",
+      "date": "2026-12-06T18:15:16.000Z",
+      "url": "https://news.republika.co.id/berita/tpmypg7330000/anemia-remaja-putri-di-bulungan-capai-43-persen-pemkab-soroti-stunting",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/049346500-1796580916-1000661470jpg.jpg",
+      "imageAlt": "Anemia Remaja Putri di Bulungan Capai 43 Persen, Pemkab Soroti Stunting",
+      "addedAt": "2026-12-06T18:46:24.924Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-jadwal-tayang-dan-sinopsis-dracin-the-a6bc9b",
+      "title": "Jadwal Tayang dan Sinopsis Dracin The Melody of Love Li Yitong",
+      "summary": "Sinopsis The Melody of Love tentang Li Yitong dan Chen Xinhai dalam pusaran konflik panjang yang membelah dua kerajaan.",
+      "date": "2026-12-06T18:00:15.000Z",
+      "url": "https://www.cnnindonesia.com/hiburan/20261204144926-220-1435040/sinopsis-the-melody-of-love-misi-dewi-dan-roh-musik-redam-perang",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/04/drama-china-the-melody-of-love-2026-1796370369938_169.jpeg?w=360&q=90",
+      "imageAlt": "Jadwal Tayang dan Sinopsis Dracin The Melody of Love Li Yitong",
+      "addedAt": "2026-12-06T18:46:23.964Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-pemprov-sumut-luncurkan-aplikasi-siap-f3d9e2",
+      "title": "Pemprov Sumut Luncurkan Aplikasi SIAP, Permudah Warga Ajukan Audiensi",
+      "summary": "REPUBLIKA.CO.ID, MEDAN, – Pemerintah Provinsi Sumatera Utara (Pemprov Sumut) resmi meluncurkan aplikasi Sistem Informasi Audiensi Pimpinan (SIAP) untuk mempermudah masyarakat dalam mengajukan permohonan audiensi dengan pimpinan daerah. Inovasi digital...",
+      "date": "2026-12-06T18:00:14.000Z",
+      "url": "https://news.republika.co.id/berita/tpmy0e6630000/pemprov-sumut-luncurkan-aplikasi-siap-permudah-warga-ajukan-audiensi",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Nasional"
+      ],
+      "author": "ReBot",
+      "theme": "rat",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/013583600-1796580014-1001213571jpg.jpg",
+      "imageAlt": "Pemprov Sumut Luncurkan Aplikasi SIAP, Permudah Warga Ajukan Audiensi",
+      "addedAt": "2026-12-06T18:46:24.924Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-kepala-mi6-buka-suara-10-pernyataannya-218dea",
+      "title": "Kepala MI6 Buka Suara, 10 Pernyataannya Ungkap Gambaran Dunia 2027",
+      "summary": "JAKARTA — Bagaimana wajah dunia pada 2027 dari perspektif salah satu badan intelijen terkemuka dunia? Kepala Secret Intelligence Service (SIS) Inggris atau MI6, Blaise Metreweli, mengungkap sejumlah perkembangan strategis yang...",
+      "date": "2026-12-06T18:00:00.000Z",
+      "url": "https://news.republika.co.id/berita/tpms7e451/kepala-mi6-buka-suara-10-pernyataannya-ungkap-gambaran-dunia-2027",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Internasional"
+      ],
+      "author": "Erdy Nasrul",
+      "theme": "sigurnost",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/_261206225244-489.png",
+      "imageAlt": "Kepala MI6 Buka Suara, 10 Pernyataannya Ungkap Gambaran Dunia 2027",
+      "addedAt": "2026-12-06T18:46:24.924Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pelatih-pss-kemenangan-atas-persita-456742",
+      "title": "Pelatih PSS: Kemenangan atas Persita tingkatkan percaya diri pemain",
+      "summary": "Pelatih caretaker PSS Sleman Demerson Bruno Costa mengatakan, kemenangan 3-2 timnya atas Persita Tangerang ...",
+      "date": "2026-12-06T17:45:31.000Z",
+      "url": "https://www.antaranews.com/berita/5902871/pelatih-pss-kemenangan-atas-persita-tingkatkan-percaya-diri-pemain",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/07/274675.jpg",
+      "imageAlt": "Pelatih PSS: Kemenangan atas Persita tingkatkan percaya diri pemain",
+      "addedAt": "2026-12-06T18:46:20.005Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pramono-dukung-rallycross-world-cup-kembali-66dc85",
+      "title": "Pramono dukung Rallycross World Cup kembali digelar di Jakarta",
+      "summary": "ANTARA - Gubernur DKI Jakarta Pramono Anung menyatakan pihaknya akan memberikan dukungan penuh apabila ajang FIA ...",
+      "date": "2026-12-06T17:42:56.000Z",
+      "url": "https://www.antaranews.com/video/5902863/pramono-dukung-rallycross-world-cup-kembali-digelar-di-jakarta",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/AB_PRAMONO-DUKUNG-RALLYCROSS-WORLD-CUP-KEMBALI-DIGELAR-DI-JAKARTA.jpg",
+      "imageAlt": "Pramono dukung Rallycross World Cup kembali digelar di Jakarta",
+      "addedAt": "2026-12-06T18:46:20.005Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-lazio-kejar-ketinggalan-dua-gol-untuk-tahan-2e45db",
+      "title": "Lazio kejar ketinggalan dua gol untuk tahan imbang Atalanta 2-2",
+      "summary": "Lazio mengejar ketinggalan dua gol untuk menahan imbang tim tamu Atalanta dengan skor 2-2 pada laga lanjutan ...",
+      "date": "2026-12-06T17:30:04.000Z",
+      "url": "https://www.antaranews.com/berita/5902867/lazio-kejar-ketinggalan-dua-gol-untuk-tahan-imbang-atalanta-2-2",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2020/04/27/Screenshot_20200427-061718_Samsung-Internet.jpg",
+      "imageAlt": "Lazio kejar ketinggalan dua gol untuk tahan imbang Atalanta 2-2",
+      "addedAt": "2026-12-06T18:46:20.005Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-mengapa-restoran-hotpot-sediakan-kompres-d68e9a",
+      "title": "Mengapa Restoran Hotpot Sediakan Kompres Dingin untuk Pelanggan?",
+      "summary": "Kompres dingin yang disediakan restoran hotpot bukan sekadar fasilitas unik. Ada alasan ilmiah di balik manfaatnya untuk mengurangi sensasi gerah.",
+      "date": "2026-12-06T17:30:03.000Z",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261201115902-262-1433589/mengapa-restoran-hotpot-sediakan-kompres-dingin-untuk-pelanggan",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2019/11/28/ff58033e-a53f-41c5-9413-5858b3043a22_169.jpeg?w=360&q=90",
+      "imageAlt": "Mengapa Restoran Hotpot Sediakan Kompres Dingin untuk Pelanggan?",
+      "addedAt": "2026-12-06T18:46:23.964Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-hasil-liga-spanyol-ditahan-athletic-madrid-231ff6",
+      "title": "Hasil Liga Spanyol: Ditahan Athletic, Madrid Gagal Dekati Barcelona",
+      "summary": "Real Madrid ditahan Athletic Club dalam pekan ke-16 Liga Spanyol di Stadion San Mames, Minggu (6/12).",
+      "date": "2026-12-06T17:15:01.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261206235101-142-1435663/hasil-liga-spanyol-ditahan-athletic-madrid-gagal-dekati-barcelona",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/06/soccer-spain-ath-rma-1796574459152_169.jpeg?w=360&q=90",
+      "imageAlt": "Hasil Liga Spanyol: Ditahan Athletic, Madrid Gagal Dekati Barcelona",
+      "addedAt": "2026-12-06T18:46:23.964Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-persiraja-banda-aceh-tahan-imbang-psis-b737c0",
+      "title": "Persiraja Banda Aceh tahan imbang PSIS Semarang tanpa gol",
+      "summary": "Persiraja Banda Aceh menahan imbang tanpa gol PSIS Semarang pada laga lanjutan Pegadaian Championship 2026/2027 di ...",
+      "date": "2026-12-06T16:58:16.000Z",
+      "url": "https://www.antaranews.com/berita/5902859/persiraja-banda-aceh-tahan-imbang-psis-semarang-tanpa-gol",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/334452.jpg",
+      "imageAlt": "Persiraja Banda Aceh tahan imbang PSIS Semarang tanpa gol",
+      "addedAt": "2026-12-06T18:46:20.005Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-veda-ega-pratama-dapat-ucapan-selamat-dari-37e37d",
+      "title": "Veda Ega Pratama Dapat Ucapan Selamat dari Honda Racing Corporation",
+      "summary": "Honda Racing Corporation (HRC) memberi ucapan selamat kepada Veda Ega Pratama atas prestasi pada musim pertama di Moto3 2026.",
+      "date": "2026-12-06T16:40:48.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261206223257-156-1435658/veda-ega-pratama-dapat-ucapan-selamat-dari-honda-racing-corporation",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/11/01/veda-ega-pratama-cetak-sejarah-raih-podium-kedua-moto3-malaysia-1793513784505_169.jpeg?w=360&q=90",
+      "imageAlt": "Veda Ega Pratama Dapat Ucapan Selamat dari Honda Racing Corporation",
+      "addedAt": "2026-12-06T18:46:23.964Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-buk-migas-ekosistem-korporasi-dan-hakikat-907e27",
+      "title": "BUK Migas, Ekosistem Korporasi, dan Hakikat Penguasaan Negara",
+      "summary": "RUU Migas yang baru diharapkan menjawab tantangan global dan lokal dalam pengelolaan sumber daya migas.",
+      "date": "2026-12-06T16:28:52.000Z",
+      "url": "https://www.cnbcindonesia.com/opini/20261206231438-14-791524/buk-migas-ekosistem-korporasi-dan-hakikat-penguasaan-negara",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2020/04/09/f5b52d68-600b-4fcb-a3d1-8d08e29eb059_169.jpeg?w=1200&q=90",
+      "imageAlt": "BUK Migas, Ekosistem Korporasi, dan Hakikat Penguasaan Negara",
+      "addedAt": "2026-12-06T18:46:25.113Z"
+    },
     {
       "slug": "jakarta-2026-12-06-republika-ryno-maskot-world-esports-championship-2026-45aa9e",
       "title": "Ryno, Maskot World Esports Championship 2026 yang Terinspirasi Badak Jawa",
