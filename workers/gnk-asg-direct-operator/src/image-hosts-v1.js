@@ -66,6 +66,7 @@ export const REGION_IMAGE_HOSTS = [
   // Afrika
   ['nation.africa', 'Daily Nation', 'KE'],
   ['www.monitor.co.ug', 'Daily Monitor', 'UG'],
+  ['www.thecitizen.co.tz', 'The Citizen', 'TZ'],
   ['capitalfm.africa', 'Capital FM', 'KE'],
   ['cdn.standardmedia.co.ke', 'The Standard', 'KE'],
   ['www.kbc.co.ke', 'KBC', 'KE'],

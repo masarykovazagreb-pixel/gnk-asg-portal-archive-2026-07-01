@@ -1,0 +1,33 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /api/
+Crawl-delay: 1
+
+User-Agent: Googlebot-News
+Allow: /
+Disallow: /api/
+Crawl-delay: 1
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /api/
+Crawl-delay: 2
+
+User-Agent: Bingbot-News
+Allow: /
+Disallow: /api/
+Crawl-delay: 2
+
+User-Agent: YandexBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 2
+
+Host: https://aktual-media.netlify.app
+Sitemap: https://aktual-media.netlify.app/sitemap.xml
