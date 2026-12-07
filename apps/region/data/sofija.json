@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-12-06T21:51:54.440Z",
+  "updatedAt": "2026-12-07T03:27:52.845Z",
   "sources": [
     {
       "id": "bta",
@@ -17,7 +17,7 @@
         "https://www.bta.bg/bg/rss: HTTP 404",
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-06T21:51:48.742Z"
+      "checkedAt": "2026-12-07T03:27:43.613Z"
     },
     {
       "id": "capital",
@@ -27,17 +27,20 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T21:51:49.183Z"
+      "checkedAt": "2026-12-07T03:27:44.822Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-06T21:51:50.012Z"
+      "errors": [
+        "https://www.mediapool.bg/rss: HTTP 304",
+        "https://www.mediapool.bg/rss/: HTTP 304"
+      ],
+      "checkedAt": "2026-12-07T03:27:47.077Z"
     },
     {
       "id": "dnevnikbg",
@@ -49,7 +52,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-06T21:51:51.095Z"
+      "checkedAt": "2026-12-07T03:27:48.391Z"
     },
     {
       "id": "actualno",
@@ -59,7 +62,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T21:51:51.270Z"
+      "checkedAt": "2026-12-07T03:27:49.199Z"
     },
     {
       "id": "sega",
@@ -69,7 +72,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T21:51:51.498Z"
+      "checkedAt": "2026-12-07T03:27:49.474Z"
     },
     {
       "id": "novinite",
@@ -81,7 +84,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-06T21:51:52.758Z"
+      "checkedAt": "2026-12-07T03:27:51.047Z"
     },
     {
       "id": "btaen",
@@ -93,10 +96,61 @@
       "errors": [
         "https://www.bta.bg/en/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-06T21:51:54.439Z"
+      "checkedAt": "2026-12-07T03:27:52.844Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-12-07-sega-sport-t-po-televizi-ta-7-dekemvri-d1fcf1",
+      "title": "Спортът по телевизията - 7 декември",
+      "summary": "",
+      "date": "2026-12-07T04:06:06.000Z",
+      "url": "https://www.segabg.com/category-sport/sportut-po-televiziyata-7-dekemvri",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Спорт"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2020/01/tv_1.jpg",
+      "imageAlt": "Спортът по телевизията - 7 декември",
+      "addedAt": "2026-12-07T03:27:49.474Z"
+    },
+    {
+      "slug": "sofija-2026-12-06-actualno-prez-poslednite-cetiri-meseca-ukrainskata-59b7a0",
+      "title": "През последните четири месеца: Украинската армия отчита сериозен спад в загубите на фронта",
+      "summary": "Загубите на украинската армия са намалели с една четвърт през последните четири месеца. Данните обяви главнокомандващият...",
+      "date": "2026-12-06T22:11:00.000Z",
+      "url": "https://www.actualno.com/europe/prez-poslednite-chetiri-meseca-ukrainskata-armija-otchita-seriozen-spad-v-zagubite-na-fronta-news_2671355.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/06/6612b981cbd578eeebe2c6b6388cd195_2671355_1920x1080.jpg",
+      "imageAlt": "През последните четири месеца: Украинската армия отчита сериозен спад в загубите на фронта",
+      "addedAt": "2026-12-07T03:27:49.199Z"
+    },
+    {
+      "slug": "sofija-2026-12-06-actualno-na-zivo-krizata-v-ukra-na-07-12-26-ko-e-sef-c8f1dc",
+      "title": "НА ЖИВО: Кризата в Украйна, 07.12.26 - \"Кой е шефът - Путин или Тръмп?\": Зеленски с остро изказване заради Г-20",
+      "summary": "Изминаха 57 месеца от старта на войната в Украйна. За тази период нещата на фронта постепенно стигнаха до състояние на б...",
+      "date": "2026-12-06T22:01:00.000Z",
+      "url": "https://www.actualno.com/europe/na-jivo-krizata-v-ukrajna-071226-koj-e-shefyt-putin-ili-trymp-zelenski-s-ostro-izkazvane-zaradi-g-20-news_2671353.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "rat",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/06/9ff8231ca26ad8f086f0ce7b2afc9bcb_2671353_1920x1080.jpg",
+      "imageAlt": "НА ЖИВО: Кризата в Украйна, 07.12.26 - \"Кой е шефът - Путин или Тръмп?\": Зеленски с остро изказване заради Г-20",
+      "addedAt": "2026-12-07T03:27:49.199Z"
+    },
     {
       "slug": "sofija-2026-12-06-actualno-ta-nstven-polet-na-znakov-samolet-na-sa-do-1b4f3c",
       "title": "Тайнствен полет на знаков самолет на САЩ до Москва, с престой само от 1 час",
