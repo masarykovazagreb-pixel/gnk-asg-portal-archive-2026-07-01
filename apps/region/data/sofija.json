@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-12-07T03:27:52.845Z",
+  "updatedAt": "2026-12-07T07:51:53.442Z",
   "sources": [
     {
       "id": "bta",
@@ -14,10 +14,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.bta.bg/bg/rss: HTTP 404",
-        "https://www.bta.bg/en/rss: HTTP 404"
+        "https://www.bta.bg/bg/rss: This operation was aborted",
+        "https://www.bta.bg/en/rss: This operation was aborted"
       ],
-      "checkedAt": "2026-12-07T03:27:43.613Z"
+      "checkedAt": "2026-12-07T07:51:48.367Z"
     },
     {
       "id": "capital",
@@ -27,20 +27,17 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-07T03:27:44.822Z"
+      "checkedAt": "2026-12-07T07:51:48.825Z"
     },
     {
       "id": "mediapool",
       "name": "Mediapool",
       "url": "https://www.mediapool.bg/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.mediapool.bg/rss: HTTP 304",
-        "https://www.mediapool.bg/rss/: HTTP 304"
-      ],
-      "checkedAt": "2026-12-07T03:27:47.077Z"
+      "errors": [],
+      "checkedAt": "2026-12-07T07:51:49.733Z"
     },
     {
       "id": "dnevnikbg",
@@ -52,7 +49,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-07T03:27:48.391Z"
+      "checkedAt": "2026-12-07T07:51:50.922Z"
     },
     {
       "id": "actualno",
@@ -62,17 +59,17 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-07T03:27:49.199Z"
+      "checkedAt": "2026-12-07T07:51:51.229Z"
     },
     {
       "id": "sega",
       "name": "Sega.bg",
       "url": "https://www.segabg.com/rss",
       "ok": true,
-      "fetched": 91,
+      "fetched": 87,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-07T03:27:49.474Z"
+      "checkedAt": "2026-12-07T07:51:51.382Z"
     },
     {
       "id": "novinite",
@@ -84,7 +81,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-07T03:27:51.047Z"
+      "checkedAt": "2026-12-07T07:51:52.267Z"
     },
     {
       "id": "btaen",
@@ -94,12 +91,465 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.bta.bg/en/rss: HTTP 404"
+        "https://www.bta.bg/en/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-07T03:27:52.844Z"
+      "checkedAt": "2026-12-07T07:51:53.441Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-12-07-capital-vece-imame-dan-cen-stimul-za-r-d-sega-idva-2040ea",
+      "title": "Вече имаме данъчен стимул за R&D. Сега идва трудната част",
+      "summary": "[[img:4984859]] Виктор Митев е съдружник в EY и ръководи консултантската практика в сферата на данъците, правото и финансово-счетоводните услуги. Като експерт по международни данъци и независим оценител на интелектуална собственост специализира по темата за насърчаване на R&D. След години, в които България беше единствената държава в региона без реален данъчен инструмент за насърчаване на научноизследователската и развойната дейност, през 2026 г. за първи път компаниите ще могат да по...",
+      "date": "2026-12-07T07:51:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/danaci-osiguriavane/2026/12/07/4976264_veche_imame_danuchen_stimul_za_rd_sega_idva_trudnata/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "4907"
+      ],
+      "author": "Виктор Митев",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Вече имаме данъчен стимул за R&D. Сега идва трудната част",
+      "addedAt": "2026-12-07T07:51:48.826Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-actualno-sled-zlo-astni-final-v-v-formula-2-nikola-e31018",
+      "title": "След злощастния финал във Формула 2: Никола Цолов получава две големи индивидуални награди",
+      "summary": "Никола Цолов завърши сезона във Формула 2 по много злощастен начин, като последното състезание за 2026 г. - Гран при на ...",
+      "date": "2026-12-07T07:47:00.000Z",
+      "url": "https://www.actualno.com/moresport/sled-zloshtastnija-final-vyv-formula-2-nikola-colov-poluchava-dve-golemi-individualni-nagradi-news_2671429.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Още спорт"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/07/2af2f6074e5f5ac4132d56fc174fa893_2671429_1920x1080.jpg",
+      "imageAlt": "След злощастния финал във Формула 2: Никола Цолов получава две големи индивидуални награди",
+      "addedAt": "2026-12-07T07:51:51.230Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-capital-da-izberes-markovo-za-o-mladite-seme-stva-fb280f",
+      "title": "Да избереш Марково: Защо младите семейства заменят града за живот на село, но в общност",
+      "summary": "Село Марково е сред населените места край Пловдив, които стават все по-популярни сред младите семейства, които търсят собствен дом, двор и по-спокойна среда, без да се отдалечават от големия град. Още преди табелата на селото обаче настилката е неравна, на места зеят дупки, а преминаването през отделните участъци изисква да се намали скоростта. Последните километри преди селото не създават впечатление за място, което все повече хора избират, за да се отдалечат от шума и забързаното ежедневие на ...",
+      "date": "2026-12-07T07:34:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/gradove/2026/12/07/4968457_da_izberesh_markovo_zashto_mladite_semeistva_zameniat/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "4911"
+      ],
+      "author": "Валерия Терзиева",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Да избереш Марково: Защо младите семейства заменят града за живот на село, но в общност",
+      "addedAt": "2026-12-07T07:51:48.826Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-dnevnikbg-minist-r-t-na-energetikata-na-rum-ni-podade-6b3fdd",
+      "title": "Министърът на енергетиката на Румъния подаде оставка",
+      "summary": "Енергийният министър на Румъния подаде оставка. Думитру Кисалица беше независим министър в правителството на премиера Лука Никулеску. Коалицията от левицата и технократи беше одобрена на 20 октомври след продължила месеци политическа криза, която...",
+      "date": "2026-12-07T07:34:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/12/07/4989021_ministurut_na_energetikata_na_rumuniia_podade_ostavka/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989020.jpg",
+      "imageAlt": "Министърът на енергетиката на Румъния подаде оставка",
+      "addedAt": "2026-12-07T07:51:50.922Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-actualno-covecestvoto-e-v-navecerieto-na-singul-94efc3",
+      "title": "Човечеството е в навечерието на сингулярността: 1000 години напредък ще се случват за 1 година",
+      "summary": "Изкуственият интелект е довел човечеството до ръба на хипотетичния цивилизационен поврат, известен като сингулярност, за...",
+      "date": "2026-12-07T07:32:00.000Z",
+      "url": "https://www.actualno.com/sciencelogy/chovechestvoto-e-v-navecherieto-na-singuljarnostta-1000-godini-napredyk-shte-se-sluchvat-za-1-godina-news_2671425.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Технологии"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "ai",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/07/16c69236d8f72e8793903697bfb1deee_2671425_1920x1080.jpg",
+      "imageAlt": "Човечеството е в навечерието на сингулярността: 1000 години напредък ще се случват за 1 година",
+      "addedAt": "2026-12-07T07:51:51.230Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-capital-komentar-svet-t-tr-bva-da-se-s-budi-za-17b584",
+      "title": "Коментар | Светът трябва да се събуди за военните рискове от AI",
+      "summary": "През 1983 г. една машина едва не предизвиква ядрена война. Съветска система за ранно предупреждение отчита, че пет американски ракети летят скоростно към целите си. За щастие руски офицер решава, че компютърът греши. Ако беше предал предупреждението нагоре по командната верига, както се изисква от него, Москва можеше да изстреля собствените си ракети, отприщвайки Армагедон. Така технологията, предназначена да пази Съветския съюз в безопасност, се доближи до това да го унищожи, а заедно с него и ...",
+      "date": "2026-12-07T07:30:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/redakcionni_komentari/2026/12/07/4988902_analiz_svetut_triabva_da_se_subudi_za_voennite_riskove/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2255"
+      ],
+      "author": "The Economist",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Коментар | Светът трябва да се събуди за военните рискове от AI",
+      "addedAt": "2026-12-07T07:51:48.826Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-actualno-teddy-vl-predstav-p-rvata-si-avtorska-pesen-fbdb19",
+      "title": "TEDDY VL представя първата си авторска песен на български език (ВИДЕО)",
+      "summary": "Колко неща пропускаме, докато чакаме подходящия момент? Колко мечти оставяме за утре и колко решения отлагаме от страх? ...",
+      "date": "2026-12-07T07:29:00.000Z",
+      "url": "https://www.actualno.com/music/teddy-vl-predstavja-pyrvata-si-avtorska-pesen-na-bylgarski-ezik-video-news_2671424.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Музика"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/07/cfc2a9aaeb91a30417fae9df6382af0b_2671424_1920x1080.jpg",
+      "imageAlt": "TEDDY VL представя първата си авторска песен на български език (ВИДЕО)",
+      "addedAt": "2026-12-07T07:51:51.230Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-sega-114-mln-evro-ot-prodazbata-na-akciite-na-55f7e5",
+      "title": "114 млн. евро от продажбата на акциите на ББР в ПИБ влизат в Бюджет 2027",
+      "summary": "",
+      "date": "2026-12-07T07:25:41.000Z",
+      "url": "https://www.segabg.com/hot/category-economy/114-mln-evro-prodazhbata-na-akciite-na-bbr-pib-vlizat-byudzhet-2027",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/12/deputati_glasuvat_0.jpg",
+      "imageAlt": "114 млн. евро от продажбата на акциите на ББР в ПИБ влизат в Бюджет 2027",
+      "addedAt": "2026-12-07T07:51:51.383Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-actualno-cenata-na-petrola-r-zko-smeni-posokata-sled-d16f8e",
+      "title": "Цената на петрола рязко смени посоката след няколко поредни сесии без промяна",
+      "summary": "Цените на петрола отбелязаха спад за трета поредна сесия в началото на понеделник, 7 декември, преди обаче да тръгнат на...",
+      "date": "2026-12-07T07:19:00.000Z",
+      "url": "https://www.actualno.com/economy/cenata-na-petrola-rjazko-smeni-posokata-sled-njakolko-poredni-sesii-bez-promjana-news_2671419.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Икономика"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/07/07fe53269dc90d5ba8d80275031dd95d_2671419_1920x1080.jpg",
+      "imageAlt": "Цената на петрола рязко смени посоката след няколко поредни сесии без промяна",
+      "addedAt": "2026-12-07T07:51:51.230Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-actualno-g-rci-dava-nad-1-mlrd-evro-energi-ni-pomo-i-c071bf",
+      "title": "Гърция дава над 1 млрд. евро енергийни помощи и вдига субсидиите за отопление с 30%",
+      "summary": "Държавната помощ в Гърция за смекчаване на натиска от цените на енергията върху домакинствата и бизнеса вече надхвърля 1...",
+      "date": "2026-12-07T07:15:00.000Z",
+      "url": "https://www.actualno.com/economy/gyrcija-dava-nad-1-mlrd-evro-energijni-pomoshti-i-vdiga-subsidiite-za-otoplenie-s-30-news_2671418.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Икономика"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/07/d19b02cd9afe9a8c3b6da3e163147f20_2671418_1920x1080.jpg",
+      "imageAlt": "Гърция дава над 1 млрд. евро енергийни помощи и вдига субсидиите за отопление с 30%",
+      "addedAt": "2026-12-07T07:51:51.230Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-capital-sa-podgotv-t-istoriceska-zabrana-za-kita-41420d",
+      "title": "САЩ подготвят историческа забрана за китайските автомобили до 2042 г.",
+      "summary": "САЩ предвиждат да ограничат достъпа на китайски автомобили до вътрешния пазар поне до 2042 г. Ограничението, което е заложено в законопроект, ще може да бъде удължено от Министерството на търговията по съображения за националната сигурност, съобщава Reuters. То може да забрани продажбата на американския пазар на автомобили, съдържащи компоненти от държави, определяни като противници на Вашингтон, сред които Китай и Русия, допълва Politico. Предложението, което се очаква да бъде гласувано тази се...",
+      "date": "2026-12-07T07:10:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sviat/2026/12/07/4988321_sasht_podgotviat_istoricheska_zabrana_za_kitaiskite/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2253"
+      ],
+      "author": "Милена Средкова",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "САЩ подготвят историческа забрана за китайските автомобили до 2042 г.",
+      "addedAt": "2026-12-07T07:51:48.826Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-actualno-gol-m-problem-za-levski-velaskes-moze-da-341c87",
+      "title": "Голям проблем за Левски: Веласкес може да използва крило в защита за най-важния мач в Лига Европа",
+      "summary": "За Левски предстои може би най-важния мач от Лига Европа. \"Сините\" ще са домакини на Лилестрьом на 10 декември, като сре...",
+      "date": "2026-12-07T07:10:00.000Z",
+      "url": "https://www.actualno.com/bgfootball/goljam-problem-za-levski-velaskes-moje-da-izpolzva-krilo-v-zashtita-za-naj-vajnija-mach-v-liga-evropa-news_2671414.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Футбол България"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "sport",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/07/96c5478cf4339647e197222e5b1eca00_2671414_1920x1080.jpg",
+      "imageAlt": "Голям проблем за Левски: Веласкес може да използва крило в защита за най-важния мач в Лига Европа",
+      "addedAt": "2026-12-07T07:51:51.230Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-mediapool-sef-t-na-pozarnata-krizata-s-parnoto-v-sofi-10bf10",
+      "title": "Шефът на пожарната: Кризата с парното в София значително увеличава риска от пожари",
+      "summary": "Неизправен електрически отоплителен уред, най-вероятно вентилаторна печка, е сред основните версии за възникването на пожара в столичния квартал „Младост 1“, при който загина жена, а 11 души пострадаха. Това каза пред бТВ директорът на Главна дирекция „Пожарна безопасност и защита на населението“ главен комисар Александър Джартов. Той предупреди, че преминаването от централно отопление към електрически отоплителни уреди в условията на кризата с топлоснабдяването в София значително увеличава риска от подобни инциденти…",
+      "date": "2026-12-07T07:06:10.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/shefat-na-pozharnata-krizata-s-parnoto-v-sofiya-znachitelno-uvelichava-riska-ot-pozhari/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "ток",
+        "пожар",
+        "парно"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Шефът на пожарната: Кризата с парното в София значително увеличава риска от пожари",
+      "addedAt": "2026-12-07T07:51:49.733Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-mediapool-petrol-t-posk-pva-s-nad-dolar-na-fona-na-53b7d0",
+      "title": "Петролът поскъпва с над долар на фона на опасения за предлагането на суровината",
+      "summary": "Цените на петрола се повишиха с над долар за барел в азиатската търговия днес, след като и двата основни сорта първоначално поевтиняха, предаде Ройтерс. Инвеститорите преценяват риска за доставките от Близкия изток на фона на частичното възстановяване на износа от региона и опасенията за растежа на американската икономика. Фючърсите на сорта Брент поскъпнаха с 1.42 долара, или 1.55 на сто, до 93.05 долара за барел…",
+      "date": "2026-12-07T07:01:25.000Z",
+      "url": "https://www.mediapool.bg/biznes/petrolat-poskapva-s-nad-dolar-na-fona-na-opaseniya-za-predlaganeto-na-surovinata/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Бизнес",
+        "петрол"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "Петролът поскъпва с над долар на фона на опасения за предлагането на суровината",
+      "addedAt": "2026-12-07T07:51:49.733Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-dnevnikbg-uroci-po-neznost-s-diza-nera-stanimira-34e844",
+      "title": "Уроци по нежност с дизайнера Станимира Иванова",
+      "summary": "",
+      "date": "2026-12-07T06:59:00.000Z",
+      "url": "https://www.dnevnik.bg/biznes/companii/2026/12/07/4988127_uroci_po_nejnost_s_dizainera_stanimira_ivanova/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1665"
+      ],
+      "author": "BIODERMA",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4988495.jpg",
+      "imageAlt": "Уроци по нежност с дизайнера Станимира Иванова",
+      "addedAt": "2026-12-07T07:51:50.922Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-mediapool-rekordno-potreblenie-na-tok-v-zmozni-sa-e607a7",
+      "title": "Рекордно потребление на ток, възможни са кратки прекъсвания",
+      "summary": "Електропотреблението у нас достигна рекордни нива през последните. Това отчете отчете в \"Денят започна\" директорът на Централното диспечерско управление на ЕСО Димитър Зарчев. Той посочи, че дневното потребление е достигнало 168 000 мегаватчаса в най-студените дни…",
+      "date": "2026-12-07T06:58:11.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/rekordno-potreblenie-na-tok-vazmozhni-sa-kratki-prekasvaniya/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "ток",
+        "парно"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Рекордно потребление на ток, възможни са кратки прекъсвания",
+      "addedAt": "2026-12-07T07:51:49.733Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-dnevnikbg-polet-ot-london-za-sofi-e-prenasocen-k-m-m-ef0611",
+      "title": "Полет от Лондон за София е пренасочен към Мюнхен",
+      "summary": "Полет на British Airways от лондонското летище \"Хийтроу\" за София вчера следобед е бил пренасочен към Мюнхен. Причината - проблем със системата за херметизация и превишаване на допустимата барометрична височина в кабината. На сайта на...",
+      "date": "2026-12-07T06:58:00.000Z",
+      "url": "https://www.dnevnik.bg/sviat/2026/12/07/4989018_polet_ot_london_za_sofiia_e_prenasochen_kum_mjunhen/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "ai",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4027012.jpg",
+      "imageAlt": "Полет от Лондон за София е пренасочен към Мюнхен",
+      "addedAt": "2026-12-07T07:51:50.922Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-sega-tr-mp-speceli-6-a-titla-ot-tro-nata-korona-1e493e",
+      "title": "Тръмп спечели 6-а титла от Тройната корона",
+      "summary": "",
+      "date": "2026-12-07T06:56:43.000Z",
+      "url": "https://www.segabg.com/category-sport/trump-specheli-6-titla-troynata-korona",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Спорт"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/12/661989b0-f1cf-11f1-8ff3-9945bb160fc6.jpg",
+      "imageAlt": "Тръмп спечели 6-а титла от Тройната корона",
+      "addedAt": "2026-12-07T07:51:51.383Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-sega-ponskite-koli-vse-o-e-sa-s-povece-d91d17",
+      "title": "Японските коли все още са с повече предимства от китайските",
+      "summary": "",
+      "date": "2026-12-07T06:56:12.000Z",
+      "url": "https://www.segabg.com/category-cars/yaponskite-koli-vse-oshte-sa-poveche-predimstva-kitayskite",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Автомобили"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/11/30-1_0.jpg",
+      "imageAlt": "Японските коли все още са с повече предимства от китайските",
+      "addedAt": "2026-12-07T07:51:51.383Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-dnevnikbg-frenski-t-miliarder-vensan-bolore-e-a68d2f",
+      "title": "Френският милиардер Венсан Болоре е изправен пред съда по обвинения в корупция",
+      "summary": "Започва делото срещу френския медиен магнат Венсан Болоре в Париж. То е свързано с предизборни кампании в Того и Гвинея през 2009-2011 г. Подсъдимите са обвинени в подкрепа на кандидати, които дали пристанищни концесии на групата \"Болоре\".<br...",
+      "date": "2026-12-07T06:52:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/12/07/4989017_frenskiiat_miliarder_vensan_bolore_e_izpraven_pred/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989016.jpg",
+      "imageAlt": "Френският милиардер Венсан Болоре е изправен пред съда по обвинения в корупция",
+      "addedAt": "2026-12-07T07:51:50.922Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-sega-deputati-predlagat-2300-evro-maksimalen-194b8f",
+      "title": "Депутати предлагат 2300 евро максимален осигурителен доход за 2027 г.",
+      "summary": "",
+      "date": "2026-12-07T06:46:51.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/deputati-predlagat-2300-evro-maksimalen-osiguritelen-dohod-za-2027-g",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/12/coins-currency-investment-insurance-1523383.jpg",
+      "imageAlt": "Депутати предлагат 2300 евро максимален осигурителен доход за 2027 г.",
+      "addedAt": "2026-12-07T07:51:51.383Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-dnevnikbg-amerikanskite-borsi-zapocvat-23-casova-t-d22e4b",
+      "title": "Американските борси започват 23-часова търговия",
+      "summary": "В понеделник американските акции започнаха първата си 23-часова сесия. Това постави началото на нова ера на денонощна търговия на най-големите фондови пазари в света. Целта на тази промяна е да позволи на инвеститорите да реагират...",
+      "date": "2026-12-07T06:25:00.000Z",
+      "url": "https://www.dnevnik.bg/sviat/2026/12/07/4989013_amerikanskite_borsi_zapochvat_23-chasova_turgoviia/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1658"
+      ],
+      "author": "Ройтерс",
+      "theme": "ekonomija",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989011.jpg",
+      "imageAlt": "Американските борси започват 23-часова търговия",
+      "addedAt": "2026-12-07T07:51:50.922Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-capital-svetovnite-avtoproizvoditeli-nabirat-715892",
+      "title": "Световните автопроизводители набират скорост в Америка",
+      "summary": "Американският автомобилен пазар, подобно на пикапите, които са двигателят на печалбите на \"Голямата тройка\" от Детройт, е голям, достатъчно стабилен и малко старомоден. Докато световните автомобилни производители се затрудняват в Китай срещу натиска на местните компании за електромобили и губят продажби в тяхна полза на други пазари, американският пазар изглежда привлекателен. Все по-голям брой автомобилни производители изготвят планове за разширяване на производството си там. Президентът Доналд...",
+      "date": "2026-12-07T06:07:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sviat/2026/12/07/4982391_svetovnite_avtoproizvoditeli_nabirat_skorost_v_amerika/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2253"
+      ],
+      "author": "The Economist",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "Световните автопроизводители набират скорост в Америка",
+      "addedAt": "2026-12-07T07:51:48.826Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-capital-idea-za-poslednata-k-a-1c7161",
+      "title": "IDEA за последната къща",
+      "summary": "Най-луксозният имот не е най-скъпият, а този, който осигурява пълноценен живот. Дом, съобразен с навици на обитателите, естествени материали, невидими технологии и предмети с история, който издържа на времето. Луксът все по-малко се измерва с цената на отделни елементи и все повече с качество на цялостното преживяване. Това е тенденция, която забелязва IDEA International (idea.bg) - студио за архитектура и интериорен дизайн с над 20 години опит в проектирането на резиденции, яхти, частни самолет...",
+      "date": "2026-12-07T06:00:00.000Z",
+      "url": "https://www.capital.bg/biznes/imoti/2026/12/07/4985320_idea_za_poslednata_kushta/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2271"
+      ],
+      "author": "IDEA International",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "IDEA за последната къща",
+      "addedAt": "2026-12-07T07:51:48.826Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-mediapool-edin-zaginal-i-sestima-raneni-pri-ruski-fcba8d",
+      "title": "Един загинал и шестима ранени при руски удари срещу Украйна",
+      "summary": "Един човек беше убит, а още шестима бяха ранени при руски удари тази нощ срещу родния град на украинския президент Володимир Зеленски Кривой Рог, съобщи днес ръководителят на Съвета за отбрана на града Олександър Вилкул в приложението за съобщения Телеграм, цитиран от Ройтерс. В Харков, втория по големина град в Украйна, руски удари раниха 10 души, включително две деца, съобщи в Телеграм областният управител Олег Синегубов. Ройтерс прави уговорката, че не може да потвърди тези съобщения по независим път…",
+      "date": "2026-12-07T05:31:17.000Z",
+      "url": "https://www.mediapool.bg/voina-v-ukraina/edin-zaginal-i-shestima-raneni-pri-ruski-udari-sreshtu-ukraina/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Война в Украйна",
+        "Украйна",
+        "руски удари"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Един загинал и шестима ранени при руски удари срещу Украйна",
+      "addedAt": "2026-12-07T07:51:49.733Z"
+    },
+    {
+      "slug": "sofija-2026-12-07-mediapool-stud-t-ostava-i-tazi-sedmica-c4cbc7",
+      "title": "Студът остава и тази седмица",
+      "summary": "В понеделник минималните температури ще са между минус 10° и минус 2°, в София – около минус 8°. Преди обяд ще бъде почти тихо и на места в равнините ще има мъгла или ниска слоеста облачност. В западните и централните райони от страната облачността ще се разкъса и ще намалее и през деня ще преобладава слънчево време…",
+      "date": "2026-12-07T05:23:29.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/studat-ostava-i-tazi-sedmitsa/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "времето",
+        "прогноза",
+        "студ"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Студът остава и тази седмица",
+      "addedAt": "2026-12-07T07:51:49.733Z"
+    },
     {
       "slug": "sofija-2026-12-07-sega-sport-t-po-televizi-ta-7-dekemvri-d1fcf1",
       "title": "Спортът по телевизията - 7 декември",
