@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2026-12-06T18:46:26.063Z",
+  "updatedAt": "2026-12-06T23:43:18.182Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T18:46:20.005Z"
+      "checkedAt": "2026-12-06T23:43:11.163Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: empty response",
-        "https://nasional.kompas.com/rss: empty response"
+        "https://www.kompas.com/rss: HTTP 404",
+        "https://nasional.kompas.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-06T18:46:21.648Z"
+      "checkedAt": "2026-12-06T23:43:13.861Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2026-12-06T18:46:22.820Z"
+      "checkedAt": "2026-12-06T23:43:15.268Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-06T18:46:23.656Z"
+      "checkedAt": "2026-12-06T23:43:16.077Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T18:46:23.963Z"
+      "checkedAt": "2026-12-06T23:43:16.223Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T18:46:24.923Z"
+      "checkedAt": "2026-12-06T23:43:16.908Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-06T18:46:25.113Z"
+      "checkedAt": "2026-12-06T23:43:17.235Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,335 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2026-12-06T18:46:26.062Z"
+      "checkedAt": "2026-12-06T23:43:18.181Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-top-3-sports-honda-racing-beri-veda-ega-a55be4",
+      "title": "Top 3 Sports: Honda Racing Beri Veda Ega Selamat, Persebaya Minta Maaf",
+      "summary": "Honda Racing memberi selamat kepada Veda Ega Pratama hingga Persebaya minta maaf karena pemain dan ofisial pukul pemain Persib Bandung mewarnai Top 3 Sports.",
+      "date": "2026-12-06T23:42:02.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20261207062138-178-1435673/top-3-sports-honda-racing-beri-veda-ega-selamat-persebaya-minta-maaf",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/08/29/veda-ega-pratama-1787970379124_169.jpeg?w=360&q=90",
+      "imageAlt": "Top 3 Sports: Honda Racing Beri Veda Ega Selamat, Persebaya Minta Maaf",
+      "addedAt": "2026-12-06T23:43:16.223Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pemkab-garut-dua-pegawai-wabup-garut-yang-a18c85",
+      "title": "Pemkab Garut: Dua pegawai Wabup Garut yang digrebek di hotel bukan ASN",
+      "summary": "Asisten Daerah (Asda) 3 Sekretariat Daerah (Setda) Kabupaten Garut, Jawa Barat, Margiyanto memastikan dua ...",
+      "date": "2026-12-06T23:40:14.000Z",
+      "url": "https://www.antaranews.com/berita/5902943/pemkab-garut-dua-pegawai-wabup-garut-yang-digrebek-di-hotel-bukan-asn",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/IMG_20261206_140320.jpg",
+      "imageAlt": "Pemkab Garut: Dua pegawai Wabup Garut yang digrebek di hotel bukan ASN",
+      "addedAt": "2026-12-06T23:43:11.163Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-orbit-bumi-jadi-medan-perang-amerika-bilang-472948",
+      "title": "Orbit Bumi Jadi Medan Perang, Amerika Bilang China Mulai Duluan",
+      "summary": "Pentagon menuduh China menguji senjata baru di orbit rendah Bumi, menandakan ruang angkasa sebagai medan perang.",
+      "date": "2026-12-06T23:40:00.000Z",
+      "url": "https://www.cnbcindonesia.com/tech/20261207010305-37-791530/orbit-bumi-jadi-medan-perang-amerika-bilang-china-mulai-duluan",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://awsimages.detik.net.id/visual/2021/11/17/pemandangan-bumi-dari-luar-angkasa-twitterinspiration4-2_169.jpeg?w=1200&q=90",
+      "imageAlt": "Orbit Bumi Jadi Medan Perang, Amerika Bilang China Mulai Duluan",
+      "addedAt": "2026-12-06T23:43:17.236Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-5-orang-jadi-tersangka-penyebar-hoaks-211e5e",
+      "title": "5 Orang Jadi Tersangka Penyebar Hoaks Kematian 18 Mahasiswa Papua",
+      "summary": "Kepolisian telah menetapkan lima orang sebagai tersangka terkait dugaan penyebaran hoaks soal kematian 18 mahasiswa Papua di Kendari, Sulawesi Tenggara.",
+      "date": "2026-12-06T23:37:40.000Z",
+      "url": "https://www.cnnindonesia.com/nasional/20261207062551-12-1435675/5-orang-jadi-tersangka-penyebar-hoaks-kematian-18-mahasiswa-papua",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/03/kapolri-dan-panglima-tni-turun-ke-wamena-1796272740401_169.jpeg?w=360&q=90",
+      "imageAlt": "5 Orang Jadi Tersangka Penyebar Hoaks Kematian 18 Mahasiswa Papua",
+      "addedAt": "2026-12-06T23:43:16.223Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-daftar-wilayah-indonesia-berpotensi-hujan-3c8c74",
+      "title": "Daftar Wilayah Indonesia Berpotensi Hujan Hari Ini",
+      "summary": "BMKG memprediksi hujan berpotensi mengguyur sejumlah wilayah hari ini, Senin (7/12). Beberapa daerah berpotensi mengalami hujan lebat hingga sangat lebat.",
+      "date": "2026-12-06T23:35:07.000Z",
+      "url": "https://www.cnnindonesia.com/teknologi/20261207062217-641-1435672/bmkg-prediksi-7-daerah-indonesia-berpotensi-hujan-lebat-hari-ini",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2021/11/17/waspada-potensi-cuaca-ekstrem_169.jpeg?w=360&q=90",
+      "imageAlt": "Daftar Wilayah Indonesia Berpotensi Hujan Hari Ini",
+      "addedAt": "2026-12-06T23:43:16.224Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-lisa-blackpink-rilis-single-jelang-natal-13d41f",
+      "title": "Lisa BLACKPINK rilis single jelang Natal hingga BYD gandeng FIA",
+      "summary": "Kanal hiburan, gaya hidup, teknologi, dan otomotif ANTARA pada Minggu (6/12) menyajikan beragam berita menarik mulai ...",
+      "date": "2026-12-06T23:34:30.000Z",
+      "url": "https://www.antaranews.com/berita/5902939/lisa-blackpink-rilis-single-jelang-natal-hingga-byd-gandeng-fia",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/WhatsApp-Image-2026-12-06-at-08.56.47.jpeg",
+      "imageAlt": "Lisa BLACKPINK rilis single jelang Natal hingga BYD gandeng FIA",
+      "addedAt": "2026-12-06T23:43:11.163Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-pakistan-gagalkan-penyanderaan-massal-di-6b33da",
+      "title": "Pakistan gagalkan penyanderaan massal di proyek tambang Reko Diq",
+      "summary": "Sekitar 1.700 orang berhasil diselamatkan dalam operasi penyelamatan sandera dan pembersihan lokasi selama 24 jam di ...",
+      "date": "2026-12-06T23:32:43.000Z",
+      "url": "https://www.antaranews.com/berita/5902935/pakistan-gagalkan-penyanderaan-massal-di-proyek-tambang-reko-diq",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/06/pasukan-keamanan-Pakistan-provinsi-Khyber-Pakhtunkhwa.jpg",
+      "imageAlt": "Pakistan gagalkan penyanderaan massal di proyek tambang Reko Diq",
+      "addedAt": "2026-12-06T23:43:11.163Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-daftar-lengkap-pemenang-asia-artist-awards-ecc4fc",
+      "title": "Daftar Lengkap Pemenang Asia Artist Awards 2026",
+      "summary": "Berikut daftar lengkap pemenang Asia Artist Awards 2026 Day 1 dan Day 2.",
+      "date": "2026-12-06T23:30:06.000Z",
+      "url": "https://www.cnnindonesia.com/hiburan/20261206222107-227-1435657/daftar-lengkap-pemenang-asia-artist-awards-2026",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2026/11/09/asia-artist-awards-2026-1794190664991_169.png?w=360&q=90",
+      "imageAlt": "Daftar Lengkap Pemenang Asia Artist Awards 2026",
+      "addedAt": "2026-12-06T23:43:16.224Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-paes-akhirnya-nirbobol-hilgers-hampir-fit-74e96c",
+      "title": "Paes Akhirnya Nirbobol, Hilgers Hampir Fit 90 Menit",
+      "summary": "Maarten Paes dan Mees Hilgers mencatatkan hasil manis bersama klub masing-masing di kompetisi Eropa pada Minggu (6/12/2026) malam WIB. (Grafis: Yudhy Kurniawan/Skor.id)SKOR.id - Para pemain Timnas Indonesia yang berkarier...",
+      "date": "2026-12-06T23:30:01.000Z",
+      "url": "https://skor.id/posts/796221/paes-akhirnya-nirbobol-hilgers-hampir-fit-90-menit",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "sport",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/044550200-1796599801-260901070327-661jpg.jpg",
+      "imageAlt": "Paes Akhirnya Nirbobol, Hilgers Hampir Fit 90 Menit",
+      "addedAt": "2026-12-06T23:43:16.909Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-potret-chaos-di-ibu-kota-perang-saudara-b35a95",
+      "title": "Potret Chaos di Ibu Kota, Perang Saudara Arab Makin Panas",
+      "summary": "Ketegangan di Lebanon meningkat setelah aksi protes para pendukung Hizbullah terhadap pemerintah berlangsung selama empat hari berturut-turut.",
+      "date": "2026-12-06T23:30:00.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261206201324-7-791510/potret-chaos-di-ibu-kota-perang-saudara-arab-makin-panas",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/06/ketegangan-di-lebanon-meningkat-setelah-aksi-protes-para-pendukung-hizbullah-terhadap-pemerintah-berlangsung-selama-empat-hari-1796562741313_169.jpeg?w=1200&q=90",
+      "imageAlt": "Potret Chaos di Ibu Kota, Perang Saudara Arab Makin Panas",
+      "addedAt": "2026-12-06T23:43:17.236Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-volvo-rilis-remot-kendali-jarak-jauh-untuk-3c865d",
+      "title": "Volvo rilis remot kendali jarak jauh untuk truk VNX di Amerika Utara",
+      "summary": "Volvo menghadirkan fitur kendali jarak jauh bernama Remote Steer untuk truk pengangkut berat VNX di Amerika ...",
+      "date": "2026-12-06T23:29:42.000Z",
+      "url": "https://otomotif.antaranews.com/berita/5902931/volvo-rilis-remot-kendali-jarak-jauh-untuk-truk-vnx-di-amerika-utara",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/07/volvo-truk-vnx.jpg",
+      "imageAlt": "Volvo rilis remot kendali jarak jauh untuk truk VNX di Amerika Utara",
+      "addedAt": "2026-12-06T23:43:11.164Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnnindonesia-ihsg-berpeluang-tampil-gagah-di-awal-pekan-7c4535",
+      "title": "IHSG Berpeluang Tampil Gagah di Awal Pekan",
+      "summary": "Analis menilai IHSG masih berpeluang melanjutkan penguatan menuju 5.520-5.684, meski potensi koreksi jangka pendek tetap perlu dicermati.",
+      "date": "2026-12-06T23:29:12.000Z",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261207062025-92-1435671/ihsg-berpeluang-tampil-gagah-di-awal-pekan",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://akcdn.detik.net.id/visual/2017/03/13/56bec95d-4a39-4c06-9c94-770a0e72ea4d_169.jpg?w=360&q=90",
+      "imageAlt": "IHSG Berpeluang Tampil Gagah di Awal Pekan",
+      "addedAt": "2026-12-06T23:43:16.224Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-15-sentimen-5-hari-penuh-guncangan-dfe5ac",
+      "title": "15 Sentimen, 5 Hari Penuh Guncangan: Pemilihan Wapres - Keputusan Fed",
+      "summary": "Rilis data cadangan devisa hingga keputusan The Fed akan menjadi penggerak pasar pekan ini",
+      "date": "2026-12-06T23:25:06.000Z",
+      "url": "https://www.cnbcindonesia.com/research/20261205220538-128-791401/15-sentimen-5-hari-penuh-guncangan-pemilihan-wapres--keputusan-fed",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/02/menteri-pertanian-sekaligus-cawapres-amran-sulaiman-dan-menteri-koordinator-bidang-pemberdayaan-manusia-dan-kebudayaan-sekalig-1796204701508_169.jpeg?w=1200&q=90",
+      "imageAlt": "15 Sentimen, 5 Hari Penuh Guncangan: Pemilihan Wapres - Keputusan Fed",
+      "addedAt": "2026-12-06T23:43:17.236Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-hujan-gol-di-metropolitano-real-betis-0da976",
+      "title": "Hujan gol di Metropolitano, Real Betis kalahkan Atletico Madrid 6-5",
+      "summary": "Hujan gol terjadi saat Real Betis mengalahkan Atletico Madrid dengan skor 6-5 pada laga lanjutan Liga Spanyol 2026/2027 ...",
+      "date": "2026-12-06T23:24:22.000Z",
+      "url": "https://www.antaranews.com/berita/5902927/hujan-gol-di-metropolitano-real-betis-kalahkan-atletico-madrid-6-5",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://img.antaranews.com/cache/800x533/2026/12/07/IMG_20261207_062238.jpg",
+      "imageAlt": "Hujan gol di Metropolitano, Real Betis kalahkan Atletico Madrid 6-5",
+      "addedAt": "2026-12-06T23:43:11.164Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-akhir-tahun-ada-7-perusahaan-antre-ipo-3-546614",
+      "title": "Akhir Tahun Ada 7 Perusahaan Antre IPO, 3 Calon Emiten Beraset Jumbo",
+      "summary": "BEI mencatat 7 perusahaan siap IPO pada akhir 2026. Target IPO direvisi menjadi 15 perusahaan, dengan prospek 25 perusahaan pada 2027.",
+      "date": "2026-12-06T23:20:27.000Z",
+      "url": "https://www.cnbcindonesia.com/market/20261207054816-17-791533/akhir-tahun-ada-7-perusahaan-antre-ipo-3-calon-emiten-beraset-jumbo",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2019/08/08/b2852ebd-0b64-4632-9952-f9b07a5c2d30_169.jpeg?w=1200&q=90",
+      "imageAlt": "Akhir Tahun Ada 7 Perusahaan Antre IPO, 3 Calon Emiten Beraset Jumbo",
+      "addedAt": "2026-12-06T23:43:17.236Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-cnbcindonesia-gen-z-incar-makan-gratis-jam-kerja-6879d8",
+      "title": "Gen Z Incar Makan Gratis-Jam Kerja Fleksibel, Bukan Tunjangan Pensiun!",
+      "summary": "Gen Z lebih memilih fasilitas kerja fleksibel dan makanan gratis dibandingkan tunjangan pensiun. Temukan bagaimana preferensi ini mengubah dunia kerja.",
+      "date": "2026-12-06T23:15:00.000Z",
+      "url": "https://www.cnbcindonesia.com/lifestyle/20261206233442-33-791525/gen-z-incar-makan-gratis-jam-kerja-fleksibel-bukan-tunjangan-pensiun",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2023/11/22/potret-pekerja-jakarta-usai-putusan-kenaikan-ump-2024-cnbc-indonesiafaisal-rahman-13_169.jpeg?w=1200&q=90",
+      "imageAlt": "Gen Z Incar Makan Gratis-Jam Kerja Fleksibel, Bukan Tunjangan Pensiun!",
+      "addedAt": "2026-12-06T23:43:17.236Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-pendaftaran-kandidat-exco-pssi-ditutup-efd545",
+      "title": "Pendaftaran Kandidat Exco PSSI Ditutup, Paket Erick Thohir Jadi Satu-satunya",
+      "summary": "Pendaftaran Kandidat Exco PSSI Ditutup, Paket Erick Thohir Jadi Satu-satunya Calon JAKARTA — Komite Pemilihan (KP) PSSI resmi menutup pendaftaran kandidat Komite Eksekutif (Exco) PSSI periode 2027-2031 pada Ahad (6/12/2026)...",
+      "date": "2026-12-06T23:13:59.000Z",
+      "url": "https://news.republika.co.id/berita/tpncjb348/pendaftaran-kandidat-exco-pssi-ditutup-paket-erick-thohir-jadi-satusatunya",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Sport"
+      ],
+      "author": "Israr Itah",
+      "theme": "drustvo",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/pendaftaran-paket-kepengurusan-pssi-dari-tim-erick-thohir-ke_261206120844-443.jpg",
+      "imageAlt": "Pendaftaran Kandidat Exco PSSI Ditutup, Paket Erick Thohir Jadi Satu-satunya",
+      "addedAt": "2026-12-06T23:43:16.909Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-antara-jakarta-diperkirakan-hujan-ringan-pada-d03c33",
+      "title": "Jakarta diperkirakan hujan ringan pada Senin sore hingga malam",
+      "summary": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) memprakirakan cuaca di wilayah DKI Jakarta hujan ringan pada Senin ...",
+      "date": "2026-12-06T23:00:08.000Z",
+      "url": "https://www.antaranews.com/berita/5902923/jakarta-diperkirakan-hujan-ringan-pada-senin-sore-hingga-malam",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2026/11/24/IMG20261119144848_053323.jpg",
+      "imageAlt": "Jakarta diperkirakan hujan ringan pada Senin sore hingga malam",
+      "addedAt": "2026-12-06T23:43:11.164Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-lazio-comeback-cetak-rekor-dan-gattuso-yang-3f5ace",
+      "title": "Lazio: Comeback, Cetak Rekor, dan Gattuso yang Semakin Dewasa",
+      "summary": "Pelatih Lazio, Gennaro Gattuso, memuji mentalitas timnya usai bangkit dari ketertinggalan dua gol lawan Atalanta sekaligus mencatatkan rekor tak terkalahkan bersejarah di Serie A. (Grafis: Kevin Bagus Prinusa/Skor.id)SKOR.id -...",
+      "date": "2026-12-06T23:00:01.000Z",
+      "url": "https://skor.id/posts/796218/lazio-comeback-cetak-rekor-dan-gattuso-yang-semakin-dewasa",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "sport",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/052719200-1796598001-medium_Gennaro_Gattuso_e066c93.jpeg",
+      "imageAlt": "Lazio: Comeback, Cetak Rekor, dan Gattuso yang Semakin Dewasa",
+      "addedAt": "2026-12-06T23:43:16.909Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-separuh-anak-muda-as-menganggap-israel-e2527a",
+      "title": "Separuh Anak Muda AS Menganggap Israel Musuh Negara",
+      "summary": "WASHINGTON — Separuh warga Amerika Serikat (AS) berusia 18 hingga 29 tahun memandang Israel sebagai musuh negara. Sementara itu, terdapat 60 persen lainnya menentang pengiriman senjata dari Washington ke...",
+      "date": "2026-12-06T22:39:22.000Z",
+      "url": "https://news.republika.co.id/berita/tpnaxm483/separuh-anak-muda-as-menganggap-israel-musuh-negara",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Internasional"
+      ],
+      "author": "A.Syalaby Ichsan",
+      "theme": "rat",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/082957900-1727920554-830-556.jpg",
+      "imageAlt": "Separuh Anak Muda AS Menganggap Israel Musuh Negara",
+      "addedAt": "2026-12-06T23:43:16.909Z"
+    },
+    {
+      "slug": "jakarta-2026-12-06-republika-dilihat-dari-sejarah-real-madrid-sudah-tak-ae4a1e",
+      "title": "Dilihat dari Sejarah, Real Madrid Sudah Tak Mungkin Juara La Liga Musim Ini",
+      "summary": "Tertinggal delapan poin dari Barcelona pada pekan ke-16 membuat peluang Real Madrid meraih gelar juara La Liga 2026-2027 nyaris tertutup menurut catatan sejarah. (Grafis Skor.id)SKOR.id - Real Madrid tertinggal...",
+      "date": "2026-12-06T22:28:49.000Z",
+      "url": "https://skor.id/posts/796217/dilihat-dari-sejarah-real-madrid-sudah-tak-mungkin-juara-la-liga-musim-ini",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "sport",
+      "image": "https://static.republika.co.id/uploads/images/detailnews/067135500-1796596129-medium_Real_Madrid_7671118057_.jpg",
+      "imageAlt": "Dilihat dari Sejarah, Real Madrid Sudah Tak Mungkin Juara La Liga Musim Ini",
+      "addedAt": "2026-12-06T23:43:16.909Z"
+    },
     {
       "slug": "jakarta-2026-12-06-republika-kodaeral-ix-dan-iarmi-maluku-perkuat-ac1d62",
       "title": "Kodaeral IX dan IARMI Maluku Perkuat Wawasan Kebangsaan dan Bela Negara",
