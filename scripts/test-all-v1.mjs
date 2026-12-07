@@ -165,7 +165,9 @@ for (const gate of selected) {
   results.push(r);
   process.stdout.write(`${r.ok ? 'OK' : 'PAD'} (${(r.ms / 1000).toFixed(1)} s)\n`);
   if (!r.ok) {
-    const tail = r.output.split('\n').slice(-6).join('\n');
+    const lines = r.output.split('\n');
+    const useful = lines.filter(line => /AssertionError|not ok\b|error:|failureType:|Inventar ne odgovara|^\s*✗/i.test(line));
+    const tail = [...new Set([...useful.slice(0, 12), ...lines.slice(-12)])].join('\n');
     process.stdout.write(tail.replace(/^/gm, '    ') + '\n');
   }
 }
@@ -179,7 +181,9 @@ const passed = results.filter((r) => r.ok).length;
 // zadnjim redovima izlaza, da se uzrok vidi i bez pristupa dnevniku koraka.
 if (process.env.GITHUB_ACTIONS === 'true') {
   for (const r of failedRequired) {
-    const detail = r.output.split('\n').filter(Boolean).slice(-3).join(' | ')
+    const lines = r.output.split('\n').filter(Boolean);
+    const useful = lines.filter(line => /AssertionError|not ok\b|error:|failureType:|Inventar ne odgovara|^\s*✗/i.test(line));
+    const detail = [...new Set([...useful.slice(0, 5), ...lines.slice(-3)])].join(' | ').slice(0, 1800)
       .replace(/[\r\n]/g, ' ').replace(/%/g, '%25').slice(0, 900);
     console.log(`::error title=Obavezna provjera pala::${r.name} (${r.cmd.join(' ')}) — ${detail}`);
   }
