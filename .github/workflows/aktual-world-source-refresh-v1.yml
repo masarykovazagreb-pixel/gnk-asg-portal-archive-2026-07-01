@@ -1,4 +1,4 @@
-name: AKTUAL World — source headline refresh PR
+name: AKTUAL World — source candidates for review
 on:
   workflow_dispatch:
     inputs:
@@ -7,10 +7,9 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '23 1,7,13,19 * * *'
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 concurrency:
   group: aktual-world-source-refresh
   cancel-in-progress: false
@@ -21,6 +20,8 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -108,56 +109,49 @@ jobs:
           if [ -n "$COUNTRY" ]; then args+=(--country "$COUNTRY"); fi
           node scripts/build-aktual-world-v1.mjs --base https://gnk-asg.hr/gnk-aktual/ "${args[@]}"
           node --test tests/test-aktual-world-v1.mjs
-      - name: Preserve update patch if PR creation fails
+      - name: Create review-only source update and provenance
+        id: review_package
         shell: bash
         run: |
-          git add apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad
-          git diff --cached --binary -- apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad > "$RUNNER_TEMP/world-source-update.patch"
-      - name: Save update patch for recovery
+          set -euo pipefail
+          paths=(apps/portal/data/aktual-world-headlines-v1.json apps/portal/gnk-aktual/media apps/portal/gnk-aktual/grad)
+          git add -- "${paths[@]}"
+          patch="$RUNNER_TEMP/world-source-update.patch"
+          git diff --cached --binary -- "${paths[@]}" > "$patch"
+          changed=no
+          if [[ -s "$patch" ]]; then changed=yes; fi
+          digest="$(sha256sum "$patch")"
+          {
+            printf 'base_sha=%s\n' "$(git rev-parse HEAD)"
+            printf 'run_id=%s\n' "$GITHUB_RUN_ID"
+            printf 'run_attempt=%s\n' "$GITHUB_RUN_ATTEMPT"
+            printf 'changes_detected=%s\n' "$changed"
+            printf 'patch_sha256=%s\n' "${digest%% *}"
+            printf 'status=review-only-not-published\n'
+          } > "$RUNNER_TEMP/world-source-update-provenance.txt"
+          printf 'changed=%s\n' "$changed" >> "$GITHUB_OUTPUT"
+      - name: Save review-only source update for handoff
+        id: review_upload
         uses: actions/upload-artifact@v4
         with:
           name: world-source-update-${{ github.run_id }}
-          path: ${{ runner.temp }}/world-source-update.patch
+          path: |
+            ${{ runner.temp }}/world-source-update.patch
+            ${{ runner.temp }}/world-source-update-provenance.txt
+          if-no-files-found: error
           retention-days: 7
-      - name: Prepare source-update commit
-        id: prepare_pr
+      - name: Summarize manual review handoff (not publication)
         shell: bash
+        env:
+          REVIEW_ARTIFACT_URL: ${{ steps.review_upload.outputs.artifact-url }}
+          SOURCE_CHANGES: ${{ steps.review_package.outputs.changed }}
         run: |
           set -euo pipefail
-          if git diff --cached --quiet; then
-            echo 'No acceptable updated headlines.'
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # A rerun gets a separate branch, avoiding collisions with its earlier attempt.
-          branch="auto/aktual-world-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -b "$branch"
-          git commit -m 'chore(aktual-world): refresh external headline links'
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
-      - name: Push source-update branch
-        if: ${{ steps.prepare_pr.outputs.changed == 'true' }}
-        env:
-          UPDATE_BRANCH: ${{ steps.prepare_pr.outputs.branch }}
-        run: git push origin "$UPDATE_BRANCH"
-      - name: Open source-update PR, never deploy or auto-merge
-        if: ${{ steps.prepare_pr.outputs.changed == 'true' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          UPDATE_BRANCH: ${{ steps.prepare_pr.outputs.branch }}
-        run: |
-          set -euo pipefail
-          if gh pr create --base main --head "$UPDATE_BRANCH" --title 'AKTUAL World: osvježi poveznice na izvorne naslove' --body 'Automatski pripremljen skup poveznica i naslova vanjskih izvora. Bez kopiranja članaka i bez automatskog mergea/deploya. Provjeriti prava, svježinu, točnost naslova i CI prije objave.'; then
-            echo 'PR created; review, merge and deploy remain separate steps.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            rc=$?
-            echo '::error::PR creation failed after the update branch was pushed. See the preceding gh error; check Actions pull-request permissions and repository/organization policy. Do not treat the update as published.'
-            {
-              echo '### Source-update PR failed'
-              echo 'The update branch was pushed; the patch artifact is also available. Review the gh error and repository or organization Actions pull-request permissions. Do not assume publication.'
-              echo "Branch: \`$UPDATE_BRANCH\`"
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit "$rc"
-          fi
+          test -n "$REVIEW_ARTIFACT_URL"
+          {
+            printf '### WORLD201 source refresh: review only\n\n'
+            printf 'Base commit: `%s`. Generated changes: **%s**.\n\n' "$(git rev-parse HEAD)" "$SOURCE_CHANGES"
+            printf '[Download source patch and provenance](%s) (retained for 7 days).\n\n' "$REVIEW_ARTIFACT_URL"
+            printf 'No branch, pull request, deployment or publication was created.\n\n'
+            printf 'For changes, an authorized reviewer must verify freshness, language, attribution and rights, check the patch against current main, and use the separately authorized release path.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
