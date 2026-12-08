@@ -4,7 +4,7 @@
   "lang": "ar",
   "city": "Kairo",
   "country": "Egipat",
-  "updatedAt": "2026-12-08T10:52:36.000Z",
+  "updatedAt": "2026-12-08T20:55:59.431Z",
   "sources": [
     {
       "id": "madamasr",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:52:30.442Z"
+      "checkedAt": "2026-12-08T20:55:22.029Z"
     },
     {
       "id": "egyptindependent",
@@ -24,7 +24,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:52:30.539Z"
+      "checkedAt": "2026-12-08T20:55:22.145Z"
     },
     {
       "id": "youm7",
@@ -36,7 +36,7 @@
       "errors": [
         "https://www.youm7.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-08T10:52:31.499Z"
+      "checkedAt": "2026-12-08T20:55:23.425Z"
     },
     {
       "id": "almasryalyoum",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.almasryalyoum.com/rss/: nije feed"
       ],
-      "checkedAt": "2026-12-08T10:52:31.617Z"
+      "checkedAt": "2026-12-08T20:55:23.542Z"
     },
     {
       "id": "aljazeera",
@@ -61,17 +61,17 @@
         "https://www.aljazeera.net/aljazeera/rss/ar: HTTP 404",
         "https://www.aljazeera.net/aljazeera/rss/all: HTTP 404"
       ],
-      "checkedAt": "2026-12-08T10:52:33.873Z"
+      "checkedAt": "2026-12-08T20:55:26.925Z"
     },
     {
       "id": "skynewsarabia",
       "name": "Sky News Arabia",
       "url": "https://www.skynewsarabia.com/rss",
       "ok": true,
-      "fetched": 104,
+      "fetched": 95,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:52:34.134Z"
+      "checkedAt": "2026-12-08T20:55:27.179Z"
     },
     {
       "id": "ahram",
@@ -83,7 +83,7 @@
       "errors": [
         "https://gate.ahram.org.eg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T10:52:34.982Z"
+      "checkedAt": "2026-12-08T20:55:27.961Z"
     },
     {
       "id": "ahramonline",
@@ -95,20 +95,232 @@
       "errors": [
         "https://english.ahram.org.eg/rss.aspx: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T10:52:35.816Z"
+      "checkedAt": "2026-12-08T20:55:28.729Z"
     },
     {
       "id": "dailynewsegypt",
       "name": "Daily News Egypt (English)",
       "url": "https://www.dailynewsegypt.com/feed/",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-08T10:52:35.999Z"
+      "errors": [
+        "https://www.dailynewsegypt.com/feed/: This operation was aborted"
+      ],
+      "checkedAt": "2026-12-08T20:55:59.431Z"
     }
   ],
   "items": [
+    {
+      "slug": "kairo-2026-12-08-skynewsarabia-osvrt-ff872d",
+      "title": "الولايات المتحدة تخفف قيود التصدير المفروضة على سوريا",
+      "summary": "‌أصدرت ⁠وزارة ⁠التجارة الأميركية ⁠قاعدة نهائية ⁠لتخفيف قيود ⁠التصدير المفروضة على سوريا، حسبما أظهرت وثيقة ‌نشرت ‌في ‌السجل الاتحادي (الجريدة ‌الرسمية)، الثلاثاء.",
+      "date": "2026-12-08T20:38:25.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909932-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%AA%D8%AE%D9%81%D9%81-%D9%82%D9%8A%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%81%D8%B1%D9%88%D8%B6%D8%A9-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/09/1909931/95/53/1-1909931.jpg",
+      "imageAlt": "الولايات المتحدة تخفف قيود التصدير المفروضة على سوريا",
+      "addedAt": "2026-12-08T20:55:27.180Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-skynewsarabia-osvrt-7dab9e",
+      "title": "خالد بن محمد بن زايد يفتتح متحف جوجنهايم أبوظبي",
+      "summary": "افتتح الشيخ خالد بن محمد بن زايد آل نهيان ولي عهد أبوظبي رئيس المجلس التنفيذي لإمارة أبوظبي، رسميا متحف جوجنهايم أبوظبي في المنطقة الثقافية في السعديات، في محطة بارزة في مسيرة تحقيق رؤية أبوظبي الثقافية وترسيخ مكانتها مركزا عالميا للفنون والثقافة والإبداع.",
+      "date": "2026-12-08T20:02:33.000Z",
+      "url": "https://www.skynewsarabia.com/varieties/1909930-%D8%AE%D8%A7%D9%84%D8%AF-%D8%A8%D9%86-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B2%D8%A7%D9%8A%D8%AF-%D9%8A%D9%81%D8%AA%D8%AA%D8%AD-%D9%85%D8%AA%D8%AD%D9%81-%D8%AC%D9%88%D8%AC%D9%86%D9%87%D8%A7%D9%8A%D9%85-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "politika",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/08/1909928/95/53/1-1909928.jpg",
+      "imageAlt": "خالد بن محمد بن زايد يفتتح متحف جوجنهايم أبوظبي",
+      "addedAt": "2026-12-08T20:55:27.180Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-skynewsarabia-7-a865b5",
+      "title": "آيزنكوت: سأشكل لجنة تحقيق في هجوم 7 أكتوبر بأسبوعي الأول",
+      "summary": "أعلن رئيس الوزراء الإسرائيلي المكلف غادي آيزنكوت أنه سيشكل لجنة تحقيق في هجوم حماس الذي وقع في 7 أكتوبر 2023، في الأسبوع الأول لترؤسه الحكومة.",
+      "date": "2026-12-08T19:23:57.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909926-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D8%B3%D8%A3%D8%B4%D9%83%D9%84-%D9%84%D8%AC%D9%86%D8%A9-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%87%D8%AC%D9%88%D9%85-7-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1-%D8%A8%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A-%D8%A7%D9%84%D8%A3%D9%88%D9%84",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "rat",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/08/1909925/95/53/1-1909925.jpg",
+      "imageAlt": "آيزنكوت: سأشكل لجنة تحقيق في هجوم 7 أكتوبر بأسبوعي الأول",
+      "addedAt": "2026-12-08T20:55:27.180Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-skynewsarabia-osvrt-77dcfc",
+      "title": "مسيّرات أم طيور مهاجرة؟ توتر جديد بين الهند وبنغلاديش",
+      "summary": "نفت الهند الثلاثاء إرسال سرب من تسع طائرات مسيّرة إلى المجال الجوي لبنغلاديش، ووصفت الاتهام بأنه \"خاطئ\"، معتبرة أن الأجسام التي رُصدت كانت على الأرجح طيورا مهاجرة، وذلك بعدما استدعت الخارجية في بنغلاديش القائم بأعمال المفوض السامي الهندي بالبلاد في وقت سابق.",
+      "date": "2026-12-08T18:55:10.000Z",
+      "url": "https://www.skynewsarabia.com/world/1909893-%D9%85%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D8%B7%D9%8A%D9%88%D8%B1-%D9%85%D9%87%D8%A7%D8%AC%D8%B1%D8%A9-%D8%AA%D9%88%D8%AA%D8%B1-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D9%87%D9%86%D8%AF-%D9%88%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/08/1909892/95/53/1-1909892.jpg",
+      "imageAlt": "مسيّرات أم طيور مهاجرة؟ توتر جديد بين الهند وبنغلاديش",
+      "addedAt": "2026-12-08T20:55:27.180Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-skynewsarabia-60-c37cd9",
+      "title": "بـ60 مليون يورو.. رونالدو يوسع إمبراطوريته في باريس",
+      "summary": "يواصل النجم البرتغالي كريستيانو رونالدو توسيع إمبراطوريته الاستثمارية خارج ملاعب كرة القدم، إذ يستعد لضخ 60 مليون يورو في مشروع فندقي جديد بالعاصمة الفرنسية باريس، لتنتقل المنافسة بينه وبين الأرجنتيني ليونيل ميسي إلى عالم الاستثمارات الفندقية.",
+      "date": "2026-12-08T18:54:04.000Z",
+      "url": "https://www.skynewsarabia.com/varieties/1909889-%D8%A860-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D9%8A%D9%88%D8%B1%D9%88-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%8A%D9%88%D8%B3%D8%B9-%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%AA%D9%87-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sport",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/11/05/1902913/95/53/1-1902913.JPG",
+      "imageAlt": "بـ60 مليون يورو.. رونالدو يوسع إمبراطوريته في باريس",
+      "addedAt": "2026-12-08T20:55:27.180Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-madamasr-osvrt-1d637c",
+      "title": "ديون ونساء و«مستقبل» مصر",
+      "summary": "تراجع فائض صافي الأصول الأجنبية لدى القطاع المصرفي The post ديون ونساء و«مستقبل» مصر first appeared on Mada Masr .",
+      "date": "2026-12-08T18:28:55.000Z",
+      "url": "https://www.madamasr.com/2026/12/08/news/u/%d8%af%d9%8a%d9%88%d9%86-%d9%88%d9%86%d8%b3%d8%a7%d8%a1-%d9%88%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d9%85%d8%b5%d8%b1/",
+      "source": "madamasr",
+      "sourceName": "Mada Masr",
+      "categories": [],
+      "author": "مدى مصر",
+      "theme": "drustvo",
+      "image": "https://www.madamasr.com/wp-content/uploads/2026/12/933423126_2183719965847822_6258810403573513584_n-150x150.jpg",
+      "imageAlt": "ديون ونساء و«مستقبل» مصر",
+      "addedAt": "2026-12-08T20:55:22.030Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-egyptindependent-egypt-intensifies-diplomatic-efforts-amid-43c8b2",
+      "title": "Egypt intensifies diplomatic efforts amid military build-up on Sudan borders with Ethiopia",
+      "summary": "The Egyptian Foreign Ministry has intensified its diplomatic efforts regarding the rapidly unfolding crisis in Sudan, in light of Blue Nile developments and escalating military deployments along Sudan’s eastern border—amid warnings that the conflict could expand and its repercussions could spill over into neighboring countries. Eastern Sudan, particularly the al-Qadarif State, is currently in a … The post Egypt intensifies diplomatic efforts amid military build-up on Sudan borders with Ethiopia appeared first on Egypt Independent .",
+      "date": "2026-12-08T14:22:23.000Z",
+      "url": "https://www.egyptindependent.com/egypt-intensifies-diplomatic-efforts-amid-military-build-up-on-sudan-borders-with-ethiopia/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "Egypt",
+        "Main Slider",
+        "Badr Abdelatty",
+        "Egyptian Foreign Minister"
+      ],
+      "author": "Al-Masry Al-Youm",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Egypt intensifies diplomatic efforts amid military build-up on Sudan borders with Ethiopia",
+      "addedAt": "2026-12-08T20:55:22.146Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-egyptindependent-ocasio-cortez-announces-2028-senate-run-to-67882d",
+      "title": "Ocasio-Cortez announces 2028 Senate run to replace Schumer",
+      "summary": "Democratic Rep. Alexandria Ocasio-Cortez of New York announced Tuesday she will run to replace retiring Sen. Chuck Schumer in 2028, passing on a presidential run. “This past weekend, many of you were, as I was, surprised by Sen. Schumer’s announcement that he has decided to cap his historic 50 year career in public service to … The post Ocasio-Cortez announces 2028 Senate run to replace Schumer appeared first on Egypt Independent .",
+      "date": "2026-12-08T14:02:10.000Z",
+      "url": "https://www.egyptindependent.com/ocasio-cortez-announces-2028-senate-run-to-replace-schumer/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "World",
+        "Alexandria Ocasio-Cortez",
+        "US",
+        "us politics"
+      ],
+      "author": "CNN",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Ocasio-Cortez announces 2028 Senate run to replace Schumer",
+      "addedAt": "2026-12-08T20:55:22.146Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-egyptindependent-far-right-politician-elected-to-lead-german-0a325a",
+      "title": "Far-right politician elected to lead German state for first time since World War II",
+      "summary": "Berlin — A member of Germany’s Alternative for Germany (AfD) has been elected as state premier for Saxony-Anhalt on Wednesday, meaning the far right will be represented in the nation’s upper house of parliament for the first time since World War II. Forty-four lawmakers in the state, an AfD stronghold, voted for Ulrich Siegmund – the … The post Far-right politician elected to lead German state for first time since World War II appeared first on Egypt Independent .",
+      "date": "2026-12-08T13:38:41.000Z",
+      "url": "https://www.egyptindependent.com/far-right-politician-elected-to-lead-german-state-for-first-time-since-world-war-ii/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "World",
+        "europe",
+        "far right",
+        "Germany"
+      ],
+      "author": "CNN",
+      "theme": "rat",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2308301371.jpg?c=original&q=w_860,c_fill",
+      "imageAlt": "Far-right politician elected to lead German state for first time since World War II",
+      "addedAt": "2026-12-08T20:55:22.146Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-egyptindependent-entitled-trump-insists-he-can-use-tiktok-585bd0",
+      "title": "‘Entitled’ Trump insists he can use TikTok settlement for his personal memorials",
+      "summary": "George Washington, Thomas Jefferson and Abraham Lincoln had to invent the republic or save it to be immortalized in marble and stone in the capital. President Donald Trump, by contrast, is testing the constitutional principles they cherished in his zeal to loom over Washington in posterity. A new storm has erupted over reports the administration … The post ‘Entitled’ Trump insists he can use TikTok settlement for his personal memorials appeared first on Egypt Independent .",
+      "date": "2026-12-08T13:31:30.000Z",
+      "url": "https://www.egyptindependent.com/entitled-trump-insists-he-can-use-tiktok-settlement-for-his-personal-memorials/",
+      "source": "egyptindependent",
+      "sourceName": "Egypt Independent",
+      "categories": [
+        "World",
+        "Donald Trump",
+        "TikTok",
+        "Trump administration"
+      ],
+      "author": "CNN",
+      "theme": "politika",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2308758242.jpg?c=original&q=w_860,c_fill",
+      "imageAlt": "‘Entitled’ Trump insists he can use TikTok settlement for his personal memorials",
+      "addedAt": "2026-12-08T20:55:22.146Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-madamasr-osvrt-aa36ee",
+      "title": "عمال «إيفرجرو» يواصلون احتجاجهم للمطالبة بربط الأجور بالدولار",
+      "summary": "يواصل نحو 2500 عامل بشركة «إيفرجرو» للأسمدة المتخصصة، بالمنطقة الصناعية السابعة بمدينة السادات، وقفاتهم الاحتجاجية لليوم الثالث، للمطالبة بعدم تأخير صرف الأجور، وإعادة هيكلتها بمراعاة سنوات الخبرة والأقدمية، وربطها بالدولار لحماية دخول العمال من التآكل المستمر جرّاء تقلبات أسعار الصرف والتضخم، فضلًا عن مطالب وظيفية ومالية ونقابية، حسبما قال مصدر من العمال المشاركين في الاحتجاج لـ«مدى مصر». بدأ العمال وقفاتهم، الأحد الماضي، اعتراضًا على تأخر صرف أجور نوفمبر الماضي، بحسب […] The post عمال «إيفرجرو» يواصلون احتجاجهم للمطالبة بربط الأجور بالدولار first appeared on Mada Masr .",
+      "date": "2026-12-08T12:44:03.000Z",
+      "url": "https://www.madamasr.com/2026/12/08/news/%d8%b3%d9%8a%d8%a7%d8%b3%d8%a9/%d8%b9%d9%85%d8%a7%d9%84-%d8%a5%d9%8a%d9%81%d8%b1%d8%ac%d8%b1%d9%88-%d9%8a%d9%88%d8%a7%d8%b5%d9%84%d9%88%d9%86-%d8%a7%d8%ad%d8%aa%d8%ac%d8%a7%d8%ac%d9%87%d9%85-%d9%84%d9%84%d9%85%d8%b7/",
+      "source": "madamasr",
+      "sourceName": "Mada Masr",
+      "categories": [
+        "سياسة",
+        "أسمدة",
+        "حقوق العمال",
+        "سعر الصرف"
+      ],
+      "author": "أحمد عشماوي",
+      "theme": "ekonomija",
+      "image": "https://www.madamasr.com/wp-content/uploads/2026/12/%D9%88%D9%82%D9%81%D8%A9-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D9%8A%D8%A9-%D9%84%D8%B9%D9%85%D8%A7%D9%84-%D8%A5%D9%8A%D9%81%D8%B1%D8%AC%D8%B1%D9%88-150x150.jpg",
+      "imageAlt": "عمال «إيفرجرو» يواصلون احتجاجهم للمطالبة بربط الأجور بالدولار",
+      "addedAt": "2026-12-08T20:55:22.030Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-madamasr-osvrt-80e037",
+      "title": "مفيش أبد: قبل أن تخمد نيران السجال حول «آرت دي إيجيبت»",
+      "summary": "إذا توقفت الحركة عند رفض التطبيع ثم عادت الأمور إلى مجاريها سيظل ما حققته ناقصًا ويصعب التراكم عليه The post مفيش أبد: قبل أن تخمد نيران السجال حول «آرت دي إيجيبت» first appeared on Mada Masr .",
+      "date": "2026-12-08T11:24:35.000Z",
+      "url": "https://www.madamasr.com/2026/12/08/opinion/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d9%85%d9%81%d9%8a%d8%b4-%d8%a3%d8%a8%d8%af-%d9%82%d8%a8%d9%84-%d8%a3%d9%86-%d8%aa%d8%ae%d9%85%d8%af-%d9%86%d9%8a%d8%b1%d8%a7%d9%86-%d8%a7%d9%84%d8%b3%d8%ac%d8%a7%d9%84-%d8%ad%d9%88%d9%84/",
+      "source": "madamasr",
+      "sourceName": "Mada Masr",
+      "categories": [
+        "ثقافة",
+        "تطبيع",
+        "تعويم",
+        "فن معاصر"
+      ],
+      "author": "علي حسين العدوي",
+      "theme": "drustvo",
+      "image": "https://www.madamasr.com/wp-content/uploads/2026/12/%D8%A2%D8%B1%D8%AA-%D8%AF%D9%8A-%D8%A5%D9%8A%D8%AC%D9%8A%D8%A8%D8%AA-150x150.jpg",
+      "imageAlt": "مفيش أبد: قبل أن تخمد نيران السجال حول «آرت دي إيجيبت»",
+      "addedAt": "2026-12-08T20:55:22.030Z"
+    },
     {
       "slug": "kairo-2026-12-08-skynewsarabia-osvrt-95ecbe",
       "title": "أسلحة إيران الكيماوية.. ماذا قال آيزنكوت لترامب؟",

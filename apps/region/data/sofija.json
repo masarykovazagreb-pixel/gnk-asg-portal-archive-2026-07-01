@@ -4,7 +4,7 @@
   "lang": "bg",
   "city": "Sofija",
   "country": "Bugarska",
-  "updatedAt": "2026-12-08T10:51:06.627Z",
+  "updatedAt": "2026-12-08T20:53:57.252Z",
   "sources": [
     {
       "id": "bta",
@@ -14,10 +14,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.bta.bg/bg/rss: This operation was aborted",
-        "https://www.bta.bg/en/rss: This operation was aborted"
+        "https://www.bta.bg/bg/rss: HTTP 403",
+        "https://www.bta.bg/en/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T10:50:31.721Z"
+      "checkedAt": "2026-12-08T20:53:51.977Z"
     },
     {
       "id": "capital",
@@ -27,7 +27,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:50:32.212Z"
+      "checkedAt": "2026-12-08T20:53:52.631Z"
     },
     {
       "id": "mediapool",
@@ -37,7 +37,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:50:33.061Z"
+      "checkedAt": "2026-12-08T20:53:53.505Z"
     },
     {
       "id": "dnevnikbg",
@@ -49,7 +49,7 @@
       "errors": [
         "https://www.dnevnik.bg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T10:50:34.139Z"
+      "checkedAt": "2026-12-08T20:53:54.738Z"
     },
     {
       "id": "actualno",
@@ -59,7 +59,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:50:34.472Z"
+      "checkedAt": "2026-12-08T20:53:55.270Z"
     },
     {
       "id": "sega",
@@ -69,7 +69,7 @@
       "fetched": 91,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T10:50:34.635Z"
+      "checkedAt": "2026-12-08T20:53:55.508Z"
     },
     {
       "id": "novinite",
@@ -81,7 +81,7 @@
       "errors": [
         "https://www.novinite.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-08T10:50:35.924Z"
+      "checkedAt": "2026-12-08T20:53:56.477Z"
     },
     {
       "id": "btaen",
@@ -91,12 +91,447 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.bta.bg/en/rss: This operation was aborted"
+        "https://www.bta.bg/en/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T10:51:06.625Z"
+      "checkedAt": "2026-12-08T20:53:57.251Z"
     }
   ],
   "items": [
+    {
+      "slug": "sofija-2026-12-08-actualno-parlament-t-okoncatelno-zabrani-reklamata-bc2d03",
+      "title": "Парламентът окончателно забрани рекламата на хазарт, но не изцяло",
+      "summary": "Парламентът прие на второ четене промените в Закона за хазарта, с които се въвежда мащабна забрана за рекламата на хазар...",
+      "date": "2026-12-08T20:40:00.000Z",
+      "url": "https://www.actualno.com/society/parlamentyt-okonchatelno-zabrani-reklamata-na-hazart-no-ne-izcjalo-news_2671963.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Общество"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "politika",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/08/ceccdd9b17db3848d57e670bc2dac597_2671963_1920x1080.jpg",
+      "imageAlt": "Парламентът окончателно забрани рекламата на хазарт, но не изцяло",
+      "addedAt": "2026-12-08T20:53:55.270Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-dnevnikbg-s-novi-ograniceni-za-reklamata-i-dost-pa-157a47",
+      "title": "С нови ограничения за рекламата и достъпа парламентът затегна режима за хазарта",
+      "summary": "Депутатите ограничиха хазартната реклама. Оставиха възможна само тази онлайн и върху спортни екипи, стадиони, зали и други спортни съоръжения. Това бяха част от приетите промени в Закона за хазарта, някои от които събраха единодушна подкрепа. С тях...",
+      "date": "2026-12-08T20:32:00.000Z",
+      "url": "https://www.dnevnik.bg/biznes/2026/12/08/4989624_s_novi_ogranicheniia_za_reklamata_i_dostupa/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1661"
+      ],
+      "author": "Антония Симова",
+      "theme": "politika",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989822.jpg",
+      "imageAlt": "С нови ограничения за рекламата и достъпа парламентът затегна режима за хазарта",
+      "addedAt": "2026-12-08T20:53:54.738Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-dnevnikbg-zeleznicite-zapocvat-kampani-sre-u-opasnite-032255",
+      "title": "Железниците започват кампания срещу опасните за живота снимки на релсите",
+      "summary": "Железниците започват кампания срещу опасните за живота снимки на релсите. Инициативата е на Държавно предприятие \"Национална компания Железопътна инфраструктура\" (НКЖИ). Кампанията поставя фокус върху рисковете, свързани с...",
+      "date": "2026-12-08T20:30:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/12/08/4989809_jeleznicite_zapochvat_kampaniia_sreshtu_opasnite_za/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989808.jpg",
+      "imageAlt": "Железниците започват кампания срещу опасните за живота снимки на релсите",
+      "addedAt": "2026-12-08T20:53:54.738Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-actualno-ukra-na-vzrivi-ruska-petrolna-baza-i-b7308e",
+      "title": "Украйна взриви руска петролна база и подпали пристанище Ейск след като Русия удари обект на Mondelez в Суми (ВИДЕО)",
+      "summary": "Огромен пожар е избухнал в поредна руска петролна база. Този път става въпрос за село Динская в Кубан - базата там е обе...",
+      "date": "2026-12-08T20:29:00.000Z",
+      "url": "https://www.actualno.com/europe/ukrajna-vzrivi-ruska-petrolna-baza-i-podpali-pristanishte-ejsk-sled-kato-rusija-udari-obekt-na-mondelez-v-sumi-video-news_2671999.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Европа"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/08/aea7a04d103c10ebc869859515309810_2671999_1920x1080.jpg",
+      "imageAlt": "Украйна взриви руска петролна база и подпали пристанище Ейск след като Русия удари обект на Mondelez в Суми (ВИДЕО)",
+      "addedAt": "2026-12-08T20:53:55.270Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-dnevnikbg-ivan-kostov-izl-zohme-ot-orbitata-na-b09e91",
+      "title": "Иван Костов: Излязохме от орбитата на изоставащ руски сателит",
+      "summary": "\"Дневник\" препубликува интервюто, дадено за \"Дойче веле\" След броени дни се навършват 20 години от влизането ни в Европейския съюз. Каква е Вашата равносметка? - България постигна националната си геополитическа цел в нейните...",
+      "date": "2026-12-08T20:28:00.000Z",
+      "url": "https://www.dnevnik.bg/intervju/2026/12/08/4989841_ivan_kostov_izliazohme_ot_orbitata_na_izostavasht/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "1663"
+      ],
+      "author": "Ивайло Нойзи Цветков, Дойче веле",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989840.jpg",
+      "imageAlt": "Иван Костов: Излязохме от орбитата на изоставащ руски сателит",
+      "addedAt": "2026-12-08T20:53:54.738Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-dnevnikbg-prokuraturata-v-sliven-zapocna-razsledvane-781ec6",
+      "title": "Прокуратурата в Сливен започна разследване на фирма за подправки",
+      "summary": "Прокуратурата в Сливен започна разследване на фирма за подправки. Компанията се проверява за изготвяне на храни, по такъв начин, че в тях се създават или попадат опасни за здравето вещества. Досъдебното производство е започнало на 04...",
+      "date": "2026-12-08T20:12:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/12/08/4989807_prokuraturata_v_sliven_zapochna_razsledvane_na_firma/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4989806.jpg",
+      "imageAlt": "Прокуратурата в Сливен започна разследване на фирма за подправки",
+      "addedAt": "2026-12-08T20:53:54.739Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-sega-protestite-v-albani-r-zko-eskaliraha-c6cf05",
+      "title": "Протестите в Албания рязко ескалираха",
+      "summary": "",
+      "date": "2026-12-08T20:06:46.000Z",
+      "url": "https://www.segabg.com/hot/category-foreign-country/protestite-albaniya-ryazko-eskaliraha",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/12/whatsapp-image-2026-12-08-at-15.05.12-1-1068x712-1.jpeg",
+      "imageAlt": "Протестите в Албания рязко ескалираха",
+      "addedAt": "2026-12-08T20:53:55.509Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-actualno-na-vaznite-novini-za-den-8-dekemvri-2026-g-36ae30",
+      "title": "Най-важните новини за деня: 8 декември 2026 г.",
+      "summary": "Редакционният екип ви представя най-важните новини за изминалия ден, 8 декември 2026 г. УСПЯВА ЛИ ПБ ДА СТАБИ...",
+      "date": "2026-12-08T20:00:00.000Z",
+      "url": "https://www.actualno.com/society/naj-vajnite-novini-za-denja-8-dekemvri-2026-g-news_2671992.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Общество"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/08/d57c1b22ec952a56e84ea667f5eb9471_2671992_1920x1080.jpg",
+      "imageAlt": "Най-важните новини за деня: 8 декември 2026 г.",
+      "addedAt": "2026-12-08T20:53:55.270Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-dnevnikbg-prokuraturata-e-sezirana-za-dom-za-v-5da8fd",
+      "title": "Прокуратурата е сезирана за дом за възрастни хора без лиценз в Горубляне",
+      "summary": "Прокуратурата е сезирана за дом за възрастни хора без лиценз. Сигналът е подаден от Агенцията за качеството на социалните услуги (АКСУ) и е срещу ЕТ \"Макриция - Ваня Манчева\", която управлява дом за възрастни хора в Горубляне без лиценз, съобщиха от...",
+      "date": "2026-12-08T19:55:00.000Z",
+      "url": "https://www.dnevnik.bg/burzi-novini/2026/12/08/4989805_prokuraturata_e_sezirana_za_dom_za_vuzrastni_hora_bez/?ref=rss",
+      "source": "dnevnikbg",
+      "sourceName": "Dnevnik",
+      "categories": [
+        "5026"
+      ],
+      "author": "Дневник",
+      "theme": "drustvo",
+      "image": "https://img.dnevnik.bg/shimg/zx350c_4866148.jpg",
+      "imageAlt": "Прокуратурата е сезирана за дом за възрастни хора без лиценз в Горубляне",
+      "addedAt": "2026-12-08T20:53:54.739Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-actualno-d-lg-ot-500-hil-di-evro-i-kup-problemi-f629fc",
+      "title": "Дълг от 500 хиляди евро и куп проблеми! Президентът на българските щанги разкри план за спасение",
+      "summary": "Ситуацията в Българската федерация по вдигане на тежести е изключително тежка. Това призна президентът Асен Златев в инт...",
+      "date": "2026-12-08T19:49:00.000Z",
+      "url": "https://www.actualno.com/moresport/dylg-ot-500-hiljadi-evro-i-kup-problemi-prezidentyt-na-bylgarskite-shtangi-razkri-plan-za-spasenie-news_2671995.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Още спорт"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/08/0fb979af332cc115d6e65b7c5bf6fe2d_2671995_1920x1080.jpg",
+      "imageAlt": "Дълг от 500 хиляди евро и куп проблеми! Президентът на българските щанги разкри план за спасение",
+      "addedAt": "2026-12-08T20:53:55.270Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-actualno-nikola-colov-v-v-formula-1-se-cuvstvam-787162",
+      "title": "Никола Цолов: \"Във Формула 1 се чувствам доста по-уверен, отколкото във Формула 2\"",
+      "summary": "Българският пилот Никола Цолов сподели впечатленията си от втората си официална сесия във Формула 1. Вицешампионът от Фо...",
+      "date": "2026-12-08T19:23:00.000Z",
+      "url": "https://www.actualno.com/moresport/nikola-colov-vyv-formula-1-se-chuvstvam-dosta-po-uveren-otkolkoto-vyv-formula-2-news_2671993.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Още спорт"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/08/c28cd7b669ace79503a367619a362743_2671993_1920x1080.jpg",
+      "imageAlt": "Никола Цолов: \"Във Формула 1 се чувствам доста по-уверен, отколкото във Формула 2\"",
+      "addedAt": "2026-12-08T20:53:55.270Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-sega-britanci-stro-t-bunkeri-na-granicata-mezdu-126ca5",
+      "title": "Британци строят бункери на границата между Естония и Русия",
+      "summary": "",
+      "date": "2026-12-08T19:20:52.000Z",
+      "url": "https://www.segabg.com/hot/category-foreign-country/britanci-stroyat-bunkeri-na-granicata-mezhdu-estoniya-i-rusiya",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2024/10/2024-10-09_15.41.01.jpg",
+      "imageAlt": "Британци строят бункери на границата между Естония и Русия",
+      "addedAt": "2026-12-08T20:53:55.509Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-actualno-otide-si-avtor-t-na-komiksite-za-batman-002547",
+      "title": "Отиде си авторът на комиксите за Батман",
+      "summary": "Франк Милър, карикатуристът и писател на комикси, написал истории за поредиците „Батман“ и „Деърдевил&...",
+      "date": "2026-12-08T19:20:00.000Z",
+      "url": "https://www.actualno.com/cinema/otide-si-avtoryt-na-komiksite-za-batman-news_2671994.html",
+      "source": "actualno",
+      "sourceName": "Actualno.com",
+      "categories": [
+        "Кино"
+      ],
+      "author": "reklama@webground.bg (Actualno.com)",
+      "theme": "drustvo",
+      "image": "https://static.actualno.com/actualno_2013/upload/news/2026/12/08/3901efec51a5546234f54e6640354083_2671994_1920x1080.jpg",
+      "imageAlt": "Отиде си авторът на комиксите за Батман",
+      "addedAt": "2026-12-08T20:53:55.270Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-mediapool-decata-ot-l-lin-otivat-v-priemni-seme-stva-7806cb",
+      "title": "Децата от \"Люлин\" отиват в приемни семейства, майка им ще участва в грижите",
+      "summary": "Продължава лечението на 13-годишното момиче, държано в изолация десетилетие в дома си в сторичния квартал \"Люлин\", но продължава да отказва да се храни и това става със сонда. Другата седмица се очаква да започне захранването й, а след това тя и 2-годишното ѝ братче ще бъдат настанени в приемни семейства. Майка им ще продължава да има срещи с тях като с нея ще се работи за това как да се грижи за детето си, което е с тежки увреждания, но досега семейството се справяло само, а след смъртта на бащата трудностите са нараснали…",
+      "date": "2026-12-08T18:46:16.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/detsata-ot-lyulin-otivat-v-priemni-semeistva-maika-im-shte-uchastva-v-grizhite/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "увреждания",
+        "изолация",
+        "социални"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Децата от \"Люлин\" отиват в приемни семейства, майка им ще участва в грижите",
+      "addedAt": "2026-12-08T20:53:53.505Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-sega-s-d-t-otmeni-prekrat-vaneto-na-mandata-na-5e4d6d",
+      "title": "Съдът отмени прекратяването на мандата на Благомир Коцев",
+      "summary": "",
+      "date": "2026-12-08T18:25:46.000Z",
+      "url": "https://www.segabg.com/hot/category-bulgaria/sudut-otmeni-prekratyavaneto-na-mandata-na-blagomir-kocev",
+      "source": "sega",
+      "sourceName": "Sega.bg",
+      "categories": [
+        "Водещи новини"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.segabg.com/sites/default/files/_sega//styles/focal_medium/public/2026/10/4bb59508-11fe-40c3-8f44-54c14086e62b.jpeg",
+      "imageAlt": "Съдът отмени прекратяването на мандата на Благомир Коцев",
+      "addedAt": "2026-12-08T20:53:55.509Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-mediapool-mircev-obvini-sefa-na-sportal-v-natisk-za-cf8930",
+      "title": "Мирчев обвини шефа на \"Спортал\" в натиск за оттегляне на законопроект за хазартната реклама",
+      "summary": "Бурни страсти в парламента предизвика гласуването на второ четене на промените в Закона за хазарта. Съпредседателят на \"Да, България\" Ивайло Мирчев разкри публично от парламентарната трибуна името на \"представителя на хазартния бизнес\", за когото той още през септември тази година спомена, че му е предлагал пари за партията и че го е заплашвал с \"медийно затъмнение\", ако не оттегли свой предишен законопроект за ограничаване на рекламата на хазарт. Mediapool се свърза за коментар с адв…",
+      "date": "2026-12-08T17:41:42.000Z",
+      "url": "https://www.mediapool.bg/biznes/mirchev-obvini-shefa-na-sportal-v-natisk-za-otteglyane-na-zakonoproekt-za-hazartnata-reklama/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Бизнес",
+        "Ивайло Мирчев",
+        "реклама",
+        "хазарт"
+      ],
+      "author": "Цветелина Соколова",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Мирчев обвини шефа на \"Спортал\" в натиск за оттегляне на законопроект за хазартната реклама",
+      "addedAt": "2026-12-08T20:53:53.505Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-mediapool-nacionalen-fond-kultura-uvelicava-b-dzeta-e38801",
+      "title": "Националeн фонд \"Култура\" увеличава бюджета си с 520 хил. евро",
+      "summary": "Националният фонд \"Култура\" ще добави още половин милион към бюджета си за 2027 г., съобщиха във вторник от фонда. Допълнителни 521 966 евро от приходите на Българския спортен тотализатор, разпределяни от Министерството на младежта и спорта. С решение на Управителния съвет на фонда от 8 декември средствата ще бъдат насочени към проекти, които са кандидатствали по конкурсните програми на НФК, но не са получили финансиране поради недостиг на финансов ресурс…",
+      "date": "2026-12-08T17:34:39.000Z",
+      "url": "https://www.mediapool.bg/kultura/natsionalen-fond-kultura-uvelichava-byudzheta-si-s-520-hil-evro/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Култура"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Националeн фонд \"Култура\" увеличава бюджета си с 520 хил. евро",
+      "addedAt": "2026-12-08T20:53:53.505Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-mediapool-tri-b-lgarski-piesi-za-ob-o-15-evro-v-67a51d",
+      "title": "Три български пиеси за общо 15 евро в Народния театър през януари",
+      "summary": "И тази година Народният театър „Иван Вазов“ посвещава месец януари българската драматургия. През първия месец на 2027 г. на трите сцени на театъра ще ще бъдат представени 22 български постановки, обхващащи повече от век българска литература и драматургия…",
+      "date": "2026-12-08T17:02:32.000Z",
+      "url": "https://www.mediapool.bg/kultura/tri-balgarski-piesi-za-obshto-15-evro-v-narodniya-teatar-prez-yanuari/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "Култура",
+        "театър"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Три български пиеси за общо 15 евро в Народния театър през януари",
+      "addedAt": "2026-12-08T20:53:53.506Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-mediapool-terziev-obe-a-karta-na-otgovornite-za-213bc6",
+      "title": "Терзиев обеща карта на отговорните за чистенето в София, ще е готова до 2 месеца",
+      "summary": "В рамките на следващите два месеца ще бъде направена карта на София, в която да бъдат обозначени отговорностите за почистването на отделните територии в града. Това съобщи кметът на столицата Васил Терзиев десет дни след първия значителен снеговалеж за тази зима. След него повече от седмица голяма част от тротоарите и други публични пространства в града бяха ледена пързалка…",
+      "date": "2026-12-08T16:39:10.000Z",
+      "url": "https://www.mediapool.bg/bulgaria/terziev-obeshta-karta-na-otgovornite-za-chisteneto-v-sofiya-shte-e-gotova-do-2-mesetsa/",
+      "source": "mediapool",
+      "sourceName": "Mediapool",
+      "categories": [
+        "България",
+        "почистване",
+        "Васил Терзиев",
+        "кмет на София"
+      ],
+      "author": "Зорница Латева",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Терзиев обеща карта на отговорните за чистенето в София, ще е готова до 2 месеца",
+      "addedAt": "2026-12-08T20:53:53.506Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-capital-s-d-t-v-v-varna-otmeni-uvolnenieto-na-9fb70c",
+      "title": "Съдът във Варна отмени уволнението на Благомир Коцев от ОИК",
+      "summary": "Административният съд във Варна отмени във вторник като незаконосъобразно решението на Общинската избирателна комисия (ОИК), с което беше отстранен кметът на града Благомир Коцев. В идните седем дни комисията може да обжалва акта пред Върховния административен съд (ВАС). Макар и подобен сценарий да звучи налудничав, той не е изключен, защото ОИК вече обжалва спирането на предварителното изпълнение на отстраняването, което също беше отменено от съда преди 10 дни. В края на миналия месец варненск...",
+      "date": "2026-12-08T16:04:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/bulgaria/2026/12/08/4989779_sudut_vuv_varna_otmeni_uvolnenieto_na_blagomir_kocev/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2249"
+      ],
+      "author": "Полина Паунова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Съдът във Варна отмени уволнението на Благомир Коцев от ОИК",
+      "addedAt": "2026-12-08T20:53:52.631Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-capital-snimka-na-den-nasa-predstavi-p-rvite-0a78c5",
+      "title": "Снимка на деня: NASA представи първите изображения от новия си космически телескоп \"Нанси Грейс Роман\"",
+      "summary": "",
+      "date": "2026-12-08T15:30:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sedmicata/2026/12/08/4989407_snimka_na_denia_nasa_predstavi_purvite_izobrajeniia_ot/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2260"
+      ],
+      "author": "Капитал",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Снимка на деня: NASA представи първите изображения от новия си космически телескоп \"Нанси Грейс Роман\"",
+      "addedAt": "2026-12-08T20:53:52.631Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-capital-povece-kompanii-v-b-lgari-planirat-s-kra-b2294a",
+      "title": "Повече компании в България планират съкращения, отколкото нови назначения",
+      "summary": "32% от анкетираните компании очакват съкращения, 18% планират разширяване на екипите, а 47% не предвиждат промяна. Търговията изпреварва IT сектора по намерения за наемане. София концентрира близо 80% от плановете за разширяване на екипи. Всеки трети работодател в България планира да намали персонала си до края на март 2027 г., докато по-малко от една пета възнамеряват да наемат нови служители. 32% от анкетираните компании очакват съкращения, 18% планират разширяване на екипите, а 47% не п...",
+      "date": "2026-12-08T15:03:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/pazar-na-truda/2026/12/08/4989642_poveche_kompanii_v_bulgariia_planirat_sukrashteniia/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "4908"
+      ],
+      "author": "Николина Филипова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Повече компании в България планират съкращения, отколкото нови назначения",
+      "addedAt": "2026-12-08T20:53:52.631Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-capital-zdravnoto-ministerstvo-ne-planira-da-kupuva-8afef0",
+      "title": "Здравното министерство не планира да купува достатъчно ваксини срещу грип за възрастните хора",
+      "summary": "\"Защо не се записахте още през лятото? Ваксините свършиха веднага\", ядосва се личен лекар на пациентка с хронично заболяване на възраст над 65 години. Такова вероятно ще бъде положението и през следващата година, както личи от проекта за Национална програма за ваксинопрофилактика на гражданите на и над 65 години през периода 2027 - 2030 г. Дори в момента министерството е отворило списъци, в които лични лекари с достатъчно ваксини срещу грип да могат да ги поставят на пациенти извън своята листа....",
+      "date": "2026-12-08T13:41:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/zdraveopazvane/2026/12/08/4989687_zdravnoto_ministerstvo_ne_planira_da_kupuva/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "4913"
+      ],
+      "author": "Десислава Николова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Здравното министерство не планира да купува достатъчно ваксини срещу грип за възрастните хора",
+      "addedAt": "2026-12-08T20:53:52.632Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-capital-aurubis-b-lgari-uvelicava-pecalbata-si-s-68-dd4351",
+      "title": "\"Аурубис България\" увеличава печалбата си с 68% до 345 млн. евро",
+      "summary": "Производителят на мед \"Аурубис България\" увеличава печалбата си с 68% до 344.6 млн. евро за 12-те месеца до края на септември. Това показва отчетът на германската Aurubis за финансовата година от октомври 2025 до септември 2026 включително. Макар че отчетният период не съвпада с този в България и резултатът не е представителен, той дава ориентация за резултатите на завода до Пирдоп и Златица през текущата година. За 2025 г. компанията отчете 217 млн. евро печалба. Групата не публикува приходите ...",
+      "date": "2026-12-08T13:26:00.000Z",
+      "url": "https://www.capital.bg/biznes/promishlenost/2026/12/08/4989621_aurubis_bulgariia_uvelichava_pechalbata_si_s_68_do_345/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "3095"
+      ],
+      "author": "Иглика Филипова",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "\"Аурубис България\" увеличава печалбата си с 68% до 345 млн. евро",
+      "addedAt": "2026-12-08T20:53:52.632Z"
+    },
+    {
+      "slug": "sofija-2026-12-08-capital-germani-izbra-p-rvi-kra-nodesen-premier-na-467674",
+      "title": "Германия избра първия крайнодесен премиер на провинция след Втората световна война",
+      "summary": "От днес Германия вече не е същата. Парламентът на Саксония-Анхалт, малка източна провинция с около 2.1 млн. жители, избра Улрих Зигмунд от \"Алтернатива за Германия\" (АзГ) за министър-председател - за първи път крайнодесен политик оглавява германско провинциално правителство. Санитарният кордон, който ХДС/ХСС, ГСДП, Зелените и почти изчезналата СвДП (плюс Лявата партия) поддържаха около партията години наред, засега оцелява, но поне в тази провинция беше пробит - тихомълком, с няколко бюлетини в ...",
+      "date": "2026-12-08T13:05:00.000Z",
+      "url": "https://www.capital.bg/politika_i_ikonomika/sviat/2026/12/08/4989669_pette_bjuletini_koito_razklatiha_germaniia/?ref=rss",
+      "source": "capital",
+      "sourceName": "Capital",
+      "categories": [
+        "2253"
+      ],
+      "author": "Александър Андреев",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Германия избра първия крайнодесен премиер на провинция след Втората световна война",
+      "addedAt": "2026-12-08T20:53:52.632Z"
+    },
     {
       "slug": "sofija-2026-12-08-sega-voenen-zavod-izleze-na-protest-sled-6-b7b48e",
       "title": "Военен завод излезе на протест след 6 месеца без заплати",
