@@ -36,7 +36,10 @@ concurrency:
 jobs:
   gates:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Cijeli niz je trajao ~14 min na 54 900 stranica; na 59 400 stranica i
+    # uz sporiji runner prešao je 20 min i posao je pao na timeoutu, ne na
+    # provjeri. 45 min daje prostora, a i dalje ograničava zaglavljen posao.
+    timeout-minutes: 45
     steps:
       - name: Dohvati granu
         uses: actions/checkout@v4
