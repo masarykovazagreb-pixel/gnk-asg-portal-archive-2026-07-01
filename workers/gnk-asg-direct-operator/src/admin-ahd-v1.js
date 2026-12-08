@@ -43,7 +43,15 @@ function page(){return `<!doctype html><html lang="hr"><head><meta charset="utf-
 export async function handleAdminAhd(request,env,ctx,app){
  const path=pathOf(request);if(path!==PAGE_PATH&&path!==API_PATH)return null;
  if(!['GET','HEAD'].includes(request.method))return json(request,{ok:false,error:'method_not_allowed'},405);
- if(path===PAGE_PATH){const headers={'content-type':'text/html; charset=utf-8','cache-control':'private, no-store, max-age=0','x-frame-options':'DENY','content-security-policy':"frame-ancestors 'none'",'x-content-type-options':'nosniff','x-gnk-ahd':VERSION};return new Response(request.method==='HEAD'?null:page(),{status:200,headers});}
- if(!await authorised(request,env,ctx,app))return json(request,{ok:false,error:'unauthorized'},401);
+ /* Stranica je bila javna: ljuska nadzorne ploče (HTML, stilovi, oznake ruta)
+    posluživala se svakome tko zna adresu, iako podaci traže sesiju. Sada se
+    bez operatorske sesije ne vraća ploča nego preusmjerenje na prijavu —
+    isto kao i ostale admin stranice. API je i prije tražio sesiju. */
+ const authed=await authorised(request,env,ctx,app);
+ if(path===PAGE_PATH){
+  if(!authed)return new Response(null,{status:302,headers:{location:'/admin-login/?next=%2Fadmin-center%2Fahd%2F','cache-control':'private, no-store, max-age=0'}});
+  const headers={'content-type':'text/html; charset=utf-8','cache-control':'private, no-store, max-age=0','x-frame-options':'DENY','content-security-policy':"frame-ancestors 'none'",'x-content-type-options':'nosniff','x-gnk-ahd':VERSION};return new Response(request.method==='HEAD'?null:page(),{status:200,headers});
+ }
+ if(!authed)return json(request,{ok:false,error:'unauthorized'},401);
  try{return json(request,await collect(env))}catch(error){return json(request,{ok:false,error:'upstream_failed',message:String(error?.message||error).slice(0,200)},502)}
 }

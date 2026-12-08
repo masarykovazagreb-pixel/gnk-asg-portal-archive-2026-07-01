@@ -23,6 +23,8 @@ const ALLOWED_HOSTS = new Set([
   'img.youtube.com',
   'i.guim.co.uk',
   'ichef.bbci.co.uk',
+  // BBC iste slike poslužuje i s `ychef` CDN-a (pojavio se u feedu 2026-12).
+  'ychef.files.bbci.co.uk',
   'static01.nyt.com',
   'www.tportal.hr',
   'bl-i.thgim.com',
@@ -63,6 +65,25 @@ const ALLOWED_HOSTS = new Set([
 const MAX_BYTES = 8 * 1024 * 1024;
 const UPSTREAM_TIMEOUT_MS = 12000;
 const CACHE_SECONDS = 60 * 60 * 24 * 30;
+
+/* Deklarirana veličina nije dokaz: host koji laže (ili uopće ne pošalje
+   Content-Length) mogao bi poslati neograničeno tijelo, a posrednik bi ga
+   samo proslijedio. Zato se tijelo broji u letu i prekida iznad MAX_BYTES —
+   odgovor je već započeo, pa klijent dobiva prekinut tok umjesto 413. */
+function cappedBody(body) {
+  if (!body) return null;
+  let total = 0;
+  return body.pipeThrough(new TransformStream({
+    transform(chunk, controller) {
+      total += chunk.byteLength;
+      if (total > MAX_BYTES) {
+        controller.error(new Error('image_too_large'));
+        return;
+      }
+      controller.enqueue(chunk);
+    },
+  }));
+}
 
 const json = (data, status, extra = {}) => new Response(JSON.stringify(data), {
   status,
@@ -194,7 +215,7 @@ export async function handleImageProxy(request, env, ctx) {
     'cross-origin-resource-policy': 'cross-origin',
   });
 
-  const response = new Response(request.method === 'HEAD' ? null : upstream.body, { status: 200, headers });
+  const response = new Response(request.method === 'HEAD' ? null : cappedBody(upstream.body), { status: 200, headers });
   if (cache && request.method === 'GET' && ctx?.waitUntil) ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}));
   return response;
 }

@@ -35,6 +35,7 @@ export const REGION_IMAGE_HOSTS = [
   ['static.klix.ba', 'Klix.ba', 'BA'],
   ['n1info.ba', 'N1 BiH', 'BA'],
   ['avaz.ba', 'Avaz', 'BA'],
+  ['cdn.avaz.ba', 'Avaz (CDN)', 'BA'],
   ['storage.radiosarajevo.ba', 'Radio Sarajevo', 'BA'],
   ['gale-s3-bucket.s3.eu-central-1.amazonaws.com', 'N1 BiH (S3)', 'BA'],
   // Slovenija
@@ -65,11 +66,13 @@ export const REGION_IMAGE_HOSTS = [
   // Afrika
   ['nation.africa', 'Daily Nation', 'KE'],
   ['www.monitor.co.ug', 'Daily Monitor', 'UG'],
+  ['www.thecitizen.co.tz', 'The Citizen', 'TZ'],
   ['capitalfm.africa', 'Capital FM', 'KE'],
   ['cdn.standardmedia.co.ke', 'The Standard', 'KE'],
   ['www.kbc.co.ke', 'KBC', 'KE'],
   ['www.madamasr.com', 'Mada Masr', 'EG'],
   ['images.dailynewsegypt.com', 'Daily News Egypt', 'EG'],
+  ['amayei.nyc3.digitaloceanspaces.com', 'Egypt Independent', 'EG'],
   // Azija i Pacifik
   ['img.antaranews.com', 'ANTARA', 'ID'],
   ['akcdn.detik.net.id', 'detikcom', 'ID'],

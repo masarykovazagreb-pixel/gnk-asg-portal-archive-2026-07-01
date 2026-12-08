@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
-import app from '../src/index-unified-auth-v14.js';
-import {prepareMailSyncInbound,recordMailSyncOutbound,RETENTION_POLICY} from '../src/mail-sync-center-v2.js';
-import {MANDATORY_BCC} from '../src/email-signature-contract-v1.js';
-import {__test as facadeTest} from '../src/mail-studio-extension-v4.js';
+// `cloudflare:email` hook mora biti registriran prije razrješavanja Worker
+// izvora, pa se oni uvoze dinamički (statički import bi bio prekasno).
+import './cloudflare-email-node-mock.mjs';
+const [{default:app},{prepareMailSyncInbound,recordMailSyncOutbound,RETENTION_POLICY},{MANDATORY_BCC},{__test:facadeTest}]=await Promise.all([
+ import('../src/index-unified-auth-v14.js'),
+ import('../src/mail-sync-center-v2.js'),
+ import('../src/email-signature-contract-v1.js'),
+ import('../src/mail-studio-extension-v4.js'),
+]);
 
 const origin='https://gnk-asg.hr';
 const env={};

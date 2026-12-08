@@ -7,7 +7,10 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '23 */3 * * *'
+    # Točan izraz mora biti u ops/production-workflow-allowlist-v2.json
+    # (gate "Rasporedi u allowlisti"). Bio je '23 */3 * * *' (8 pokretanja/dan)
+    # pa je svaki PR padao na cron driftu; vraćeno na allowlistirani raspored.
+    - cron: '23 1,7,13,19 * * *'
 permissions:
   contents: write
   pull-requests: write

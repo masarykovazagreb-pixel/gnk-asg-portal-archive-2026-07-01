@@ -52,6 +52,15 @@ jobs:
         shell: bash
         run: node scripts/build-autonomy-v1.mjs
 
+      - name: Vrati standardne slojeve na ploču
+        # Generator piše stranicu iznova, pa bi bez ovog koraka svaki ciklus
+        # (svakih 6 h) izbrisao slojeve koje traže gateovi: normalizirani
+        # WebSite JSON-LD i standardne crte tvornice. Ograničeno na ploču.
+        shell: bash
+        run: |
+          node scripts/ensure-website-jsonld-v1.mjs --write --only=autonomija --only=en/autonomy
+          python3 scripts/factory/apply_standard.py --only=autonomija --only=en/autonomy
+
       - name: Provjeri ugovor stranice
         shell: bash
         run: node tests/test-autonomy-v1.mjs

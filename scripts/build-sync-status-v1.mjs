@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSy
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { refreshTag } from '../apps/shared/refresh-tag-v1.mjs';
+import { impressumBlock, IMPRESSUM_CSS } from '../apps/shared/impressum-v1.mjs';
 import { STEPS } from './sync-all-v1.mjs';
 import { designTokensCss } from '../apps/shared/design-system-v1.mjs';
 
@@ -154,6 +155,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:var(--amd-su
 th,td{border-bottom:1px solid var(--amd-line,#ddd);padding:6px 8px;text-align:left;vertical-align:top}
 code{font:13px/1.4 ui-monospace,monospace}
 p.lead{color:var(--amd-muted,#59606a)}
+${IMPRESSUM_CSS}
 </style>
 ${designTokensCss()}
 </head>
@@ -176,6 +178,7 @@ ${designTokensCss()}
 <p class="lead">Zapis sastavljen ${esc(now.toISOString().slice(0, 16).replace('T', ' '))} UTC.</p>
 </main>
 ${refreshTag('/')}
+${impressumBlock('hr')}
 </body>
 </html>
 `;

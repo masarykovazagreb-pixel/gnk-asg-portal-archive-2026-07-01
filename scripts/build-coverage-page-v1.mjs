@@ -9,6 +9,11 @@
  *
  *   node scripts/build-coverage-page-v1.mjs
  *   node scripts/build-coverage-page-v1.mjs --check
+ *
+ * Generator piše traku kuće, umjetnički stil i modul osvježavanja. Ostale
+ * standardne slojeve (dizajn, društvene kartice, autor, impressum, entitet,
+ * WebSite JSON-LD, tvornički standard) nakon obnove vraćaju skripte slojeva
+ * — `npm run layers` — pa obnova sama po sebi nije dovoljna.
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -19,6 +24,7 @@ import { PLANNED, WAVES } from '../apps/world/lib/expansion-plan.mjs';
 import { CONTINENTS as WORLD_CONTINENTS } from '../apps/world/lib/registry.mjs';
 import { langName } from '../apps/world/lib/language-names.mjs';
 import { applyHouseRibbon } from './lib/house-ribbon-v1.mjs';
+import { refreshTag } from '../apps/shared/refresh-tag-v1.mjs';
 
 /* Plan piše kontinente na hrvatskom, tablica ih grupira na engleskom — isti
    ključevi koje koristi `world-coverage-v1.json`. */
@@ -342,6 +348,13 @@ const outputs = [
   [join(PORTAL, 'en', 'coverage', 'index.html'), page('en')]
 ];
 
+/* Modul osvježavanja nastaje u generatoru, kao u svakom drugom generatoru
+   (`apps/shared/refresh-tag-v1.mjs`). Bez toga je obnova stranice skidala
+   modul, a sloj `apply-refresh-v1.mjs` ga je morao naknadno vraćati — i
+   `--check` je prolazio dok je stranica nosila zastarjeli dan. */
+const REFRESH_TAG = refreshTag('/');
+const withRefresh = (html) => (REFRESH_TAG ? html.replace(/<\/body>/i, `${REFRESH_TAG}\n</body>`) : html);
+
 for (const [file, html] of outputs) {
   if (CHECK) {
     if (!existsSync(file)) {
@@ -349,6 +362,11 @@ for (const [file, html] of outputs) {
       process.exit(1);
     }
     const current = readFileSync(file, 'utf8');
+    const tags = current.match(/<script\b[^>]*\bdata-am-netday="[^"]*"[^>]*><\/script>/gi) || [];
+    if (REFRESH_TAG && (tags.length !== 1 || tags[0] !== REFRESH_TAG)) {
+      console.error(`::error::${file} nema točno jedan aktualan modul osvježavanja (${REFRESH_TAG})`);
+      process.exit(1);
+    }
     if (!current.includes(`data.live.editions`) && current.replace(/\s+/g, '') !== html.replace(/\s+/g, '')) {
       /* Sadržaj se mijenja sa svakom promjenom brojki — provjera traži da
          stranica postoji i da nosi iste brojke kao JSON. */
@@ -362,7 +380,7 @@ for (const [file, html] of outputs) {
   mkdirSync(dirname(file), { recursive: true });
   /* Stranica se rađa s trakom kuće, pa je ponovno generiranje jednako
      predanoj datoteci (apply-house-ribbon --check mora ostati na nuli). */
-  writeFileSync(file, applyHouseRibbon(artStylesheet(html)).html);
+  writeFileSync(file, withRefresh(applyHouseRibbon(artStylesheet(html)).html));
 }
 
 console.log(CHECK

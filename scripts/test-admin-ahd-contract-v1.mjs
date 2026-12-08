@@ -7,9 +7,20 @@ const env={GITHUB_STATUS_TOKEN:'test-token'};
 const pageRequest=new Request('https://gnk-asg.hr'+PAGE_PATH+'/',{method:'GET'});
 const apiRequest=new Request('https://gnk-asg.hr'+API_PATH,{method:'GET'});
 
+/* Bez sesije: stranica se više ne poslužuje (bila je javna ljuska ploče), nego
+   preusmjerava na prijavu — bez oznake ploče i bez ikakvog HTML-a. */
 const pageWithoutSession=await handleAdminAhd(pageRequest,env,{},unauthApp);
-assert.equal(pageWithoutSession.status,200);
-const gateHtml=await pageWithoutSession.text();
+assert.equal(pageWithoutSession.status,302);
+assert.equal(pageWithoutSession.headers.get('location'),'/admin-login/?next=%2Fadmin-center%2Fahd%2F');
+assert.equal(pageWithoutSession.headers.get('x-gnk-ahd'),null);
+assert.doesNotMatch(await pageWithoutSession.text(),/Admin token|x-gnk-ahd/);
+
+/* Sa sesijom: stranica se poslužuje, a ugrađeni obrazac za ponovnu prijavu
+   (kad sesija istekne dok je stranica otvorena) zove alias prijave. */
+const pageWithSession=await handleAdminAhd(pageRequest,env,{},authApp);
+assert.equal(pageWithSession.status,200);
+assert.equal(pageWithSession.headers.get('x-gnk-ahd')!==null,true);
+const gateHtml=await pageWithSession.text();
 assert.match(gateHtml,/Admin token/);
 assert.match(gateHtml,/\/api\/operator-session-login/);
 assert.match(gateHtml,/JSON\.stringify\(\{token\}\)/);

@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allowedImageHosts } from '../workers/gnk-asg-direct-operator/src/image-proxy-v1.js';
 import { REGION_IMAGE_HOST_LIST } from '../workers/gnk-asg-direct-operator/src/image-hosts-v1.js';
+import { impressumBlock, IMPRESSUM_CSS } from '../apps/shared/impressum-v1.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORTAL = path.join(ROOT, 'apps/portal');
@@ -290,6 +291,7 @@ a{color:inherit}
 .au-links{display:flex;flex-wrap:wrap;gap:14px;font:700 11px/1 system-ui;letter-spacing:.06em;text-transform:uppercase}
 .au-links a{color:#e0bd69;text-decoration:none}
 @media(max-width:680px){.au-score{grid-template-columns:1fr}.au-table{font-size:13px}.au-table th:nth-child(4),.au-table td:nth-child(4){display:none}}
+${IMPRESSUM_CSS}
 </style>
 <script defer src="/assets/public-contrast-hardening-v1.js?v=20261021-autonomy"></script>
 <script defer src="/assets/public-unified-menu-v6.js?v=20261021-autonomy"></script>
@@ -298,6 +300,7 @@ a{color:inherit}
 ${body}
 <script src="/assets/am-refresh-v1.js?v=${day}" data-am-netday="${day}" defer></script>
 ${radioPromo}
+${impressumBlock(lang)}
 </body>
 </html>
 `;

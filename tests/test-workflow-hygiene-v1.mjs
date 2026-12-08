@@ -10,12 +10,15 @@
  * Bez vanjskih zavisnosti: YAML se čita linijski, jer su ovi workflowi pisani
  * predvidljivo (ključevi na početku retka). Test provjerava:
  *   1. svaka datoteka ima `name`, `on` i `jobs`,
- *   2. raspored ima `concurrency`, `permissions` i `timeout-minutes` u svakom
+ *   2. svaki workflow ima `permissions` (na vrhu ili u poslu) — bez toga
+ *      GITHUB_TOKEN nasljeđuje zadane ovlasti repozitorija, što je za
+ *      `pull_request` workflowe nepotreban write pristup,
+ *   3. raspored ima `concurrency`, `permissions` i `timeout-minutes` u svakom
  *      poslu (bez toga posao može visiti satima),
- *   3. cron ima točno pet polja,
- *   4. nijedan workflow ne koristi `pull_request_target` ni `write-all`,
- *   5. svaka skripta koja se zove postoji,
- *   6. nijedan `run:` ne ispisuje tajnu (`echo ${{ secrets.… }}`).
+ *   4. cron ima točno pet polja,
+ *   5. nijedan workflow ne koristi `pull_request_target` ni `write-all`,
+ *   6. svaka skripta koja se zove postoji,
+ *   7. nijedan `run:` ne ispisuje tajnu (`echo ${{ secrets.… }}`).
  */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -38,6 +41,9 @@ for (const file of files) {
   check(has(text, /^name:/m), `${file}: nema name`);
   check(has(text, /^on:/m), `${file}: nema on`);
   check(has(text, /^jobs:/m), `${file}: nema jobs`);
+  /* `permissions` mora biti izričit: na vrhu datoteke ili u svakom poslu.
+     Bez njega token nasljeđuje zadane ovlasti repozitorija. */
+  check(has(text, /^\s*permissions:/m), `${file}: nema permissions (GITHUB_TOKEN nasljeđuje zadane ovlasti)`);
 
   /* Raspored: cron, concurrency, permissions, timeout po poslu. */
   if (/^\s+schedule:/m.test(text)) {
