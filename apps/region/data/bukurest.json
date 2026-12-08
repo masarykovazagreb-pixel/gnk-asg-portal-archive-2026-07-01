@@ -4,7 +4,7 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-08T09:07:10.026Z",
+  "updatedAt": "2026-12-08T18:12:22.434Z",
   "sources": [
     {
       "id": "agerpres",
@@ -14,10 +14,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.agerpres.ro/rss: This operation was aborted",
-        "https://www.agerpres.ro/rss/: This operation was aborted"
+        "https://www.agerpres.ro/rss: HTTP 500",
+        "https://www.agerpres.ro/rss/: HTTP 500"
       ],
-      "checkedAt": "2026-12-08T09:06:59.773Z"
+      "checkedAt": "2026-12-08T18:12:14.401Z"
     },
     {
       "id": "hotnews",
@@ -27,17 +27,17 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T09:07:00.046Z"
+      "checkedAt": "2026-12-08T18:12:14.530Z"
     },
     {
       "id": "zf",
       "name": "Ziarul Financiar",
       "url": "https://www.zf.ro/rss",
       "ok": true,
-      "fetched": 20,
+      "fetched": 14,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T09:07:04.135Z"
+      "checkedAt": "2026-12-08T18:12:18.996Z"
     },
     {
       "id": "profit",
@@ -47,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T09:07:04.346Z"
+      "checkedAt": "2026-12-08T18:12:19.134Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 234,
+      "fetched": 266,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T09:07:07.208Z"
+      "checkedAt": "2026-12-08T18:12:20.889Z"
     },
     {
       "id": "g4media",
@@ -67,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T09:07:09.073Z"
+      "checkedAt": "2026-12-08T18:12:22.105Z"
     },
     {
       "id": "newsro",
@@ -77,10 +77,590 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T09:07:10.023Z"
+      "checkedAt": "2026-12-08T18:12:22.431Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-08-hotnews-continua-schimbul-de-replici-dintre-dan-afa3c0",
+      "title": "Continuă schimbul de replici dintre Dan Dungaciu și Kelemen Hunor. „Lecția de geografie pe care mi-o propune devine deosebit de interesantă”",
+      "summary": "Dan Dungaciu, prim-vicepreședinte al AUR, i-a dat o replică lui Kelemen Hunor, liderul UDMR, care îl acuzase că este „adeptul doctrinei ceaușiste” după ce Dungaciu a afirmat că UDMR practică „separatism politic”. „Nu există niciun separatism. Nu există niciun pericol de separare. Cine să se separe de România, mijlocul țării? Unde să meargă, în cosmos? …",
+      "date": "2026-12-08T18:09:30.000Z",
+      "url": "https://hotnews.ro/continua-schimbul-de-replici-dintre-dan-dungaciu-si-kelemen-hunor-lectia-de-geografie-pe-care-mi-o-propune-devine-deosebit-de-interesanta-2426022",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "Dan Dungaciu",
+        "Kelemen Hunor"
+      ],
+      "author": "Vladimir Ionescu",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Continuă schimbul de replici dintre Dan Dungaciu și Kelemen Hunor. „Lecția de geografie pe care mi-o propune devine deosebit de interesantă”",
+      "addedAt": "2026-12-08T18:12:14.530Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-r-moldova-ce-spun-maia-sandu-guvernul-4d8f9b",
+      "title": "R. Moldova - Ce spun Maia Sandu, guvernul, opoziţia şi societatea civilă după ce Anatolie Nosatîi şi-a anunţat demisia în urma scandalului de corupţie de la Ministerul Apărării",
+      "summary": "Percheziţiile din Republica Moldova în dosare privind presupusa fraudare a achiziţiilor din domeniul apărării s-au soldat marţi cu 13 reţineri. La câteva ore de la descinderi, ministrul Anatolie Nosatîi şi-a anunţat demisia. Suspiciunile de corupţie în apărare şi plecarea ministrului au stârnit reacţii în Parlament şi în societatea civilă, scrie NewsMaker.",
+      "date": "2026-12-08T18:06:21.000Z",
+      "url": "https://www.news.ro/externe/r-moldova-ce-spun-maia-sandu-guvernul-opozitia-si-societatea-civila-dupa-ce-anatolie-nosatii-si-a-anuntat-demisia-in-urma-scandalului-de-coruptie-de-la-ministerul-apararii-1922400608212026122023039867",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "R. Moldova - Ce spun Maia Sandu, guvernul, opoziţia şi societatea civilă după ce Anatolie Nosatîi şi-a anunţat demisia în urma scandalului de corupţie de la Ministerul Apărării",
+      "addedAt": "2026-12-08T18:12:22.432Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-scandal-la-casa-alba-asistenta-lui-trump-bcddee",
+      "title": "Scandal la Casa Albă: asistenta lui Trump, acuzată că a oferit versiuni contradictorii despre lupta sa cu cancerul. MAGA atacă presa",
+      "summary": "O investigație publicată de New York Magazine a provocat reacții vehemente în tabăra președintelui american Donald Trump. Natalie Harp, una dintre cele mai apropiate colaboratoare ale liderului de la Casa Albă, este în centrul controverselor după ce jurnaliștii au identificat contradicții în declarațiile sale despre diagnosticul de cancer și tratamentul despre care susține că i-a salvat viața. Mai mulți susținători ai mișcării MAGA au reacționat atacând publicația și autoarea investigației, relatează The Daily Beast.",
+      "date": "2026-12-08T18:03:57.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/sua/scandal-la-casa-alba-asistenta-lui-trump-acuzata-ca-a-oferit-versiuni-contradictorii-despre-lupta-sa-cu-cancerul-maga-ataca-presa-4071261",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOCUyRjE5JTJGMjkxNTAwNF8yOTE1/MDA0X3Byb2ZpbWVkaWEtMTEyNDM2OTQz/NC5qcGcmaGFzaD1mNTU1MjZmMTAxNDIxNTljM2M2MzgyYjc5M2RjZmQ1Zg==.jpg",
+      "imageAlt": "Scandal la Casa Albă: asistenta lui Trump, acuzată că a oferit versiuni contradictorii despre lupta sa cu cancerul. MAGA atacă presa",
+      "addedAt": "2026-12-08T18:12:20.894Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-fara-surprize-in-elvetia-romania-si-9332d1",
+      "title": "Fără surprize în Elveția – România și tricolorele merg în grupa principală la CE de handbal feminin",
+      "summary": "Echipa națională a României s-a ridicat la înălțimea așteptărilor și a învins reprezentativa Elveției marți seară, sc9r 32-22, asigurându-și accesul în grupa principală a Campionatului European de handbal feminin. Știre în curs de actualizare. © G4Media.ro .",
+      "date": "2026-12-08T18:03:34.000Z",
+      "url": "https://www.g4media.ro/fara-surprize-in-elvetia-romania-si-tricolorele-merg-in-grupa-principala-la-ce-de-handbal-feminin.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "campionatul european de handbal feminin",
+        "echipa nationala de handbal feminin a româniei",
+        "ovidiu mihăilă"
+      ],
+      "author": "Andrei Ciobanu",
+      "theme": "sigurnost",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/12/8089807-Mediafax_Foto-Sorin_Pana.jpg",
+      "imageAlt": "Fără surprize în Elveția – România și tricolorele merg în grupa principală la CE de handbal feminin",
+      "addedAt": "2026-12-08T18:12:22.106Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-ue-pregateste-noi-sanctiuni-impotriva-10dea6",
+      "title": "UE pregăteşte noi sancţiuni împotriva Rusiei, vizând energia, sectorul financiar şi sportul",
+      "summary": "Comisia Europeană a propus cel de-al 22-lea pachet de sancţiuni împotriva Rusiei, ca răspuns la invadarea Ucrainei, care prevede extinderea restricţiilor asupra importurilor de produse energetice, noi măsuri împotriva instituţiilor financiare şi interdicţii privind participarea sportivilor ruşi la competiţii, transmite Reuters.",
+      "date": "2026-12-08T18:02:46.000Z",
+      "url": "https://www.news.ro/economic/ue-pregateste-noi-sanctiuni-impotriva-rusiei-vizand-energia-sectorul-financiar-si-sportul-1922400208462026122023040003",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "",
+      "imageAlt": "UE pregăteşte noi sancţiuni împotriva Rusiei, vizând energia, sectorul financiar şi sportul",
+      "addedAt": "2026-12-08T18:12:22.432Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-dan-neculaescu-discutie-telefonica-cu-marco-205291",
+      "title": "Dan Neculăescu, discuție telefonică cu Marco Rubio: „România este hotărâtă să contribuie mai mult la securitatea Europei”",
+      "summary": "Ministrul de Externe Dan Neculăescu a avut marți, 8 decembrie, o conversație telefonică cu secretarul de stat american Marco Rubio. Șeful diplomației române a subliniat faptul că Parteneriatul Strategic cu SUA este esențial, iar „o relație transatlantică solidă este mai importantă ca oricând”.",
+      "date": "2026-12-08T17:59:18.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/dan-neculaescu-discutie-telefonica-cu-marco-rubio-romania-este-hotarata-sa-contribuie-mai-mult-la-securitatea-europei-4071243",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA4JTJGMzExODU4Ml8zMTE4/NTgyX2Rhbi1uZWN1bGFlc2N1LW1hcmNv/LXJ1YmlvLmpwZyZoYXNoPWU3ODUwM2QxZDFkYmNhZWI3YzMwNTRhMmJlMjU3NmM5.jpg",
+      "imageAlt": "Dan Neculăescu, discuție telefonică cu Marco Rubio: „România este hotărâtă să contribuie mai mult la securitatea Europei”",
+      "addedAt": "2026-12-08T18:12:20.894Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-handbal-feminin-romania-victorie-087231",
+      "title": "Handbal feminin: România, victorie entuziasmantă cu Elveţia şi se califică în grupele principale CE2026",
+      "summary": "Naţionala României s-a calificat marţi, la Cluj-Napoca, în grupa principală 2 a Campionatului European, după ce a învins reprezentativa Elveţiei, scor 33-22 (18-8), în ultimul meci din grupa preliminară B. România va continua competiţia în grupa principală I, tot la Cluj-Napoca, şi va juca în compania reprezentativelor Danemarca, Ungaria, Muntenegru şi Spania, calificate din grupele A şi C.",
+      "date": "2026-12-08T17:55:00.000Z",
+      "url": "https://www.news.ro/sport/handbal-feminin-romania-victorie-entuziasmanta-cu-elvetia-si-se-califica-in-grupele-principale-ce2026-1922405508002026121923039969",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Handbal feminin: România, victorie entuziasmantă cu Elveţia şi se califică în grupele principale CE2026",
+      "addedAt": "2026-12-08T18:12:22.432Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-ministrul-de-externe-discutie-telefonica-cu-38772c",
+      "title": "Ministrul de Externe, discuţie telefonică cu secretarul de stat american, Marco Rubio: România investeşte substanţial în apărare şi este hotărâtă să contribuie mai mult la…",
+      "summary": "Ministrul de Eterne, Dan Neculăescu, anunţă, marţi seară, că a avut o convorbire telefonică cu secretarul de stat american, Marco Rubio, despre situaţia de securitate din regiune şi despre consolidarea Parteneriatului Strategic cu SUA.",
+      "date": "2026-12-08T17:51:35.000Z",
+      "url": "https://www.news.ro/politic-intern/ministrul-de-externe-discutie-telefonica-cu-secretarul-de-stat-american-marco-rubio-romania-investeste-substantial-in-aparare-si-este-hotarata-sa-contribuie-mai-mult-la-securitatea-europei-1922405108352026121923039967",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Ministrul de Externe, discuţie telefonică cu secretarul de stat american, Marco Rubio: România investeşte substanţial în apărare şi este hotărâtă să contribuie mai mult la securita",
+      "addedAt": "2026-12-08T18:12:22.432Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-experti-chinezi-au-ajutat-la-refacerea-330b51",
+      "title": "Experţi chinezi au ajutat la refacerea capacităţilor de producţie ale unei companii militare iraniene sancţionate de SUA",
+      "summary": "Ingineri chinezi au participat la instalarea unor echipamente industriale sofisticate într-o fabrică iraniană administrată de o companie aerospaţială supusă sancţiunilor americane pentru presupusele sale legături cu forţele armate ale Iranului, potrivit unor documente interne consultate de Reuters şi unor surse familiarizate cu proiectul.",
+      "date": "2026-12-08T17:47:12.000Z",
+      "url": "https://www.news.ro/economic/experti-chinezi-au-ajutat-la-refacerea-capacitatilor-de-productie-ale-unei-companii-militare-iraniene-sanctionate-de-sua-1922404708122026121923039947",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Experţi chinezi au ajutat la refacerea capacităţilor de producţie ale unei companii militare iraniene sancţionate de SUA",
+      "addedAt": "2026-12-08T18:12:22.432Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-foto-investitie-in-romania-cel-mai-mare-a463bc",
+      "title": "FOTO Investiție în România. Cel mai mare producător de energie electrică din Austria, Verbund, obține autorizația ANRE pentru o nouă investiție la Tulcea",
+      "summary": "Compania austriacă Verbund, care a semnat în urmă cu un an un contract cu companiile românești Prime Batteries și Enevo pentru un sistem de stocare a energiei în baterii (BESS) ce va fi amplasat în complexul existent al parcului eolian Verbund Casimcea, din județul Tulcea, a primit acum autorizația de la ANRE pentru o nouă investiție în acest proiect.",
+      "date": "2026-12-08T17:46:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/energie/foto-investitie-in-romania-cel-mai-mare-producator-de-energie-electrica-din-austria-verbund-obtine-autorizatia-anre-pentru-o-noua-investitie-la-tulcea-23039949?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Energie"
+      ],
+      "author": "",
+      "theme": "energija",
+      "image": "https://i0.1616.ro/media/2/2621/33214/23039949/1/verbund.png?width=800",
+      "imageAlt": "FOTO Investiție în România. Cel mai mare producător de energie electrică din Austria, Verbund, obține autorizația ANRE pentru o nouă investiție la Tulcea",
+      "addedAt": "2026-12-08T18:12:19.134Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-sezonul-de-schi-in-poiana-brasov-se-2222ea",
+      "title": "Sezonul de schi în Poiana Brașov se deschide la sfârșitul săptămânii viitoare / S-au produs peste 170.000 de metri cubi de zăpadă artificială",
+      "summary": "Sezonul de schi din Poiana Brașov ar putea fi deschis oficial cel târziu la sfârșitul săptămânii viitoare, anunță Brașov.ro. Datorită temperaturilor scăzute din ultima perioadă, administratorii domeniului schiabil au reușit să producă peste 170.000 de metri cubi de zăpadă artificială, intrând astfel în etapa finală de amenajare a pârtiilor. Obiectivul imediat este ca cel puțin […] © G4Media.ro .",
+      "date": "2026-12-08T17:44:07.000Z",
+      "url": "https://www.g4media.ro/sezonul-de-schi-in-poiana-brasov-se-deschide-la-sfarsitul-saptamanii-viitoare-s-au-produs-peste-170-000-de-metri-cubi-de-zapada-artificiala.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Travel",
+        "cand se poate schia in poiana",
+        "sezonul de schi din Poiana Brașov"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2021/07/Poiana-Brasov-Sursa-foto-Allen-Coliban-e1625836136688.jpg",
+      "imageAlt": "Sezonul de schi în Poiana Brașov se deschide la sfârșitul săptămânii viitoare / S-au produs peste 170.000 de metri cubi de zăpadă artificială",
+      "addedAt": "2026-12-08T18:12:22.106Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-cum-cumpara-putin-carne-de-tun-rusii-cu-3ead53",
+      "title": "Cum „cumpără” Putin carne de tun: rușii cu datorii scapă de obligațiile de plată dacă se înrolează să lupte împotriva Ucrainei",
+      "summary": "Duma de Stat (camera inferioară a parlamentului federal rus) a aprobat marţi o lege care anulează datoriile de până la 10 milioane de ruble (peste 120.000 de dolari) pentru cei care semnează contracte cu armata rusă pentru a lupta în Ucraina, relatează EFE.",
+      "date": "2026-12-08T17:43:59.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/rusia/cum-cumpara-putin-carne-de-tun-rusii-cu-datorii-scapa-de-obligatiile-de-plata-daca-se-inroleaza-sa-lupte-impotriva-ucrainei-4071233",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYxMSUyRjA3JTJGMjQzMjM4NF8yNDMy/Mzg0X3NvbGRhdGktcnVzaS0uanBnJmhh/c2g9YjhjNzZkMDU5N2Q3YjNiZGM5YjE2YTkzZDAxNzJjZjg=.jpg",
+      "imageAlt": "Cum „cumpără” Putin carne de tun: rușii cu datorii scapă de obligațiile de plată dacă se înrolează să lupte împotriva Ucrainei",
+      "addedAt": "2026-12-08T18:12:20.894Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-nuclearelectrica-cumpara-energie-de-76-mil-b663da",
+      "title": "Nuclearelectrica cumpără energie de 76 mil. lei de la Hidroelectrica pentru perioada mai-iunie 2027. Tranzacţiile dintre cele două companii de stat ajung cumulat la 611 mil. lei",
+      "summary": "",
+      "date": "2026-12-08T17:42:48.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/nuclearelectrica-cumpara-energie-de-76-mil-lei-de-la-hidroelectrica-pentru-perioada-mai-iunie-2027-tranzactiile-dintre-cele-doua-companii-de-stat-ajung-cumulat-la-611-mil-lei-23298511",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "energija",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22467/23298511/1/4-nuclearelectrica.jpg?width=700",
+      "imageAlt": "Nuclearelectrica cumpără energie de 76 mil. lei de la Hidroelectrica pentru perioada mai-iunie 2027. Tranzacţiile dintre cele două companii de stat ajung cumulat la 611 mil. lei",
+      "addedAt": "2026-12-08T18:12:18.997Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-liga-2-victorie-pentru-poli-timisoara-la-5543b3",
+      "title": "Liga 2: Victorie pentru Poli Timişoara la Bistriţa, 1-0 cu Gloria",
+      "summary": "Echipa Poli Timişoara a învins marţi, în deplasare, cu scorul de 1-0, formaţia Gloria Bistriţa, în etapa a 16-a din Liga 2.",
+      "date": "2026-12-08T17:39:03.000Z",
+      "url": "https://www.news.ro/sport/liga-2-victorie-pentru-poli-timisoara-la-bistrita-1-0-cu-gloria-1922403908032026121923039944",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Liga 2: Victorie pentru Poli Timişoara la Bistriţa, 1-0 cu Gloria",
+      "addedAt": "2026-12-08T18:12:22.433Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-aws-si-microsoft-azure-primii-furnizori-de-737547",
+      "title": "AWS și Microsoft Azure, primii furnizori de cloud desemnați în temeiul Legii privind piețele digitale în UE",
+      "summary": "Comisia Europeană a desemnat serviciile de cloud computing ale Amazon și Microsoft drept controlori de acces (gatekeepers), supunându-le unor reguli stricte, menite să limiteze puterea marilor companii tehnologice.",
+      "date": "2026-12-08T17:39:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/it-c/aws-si-microsoft-azure-primii-furnizori-de-cloud-desemnati-in-temeiul-legii-privind-pietele-digitale-in-ue-23039125?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "IT&C"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://i0.1616.ro/media/2/2621/33216/23039125/1/dreamstime-s-157099580.jpg?width=800",
+      "imageAlt": "AWS și Microsoft Azure, primii furnizori de cloud desemnați în temeiul Legii privind piețele digitale în UE",
+      "addedAt": "2026-12-08T18:12:19.134Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-legaturi-concrete-intre-megaspeed-si-china-fa863b",
+      "title": "Legături concrete între Megaspeed şi China? Compania condusă de Alice Huang, cea care a avut o relaţie cu Jensen Huang, şeful Nvidia, este prinsă tot mai puternic într-un scandal…",
+      "summary": "",
+      "date": "2026-12-08T17:37:58.000Z",
+      "url": "https://www.zf.ro/business-international/legaturi-concrete-intre-megaspeed-si-china-compania-condusa-de-alice-huang-cea-care-a-avut-o-relatie-cu-jensen-huang-seful-nvidia-este-prinsa-tot-mai-puternic-intr-un-scandal-de-spionaj-23298504",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Internaţional"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10368/23298504/1/hepta-9209161.jpg?width=700",
+      "imageAlt": "Legături concrete între Megaspeed şi China? Compania condusă de Alice Huang, cea care a avut o relaţie cu Jensen Huang, şeful Nvidia, este prinsă tot mai puternic într-un scandal d",
+      "addedAt": "2026-12-08T18:12:18.997Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-ministerul-justitiei-incepe-sa-plateasca-40a773",
+      "title": "Ministerul Justiției începe să plătească restanțele salariale. Deocamdată, doar pentru personalul propriu, nu și pentru magistrați",
+      "summary": "Ministerul Justiției a pus în transparență decizională două proiecte de hotărâre de guvern prin care se alocă, din fondul de rezervă al guvernului, sume de bani pentru restanțele salariale stabilite prin hotărâri judecătorești. Sumele nu sunt însă destinate magistraților, ci personalului propriu al Ministerului Justiției și pentru plata onorariilor avocațiale. Astfel un prim proiect prevede […] © G4Media.ro .",
+      "date": "2026-12-08T17:32:38.000Z",
+      "url": "https://www.g4media.ro/ministerul-justitiei-incepe-sa-plateasca-restantele-salariale-deocamdata-doar-pentru-personalul-propriu-nu-si-pentru-magistrati.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Ioana Dimitrie",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/11/Radu-Marinescu-INQUAM-PHOTOS-GEORGE-CALIN-1-scaled.jpg",
+      "imageAlt": "Ministerul Justiției începe să plătească restanțele salariale. Deocamdată, doar pentru personalul propriu, nu și pentru magistrați",
+      "addedAt": "2026-12-08T18:12:22.106Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-pod-rutier-peste-dunare-intre-isaccea-si-86771c",
+      "title": "Pod rutier peste Dunăre între Isaccea și Ucraina / Proiect de aproape 320 de milioane de euro / Ar urma să fie finanțat de japonezi",
+      "summary": "Un pod rutier peste Dunăre urmează să conecteze localitatea Isaccea, din județul Tulcea, cu regiunea Odesa din Ucraina, investiția aflându-se în prezent într-un stadiu incipient, informează Agenția de presă Rador, care citează arenaconstruct.ro. În această etapă, autoritățile ucrainene elaborează studiul de prefezabilitate, finanțat de Agenția Japoneză pentru Cooperare Internațională (JICA) și realizat de compania japoneză […] © G4Media.ro .",
+      "date": "2026-12-08T17:31:44.000Z",
+      "url": "https://www.g4media.ro/pod-rutier-peste-dunare-intre-isaccea-si-ucraina-proiect-de-aproape-320-de-milioane-de-euro-ar-urma-sa-fie-finantat-de-japonezi.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "cine construiește podul de la isaccea",
+        "pod către ucraina",
+        "pod peste dunăre la isaccea"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/10/20230929_130942.jpg",
+      "imageAlt": "Pod rutier peste Dunăre între Isaccea și Ucraina / Proiect de aproape 320 de milioane de euro / Ar urma să fie finanțat de japonezi",
+      "addedAt": "2026-12-08T18:12:22.106Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-copilul-infiorator-din-thrillerul-the-ring-533b0f",
+      "title": "Copilul infiorător din thrillerul „The Ring” a devenit avocat şi l-a interogat pe Jensen Huang în cadrul audierii în faţa Congresului",
+      "summary": "Avocatul care l-a interogat pe directorul general al Nvidia, Jensen Huang, în cadrul audierii sale din faţa Congresului de săptămâna trecută, a avut o carieră de succes ca actor în copilărie, înainte de a se orienta către drept.",
+      "date": "2026-12-08T17:31:28.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/sua/copilul-infiorator-din-thrillerul-the-ring-a-devenit-avocat-si-l-a-interogat-pe-jensen-huang-in-cadrul-audierii-in-fata-congresului-4071209",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA4JTJGMzExODU1OV8zMTE4/NTU5X0RyYW1hdGljLU5WSURJQS1IZWFy/aW5nLVNob3dkb3duLTIucG5nJmhhc2g9/MTBmMjM1NWU0ODhmZmNhNjllODdkMjVhMWNiYTJkNjE=.png",
+      "imageAlt": "Copilul infiorător din thrillerul „The Ring” a devenit avocat şi l-a interogat pe Jensen Huang în cadrul audierii în faţa Congresului",
+      "addedAt": "2026-12-08T18:12:20.894Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-a-murit-frank-miller-legendarul-creator-al-21d879",
+      "title": "A murit Frank Miller, legendarul creator al benzilor desenate „300”, „Sin City” și „Batman: The Dark Knight Returns”",
+      "summary": "Frank Miller, scenarist și creator al unor serii emblematice de benzi desenate ca „300” și „Sin City”, s-a stins din viață la vârsta de 69 de ani, potrivit unui comunicat publicat pe contul său oficial de Instagram. Miller a murit duminică, într-un spital din New York, din cauza unei boli cardiovasculare, conform familiei sale, citată …",
+      "date": "2026-12-08T17:28:17.000Z",
+      "url": "https://hotnews.ro/a-murit-frank-miller-legendarul-creator-al-benzilor-desenate-300-si-sin-city-2426001",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Vladimir Ionescu",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "A murit Frank Miller, legendarul creator al benzilor desenate „300”, „Sin City” și „Batman: The Dark Knight Returns”",
+      "addedAt": "2026-12-08T18:12:14.531Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-cati-rusi-s-au-inrolat-anul-acesta-pentru-a-4222e2",
+      "title": "Câți ruși s-au înrolat anul acesta pentru a lupta în războiul împotriva Ucrainei. Medvedev: „Ne îndreptăm cu încredere spre victorie”",
+      "summary": "Potrivit lui Medvedev, patriotismul este sursa afluxului continuu de soldați pentru războiul din Ucraina.",
+      "date": "2026-12-08T17:28:05.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/rusia/cati-rusi-s-au-inrolat-anul-acesta-pentru-a-lupta-in-razboiul-impotriva-ucrainei-medvedev-ne-indreptam-cu-incredere-spre-victorie-4071231",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOCUyRjIzJTJGMjkyMTQ5M18yOTIx/NDkzX3JlY3J1dGktcnVzaS1zY2FsZWQt/MS5qcGcmaGFzaD0zNzVmMzZlMGI0NjhjYTE2Y2EwNWM0NTYzODQzNGYyMw==.jpg",
+      "imageAlt": "Câți ruși s-au înrolat anul acesta pentru a lupta în războiul împotriva Ucrainei. Medvedev: „Ne îndreptăm cu încredere spre victorie”",
+      "addedAt": "2026-12-08T18:12:20.894Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-mutarea-pusa-la-cale-de-agentia-nationala-74b10e",
+      "title": "Mutarea pusă la cale de Agenția Națională de Securitate a SUA împreună cu firmele de AI, ca să le protejeze de spionii străini",
+      "summary": "Agenția Națională de Securitate a SUA (NSA) a anunțat marți că lucrează împreună cu mai multe companii de inteligență artificială pentru a le proteja de spionii străini care „vizează în mod activ” tehnologiile și angajații acestora. Într-un comunicat, agenția de informații a transmis că „nu încetinește progresul tehnologic, contrar informațiilor apărute în presă”, ci colaborează …",
+      "date": "2026-12-08T17:26:35.000Z",
+      "url": "https://hotnews.ro/agentia-nationala-de-securitate-a-sua-parteneriat-cu-firmele-de-ai-pentru-a-le-proteja-de-spionii-straini-aceste-companii-dezvolta-cele-mai-importante-tehnologii-ale-acestei-epoci-2425980",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Ana Teșcan",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Mutarea pusă la cale de Agenția Națională de Securitate a SUA împreună cu firmele de AI, ca să le protejeze de spionii străini",
+      "addedAt": "2026-12-08T18:12:14.531Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-rusia-le-anuleaza-creditele-celor-care-75ebde",
+      "title": "Rusia le anulează creditele celor care pleacă pe front / Lege adoptată de Duma de Stat pentru recruții cu datorii de până la 10 milioane de ruble (120 de mii de dolari) / NATO …",
+      "summary": "Duma de Stat (camera inferioară a parlamentului federal rus) a aprobat marţi o lege care anulează datoriile de până la 10 milioane de ruble (peste 120.000 de dolari) pentru cei care semnează contracte cu armata rusă pentru a lupta în Ucraina, relatează Agerpres, care citează EFE. Conform informaţiilor publicate pe site-ul Dumei, legea permite anularea […] © G4Media.ro .",
+      "date": "2026-12-08T17:23:28.000Z",
+      "url": "https://www.g4media.ro/rusia-le-anuleaza-creditele-celor-care-pleaca-pe-front-lege-adoptata-de-duma-de-stat-pentru-recrutii-cu-datorii-de-pana-la-10-milioane-de-ruble-120-de-mii-de-dolari-nato-un-soldat-rus-moare-la.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Analize",
+        "cum face rusia rost de soldati",
+        "rusia anuleaza credite"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "rat",
+      "image": "https://www.g4media.ro/wp-content/uploads/2022/10/32KR6JH-highres-e1666090940135.jpg",
+      "imageAlt": "Rusia le anulează creditele celor care pleacă pe front / Lege adoptată de Duma de Stat pentru recruții cu datorii de până la 10 milioane de ruble (120 de mii de dolari) / NATO : Un",
+      "addedAt": "2026-12-08T18:12:22.106Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-ionut-dumitru-economistul-sef-al-raiffeisen-9dd16a",
+      "title": "Ionuţ Dumitru, economistul-şef al Raiffeisen Bank, face un anunţ surprinzător: bugetul pe 2027 ar putea să susţină o creştere a pensiilor şi salariilor, dar cu un procent mai mic…",
+      "summary": "",
+      "date": "2026-12-08T17:23:00.000Z",
+      "url": "https://www.zf.ro/zf-live/ionut-dumitru-economistul-sef-raiffeisen-bank-face-anunt-surprinzator-bugetul-2027-ar-putea-sustina-crestere-pensiilor-salariilor-procent-mic-rata-crestere-pib-ului-nominal-parerea-mea-trebui-fim-23298290",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF Live"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/24586/23298290/2/screenshot-44.png?width=700",
+      "imageAlt": "Ionuţ Dumitru, economistul-şef al Raiffeisen Bank, face un anunţ surprinzător: bugetul pe 2027 ar putea să susţină o creştere a pensiilor şi salariilor, dar cu un procent mai mic d",
+      "addedAt": "2026-12-08T18:12:18.997Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-nissan-lanseaza-primul-phev-cu-autonomie-3c94ef",
+      "title": "Nissan lansează primul PHEV cu autonomie electrică de peste 300 km",
+      "summary": "Nissan NX7 a fost dezvăluit oficial în cadrul Salonului Auto din Guangzhou și reprezintă pariul companiei japoneze pe segmentul plug-in hybrid pentru piața din China, unde vânzările au scăzut dramatic în ultimii ani.",
+      "date": "2026-12-08T17:18:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/auto-transporturi/nissan-lanseaza-primul-phev-cu-autonomie-electrica-de-peste-300-km-23039203?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Auto/Transporturi"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33217/23039203/1/261127-00-nissan-nx7-01.jpg?width=800",
+      "imageAlt": "Nissan lansează primul PHEV cu autonomie electrică de peste 300 km",
+      "addedAt": "2026-12-08T18:12:19.135Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-misteriosul-avion-guvernamental-al-sua-a-74c89b",
+      "title": "Misteriosul avion guvernamental al SUA a revenit la Londra, după al doilea zbor la Moscova în doar trei zile",
+      "summary": "Un avion guvernamental american a revenit marţi la Londra, după ce a efectuat al doilea zbor la Moscova în decurs de trei zile, fără ca Rusia sau SUA să ofere vreo explicaţie oficială despre aceste zboruri, transmite Reuters.",
+      "date": "2026-12-08T17:16:24.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/misteriosul-avion-guvernamental-al-sua-a-revenit-la-londra-dupa-al-doilea-zbor-la-moscova-in-doar-trei-zile-4071217",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA4JTJGMzExODU0OV8zMTE4/NTQ5X3Byb2ZpbWVkaWEtMDg5MTI5NTA4/OC5qcGcmaGFzaD0wNGFlNmZjZmFlMTE0NjE4OTA1ZmRkZjgxOGRlNDNkOA==.jpg",
+      "imageAlt": "Misteriosul avion guvernamental al SUA a revenit la Londra, după al doilea zbor la Moscova în doar trei zile",
+      "addedAt": "2026-12-08T18:12:20.894Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-manevra-politica-de-ce-nu-crede-tusk-in-fcbb14",
+      "title": "„Manevră politică”. De ce nu crede Tusk în amenințarea SUA cu retragerea trupelor din Europa",
+      "summary": "Premierul polonez Donald Tusk a afirmat marți că el „nu crede” că amenințarea președintelui SUA Donald Trump cu retragerea forțelor americane din străinătate în caz de paralizie bugetară „va deveni o realitate”, scrie AFP. „Se pare că președintele Trump utilizează această manevră politică pentru a face presiuni asupra majorității democrate – democrații vor fi majoritari …",
+      "date": "2026-12-08T17:14:27.000Z",
+      "url": "https://hotnews.ro/manevra-politica-de-ce-nu-crede-tusk-in-amenintarea-sua-cu-retragerea-trupelor-din-europa-2425988",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "donald trump",
+        "Donald Tusk"
+      ],
+      "author": "Andrei Stan",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "„Manevră politică”. De ce nu crede Tusk în amenințarea SUA cu retragerea trupelor din Europa",
+      "addedAt": "2026-12-08T18:12:14.531Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-se-reia-circulatia-trenurilor-pe-ruta-6da1fb",
+      "title": "Se reia circulaţia trenurilor pe ruta Sighetu Marmaţiei – Vişeu de Jos / Program special și transbordare cu autobuzul spre Salva și Beclean",
+      "summary": "Circulaţia feroviară pe ruta Sighetu Marmaţiei – Vişeu de Jos şi retur va fi reluată începând de miercuri, 9 decembrie, cu opt trenuri Regio, în timp ce legăturile către Salva şi Beclean pe Someş vor fi asigurate cu mijloace auto puse la dispoziţie de administratorul infrastructurii feroviare, CNCF „CFR” SA, informează CFR Călători, notează Agerpres. […] © G4Media.ro .",
+      "date": "2026-12-08T17:14:09.000Z",
+      "url": "https://www.g4media.ro/se-reia-circulatia-trenurilor-pe-ruta-sighetu-marmatiei-viseu-de-jos-program-special-si-transbordare-cu-autobuzul-spre-salva-si-beclean.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "cum se circula spre sighetu marmației",
+        "program cfr",
+        "Sighetu Marmaţiei - Vişeu de Jo"
+      ],
+      "author": "Augustin Majearu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/ted_browning-railway-tracks-7662290_1920.jpg",
+      "imageAlt": "Se reia circulaţia trenurilor pe ruta Sighetu Marmaţiei – Vişeu de Jos / Program special și transbordare cu autobuzul spre Salva și Beclean",
+      "addedAt": "2026-12-08T18:12:22.107Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-unul-dintre-cele-mai-apreciate-seriale-de-92a8b7",
+      "title": "Unul dintre cele mai apreciate seriale de comedie s-a întors în streaming cu o schimbare majoră de peisaj",
+      "summary": "„Only Murders in the Building” (Crime în imobil), unul dintre serialele de comedie care s-au bucurat de succes atât în rândul criticilor de film, cât și al publicului larg, s-a întors marți în streaming pe Disney+ cu un nou sezon, primul cu povestea plasată în afara Statelor Unite. „După ce reușesc, încă o dată la …",
+      "date": "2026-12-08T17:01:21.000Z",
+      "url": "https://hotnews.ro/unul-dintre-cele-mai-apreciate-seriale-de-comedie-s-a-intors-in-streaming-cu-o-schimbare-majora-de-peisaj-2425554",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "Film",
+        "disney+",
+        "martin short"
+      ],
+      "author": "Sebastian Jucan",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Unul dintre cele mai apreciate seriale de comedie s-a întors în streaming cu o schimbare majoră de peisaj",
+      "addedAt": "2026-12-08T18:12:14.532Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-firmele-din-romania-depind-de-cativa-oameni-f40cc4",
+      "title": "Firmele din România depind de câțiva oameni-cheie. Mulți angajați spun că plecarea a 3 colegi experimentați ar afecta grav activitatea companiei",
+      "summary": "Peste jumătate dintre românii activi profesional (54%), respondenți unui sondaj online, estimează că activitatea echipei lor ar fi afectată major sau critic dacă ar pleca cei mai experimentați trei colegi, iar aproape unul din cinci (18%) anticipează chiar blocarea unor activități.",
+      "date": "2026-12-08T17:00:00.000Z",
+      "url": "https://www.profit.ro/stiri/economie/firmele-din-romania-depind-de-cativa-oameni-cheie-multi-angajati-spun-ca-plecarea-a-3-colegi-experimentati-ar-afecta-grav-activitatea-companiei-23038644?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Economie"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33237/23038644/1/pexels-cottonbro-5483161.jpg?width=800",
+      "imageAlt": "Firmele din România depind de câțiva oameni-cheie. Mulți angajați spun că plecarea a 3 colegi experimentați ar afecta grav activitatea companiei",
+      "addedAt": "2026-12-08T18:12:19.135Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-danemarca-se-inarmeaza-cu-drone-in-ed5473",
+      "title": "Danemarca se înarmează cu drone, în detrimentul tancurilor: „Trebuie să investim în această nouă realitate”",
+      "summary": "Ministrul danez al apărării, Jeppe Bruus, a anunțat că țara va achiziționa mai multe drone și alte sisteme fără pilot pentru forțele armate, în detrimentul blindatelor grele, mai costisitoare, cum ar fi tancurile, potrivit Reuters. Războiul lansat de Rusia în februarie 2022, devenit între timp un conflict dominat de drone, a contribuit la accelerarea unei …",
+      "date": "2026-12-08T16:53:02.000Z",
+      "url": "https://hotnews.ro/danemarca-se-inarmeaza-cu-drone-in-detrimentul-tancurilor-trebuie-sa-investim-in-aceasta-noua-realitate-2425974",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "danemarca",
+        "NATO"
+      ],
+      "author": "Vladimir Ionescu",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Danemarca se înarmează cu drone, în detrimentul tancurilor: „Trebuie să investim în această nouă realitate”",
+      "addedAt": "2026-12-08T18:12:14.532Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-fosta-fabrica-de-bere-grivita-din-bucuresti-4135be",
+      "title": "Fosta fabrică de bere Griviţă din Bucureşti prinde iar viaţă şi funcţionează ca o berărie, operată de proprietarii DeSoi, în colaborare cu producătorul berii Griviţa. „Luăm în…",
+      "summary": "",
+      "date": "2026-12-08T16:31:09.000Z",
+      "url": "https://www.zf.ro/companii/retail-agrobusiness/fosta-fabrica-bere-grivita-bucuresti-prinde-iar-viata-functioneaza-berarie-operata-proprietarii-desoi-colaborare-producatorul-berii-grivita-luam-calcul-extindem-conceptul-orase-23298423",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Retail&Agrobusiness"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21335/23298423/2/whatsapp-image-2026-12-08-at-18-26-37-1.jpg?width=700",
+      "imageAlt": "Fosta fabrică de bere Griviţă din Bucureşti prinde iar viaţă şi funcţionează ca o berărie, operată de proprietarii DeSoi, în colaborare cu producătorul berii Griviţa. „Luăm în calc",
+      "addedAt": "2026-12-08T18:12:18.997Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-nou-record-in-europa-la-masini-electrice-dd72d1",
+      "title": "Nou record în Europa la mașini electrice adus de subvenții de până la 6.000 de euro",
+      "summary": "Cererea europenilor, în special pe piețele vestice, pentru automobile electrice, a atins cote extrem de mari în noiembrie, fiind înregistrat un nou record al cotei de piață, potrivit datelor preliminare. Germania, Franța și Marea Britanie sunt principalele motoare, dar și țările nordice, Italia și Spania au contribuit la aceste rezultate.",
+      "date": "2026-12-08T16:26:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/auto-transporturi/nou-record-in-europa-la-masini-electrice-adus-de-subventii-de-pana-la-6-000-de-euro-23039118?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Auto/Transporturi"
+      ],
+      "author": "",
+      "theme": "sport",
+      "image": "https://i0.1616.ro/media/2/2621/33217/23039118/1/charger-masini-electrice.jpg?width=800",
+      "imageAlt": "Nou record în Europa la mașini electrice adus de subvenții de până la 6.000 de euro",
+      "addedAt": "2026-12-08T18:12:19.135Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-umf-iuliu-hatieganu-din-cluj-napoca-a-38dd53",
+      "title": "UMF ’’Iuliu Haţieganu” din Cluj-Napoca a investit 16 mil. euro în construirea unei noi biblioteci universitare şi pentru modernizarea unui cămin cu 222 de locuri de cazare",
+      "summary": "",
+      "date": "2026-12-08T16:17:40.000Z",
+      "url": "https://www.zf.ro/zf-transilvania/umf-iuliu-hatieganu-din-cluj-napoca-a-investit-16-mil-euro-in-construirea-unei-noi-biblioteci-universitare-si-pentru-modernizarea-unui-camin-cu-222-de-locuri-de-cazare-23298421",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF Transilvania"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10377/23298421/1/7-carte.jpg?width=700",
+      "imageAlt": "UMF ’’Iuliu Haţieganu” din Cluj-Napoca a investit 16 mil. euro în construirea unei noi biblioteci universitare şi pentru modernizarea unui cămin cu 222 de locuri de cazare",
+      "addedAt": "2026-12-08T18:12:18.998Z"
+    },
     {
       "slug": "bukurest-2026-12-08-digi24-ccr-organizeaza-un-simpozion-dedicat-zilei-ed2804",
       "title": "CCR organizează un simpozion dedicat Zilei Constituţiei. Participă Nicuşor Dan şi Luca Niculescu",
