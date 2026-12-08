@@ -53,9 +53,24 @@ to nisu radili — pa je v23 sloj dobio `operatorAuthenticated()` gate.
 | Admin stranice | `/admin-center/`, `/operator-dashboard/`, `/mail-studio/`, `/worker-ops/` | 401 + login obrazac |
 | OAuth callback | `/api/linkedin/callback` | 400 (javno, ali bez `code`) |
 | Javno | `/api/public/digital-workforce/*`, `/api/public/editor-desk` | 200 |
+| Prijava/odjava sa stranica | `POST /api/operator-session-login`, `/api/operator-session-logout` | 401 `invalid_token` / 303 |
 
 S valjanim `Authorization: Bearer <OPERATOR_TOKEN>` ili sesijskim kolačićem
 `gnk_asg_admin_session` sve zaštićene rute rade kao prije.
+
+## Prijava i odjava (aliasi)
+
+Stranice `/admin-login/` i nadzorna ploča AHD zovu putanje bez kose crte:
+
+| Stranica zove | Kanonska ruta u v14 | Ponašanje |
+|---|---|---|
+| `POST /api/operator-session-login` | `POST /api/operator-session/login` | 200 + kolačić `gnk_asg_admin_session`; krivi token 401 `invalid_token` |
+| `/api/operator-session-logout` | `/operator/session/logout` | 303 + brisanje kolačića |
+
+Oba aliasa idu kroz isti `login()` u `index-unified-auth-v14.js` (uspoređivanje
+tokena u konstantnom vremenu, HMAC potpisani kolačić). Prije 2026-12-08 aliasa
+nije bilo: putanja je upadala u čuvara prefiksa `/api/operator-`, koji traži
+već postojeću sesiju, pa je prijava kroz obrazac uvijek vraćala 401.
 
 ## Poznato ograničenje (dug)
 

@@ -39,6 +39,8 @@ const WORKER_TESTS = WORKER_TEST_DIRS.flatMap((dir) =>
 const GATES = [
   { name: 'Worker — autentifikacija ruta na ulaznoj točki', cmd: ['node', '--test', 'workers/gnk-asg-direct-operator/test/entry-route-auth.test.mjs'], required: true },
   { name: 'Worker — ugovori modula (direkt-operator)', cmd: ['node', '--test', ...WORKER_TESTS], required: true },
+  { name: 'Worker — nadzorna ploča AHD (stranica, API, obrazac)', cmd: ['node', 'scripts/test-admin-ahd-contract-v1.mjs'], required: true },
+  { name: 'Worker — prijava i odjava na admin stranicama', cmd: ['node', 'scripts/test-admin-session-login-v1.mjs'], required: true },
   { name: 'Operativni agenti — ugovor i sigurnost', cmd: ['node', '--test', 'tests/test-operations-30-v1.mjs', 'tests/test-operations-triage-v1.mjs', 'tests/test-agent-review-packet-v1.mjs'], required: true },
   { name: 'Galerija i vizualni indeks — pristupačnost', cmd: ['node', '--test', 'tests/test-gallery-a11y-v1.mjs'], required: true },
   { name: 'Digital Workforce — pristupačnost', cmd: ['node', '--test', 'tests/test-digital-workforce-a11y-v1.mjs'], required: true },

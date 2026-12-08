@@ -178,4 +178,20 @@ assert.match(cookie, /^gnk_asg_admin_session=/);
 const cookieGa = await entry.fetch(request('/api/ga/status', { headers: { cookie } }), env, ctx);
 assert.equal(cookieGa.status, 200, 'session cookie must unlock the GA endpoints');
 
-console.log('ENTRY_ROUTE_AUTH_OK: ' + PROTECTED_API.length + ' API ruta + 4 admin stranice zaštićeno, javne rute i OAuth callback netaknuti');
+/* 8. Putanje koje zovu same stranice (`/admin-login/`, AHD) — aliasi kanonskih
+   ruta. Prije je `/api/operator-session-login` upadao u čuvara `/api/operator-`
+   i uvijek vraćao 401, pa se kroz obrazac nije mogla otvoriti sesija. */
+const pageLogin = await entry.fetch(request('/api/operator-session-login', { method: 'POST', body: { token: TOKEN } }), env, ctx);
+assert.equal(pageLogin.status, 200, 'admin-login page endpoint must accept a valid token');
+const pageCookie = (pageLogin.headers.get('set-cookie') || '').split(';')[0];
+assert.match(pageCookie, /^gnk_asg_admin_session=/);
+const pageCheck = await entry.fetch(request('/api/operator-auth-check', { headers: { cookie: pageCookie } }), env, ctx);
+assert.equal(pageCheck.status, 200, 'the page session check must see the new session');
+const pageWrong = await entry.fetch(request('/api/operator-session-login', { method: 'POST', body: { token: 'wrong-token' } }), env, ctx);
+assert.equal(pageWrong.status, 401, 'the page endpoint must reject an invalid token');
+assert.equal(pageWrong.headers.get('set-cookie'), null, 'a rejected login must not set a cookie');
+const pageLogout = await entry.fetch(request('/api/operator-session-logout', { headers: { cookie: pageCookie } }), env, ctx);
+assert.equal(pageLogout.status, 303, 'the page logout alias must redirect');
+assert.match(pageLogout.headers.get('set-cookie') || '', /Max-Age=0/, 'the page logout alias must clear the cookie');
+
+console.log('ENTRY_ROUTE_AUTH_OK: ' + PROTECTED_API.length + ' API ruta + 4 admin stranice zaštićeno, javne rute i OAuth callback netaknuti, aliasi prijave provjereni');
