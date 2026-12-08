@@ -4,17 +4,20 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-08T03:38:56.820Z",
+  "updatedAt": "2026-12-08T09:07:10.026Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
       "url": "https://www.agerpres.ro/rss",
-      "ok": true,
-      "fetched": 20,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-08T03:38:50.860Z"
+      "errors": [
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: This operation was aborted"
+      ],
+      "checkedAt": "2026-12-08T09:06:59.773Z"
     },
     {
       "id": "hotnews",
@@ -24,17 +27,17 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T03:38:51.045Z"
+      "checkedAt": "2026-12-08T09:07:00.046Z"
     },
     {
       "id": "zf",
       "name": "Ziarul Financiar",
       "url": "https://www.zf.ro/rss",
       "ok": true,
-      "fetched": 19,
+      "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T03:38:52.396Z"
+      "checkedAt": "2026-12-08T09:07:04.135Z"
     },
     {
       "id": "profit",
@@ -44,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T03:38:52.618Z"
+      "checkedAt": "2026-12-08T09:07:04.346Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 225,
+      "fetched": 234,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T03:38:54.093Z"
+      "checkedAt": "2026-12-08T09:07:07.208Z"
     },
     {
       "id": "g4media",
@@ -64,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T03:38:55.930Z"
+      "checkedAt": "2026-12-08T09:07:09.073Z"
     },
     {
       "id": "newsro",
@@ -74,10 +77,582 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T03:38:56.818Z"
+      "checkedAt": "2026-12-08T09:07:10.023Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-08-digi24-ccr-organizeaza-un-simpozion-dedicat-zilei-ed2804",
+      "title": "CCR organizează un simpozion dedicat Zilei Constituţiei. Participă Nicuşor Dan şi Luca Niculescu",
+      "summary": "Curtea Constituţională organizează marţi un Simpozion omagial dedicat Zilei Constituţiei României şi împlinirii a 35 de ani de la adoptarea Legii fundamentale, printre invitaţi numărându-se şi preşedintele Nicuşor Dan.",
+      "date": "2026-12-08T09:04:34.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/ccr-organizeaza-un-simpozion-dedicat-zilei-constitutiei-participa-nicusor-dan-si-luca-niculescu-4070057",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYwMyUyRjExJTJGMjIwOTU0Nl8yMjA5/NTQ2X0lEMjk2MTI0X0lOUVVBTV9QaG90/b3NfR2VvcmdlX0NhbGluLmpwZyZoYXNo/PTdkMGQ3NDYzNzU2MmUwMzJiZjkzMTM1MmM2ZTc3MjJm.jpg",
+      "imageAlt": "CCR organizează un simpozion dedicat Zilei Constituţiei. Participă Nicuşor Dan şi Luca Niculescu",
+      "addedAt": "2026-12-08T09:07:07.210Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-copilul-nu-asculta-face-crize-de-furie-f95789",
+      "title": "Copilul nu ascultă, face crize de furie, sfidează. Cine are nevoie de psiholog: el sau părinții? Explicațiile unui specialist",
+      "summary": "Copilul refuză să respecte regulile, răspunde obraznic, devine agresiv sau intră frecvent în conflict cu cei din jur. Când situația îi depășește, părinții apelează la un psiholog, cu speranța că specialistul va reuși să schimbe comportamentul copilului. Dar este întotdeauna copilul cel care are nevoie de terapie? Și există situații în care e de ajuns …",
+      "date": "2026-12-08T09:02:27.000Z",
+      "url": "https://hotnews.ro/copilul-nu-asculta-face-crize-de-furie-sfideaza-cine-are-nevoie-de-psiholog-el-sau-parintii-explicatiile-unui-specialist-2425343",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "terapie copii"
+      ],
+      "author": "cristinaolivia.gaburici@gmail.com",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Copilul nu ascultă, face crize de furie, sfidează. Cine are nevoie de psiholog: el sau părinții? Explicațiile unui specialist",
+      "addedAt": "2026-12-08T09:07:00.047Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-china-se-declara-de-acord-cu-tinerea-sub-4e8a8e",
+      "title": "China se declară de acord cu ținerea „sub control” a Inteligenţei Artificiale într-un cadru de guvernanţă mondială",
+      "summary": "Beijingul a anunţat marţi că susţine crearea unui cadru de guvernanţă mondială pentru ca Inteligenţa Artificială să rămână „sub control” CEO-ul și fondatorul Anthropic, Dario Amodei, a declarat anterior că orice eventuală pauză în cursa pentru AI ar trebui să includă şi China.",
+      "date": "2026-12-08T09:02:11.000Z",
+      "url": "https://www.digi24.ro/stiri/sci-tech/china-se-declara-de-acord-cu-tinerea-sub-control-a-inteligentei-artificiale-intr-un-cadru-de-guvernanta-mondiala-4070281",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYwMSUyRjI5JTJGMjE3ODQxOF8yMTc4/NDE4X2RlZXBzZWVrLWludGVsaWdlbnRh/LWFydGlmaWNpYWxhLWZvdG8tcHJvZmlt/ZWRpYS5qcGcmaGFzaD1jODAxOWUxYmQ2MTMxYjI1ODBmMjAyMDdlMGMxODc4Ng==.jpg",
+      "imageAlt": "China se declară de acord cu ținerea „sub control” a Inteligenţei Artificiale într-un cadru de guvernanţă mondială",
+      "addedAt": "2026-12-08T09:07:07.211Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-mos-craciun-amendat-de-politie-la-iasi-23f2aa",
+      "title": "Moș Crăciun amendat de poliție la Iași, pentru că a alergat după o femeie ca să-i ceară bani",
+      "summary": "Un bărbat costumat în Moș Crăciun a fost amendat de polițiști în Iași, după ce a alergat pe stradă o femeie care a refuzat să plătească 10 lei pentru o fotografie cu el.",
+      "date": "2026-12-08T09:01:43.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/evenimente/video-mos-craciun-amendat-de-politie-la-iasi-pentru-ca-a-alergat-dupa-o-femeie-ca-sa-i-ceara-bani-4070231",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA4JTJGMzExNjc4N18zMTE2/Nzg3X21vcy1hbWVuZGF0LnBuZyZoYXNo/PTFlODVhOTA1MTkxMTQ4M2NmYmI2MDk1ODc5YTMxYTY1.png",
+      "imageAlt": "Moș Crăciun amendat de poliție la Iași, pentru că a alergat după o femeie ca să-i ceară bani",
+      "addedAt": "2026-12-08T09:07:07.211Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-daniel-birligea-a-fost-desemnat-tricolorul-951e65",
+      "title": "Daniel Bîrligea a fost desemnat ”Tricolorul” lunii noiembrie",
+      "summary": "Daniel Bîrligea a fost votat Tricolorul Lunii Noiembrie în aplicaţia Tricolorii şi câştigă primul astfel de trofeu individual din 2026.",
+      "date": "2026-12-08T09:01:00.000Z",
+      "url": "https://www.news.ro/sport/daniel-birligea-a-fost-desemnat-tricolorul-lunii-noiembrie-1922400108002026121123038666",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Daniel Bîrligea a fost desemnat ”Tricolorul” lunii noiembrie",
+      "addedAt": "2026-12-08T09:07:10.023Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-color-me-beautiful-05eb92",
+      "title": "Color Me Beautiful",
+      "summary": "",
+      "date": "2026-12-08T09:00:00.000Z",
+      "url": "https://www.zf.ro/dupa-afaceri/style/color-me-beautiful-23292779",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Style"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/401/781/25369/23292779/1/image00001.jpg?width=700",
+      "imageAlt": "Color Me Beautiful",
+      "addedAt": "2026-12-08T09:07:04.136Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-cinci-ani-de-la-listarea-arobs-transilvania-744ae1",
+      "title": "Cinci ani de la listarea AROBS Transilvania Software la Bursa de Valori: cifra de afaceri a crescut de la 190 mil. lei la peste 450 mil. lei. „Piaţa de capital, unul dintre cei…",
+      "summary": "AROBS Transilvania Software (AROBS), cea mai mare companie de tehnologie de la Bursa de Valori Bucureşti după capitalizare, a aniversat cinci ani de la listarea pe piaţa de capital, perioadă în care cifra de afaceri consoli­da­tă a crescut de la 190 mil. lei în 2021 la 453 mil. lei în primele nouă luni din 2026.",
+      "date": "2026-12-08T09:00:00.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/cinci-ani-listarea-arobs-transilvania-software-bursa-valori-cifra-afaceri-crescut-190-mil-lei-peste-450-mil-lei-piata-capital-unul-dintre-cei-importanti-acceleratori-transformarii-arobs-23297335",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22467/23297335/1/software-development.jpg?width=700",
+      "imageAlt": "Cinci ani de la listarea AROBS Transilvania Software la Bursa de Valori: cifra de afaceri a crescut de la 190 mil. lei la peste 450 mil. lei. „Piaţa de capital, unul dintre cei mai",
+      "addedAt": "2026-12-08T09:07:04.136Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-coruptia-atribuita-sotilor-maduro-a-costat-e7f42f",
+      "title": "Corupţia atribuită soţilor Maduro a costat Venezuela 36 mld. $, denunţă aripa venezueleană a Transparency International într-un raport, transmis justiţiei din SUA. ONG-ul…",
+      "summary": "Fostul preşedinte venezuelean Nicolas Maduro şi soţia sa Cilia Flores au condus o reţea de sute de întreprinderi dedicate corupţiei, care a costat Venezuela peste 36 de miliarde de dolari, acuză ONG-ul Transparencia Venezuela, aripa venezueleană a Transparency International (TI), într-un raport transmis justiţiei Statelor Unite, relatează AFP.",
+      "date": "2026-12-08T08:59:06.000Z",
+      "url": "https://www.news.ro/externe/coruptia-atribuita-sotilor-maduro-costat-venezuela-36-mld-s-denunta-aripa-venezueleana-transparency-international-intr-raport-transmis-justitiei-sua-ong-ul-documenteaza-decurs-13-ani-154-cazuri-1922405908062026121023038585",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Corupţia atribuită soţilor Maduro a costat Venezuela 36 mld. $, denunţă aripa venezueleană a Transparency International într-un raport, transmis justiţiei din SUA. ONG-ul documente",
+      "addedAt": "2026-12-08T09:07:10.023Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-actionarii-cris-tim-family-au-aprobat-ee7e92",
+      "title": "Acţionarii Cris-Tim Family au aprobat majorarea de capital cu până la 6,6 mil. acţiuni noi pentru dezvoltare şi potenţiale fuziuni şi achiziţii. La preţul din piaţă, noile titluri…",
+      "summary": "",
+      "date": "2026-12-08T08:57:53.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/actionarii-cris-tim-family-au-aprobat-majorarea-de-capital-cu-pana-la-6-6-mil-actiuni-noi-pentru-dezvoltare-si-potentiale-fuziuni-si-achizitii-la-pretul-din-piata-noile-titluri-ar-valora-264-mil-lei-23298018",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10366/23298018/1/radu-jr-timis-ceo-cfh.jpg?width=700",
+      "imageAlt": "Acţionarii Cris-Tim Family au aprobat majorarea de capital cu până la 6,6 mil. acţiuni noi pentru dezvoltare şi potenţiale fuziuni şi achiziţii. La preţul din piaţă, noile titluri ",
+      "addedAt": "2026-12-08T09:07:04.136Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-opere-de-grigorescu-luchian-si-obiecte-de-df18a9",
+      "title": "Opere de Grigorescu, Luchian şi obiecte de colecţie populare din colecţia Slătineanu, în licitaţie",
+      "summary": "„Licitaţia de Iarnă” care cuprinde piese din colecţia Alexandra şi Barbu Slătineanu are loc în 15 decembrie, la ora 17.30, atât la Palatul Cesianu-Racoviţă şi online, pe Platforma Artmark Live.",
+      "date": "2026-12-08T08:55:47.000Z",
+      "url": "https://www.news.ro/cultura-media/opere-de-grigorescu-luchian-si-obiecte-de-colectie-populare-din-colectia-slatineanu-in-licitatie-1922405508472026121023038609",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Opere de Grigorescu, Luchian şi obiecte de colecţie populare din colecţia Slătineanu, în licitaţie",
+      "addedAt": "2026-12-08T09:07:10.024Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-val-de-alerte-meteo-emise-de-anm-harta-111b67",
+      "title": "Val de alerte meteo emise de ANM. Harta zonelor vizate",
+      "summary": "Meteorologii au emis mai multe avertizări de vreme rea care vor fi în vigoare marți și miercuri pentru mai multe zone din România. Marți, începând cu ora 12 și până la ora 20, va fi în vigoare un cod galben de vreme rea. În intervalul menționat în vestul și sud-vestul Olteniei, sud-vestul Transilvaniei și nord-vestul …",
+      "date": "2026-12-08T08:54:26.000Z",
+      "url": "https://hotnews.ro/val-de-alerte-meteo-emise-de-anm-harta-zonelor-vizate-2425328",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Alexandra Coșlea",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Val de alerte meteo emise de ANM. Harta zonelor vizate",
+      "addedAt": "2026-12-08T09:07:00.047Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-cum-alegi-incaltamintea-de-dama-pentru-e17315",
+      "title": "Cum alegi încălțămintea de damă pentru iarna 2026/2027: ce să verifici înainte de cumpărare",
+      "summary": "Iarna pune la încercare orice pereche de încălțăminte: zăpadă, sare de pe trotuare, trecerea bruscă de la frigul de afară la căldura din birou sau din autobuz. O pereche aleasă în grabă, după aspect sau după reducere, se poate deforma. Poate rămâne cu pete albe de sare sau îți poate lăsa piciorul rece după jumătate […] © G4Media.ro .",
+      "date": "2026-12-08T08:50:32.000Z",
+      "url": "https://www.g4media.ro/cum-alegi-incaltamintea-de-dama-pentru-iarna-2026-2027-ce-sa-verifici-inainte-de-cumparare.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Advertorial",
+        "Comunicate de presa"
+      ],
+      "author": "Cătălin Nechita",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/botine-negre-dama-trotuar-iarna.png",
+      "imageAlt": "Cum alegi încălțămintea de damă pentru iarna 2026/2027: ce să verifici înainte de cumpărare",
+      "addedAt": "2026-12-08T09:07:09.074Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-cod-portocaliu-de-viscol-in-trei-masive-cc2587",
+      "title": "Cod portocaliu de viscol în trei masive montane. Rafalele pot ajunge la 120 km/h. Avertismentul IGSU",
+      "summary": "Administrația Națională de Meteorologie (ANM) a emis avertizări Cod portocaliu de viscol pentru zonele montane din Carpații Meridionali, Carpații de Curbură și Munții Apuseni, unde rafalele de vânt pot ajunge la 120 km/h, iar vizibilitatea poate scădea sub 50 de metri. În paralel, sunt în vigoare mai multe avertizări Cod galben de vânt pentru regiuni din Transilvania, Moldova, Oltenia și Muntenia. Inspectoratul General pentru Situații de Urgență (IGSU) le recomandă oamenilor să evite traseele montane și să respecte măsurile de precauție.",
+      "date": "2026-12-08T08:50:02.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/social/vant-puternic-si-viscol-pana-miercuri-seara-zonele-vizate-de-avertizarile-anm-si-recomandarile-igsu-4070241",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA4JTJGMzExNjk1MV8zMTE2/OTUxX3Zpc2NvbC1yYWZhbGUtdmFudC16/YXBhZGEuanBnJmhhc2g9OGM1YWMzYWViNWUxMWIxYzkxZjcxZDljMWZlMDcwNTU=.jpg",
+      "imageAlt": "Cod portocaliu de viscol în trei masive montane. Rafalele pot ajunge la 120 km/h. Avertismentul IGSU",
+      "addedAt": "2026-12-08T09:07:07.211Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-din-colectia-romaneasca-ce-are-singurul-van-fb2451",
+      "title": "Din colecția românească ce are singurul Van Gogh, în licitație la Artmark: opere de Grigorescu, Luchian și obiecte de artă populară",
+      "summary": "Colecția Slătineanu, căreia România îi datorează singura lucrare de Vincent van Gogh din colecțiile sale, se află în prim-planul celui mai important eveniment al pieței de artă din acest sezon. „Licitația de Iarnă” cuprinde o selecție din colecția Alexandra și Barbu Slătineanu și aduce în fața publicului două lucrări de artă foarte valoroase: acuarela „Femeie …",
+      "date": "2026-12-08T08:49:46.000Z",
+      "url": "https://hotnews.ro/din-colectia-romaneasca-ce-are-singurul-van-gogh-in-licitatie-la-artmark-opere-de-grigorescu-luchian-si-obiecte-de-colectie-populare-2425319",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Consumator"
+      ],
+      "author": "Zero Georgiana",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Din colecția românească ce are singurul Van Gogh, în licitație la Artmark: opere de Grigorescu, Luchian și obiecte de artă populară",
+      "addedAt": "2026-12-08T09:07:00.047Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-prima-reactie-a-armatei-chineze-acuzata-de-073c47",
+      "title": "Prima reacție a armatei chineze, acuzată de un test fără precedent cu o armă în spațiu",
+      "summary": "China se opune „exagerării nejustificate” a amenințării pe care ar reprezenta-o capacitățile sale militare în spațiu, a declarat marți Ministerul Apărării de la Beijing, în urma afirmațiilor potrivit cărora Beijingul ar fi testat arme în spațiu, relatează Reuters. Săptămâna trecută, Reuters a relatat că China a efectuat la sfârșitul lunii octombrie un test de armament …",
+      "date": "2026-12-08T08:48:37.000Z",
+      "url": "https://hotnews.ro/prima-reactie-a-armatei-chineze-acuzata-de-un-test-fara-precedent-cu-o-arma-in-spatiu-2425313",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "armament",
+        "armata chineza"
+      ],
+      "author": "Sebastian Jucan",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Prima reacție a armatei chineze, acuzată de un test fără precedent cu o armă în spațiu",
+      "addedAt": "2026-12-08T09:07:00.048Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-polonia-isi-extinde-infrastructura-de-8039a7",
+      "title": "Polonia își extinde infrastructura de protecție civilă, pe fondul temerilor că războiul din Ucraina s-ar putea extinde",
+      "summary": "Polonia își extinde infrastructura de protecție civilă, pe fondul preocupărilor legate de securitatea regională și de posibilitatea extinderii conflictului din Ucraina. Un nou adăpost subteran, construit în apropierea orașului Belchatów, din centrul țării, a fost prezentat publicului, scrie Mediafax. Construcția poate găzdui 200 de persoane și este dotată cu sisteme de ventilație, alimentare electrică de […] © G4Media.ro .",
+      "date": "2026-12-08T08:47:38.000Z",
+      "url": "https://www.g4media.ro/polonia-isi-extinde-infrastructura-de-protectie-civila-pe-fondul-temerilor-ca-razboiul-din-ucraina-s-ar-putea-extinde.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "Polonia",
+        "protecţie civilă",
+        "război ucraina"
+      ],
+      "author": "Rareș Constantin",
+      "theme": "sigurnost",
+      "image": "https://www.g4media.ro/wp-content/uploads/2022/12/buncar-adapost-protectie-civila.jpeg",
+      "imageAlt": "Polonia își extinde infrastructura de protecție civilă, pe fondul temerilor că războiul din Ucraina s-ar putea extinde",
+      "addedAt": "2026-12-08T09:07:09.074Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-concedieri-in-romania-compania-germana-2195ab",
+      "title": "Concedieri în România. Compania germană Mambu Tech a renunțat în acest an la jumătate din numărul angajaților de la Iași",
+      "summary": "Mambu Tech, companie de IT din Iași controlată de grupul german Mambu, a rămas în acest an cu aproximativ jumătate din angajații pe care îi avea la sfârșitul lui 2025. Inteligența artificială, printre explicații.",
+      "date": "2026-12-08T08:44:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/it-c/concedieri-in-romania-compania-germana-mambu-tech-a-renuntat-in-acest-an-la-jumatate-din-numarul-angajatilor-de-la-iasi-23038569?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "IT&C"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://i0.1616.ro/media/2/2621/33216/23038569/2/mambu.png?width=800",
+      "imageAlt": "Concedieri în România. Compania germană Mambu Tech a renunțat în acest an la jumătate din numărul angajaților de la Iași",
+      "addedAt": "2026-12-08T09:07:04.346Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-liviu-dragnea-cere-reabilitarea-10e960",
+      "title": "Liviu Dragnea cere reabilitarea judecătorească la ÎCCJ: Fostul lider PSD ar putea rămâne cu cazierul curat, la 5 ani de la eliberare",
+      "summary": "Liviu Dragnea vrea să fie reabilitat, iar cererea l-ar putea lăsa pe fostul șef PSD cu cazierul curat. Au trecut mai bine de 5 ani de când a ieșit din închisoare. Fostul lider PSD a stat după gratii 2 ani și 2 luni și a fost eliberat condiționat în iulie 2021. El a fost închis pentru instigare la abuz în serviciu în dosarul angajărilor fictive de la DGASPC Teleorman, în perioada în care era președintele consiliului județean Teleorman.",
+      "date": "2026-12-08T08:41:36.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/justitie/liviu-dragnea-cere-reabilitarea-judecatoreasca-la-iccj-fostul-lider-psd-ar-putea-ramane-cu-cazierul-curat-la-5-ani-de-la-eliberare-4070261",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA3dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjEl/MkYwOSUyRjIwJTJGMTM4Njg5M18xMzg2/ODkzX2xpdml1LWRyYWduZWEtbm91LXBh/cnRpZC5qcGcmaGFzaD05ZWZkYmYyOWRlMDA4Y2RlNDQ3MWE2MzRkOTgwNTAwMw==.jpg",
+      "imageAlt": "Liviu Dragnea cere reabilitarea judecătorească la ÎCCJ: Fostul lider PSD ar putea rămâne cu cazierul curat, la 5 ani de la eliberare",
+      "addedAt": "2026-12-08T09:07:07.211Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-noi-dezvaluiri-in-scandalul-de-la-nvidia-ce-7bff2e",
+      "title": "Noi dezvăluiri în scandalul de la Nvidia. Ce iese la iveală despre relația lui Jensen Huang cu o presupusă spioană chineză",
+      "summary": "Audierile din Congresul SUA în cazul posibilei vânzări ilegale de cipuri Nvidia către China scot la iveală fisuri de securitate la vârful companiei. Avocatul-șef al companiei Nvidia, Tim Teter, a declarat în fața unei comisii a Congresului SUA, în timpul audierii sale din 2 decembrie, că nu a știut despre relația directorului general Jensen Huang …",
+      "date": "2026-12-08T08:41:30.000Z",
+      "url": "https://hotnews.ro/noi-dezvaluiri-in-scandalul-de-la-nvidia-ce-iese-la-iveala-despre-relatia-lui-jensen-huang-cu-o-presupusa-spioana-chineza-2425264",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Cristina Stoian",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Noi dezvăluiri în scandalul de la Nvidia. Ce iese la iveală despre relația lui Jensen Huang cu o presupusă spioană chineză",
+      "addedAt": "2026-12-08T09:07:00.048Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-studiu-deloitte-directorii-financiari-34c074",
+      "title": "Studiu Deloitte: Directorii financiari europeni sunt tot mai interesaţi de adoptarea AI, deşi măsurarea rentabilităţii investiţiilor rămâne o provocare",
+      "summary": "",
+      "date": "2026-12-08T08:41:01.000Z",
+      "url": "https://www.zf.ro/zf-24/studiu-deloitte-directorii-financiari-europeni-sunt-tot-mai-interesati-de-adoptarea-ai-desi-masurarea-rentabilitatii-investitiilor-ramane-o-provocare-23298008",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF 24"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21333/23298008/1/zeno-caprariu-partener-audit-deloitte-002.jpg?width=700",
+      "imageAlt": "Studiu Deloitte: Directorii financiari europeni sunt tot mai interesaţi de adoptarea AI, deşi măsurarea rentabilităţii investiţiilor rămâne o provocare",
+      "addedAt": "2026-12-08T09:07:04.137Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-accesul-copiilor-sub-16-ani-la-retelele-f946b9",
+      "title": "Accesul copiilor sub 16 ani la rețelele sociale, interzis în Marea Britanie din 26 mai 2027",
+      "summary": "Guvernul britanic a stabilit data intrării în vigoare a interdicției privind accesul copiilor sub 16 ani la rețelele sociale. Companiile care nu respectă noile reguli riscă amenzi de până la 10% din cifra de afaceri realizată la nivel mondial, scrie Mediafax. Printre platformele vizate se numără Facebook, Instagram, TikTok, YouTube, Snapchat, X, Reddit, Threads, Twitch, […] © G4Media.ro .",
+      "date": "2026-12-08T08:40:26.000Z",
+      "url": "https://www.g4media.ro/accesul-copiilor-sub-16-ani-la-retelele-sociale-interzis-in-marea-britanie-din-26-mai-2027.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "acces copii",
+        "Marea Britanie",
+        "rețele sociale"
+      ],
+      "author": "Rareș Constantin",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/06/copii-telefon-mobil-retele-sociale.jpg",
+      "imageAlt": "Accesul copiilor sub 16 ani la rețelele sociale, interzis în Marea Britanie din 26 mai 2027",
+      "addedAt": "2026-12-08T09:07:09.074Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-zf-industria-bauturilor-racoritoare-cere-82623d",
+      "title": "Industria băuturilor răcoritoare cere Guvernului să menţină în 2027 nivelul actual al accizei pentru sucurile cu zahăr adăugat, după ce încasările bugetare au fost la jumătate din…",
+      "summary": "",
+      "date": "2026-12-08T08:38:16.000Z",
+      "url": "https://www.zf.ro/zf-24/industria-bauturilor-racoritoare-cere-guvernului-mentina-2027-nivelul-actual-accizei-sucurile-zahar-adaugat-dupa-incasarile-bugetare-au-jumatate-estimari-fondul-scaderii-consumului-acciza-crescut-23297999",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF 24"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21335/23297999/1/bod.jpg?width=700",
+      "imageAlt": "Industria băuturilor răcoritoare cere Guvernului să menţină în 2027 nivelul actual al accizei pentru sucurile cu zahăr adăugat, după ce încasările bugetare au fost la jumătate din ",
+      "addedAt": "2026-12-08T09:07:04.137Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-mures-incendiu-la-instalatia-de-climatizare-59a55c",
+      "title": "Mureş: Incendiu la instalaţia de climatizare a unei hale din Parcul Industrial Vidrasău/ Aproximativ 20 de persoane au ieşit din hală/ Nu sunt victime",
+      "summary": "Un incendiu a izbucnit, marţi, la instalaţia de climatizare a unei hale din Parcul Industrial Vidrasău, judeţul Mureş, pompierii intervenind cu mai multe autospeciale. Aproximativ 20 de persoane au ieşit din hală, nefiind înregistrate victime.",
+      "date": "2026-12-08T08:36:23.000Z",
+      "url": "https://www.news.ro/social/mures-incendiu-la-instalatia-de-climatizare-a-unei-hale-din-parcul-industrial-vidrasau-aproximativ-20-de-persoane-au-iesit-din-hala-nu-sunt-victime-1922403608232026121023038582",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Mureş: Incendiu la instalaţia de climatizare a unei hale din Parcul Industrial Vidrasău/ Aproximativ 20 de persoane au ieşit din hală/ Nu sunt victime",
+      "addedAt": "2026-12-08T09:07:10.024Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-r-moldova-scheme-de-fraudare-a-achizitiilor-95268a",
+      "title": "R. Moldova - Scheme de fraudare a achiziţiilor publice la Ministerul Apărării: 108 percheziţii, 13 reţineri, comisioane ilegale de 15% din contracte şi prejudicii de peste 60 de…",
+      "summary": "Procurorii Procuraturii Anticorupţie (PA) din Republica Moldova desfăşoară marţi 108 percheziţii la Agenţia Asigurare Resurse şi Administrare Patrimoniu a Ministerului Apărării, în Zona Economică Liberă, precum şi la mai mulţi reprezentanţi ai unor agenţi economici, în dosare privind trucarea achiziţiilor publice, corupere pasivă, corupere activă, evaziune fiscală şi spălare de bani, în legătură cu atribuirea mai multor contracte de achiziţii publice.",
+      "date": "2026-12-08T08:32:18.000Z",
+      "url": "https://www.news.ro/externe/r-moldova-scheme-de-fraudare-a-achizitiilor-publice-la-ministerul-apararii-108-perchezitii-13-retineri-comisioane-ilegale-de-15-din-contracte-si-prejudicii-de-peste-60-de-milioane-de-lei-foto-1922403208182026121023038578",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "R. Moldova - Scheme de fraudare a achiziţiilor publice la Ministerul Apărării: 108 percheziţii, 13 reţineri, comisioane ilegale de 15% din contracte şi prejudicii de peste 60 de mi",
+      "addedAt": "2026-12-08T09:07:10.024Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-the-new-york-times-pentagonul-intentioneaza-b8f430",
+      "title": "The New York Times: Pentagonul intenționează să excludă Canada de la exercițiile militare americane",
+      "summary": "Pentagonul plănuiește să excludă Canada de la anumite exerciții militare conduse de SUA. Informația nu este oficială, dar apare în unele documente interne ale Pentagonului. Planul demonstrează tensiunea din ce în ce mai mare dintre cei doi aliați, scrie Mediafax. Pentagonul a elaborat planuri pentru a elimina forțele canadiene din anumite exerciții militare și simulări […] © G4Media.ro .",
+      "date": "2026-12-08T08:29:24.000Z",
+      "url": "https://www.g4media.ro/the-new-york-times-pentagonul-intentioneaza-sa-excluda-canada-de-la-exercitiile-militare-americane.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "canada",
+        "exerciții militare",
+        "pentagon"
+      ],
+      "author": "Rareș Constantin",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/08/profimedia-0853588753-scaled.jpg",
+      "imageAlt": "The New York Times: Pentagonul intenționează să excludă Canada de la exercițiile militare americane",
+      "addedAt": "2026-12-08T09:07:09.074Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-hotnews-video-lidia-capmare-brd-un-lider-autentic-3d89f0",
+      "title": "VIDEO Lidia Capmare, BRD: „Un lider autentic nu este cel care știe tot, ci cel care știe să aducă oamenii potriviți la aceeași masă”",
+      "summary": "Femeile nu mai simt nevoia să demonstreze că pot conduce la fel ca bărbații, iar leadershipul nu mai presupune un model unic de succes. În business, încrederea în propriile idei, curajul de a cere ajutor și capacitatea de a construi echipe devin esențiale. Dar pentru ca femeile să își dezvolte afacerile, finanțarea trebuie completată de …",
+      "date": "2026-12-08T08:27:37.000Z",
+      "url": "https://hotnews.ro/video-lidia-capmare-brd-un-lider-autentic-nu-este-cel-care-stie-tot-ci-cel-care-stie-sa-aduca-oamenii-potriviti-la-aceeasi-masa-2425224",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Antreprenoriat feminin by Calea BRD"
+      ],
+      "author": "Zero Georgiana",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "VIDEO Lidia Capmare, BRD: „Un lider autentic nu este cel care știe tot, ci cel care știe să aducă oamenii potriviți la aceeași masă”",
+      "addedAt": "2026-12-08T09:07:00.048Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-newsro-spectacolul-vis-de-libertate-o-experienta-ba8e4e",
+      "title": "Spectacolul \"Vis de libertate\", o experienţă care aduce în prezent memoria zilelor în care Timişoara a schimbat destinul unei ţări, la Teatrul Naţional \"Mihai Eminescu\"",
+      "summary": "Spectacolul \"Vis de libertate\", care marchează 37 de ani de la Revoluţia din 1989, va fi prezentat la Studio UŢU al Teatrului Naţional „Mihai Eminescu”, fiind programate două reprezentaţii, în 15 şi 19 decembrie, de la ora 10.00 şi de la ora 19.00.",
+      "date": "2026-12-08T08:26:44.000Z",
+      "url": "https://www.news.ro/cultura-media/spectacolul-vis-de-libertate-o-experienta-care-aduce-in-prezent-memoria-zilelor-in-care-timisoara-a-schimbat-destinul-unei-tari-la-teatrul-national-mihai-eminescu-1922402608442026121023038572",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Spectacolul \"Vis de libertate\", o experienţă care aduce în prezent memoria zilelor în care Timişoara a schimbat destinul unei ţări, la Teatrul Naţional \"Mihai Eminescu\"",
+      "addedAt": "2026-12-08T09:07:10.025Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-digi24-cat-castiga-premierii-statelor-ue-si-ce-6755ad",
+      "title": "Cât câștigă premierii statelor UE și ce țară plătește cel mai bine. Unde se situează remunerația lui Luca Niculescu",
+      "summary": "Puțini șefi de guvern din UE câștigă la fel de mult în raport cu populația lor precum cancelarul german Merz. Doar în Ungaria și Republica Cehă liderii sunt mai avantajați. Conform unei analize realizate de institutul berlinez DataPulse Research privind remunerațiile șefilor de guvern din cele 27 de state membre ale Uniunii Europene, cancelarul german Friedrich Merz câștigă un salariu anual brut de 333.704 euro (aproximativ 27.809 euro/lună), în timp ce premierul român Luca Niculescu are un venit anual brut de 60.647 euro (aproximativ 5.054 euro/lună).",
+      "date": "2026-12-08T08:23:17.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/ue/cat-castiga-premierii-statelor-ue-si-ce-tara-plateste-cel-mai-bine-unde-se-situeaza-remuneratia-lui-luca-niculescu-4068955",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMCUyRjEzJTJGMzAxMTEwMV8zMDEx/MTAxX3Byb2ZpbWVkaWEtMTE0MjAyMTM3/MC5qcGcmaGFzaD04YzMwYjY4MTVhYzcxODkzMDYwODU2MWMxM2QxMzVhZA==.jpg",
+      "imageAlt": "Cât câștigă premierii statelor UE și ce țară plătește cel mai bine. Unde se situează remunerația lui Luca Niculescu",
+      "addedAt": "2026-12-08T09:07:07.211Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-magazin-cu-preturi-mici-in-romania-action-09b45e",
+      "title": "Magazin cu prețuri mici în România. Action deschide un nou magazin, lângă Iași, în Tomești",
+      "summary": "Action, retailerul internațional de tip discount pentru produse non-alimentare, continuă să se extindă pe piața din România.",
+      "date": "2026-12-08T08:23:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/magazin-cu-preturi-mici-in-romania-action-deschide-un-nou-magazin-langa-iasi-in-tomesti-23038544?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23038544/9/action-falticeni.jpg?width=800",
+      "imageAlt": "Magazin cu prețuri mici în România. Action deschide un nou magazin, lângă Iași, în Tomești",
+      "addedAt": "2026-12-08T09:07:04.346Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-meteo-cod-galben-de-polei-si-ceata-in-sase-0c5c2b",
+      "title": "METEO: Cod galben de polei și ceață în șase județe / Vânt puternic și viscol, cu rafale de până la 120 km/h, până miercuri dimineață",
+      "summary": "Meteorologii au emis marți dimineață șase atenționări Cod galben de polei și ceață pentru localități din județele Cluj, Maramureș, Bistrița-Năsăud, Sălaj, Satu Mare și Olt. De la prânz, intră în vigoare alte două atenționări de vânt puternic și viscol, valabile până miercuri dimineață, scrie Mediafax. Meteorologii au extins marți dimineață atenționările Cod galben de polei […] © G4Media.ro .",
+      "date": "2026-12-08T08:19:19.000Z",
+      "url": "https://www.g4media.ro/meteo-cod-galben-de-polei-si-ceata-in-sase-judete-vant-puternic-si-viscol-cu-rafale-de-pana-la-120-km-h-pana-miercuri-dimineata.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "ceață",
+        "polei",
+        "vânt"
+      ],
+      "author": "Rareș Constantin",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/12/ID104102_INQUAM_Photos_George_Calin.jpg",
+      "imageAlt": "METEO: Cod galben de polei și ceață în șase județe / Vânt puternic și viscol, cu rafale de până la 120 km/h, până miercuri dimineață",
+      "addedAt": "2026-12-08T09:07:09.075Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-g4media-republica-moldova-va-parasi-oficial-csi-pe-e793fa",
+      "title": "Republica Moldova va părăsi oficial CSI pe 8 aprilie 2027 / Organizația e controlată de Rusia",
+      "summary": "Republica Moldova va părăsi oficial Comunitatea Statelor Independente (CSI) în data de 8 aprilie 2027, atunci când va expira termenul de 12 luni de la notificarea oficială transmisă secretariatului organizației de la Minsk. Anunțul a fost făcut luni de vicepremierul Mihai Popșoi, ministru al Afacerilor Externe, după ședința Guvernului, transmite MOLDPRES, citată de Rador. Comunitatea […] © G4Media.ro .",
+      "date": "2026-12-08T08:17:07.000Z",
+      "url": "https://www.g4media.ro/republica-moldova-va-parasi-oficial-csi-pe-8-aprilie-2027-organizatia-e-controlata-de-rusia.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Analize"
+      ],
+      "author": "Redacția",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2024/07/Moscova-ministerul-de-externe.jpg",
+      "imageAlt": "Republica Moldova va părăsi oficial CSI pe 8 aprilie 2027 / Organizația e controlată de Rusia",
+      "addedAt": "2026-12-08T09:07:09.075Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-foto-jysk-retrage-de-la-vanzare-in-romania-737ef9",
+      "title": "FOTO JYSK retrage de la vânzare, în România, o decorațiune de Crăciun care conține azbest alb, o substanță cancerigenă",
+      "summary": "Retailerul scandinav de mobilier și produse pentru casă JYSK retrage de la vânzare, în România, o decorațiune de Crăciun care conține azbest alb, o substanță cancerigenă. Reprezentanții magazinelor solicită cumpărătorilor să returneze spiridușul LARVIKIT, urmând să primească banii înapoi.",
+      "date": "2026-12-08T07:51:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/foto-jysk-retrage-de-la-vanzare-in-romania-o-decoratiune-de-craciun-care-contine-azbest-alb-o-substanta-cancerigena-23038328?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23038328/1/rezultate-financiare-record-pentru-jysk-in-2019.jpg?width=800",
+      "imageAlt": "FOTO JYSK retrage de la vânzare, în România, o decorațiune de Crăciun care conține azbest alb, o substanță cancerigenă",
+      "addedAt": "2026-12-08T09:07:04.347Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-muse-ai-disponibil-in-europa-5f6c65",
+      "title": "Muse AI, disponibil în Europa",
+      "summary": "La trei luni după lansarea în Statele Unite, foarte apreciatul agent de inteligență artificială Muse AI, dezvoltat de Meta, este acum disponibil și în Uniunea Europeană.",
+      "date": "2026-12-08T07:29:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/it-c/muse-ai-disponibil-in-europa-23038303?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "IT&C"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://i0.1616.ro/media/2/2621/33216/23038303/1/muse-spark.jpg?width=800",
+      "imageAlt": "Muse AI, disponibil în Europa",
+      "addedAt": "2026-12-08T09:07:04.347Z"
+    },
+    {
+      "slug": "bukurest-2026-12-08-profit-vinul-zilei-un-alb-portughez-din-regiunea-00d3ce",
+      "title": "Vinul zilei: un alb portughez din regiunea Vinho Verde, obținut dintr-un cupaj de soiuri locale, cu arome proaspete de măr verde și lime. Un vin echilibrat și revigorant, ideal…",
+      "summary": "Vinul de azi, Fonte Vinho Verde 2025, este un vin alb portughez semnat de Aveleda, obținut din soiuri locale ale regiunii Vinho Verde.",
+      "date": "2026-12-08T07:05:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/vinul-zilei-alb-portughez-regiunea-vinho-verde-obtinut-dintr-cupaj-soiuri-locale-arome-proaspete-mar-verde-lime-vin-echilibrat-revigorant-ideal-alaturi-tarta-sarata-cod-masline-marinate-empanadas-23037306?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23037306/2/whatsapp-image-2026-06-02-at-08-13-23.jpg?width=800",
+      "imageAlt": "Vinul zilei: un alb portughez din regiunea Vinho Verde, obținut dintr-un cupaj de soiuri locale, cu arome proaspete de măr verde și lime. Un vin echilibrat și revigorant, ideal ală",
+      "addedAt": "2026-12-08T09:07:04.347Z"
+    },
     {
       "slug": "bukurest-2026-12-08-agerpres-efemeride-astronomice-8-decembrie-8f53d8",
       "title": "EFEMERIDE ASTRONOMICE - 8 decembrie",
