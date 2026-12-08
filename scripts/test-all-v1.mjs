@@ -29,7 +29,7 @@ const GATES = [
   { name: 'Digital Workforce — pristupačnost', cmd: ['node', '--test', 'tests/test-digital-workforce-a11y-v1.mjs'], required: true },
   { name: 'Kolumne — pristupačnost i zaštita', cmd: ['node', '--test', 'tests/test-column-skip-v1.mjs'], required: true },
   { name: 'Uredničke stranice — pristupačnost i zaštita', cmd: ['node', '--test', 'tests/test-editorial-skip-scoped-v1.mjs', 'tests/test-editorial-generator-skip-v1.mjs', 'tests/test-author-archive-a11y-v1.mjs', 'tests/test-author-archive-language-links-v1.mjs', 'tests/test-author-band-language-links-v1.mjs'], required: true },
-  { name: 'AKTUAL WORLD — navigacija i zaštita slojeva', cmd: ['node', '--test', 'tests/test-external-stations-v1.mjs', 'tests/test-aktual-world-v1.mjs', 'tests/test-world-preservation-v1.mjs', 'tests/test-world-a11y-v1.mjs', 'tests/test-portal-design-audit-v1.mjs', 'tests/test-world-directory-ui-v1.mjs', 'tests/test-world-headlines-v1.mjs', 'tests/test-world-source-checks-v1.mjs', 'tests/test-world-rss-expansion-v1.mjs', 'tests/test-world201-agents-v1.mjs', 'tests/test-world210-fleet-v1.mjs', 'tests/test-world201-writer-v1.mjs', 'tests/test-aktual-feed-recovery-v1.mjs', 'tests/test-aktual-croatia-connection-v1.mjs', 'tests/test-aktual-world-meta-v1.mjs', 'tests/test-world-hashtags-sitemap-v1.mjs', 'tests/test-aktual-world-en-v1.mjs'], required: true },
+  { name: 'AKTUAL WORLD — navigacija i zaštita slojeva', cmd: ['node', '--test', 'tests/test-external-stations-v1.mjs', 'tests/test-aktual-world-v1.mjs', 'tests/test-world-preservation-v1.mjs', 'tests/test-world-a11y-v1.mjs', 'tests/test-portal-design-audit-v1.mjs', 'tests/test-world-directory-ui-v1.mjs', 'tests/test-world-headlines-v1.mjs', 'tests/test-world-source-checks-v1.mjs', 'tests/test-world-rss-expansion-v1.mjs', 'tests/test-world201-agents-v1.mjs', 'tests/test-world210-fleet-v1.mjs', 'tests/test-world201-writer-v1.mjs', 'tests/test-aktual-feed-recovery-v1.mjs', 'tests/test-aktual-croatia-connection-v1.mjs', 'tests/test-aktual-world-meta-v1.mjs', 'tests/test-world-hashtags-sitemap-v1.mjs', 'tests/test-aktual-world-en-v1.mjs', 'tests/test-aktual-world-en-headlines-v1.mjs'], required: true },
   { name: 'Sitemap — očuvanje indeksa', cmd: ['python3', 'tests/test-sitemap-index-preservation-v1.py'], required: true },
   { name: 'SEO — poveznice entiteta i metapodaci', cmd: ['node', '--test', 'tests/test-entity-navigation-seo-v1.mjs', 'tests/test-seo-coverage-helpers-v1.mjs'], required: true },
   { name: 'Pretraga — ponašanje sučelja', cmd: ['node', '--test', 'tests/test-public-title-search-browser-v1.mjs'], required: true },
@@ -165,7 +165,10 @@ for (const gate of selected) {
   results.push(r);
   process.stdout.write(`${r.ok ? 'OK' : 'PAD'} (${(r.ms / 1000).toFixed(1)} s)\n`);
   if (!r.ok) {
-    const tail = r.output.split('\n').slice(-6).join('\n');
+    // Include assertion details rather than only the TAP summary.
+    const lines = r.output.split('\n');
+    const useful = lines.filter(line => /AssertionError|not ok\b|error:|failureType:|Inventar ne odgovara|^\s*✗/i.test(line));
+    const tail = [...new Set([...useful.slice(0, 12), ...lines.slice(-12)])].join('\n');
     process.stdout.write(tail.replace(/^/gm, '    ') + '\n');
   }
 }

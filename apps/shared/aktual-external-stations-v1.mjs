@@ -17,6 +17,7 @@ export function externalStationSection(slug) {
   return `  <div class="section" data-external-station="v1">
     <h2>Povezana stanica AKTUAL MEDIA</h2>
     <p><a href="${url}" rel="external noopener noreferrer">${label}</a></p>
+    <p><a href="https://aktualmedia.netlify.app/" rel="external noopener noreferrer" target="_blank">AKTUAL MEDIA — dodatni portal ↗</a></p>
     ${note}<p>Vanjski portal ima vlastiti sadržaj i može prikazivati demonstracijske ili automatski obrađene naslove. Provjerite izvornik i datum.</p>
   </div>\n\n`;
 }
