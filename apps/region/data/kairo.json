@@ -4,7 +4,7 @@
   "lang": "ar",
   "city": "Kairo",
   "country": "Egipat",
-  "updatedAt": "2026-12-08T20:55:59.431Z",
+  "updatedAt": "2026-12-09T06:10:49.331Z",
   "sources": [
     {
       "id": "madamasr",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T20:55:22.029Z"
+      "checkedAt": "2026-12-09T06:10:42.544Z"
     },
     {
       "id": "egyptindependent",
@@ -24,7 +24,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T20:55:22.145Z"
+      "checkedAt": "2026-12-09T06:10:42.634Z"
     },
     {
       "id": "youm7",
@@ -36,7 +36,7 @@
       "errors": [
         "https://www.youm7.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-08T20:55:23.425Z"
+      "checkedAt": "2026-12-09T06:10:43.697Z"
     },
     {
       "id": "almasryalyoum",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.almasryalyoum.com/rss/: nije feed"
       ],
-      "checkedAt": "2026-12-08T20:55:23.542Z"
+      "checkedAt": "2026-12-09T06:10:43.990Z"
     },
     {
       "id": "aljazeera",
@@ -61,17 +61,17 @@
         "https://www.aljazeera.net/aljazeera/rss/ar: HTTP 404",
         "https://www.aljazeera.net/aljazeera/rss/all: HTTP 404"
       ],
-      "checkedAt": "2026-12-08T20:55:26.925Z"
+      "checkedAt": "2026-12-09T06:10:47.065Z"
     },
     {
       "id": "skynewsarabia",
       "name": "Sky News Arabia",
       "url": "https://www.skynewsarabia.com/rss",
       "ok": true,
-      "fetched": 95,
+      "fetched": 99,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-08T20:55:27.179Z"
+      "checkedAt": "2026-12-09T06:10:47.245Z"
     },
     {
       "id": "ahram",
@@ -83,7 +83,7 @@
       "errors": [
         "https://gate.ahram.org.eg/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T20:55:27.961Z"
+      "checkedAt": "2026-12-09T06:10:48.106Z"
     },
     {
       "id": "ahramonline",
@@ -95,22 +95,175 @@
       "errors": [
         "https://english.ahram.org.eg/rss.aspx: HTTP 403"
       ],
-      "checkedAt": "2026-12-08T20:55:28.729Z"
+      "checkedAt": "2026-12-09T06:10:48.887Z"
     },
     {
       "id": "dailynewsegypt",
       "name": "Daily News Egypt (English)",
       "url": "https://www.dailynewsegypt.com/feed/",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "corrupt": 0,
-      "errors": [
-        "https://www.dailynewsegypt.com/feed/: This operation was aborted"
-      ],
-      "checkedAt": "2026-12-08T20:55:59.431Z"
+      "errors": [],
+      "checkedAt": "2026-12-09T06:10:49.330Z"
     }
   ],
   "items": [
+    {
+      "slug": "kairo-2026-12-09-skynewsarabia-osvrt-a7f545",
+      "title": "روسيا: ضربة مكثفة على منشآت صناعية عسكرية في زابوريجيا وكييف",
+      "summary": "أعلنت وزارة الدفاع الروسية، صباح اليوم الأحد، شن ضربة مكثفة بأسلحة عالية الدقة استهدفت منشآت صناعية عسكرية ومنشأة للبنية التحتية للنقل، تُستخدم لصالح القوات الأوكرانية في مدينة زابوريجيا ومقاطعة كييف.",
+      "date": "2026-12-09T05:54:01.000Z",
+      "url": "https://www.skynewsarabia.com/world/1909989-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%85%D9%83%D8%AB%D9%81%D8%A9-%D9%85%D9%86%D8%B4%D8%A2%D8%AA-%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%B2%D8%A7%D8%A8%D9%88%D8%B1%D9%8A%D8%AC%D9%8A%D8%A7-%D9%88%D9%83%D9%8A%D9%8A%D9%81",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2025/08/29/1816937/95/53/1-1816937.jpg",
+      "imageAlt": "روسيا: ضربة مكثفة على منشآت صناعية عسكرية في زابوريجيا وكييف",
+      "addedAt": "2026-12-09T06:10:47.246Z"
+    },
+    {
+      "slug": "kairo-2026-12-09-skynewsarabia-osvrt-35ee06",
+      "title": "\"أدنوك\" و\"طاقة\" تبدآن إنتاج مياه البحر المعالجة",
+      "summary": "أعلنت \"أدنوك\" وشركة أبوظبي الوطنية للطاقة \"طاقة\"، الأربعاء، بدء إنتاج المياه المعالجة في منشأة معالجة مياه البحر التابعة لمشروع إمدادات المياه المستدامة، في خطوة تمثل تقدماً مهماً في أعمال التشغيل التجريبي لأكبر منشأة لإزالة الكبريتات في قطاع النفط والغاز على مستوى العالم.",
+      "date": "2026-12-09T05:47:34.000Z",
+      "url": "https://www.skynewsarabia.com/business/1909986-%D8%A3%D8%AF%D9%86%D9%88%D9%83-%D9%88-%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D8%A8%D8%AF%D8%A2%D9%86-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%85%D9%8A%D8%A7%D9%87-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "energija",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/08/15/1886244/95/53/1-1886244.jpg",
+      "imageAlt": "\"أدنوك\" و\"طاقة\" تبدآن إنتاج مياه البحر المعالجة",
+      "addedAt": "2026-12-09T06:10:47.246Z"
+    },
+    {
+      "slug": "kairo-2026-12-09-skynewsarabia-osvrt-bffa59",
+      "title": "مناصرو حزب الله يغلقون طرق بيروت.. وتصعيد بعد قرار عون",
+      "summary": "قطع مناصرون لحزب الله، صباح الأربعاء، طرقا في بيروت ومداخلها ومناطق أخرى بالإطارات المشتعلة، في تجدد للاحتجاجات على إحالة قضية متفجرات ضهر البيدر إلى المجلس العدلي، غداة تأكيد الرئيس اللبناني جوزيف عون عدم التراجع عن القرار.",
+      "date": "2026-12-09T05:41:35.000Z",
+      "url": "https://www.skynewsarabia.com/middle-east/1909984-%D9%85%D9%86%D8%A7%D8%B5%D8%B1%D9%88-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%BA%D9%84%D9%82%D9%88%D9%86-%D8%B7%D8%B1%D9%82-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%88%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%B9%D9%88%D9%86",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "politika",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/09/1909985/95/53/1-1909985.jpg",
+      "imageAlt": "مناصرو حزب الله يغلقون طرق بيروت.. وتصعيد بعد قرار عون",
+      "addedAt": "2026-12-09T06:10:47.246Z"
+    },
+    {
+      "slug": "kairo-2026-12-09-skynewsarabia-500-4c4090",
+      "title": "روسيا تعلن إحباط مخطط لاختطاف مروحية مقابل 500 ألف دولار",
+      "summary": "أعلن جهاز الأمن الفيدرالي الروسي، اليوم الأربعاء، إحباط مخطط أوكراني لتجنيد طيار روسي واختطاف مروحيته من طراز \"مي-8\" لأغراض دعائية، والاستفادة من معدات المروحية وكشف أجهزتها المتطورة.",
+      "date": "2026-12-09T05:29:26.000Z",
+      "url": "https://www.skynewsarabia.com/world/1909981-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D8%A5%D8%AD%D8%A8%D8%A7%D8%B7-%D9%85%D8%AE%D8%B7%D8%B7-%D9%84%D8%A7%D8%AE%D8%AA%D8%B7%D8%A7%D9%81-%D9%85%D8%B1%D9%88%D8%AD%D9%8A%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84-500-%D8%A3%D9%84%D9%81-%D8%AF%D9%88%D9%84%D8%A7%D8%B1",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "sigurnost",
+      "image": "https://images.skynewsarabia.com/images/v1/2024/08/31/1738884/95/53/1-1738884.jpg",
+      "imageAlt": "روسيا تعلن إحباط مخطط لاختطاف مروحية مقابل 500 ألف دولار",
+      "addedAt": "2026-12-09T06:10:47.246Z"
+    },
+    {
+      "slug": "kairo-2026-12-09-skynewsarabia-osvrt-7e68b7",
+      "title": "خمس خطوات تقترحها مايكروسوفت لضبط الذكاء الاصطناعي",
+      "summary": "دعت مايكروسوفت الحكومات إلى فرض ضوابط على تطوير أكثر نماذج الذكاء الاصطناعي تقدماً، بما في ذلك حظر طرح التقنيات القادرة على كسر التشفير، لتنضم بذلك إلى أصوات متزايدة تطالب بتنظيم أشد صرامة، بحسب بلومبرغ.",
+      "date": "2026-12-09T05:28:59.000Z",
+      "url": "https://www.skynewsarabia.com/business/1909980-%D8%AE%D9%85%D8%B3-%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%AA%D9%82%D8%AA%D8%B1%D8%AD%D9%87%D8%A7-%D9%85%D8%A7%D9%8A%D9%83%D8%B1%D9%88%D8%B3%D9%88%D9%81%D8%AA-%D9%84%D8%B6%D8%A8%D8%B7-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+      "source": "skynewsarabia",
+      "sourceName": "Sky News Arabia",
+      "categories": [],
+      "author": "سكاي نيوز عربية - أبوظبي",
+      "theme": "drustvo",
+      "image": "https://images.skynewsarabia.com/images/v1/2026/12/09/1909977/95/53/1-1909977.JPG",
+      "imageAlt": "خمس خطوات تقترحها مايكروسوفت لضبط الذكاء الاصطناعي",
+      "addedAt": "2026-12-09T06:10:47.246Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-dailynewsegypt-parkside-developments-launches-egp-2-8bn-bea3de",
+      "title": "Parkside Developments launches EGP 2.8bn Canopy project in New Zayed",
+      "summary": "Parkside Developments has unveiled its strategy for the Egyptian real estate market, focusing on boutique residential communities that combine distinctive architectural designs, carefully planned layouts and attention to detail. The company also announced the launch of its first project, Canopy, a private residential development in New Zayed, with planned investments of EGP 2.8bn, alongside a […] The post Parkside Developments launches EGP 2.8bn Canopy project in New Zayed first appeared on Dailynewsegypt .",
+      "date": "2026-12-08T22:09:37.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/09/parkside-developments-launches-egp-2-8bn-canopy-project-in-new-zayed/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Real Estate",
+        "Canopy Project",
+        "New Zayed"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "ekonomija",
+      "image": "https://images.dailynewsegypt.com/2026/12/WhatsApp-Image-2026-12-08-at-1.56.54-PM.jpeg",
+      "imageAlt": "Parkside Developments launches EGP 2.8bn Canopy project in New Zayed",
+      "addedAt": "2026-12-09T06:10:49.330Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-dailynewsegypt-winch-logistics-targets-15-000-monthly-1df868",
+      "title": "Winch Logistics targets 15,000 monthly shipments, 20,000 drivers by end-2027",
+      "summary": "Winch Logistics aims to build a network of 20,000 drivers and truck owners and secure 5,000 corporate clients by the end of 2027, as it prepares to transition from pilot operations to full commercial expansion in Egypt, Ayman Ismail, the company’s Chairperson, said. The company is targeting 15,000 freight trips per month by the end […] The post Winch Logistics targets 15,000 monthly shipments, 20,000 drivers by end-2027 first appeared on Dailynewsegypt .",
+      "date": "2026-12-08T22:06:04.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/09/winch-logistics-targets-15000-monthly-shipments-20000-drivers-by-end-2027/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Egypt",
+        "Transport",
+        "digital platforms"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "ai",
+      "image": "https://images.dailynewsegypt.com/2026/12/Ayman-Ismail.jpeg",
+      "imageAlt": "Winch Logistics targets 15,000 monthly shipments, 20,000 drivers by end-2027",
+      "addedAt": "2026-12-09T06:10:49.330Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-dailynewsegypt-egypt-joins-world-bank-s-water-forward-48992d",
+      "title": "Egypt joins World Bank’s Water Forward initiative, warns against unilateral Nile control",
+      "summary": "Egyptian Water Resources and Irrigation Minister Hani Sewilam announced on Tuesday that Egypt had officially joined the World Bank Group’s Water Forward initiative, which aims to improve water security for more than one billion people worldwide by 2030. He also warned that unilateral actions on international rivers undermine trust and fuel tensions among riparian countries. […] The post Egypt joins World Bank’s Water Forward initiative, warns against unilateral Nile control first appeared on Dailynewsegypt .",
+      "date": "2026-12-08T22:03:02.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/09/egypt-joins-world-banks-water-forward-initiative-warns-against-unilateral-nile-control/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Egypt",
+        "Hani Sewilam",
+        "nile basin"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "rat",
+      "image": "https://images.dailynewsegypt.com/2026/12/WhatsApp-Image-2026-12-08-at-9.20.59-AM.jpeg",
+      "imageAlt": "Egypt joins World Bank’s Water Forward initiative, warns against unilateral Nile control",
+      "addedAt": "2026-12-09T06:10:49.331Z"
+    },
+    {
+      "slug": "kairo-2026-12-08-dailynewsegypt-egyptian-fm-pushes-to-expand-economic-ties-4fd73c",
+      "title": "Egyptian FM pushes to expand economic ties with South America, Asia",
+      "summary": "Egyptian Foreign Minister Badr Abdelatty on Tuesday called for expanding economic, trade and investment cooperation with Asian countries, maximising the benefits of Egypt’s free trade agreement with Mercosur, and strengthening maritime and logistics links with Asian and Brazilian markets. The remarks came during separate meetings with senior officials from the Foreign Ministry’s Asian Affairs Department […] The post Egyptian FM pushes to expand economic ties with South America, Asia first appeared on Dailynewsegypt .",
+      "date": "2026-12-08T22:00:25.000Z",
+      "url": "https://dailynewsegypt.com/2026/12/09/egyptian-fm-pushes-to-expand-economic-ties-with-south-america-asia/",
+      "source": "dailynewsegypt",
+      "sourceName": "Daily News Egypt (English)",
+      "categories": [
+        "Business",
+        "Economy",
+        "ASEAN",
+        "Asia"
+      ],
+      "author": "Daily News Egypt",
+      "theme": "ekonomija",
+      "image": "https://images.dailynewsegypt.com/2026/12/935314944_3591029204434973_6242527062712646078_n.jpeg",
+      "imageAlt": "Egyptian FM pushes to expand economic ties with South America, Asia",
+      "addedAt": "2026-12-09T06:10:49.331Z"
+    },
     {
       "slug": "kairo-2026-12-08-skynewsarabia-osvrt-ff872d",
       "title": "الولايات المتحدة تخفف قيود التصدير المفروضة على سوريا",
