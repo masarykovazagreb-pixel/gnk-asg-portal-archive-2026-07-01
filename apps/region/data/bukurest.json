@@ -4,17 +4,20 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-09T16:32:25.027Z",
+  "updatedAt": "2026-12-09T17:01:56.990Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
       "url": "https://www.agerpres.ro/rss",
-      "ok": true,
-      "fetched": 20,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-09T16:31:55.266Z"
+      "errors": [
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: This operation was aborted"
+      ],
+      "checkedAt": "2026-12-09T17:01:47.680Z"
     },
     {
       "id": "hotnews",
@@ -24,19 +27,17 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T16:31:55.855Z"
+      "checkedAt": "2026-12-09T17:01:47.974Z"
     },
     {
       "id": "zf",
       "name": "Ziarul Financiar",
-      "url": "https://www.zf.ro/rss/",
+      "url": "https://www.zf.ro/rss",
       "ok": true,
       "fetched": 20,
       "corrupt": 0,
-      "errors": [
-        "https://www.zf.ro/rss: fetch failed"
-      ],
-      "checkedAt": "2026-12-09T16:32:20.508Z"
+      "errors": [],
+      "checkedAt": "2026-12-09T17:01:50.825Z"
     },
     {
       "id": "profit",
@@ -46,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T16:32:20.717Z"
+      "checkedAt": "2026-12-09T17:01:51.056Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 266,
+      "fetched": 268,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T16:32:22.710Z"
+      "checkedAt": "2026-12-09T17:01:54.236Z"
     },
     {
       "id": "g4media",
@@ -66,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T16:32:24.134Z"
+      "checkedAt": "2026-12-09T17:01:56.024Z"
     },
     {
       "id": "newsro",
@@ -76,10 +77,281 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T16:32:25.024Z"
+      "checkedAt": "2026-12-09T17:01:56.988Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-09-hotnews-canada-oficializeaza-doctrina-carney-prin-d56e37",
+      "title": "Canada oficializează „Doctrina Carney”, prin care se distanțează de SUA. Care este obiectivul în relația cu UE",
+      "summary": "Canada şi-a oficializat miercuri, în primul său document cuprinzător de politică externă după mai mult de două decenii, doctrina avansată de premierul canadian Mark Carney la forumul de la Davos în ianuarie, document în care a evidenţiat obiectivul reducerii dependenţei faţă de SUA, în paralel cu strângerea legăturilor economice, tehnologice şi militare cu Europa, relatează …",
+      "date": "2026-12-09T17:00:52.000Z",
+      "url": "https://hotnews.ro/canada-oficializeaza-doctrina-carney-prin-care-se-distanteaza-de-sua-care-este-obiectivul-in-relatia-cu-ue-2427129",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Adrian Ilie",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Canada oficializează „Doctrina Carney”, prin care se distanțează de SUA. Care este obiectivul în relația cu UE",
+      "addedAt": "2026-12-09T17:01:47.974Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-de-ce-stau-mii-de-bucuresteni-in-frig-de-402e18",
+      "title": "De ce stau mii de bucureșteni în frig de aproape două săptămâni. ELCEN și Termoenergetica se acuză reciproc: „Tentative de a-și masca propria incompetență”",
+      "summary": "Mii de blocuri din Capitală nu au apă caldă și căldură de mai bine de zece zile. Numai astăzi, pe site-ul Termoenergetica, figurează peste 3.300 de imobile din sectoarele 2, 3 și 4 cu „lipsă parametri pentru livrare” de la CET Sud, Grozăvești și Grivița. „De două săptămâni nu avem apă caldă și căldură. Ne …",
+      "date": "2026-12-09T17:00:19.000Z",
+      "url": "https://hotnews.ro/de-ce-stau-mii-de-bucuresteni-in-frig-de-aproape-doua-saptamani-elcen-si-termoenergetica-se-acuza-reciproc-tentative-de-a-si-masca-propria-incompetenta-2427055",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Otilia Cristea",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "De ce stau mii de bucureșteni în frig de aproape două săptămâni. ELCEN și Termoenergetica se acuză reciproc: „Tentative de a-și masca propria incompetență”",
+      "addedAt": "2026-12-09T17:01:47.975Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-trei-candidati-la-alegerile-prezidentiale-9151ea",
+      "title": "Trei candidaţi la alegerile prezidenţiale din Franța, vizaţi de operaţiuni masive de dezinformare ruseşti",
+      "summary": "Peste 200 de informaţii false i-au vizat din vară până în prezent pe Edouard Philippe, Gabriel Attal şi Raphael Glucksmann, candidaţi la alegerile prezidenţiale în Franţa, în cadrul campaniilor de dezinformare ruseşti pe reţelele de socializare, potrivit unui raport publicat miercuri de organizaţia specializată NewsGuard, citat de AFP.",
+      "date": "2026-12-09T16:59:41.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/trei-candidati-la-alegerile-prezidentiale-din-franta-vizati-de-operatiuni-masive-de-dezinformare-rusesti-4072745",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA5JTJGMzExOTk3Nl8zMTE5/OTc2X2FsZWdlcmktZnJhbnRhLXZvdC11/cm5hLXByb2ZpbWVkaWEtMTA4Njk0NzQ2/MS5wbmcmaGFzaD02NzhkNmEwYzYxZjUzYjc3ZWRkOTQxMTFhMjYyOTZjZQ==.png",
+      "imageAlt": "Trei candidaţi la alegerile prezidenţiale din Franța, vizaţi de operaţiuni masive de dezinformare ruseşti",
+      "addedAt": "2026-12-09T17:01:54.240Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-resturile-unei-drone-descoperite-pe-o-plaja-0e29dc",
+      "title": "Resturile unei drone, descoperite pe o plajă din Polonia, în apropierea graniței cu Rusia",
+      "summary": "Bucăţi din epava unei aeronave fără pilot au fost găsite miercuri pe țărmul Mării Baltice, în apropierea localității Krynica Morska din nordul Poloniei, au anunţat pompierii din regiunea Gdansk și poliția militară, relatează AFP și Reuters. Purtătorul de cuvânt al Departamentului regional de pompieri a precizat că resturile – care par să provină cel mai …",
+      "date": "2026-12-09T16:58:17.000Z",
+      "url": "https://hotnews.ro/resturile-unei-drone-descoperite-pe-o-plaja-din-polonia-in-apropierea-granitei-cu-rusia-2427108",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Viorela Marin",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Resturile unei drone, descoperite pe o plajă din Polonia, în apropierea graniței cu Rusia",
+      "addedAt": "2026-12-09T17:01:47.975Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-proiectul-smr-de-la-doicesti-continua-cu-f4b908",
+      "title": "Proiectul SMR de la Doicești continuă cu tehnologie americană, dă asigurări directorul Nuclearelectrica: „Discuțiile sunt avansate”",
+      "summary": "Mihai Gioară, directorul general interimar al Nuclearelectrica, a declarat pentru emisiunea Business Club de la Digi24 că proiectul reactoarelor modulare mici (SMR) de la Doicești merge mai departe cu tehnologie de proveniență americană, chiar dacă partenerul va fi schimbat, după ce compania a anunțat, miercuri, că NuScale nu a îndeplinit condițiile esențiale asumate pentru derularea proiectului.",
+      "date": "2026-12-09T16:57:22.000Z",
+      "url": "https://www.digi24.ro/stiri/economie/energie/proiectul-smr-de-la-doicesti-continua-cu-tehnologie-americana-da-asigurari-directorul-nuclearelectrica-discutiile-sunt-avansate-4072751",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOSUyRjExJTJGMjk1NTQ2Ml8yOTU1/NDYyX3Ntci1kb2ljZXN0aS5qcGcmaGFz/aD1hNWMyY2Q1MjQ0YjMwMmNiODNhYjYzMjYzMmQzNDg2OQ==.jpg",
+      "imageAlt": "Proiectul SMR de la Doicești continuă cu tehnologie americană, dă asigurări directorul Nuclearelectrica: „Discuțiile sunt avansate”",
+      "addedAt": "2026-12-09T17:01:54.240Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-ultima-piesa-majora-a-utilajului-care-va-e688d6",
+      "title": "Ultima piesă majoră a utilajului care va fora Tunelul Poiana, pe Autostrada Sibiu–Piteşti, a ajuns pe şantier / Operaţiune logistică extrem de complexă - ansamblul de transport a…",
+      "summary": "Ultima piesă majoră a utilajului care va fora Tunelul Poiana, pe Autostrada Sibiu–Piteşti, a ajuns, miercuri seară, pe şantier, după o operaţiune logistică extrem de complexă din cauza greutăţii totale a ansamblului de transport, care a ajuns la aproximativ 300 de tone.",
+      "date": "2026-12-09T16:56:00.000Z",
+      "url": "https://www.news.ro/economic/ultima-piesa-majora-utilajului-fora-tunelul-poiana-autostrada-sibiu-pitesti-ajuns-santier-operatiune-logistica-extrem-complexa-ansamblul-transport-ajuns-aproximativ-300-tone-video-1922405609002026121823042913",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Ultima piesă majoră a utilajului care va fora Tunelul Poiana, pe Autostrada Sibiu–Piteşti, a ajuns pe şantier / Operaţiune logistică extrem de complexă - ansamblul de transport a a",
+      "addedAt": "2026-12-09T17:01:56.988Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-carrefour-bifeaza-o-premiera-a-devenit-80e29e",
+      "title": "Carrefour bifează o premieră. A devenit primul lanț mondial de supermarketuri cu magazine în Etiopia",
+      "summary": "Retailerul francez Carrefour a devenit primul lanț mondial de supermarketuri cu magazine în Etiopia.",
+      "date": "2026-12-09T16:46:00.000Z",
+      "url": "https://www.profit.ro/insider/retail/carrefour-bifeaza-o-premiera-a-devenit-primul-lant-mondial-de-supermarketuri-cu-magazine-in-etiopia-23042871?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/34141/23042871/2/carrefour-romania-2.jpg?width=800",
+      "imageAlt": "Carrefour bifează o premieră. A devenit primul lanț mondial de supermarketuri cu magazine în Etiopia",
+      "addedAt": "2026-12-09T17:01:51.056Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-un-nou-sistem-intrat-in-vigoare-la-nivelul-e34659",
+      "title": "Un nou sistem intrat în vigoare la nivelul UE ajută Poliţia să identifice suspecţi cunoscuţi în alte state membre / Sunt astfel optimizate anchetele transfrontaliere",
+      "summary": "Comisia Europeană anunţă, miercuri, intrarea în vigoare a Sistemul European de Indexare a Evidenţelor Poliţieneşti (EPRIS – European Police Record Index System), care permite autorităţilor de aplicare a legii verificarea, cu o singură căutare, a datelor referitoare la o persoană suspectată sau condamnată. Noul sistem elimină lacunele în materie de informaţii dintre autorităţile poliţieneşti din întreaga UE şi optimizează anchetele transfrontaliere. Potrivit datelor Europol, 76% dintre cele mai periculoase reţele infracţionale sunt active în mai multe state membre şi circa 65% dintre reţelele infracţionale care activează în UE sunt compuse din membri de mai multe naţionalităţi.",
+      "date": "2026-12-09T16:45:03.000Z",
+      "url": "https://www.news.ro/eveniment/un-nou-sistem-intrat-in-vigoare-la-nivelul-ue-ajuta-politia-sa-identifice-suspecti-cunoscuti-in-alte-state-membre-sunt-astfel-optimizate-anchetele-transfrontaliere-1922404509032026121823042884",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Un nou sistem intrat în vigoare la nivelul UE ajută Poliţia să identifice suspecţi cunoscuţi în alte state membre / Sunt astfel optimizate anchetele transfrontaliere",
+      "addedAt": "2026-12-09T17:01:56.988Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-satinul-si-matasea-care-este-de-fapt-4d525b",
+      "title": "Satinul și mătasea: care este, de fapt, diferența dintre ele?",
+      "summary": "De câte ori nu ni s-a întâmplat să vedem o rochie cu un aspect lucios și fluid și să presupunem automat că este realizată din mătase? Satinul și mătasea sunt adesea confundate, inclusiv din cauza asemănărilor vizuale. În realitate, cele două noțiuni desemnează lucruri complet diferite. Personal, consider că înțelegerea materialelor din care sunt realizate […] © G4Media.ro .",
+      "date": "2026-12-09T16:44:29.000Z",
+      "url": "https://www.g4media.ro/satinul-si-matasea-care-este-de-fapt-diferenta-dintre-ele.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Fashion",
+        "mătase",
+        "materiale",
+        "moda"
+      ],
+      "author": "Ana-Maria Cristea",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/pexels-tamanna-rumee-52377920-7988399-scaled.jpg",
+      "imageAlt": "Satinul și mătasea: care este, de fapt, diferența dintre ele?",
+      "addedAt": "2026-12-09T17:01:56.024Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-zf-bursa-compania-de-investitii-imobiliare-512d82",
+      "title": "Bursă. Compania de investiţii imobiliare Novere Capital încasează jumătate de milion de euro din vânzarea unor active rezidenţiale din Bucureşti",
+      "summary": "",
+      "date": "2026-12-09T16:42:34.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/bursa-compania-de-investitii-imobiliare-novere-capital-incaseaza-jumatate-de-milion-de-euro-din-vanzarea-unor-active-rezidentiale-din-bucuresti-23299642",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10366/23299642/2/acord.jpg?width=700",
+      "imageAlt": "Bursă. Compania de investiţii imobiliare Novere Capital încasează jumătate de milion de euro din vânzarea unor active rezidenţiale din Bucureşti",
+      "addedAt": "2026-12-09T17:01:50.826Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-claudiu-sandu-membru-csm-in-romania-s-a-492bd7",
+      "title": "Claudiu Sandu, membru CSM: În România s-a creat o situație de impunitate generală. Și nu au scăpat doar corupții, căci aceștia au fost ținta. Au fost salvați și pedofilii și…",
+      "summary": "În România s-a creat o situație de impunitate generală, susține procurorul CSM, Claudiu Sandu, într-un interviu dat jurnalistului Vitalie Cojocari. Au scăpat de pedepse prin căi excepționale de atac, spune el, nu doar corupții care erau ținta, ci și criminali, pedofili și traficanți de droguri. Claudiu Sandu spune că procurorii nu mai au pârghii pentru […] © G4Media.ro .",
+      "date": "2026-12-09T16:37:57.000Z",
+      "url": "https://www.g4media.ro/claudiu-sandu-membru-csm-in-romania-s-a-creat-o-situatie-de-impunitate-generala-si-nu-au-scapat-doar-coruptii-caci-acestia-au-fost-tinta-au-fost-salvati-si-pedofilii-si-criminalii-si-traficantii.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Teodora Stroe",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/07/ID295316_INQUAM_Photos_Octav_Ganea.jpg",
+      "imageAlt": "Claudiu Sandu, membru CSM: În România s-a creat o situație de impunitate generală. Și nu au scăpat doar corupții, căci aceștia au fost ținta. Au fost salvați și pedofilii și crimin",
+      "addedAt": "2026-12-09T17:01:56.024Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-eurostat-cipru-si-romania-tarile-din-27c038",
+      "title": "Eurostat: Cipru şi România, ţările din Uniunea Europeană cu cea mai mare rată a naşterilor prin cezariană",
+      "summary": "Cipru şi România sunt ţările din Uniunea Europeană care înregistrează cea mai mare rată a naşterilor prin cezariană, potrivit datelor Eurostat pentru anul 2024. În acelaşi timp, România a raportat cel mai ridicat avans în ultimul deceniu, fiind urmată de Irlanda şi Croaţia.",
+      "date": "2026-12-09T16:36:51.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/ue/eurostat-cipru-si-romania-tarile-din-uniunea-europeana-cu-cea-mai-mare-rata-a-nasterilor-prin-cezariana-4072725",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA5JTJGMzExOTk1NF8zMTE5/OTU0X25vdS1uYXNjdXQtZ2V0dHlpbWFn/ZXMuanBnJmhhc2g9OTQyN2RmYzVjZTZkZDVhODU4NjYxMWVkM2I2Nzg4OWM=.jpg",
+      "imageAlt": "Eurostat: Cipru şi România, ţările din Uniunea Europeană cu cea mai mare rată a naşterilor prin cezariană",
+      "addedAt": "2026-12-09T17:01:54.240Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-thuma-a-castigat-procesul-cu-romania-tv-2193a8",
+      "title": "Thuma a câștigat procesul cu România TV, obținând daune de 300.000 de euro / Fugarul Sebastian Ghiță, care controlează postul de televiziune: „Românul verde cu numele Hubert Thuma…",
+      "summary": "Președintele Consiliului Județean Ilfov, Hubert Thuma, a câștigat procesul intentat televiziunii România TV, obținând daune morale în valoare de 1,5 milioane de lei. Decizia Tribunalului București nu este definitivă și poate fi atacată cu apel. Procesul în care au fost chemați în judecată postul de televiziune dar și jurnaliștii Dragoş Bistriceanu şi Raluca Boboc viza […] © G4Media.ro .",
+      "date": "2026-12-09T16:35:02.000Z",
+      "url": "https://www.g4media.ro/thuma-a-castigat-procesul-cu-romania-tv-obtinand-daune-de-300-000-de-euro-fugarul-sebatisan-ghita-care-controleaza-postul-tv-romanul-verde-cu-numele-hubert-thuma-castiga-toate-procesele.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "hubert thuma",
+        "proces sebastian ghita",
+        "romania tv"
+      ],
+      "author": "Laura Nițulescu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/05/Hubert-Thuma-2.jpg",
+      "imageAlt": "Thuma a câștigat procesul cu România TV, obținând daune de 300.000 de euro / Fugarul Sebastian Ghiță, care controlează postul de televiziune: „Românul verde cu numele Hubert Thuma ",
+      "addedAt": "2026-12-09T17:01:56.025Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-ruxandra-bandila-director-executiv-al-deb705",
+      "title": "Ruxandra Băndilă, director executiv al Consiliului Investitorilor Străini: „Impresia investitorilor este că nu știm încă unde ne îndreptăm”",
+      "summary": "Ruxandra Băndilă, director executiv al Consiliului Investitorilor Străini (FIC), a vorbit, miercuri, în emisiunea „Harta de impact”, despre problemele de predictibilitate fiscală cu care se confruntă companiile din România. Aceasta a explicat de ce mediul de afaceri are nevoie de consultări timpurii în procesul legislativ. Urmăriți emisiunea integrală pe YouTube. „Legiuitorul trebuie să consulte întregul […] © G4Media.ro .",
+      "date": "2026-12-09T16:34:53.000Z",
+      "url": "https://www.g4media.ro/ruxandra-bandila-director-executiv-al-consiliului-investitorilor-straini-impresia-investitorilor-este-ca-nu-stim-inca-unde-ne-indreptam.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "fic",
+        "fiscalitate",
+        "investiţi"
+      ],
+      "author": "Costin Alexandru",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/Thub-cut-2.png",
+      "imageAlt": "Ruxandra Băndilă, director executiv al Consiliului Investitorilor Străini: „Impresia investitorilor este că nu știm încă unde ne îndreptăm”",
+      "addedAt": "2026-12-09T17:01:56.025Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-au-recunoscut-ca-au-primit-mita-pedepse-cu-3573e4",
+      "title": "Au recunoscut că au primit mită. Pedepse cu suspendare pentru patru directori din ROMARM, care au încheiat acorduri de recunoaștere a vinovăției cu procurorii DNA",
+      "summary": "Pedepse cu suspendare pentru patru directori din ROMARM, care au încheiat acorduri de recunoaștere a vinovăției cu procurorii DNA. Șefi din cadrul Uzinelor Mecanice București și Plopeni au recunoscut că au primit mită.",
+      "date": "2026-12-09T16:34:00.000Z",
+      "url": "https://www.profit.ro/stiri/social/au-recunoscut-ca-au-primit-mita-pedepse-cu-suspendare-pentru-patru-directori-din-romarm-care-au-incheiat-acorduri-de-recunoastere-a-vinovatiei-cu-procurorii-dna-23042592?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Social"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33239/23042592/1/dna.jpg?width=800",
+      "imageAlt": "Au recunoscut că au primit mită. Pedepse cu suspendare pentru patru directori din ROMARM, care au încheiat acorduri de recunoaștere a vinovăției cu procurorii DNA",
+      "addedAt": "2026-12-09T17:01:51.057Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-nato-minimalizeaza-importanta-discutiilor-e52092",
+      "title": "NATO minimalizează importanța discuțiilor anunțate de Kushner privind o garanție de securitate pentru Ucraina (Politico)",
+      "summary": "Este puțin probabil ca discuțiile NATO privind garanțiile de securitate pentru Ucraina, anunțate inițial de trimisul american Jared Kushner, să producă progrese, pentru că Rusia refuză negocierile pentru a pune capăt războiului său la scară largă, au declarat mai mulți oficiali pentru Politico.",
+      "date": "2026-12-09T16:33:04.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/ue/nato-minimalizeaza-importanta-discutiilor-anuntate-de-kushner-privind-o-garantie-de-securitate-pentru-ucraina-politico-4072721",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOSUyRjA0JTJGMjk0NzE1NV8yOTQ3/MTU1X3Bob3RvLWNvbGxhZ2VfcG5nLTIw/MjYtMDktMDRUMTcwMjQ3XzI4My5wbmcm/aGFzaD0zNWUxNmEzZjQ4ZDFjNDAzMTMzYWJlYjI3YTE3MDdhYQ==.png",
+      "imageAlt": "NATO minimalizează importanța discuțiilor anunțate de Kushner privind o garanție de securitate pentru Ucraina (Politico)",
+      "addedAt": "2026-12-09T17:01:54.240Z"
+    },
     {
       "slug": "bukurest-2026-12-09-agerpres-tulcea-agricultorii-sunt-nemultumiti-de-80081b",
       "title": "Tulcea: Agricultorii sunt nemulțumiți de creșterea taxelor pentru terenurile arabile din extravilanul municipiului reședință",
