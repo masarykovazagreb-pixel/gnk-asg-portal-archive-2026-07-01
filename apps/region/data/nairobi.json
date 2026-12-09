@@ -4,7 +4,7 @@
   "lang": "en",
   "city": "Nairobi",
   "country": "Kenija",
-  "updatedAt": "2026-12-09T06:09:56.474Z",
+  "updatedAt": "2026-12-09T06:37:03.505Z",
   "sources": [
     {
       "id": "capitalfm",
@@ -14,7 +14,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T06:09:12.973Z"
+      "checkedAt": "2026-12-09T06:36:24.959Z"
     },
     {
       "id": "nation",
@@ -26,7 +26,7 @@
       "errors": [
         "https://nation.africa/kenya/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-09T06:09:13.952Z"
+      "checkedAt": "2026-12-09T06:36:26.058Z"
     },
     {
       "id": "standard",
@@ -36,7 +36,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T06:09:15.180Z"
+      "checkedAt": "2026-12-09T06:36:26.525Z"
     },
     {
       "id": "star",
@@ -48,7 +48,7 @@
       "errors": [
         "https://www.the-star.co.ke/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-09T06:09:17.243Z"
+      "checkedAt": "2026-12-09T06:36:28.750Z"
     },
     {
       "id": "businessdaily",
@@ -60,7 +60,7 @@
       "errors": [
         "https://www.businessdailyafrica.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-09T06:09:18.466Z"
+      "checkedAt": "2026-12-09T06:36:29.751Z"
     },
     {
       "id": "citizen",
@@ -72,17 +72,19 @@
       "errors": [
         "https://www.citizen.digital/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-09T06:09:25.703Z"
+      "checkedAt": "2026-12-09T06:36:36.582Z"
     },
     {
       "id": "kbc",
       "name": "KBC",
       "url": "https://www.kbc.co.ke/feed/",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-09T06:09:55.253Z"
+      "errors": [
+        "https://www.kbc.co.ke/feed/: This operation was aborted"
+      ],
+      "checkedAt": "2026-12-09T06:37:02.323Z"
     },
     {
       "id": "eastafrican",
@@ -94,10 +96,30 @@
       "errors": [
         "https://www.theeastafrican.co.ke/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-09T06:09:56.474Z"
+      "checkedAt": "2026-12-09T06:37:03.505Z"
     }
   ],
   "items": [
+    {
+      "slug": "nairobi-2026-12-09-capitalfm-mbadi-denies-relationship-with-man-claiming-f7c04d",
+      "title": "Mbadi Denies Relationship With Man Claiming to Be His Brother",
+      "summary": "\"...to those exploiting such a sensitive and unfortunate case to propagate a malicious political narrative, you are not only inhumane but utterly disgraceful.,\" Mbadi stated",
+      "date": "2026-12-09T06:16:40.000Z",
+      "url": "https://capitalfm.africa/mbadi-denies-relationship-with-man-claiming-to-be-his-brother/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "Counties",
+        "News",
+        "Politics",
+        "John Mbadi"
+      ],
+      "author": "CAPITAL REPORTER",
+      "theme": "drustvo",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/12/IMG_20261209_092359-720x630.jpg",
+      "imageAlt": "Mbadi Denies Relationship With Man Claiming to Be His Brother",
+      "addedAt": "2026-12-09T06:36:24.959Z"
+    },
     {
       "slug": "nairobi-2026-12-09-nation-manhole-death-fallout-water-workers-8e5ca0",
       "title": "Manhole death fallout: Water workers ‘targeted and vilified’, union claims",
