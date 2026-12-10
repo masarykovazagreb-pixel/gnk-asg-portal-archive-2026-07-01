@@ -49,3 +49,14 @@ test('runtime reinserts the new href only on GNK Aktual, including feed failure'
   }
  }
 });
+
+test('GNK Aktual pop-up shares the new link, without changing its share action',()=>{
+ const html=fs.readFileSync('apps/portal/gnk-aktual/index.html','utf8');
+ const links=[...html.matchAll(/<a class="am-promo-share" href="([^"]+)"/g)];
+ assert.equal(links.length,1);
+ const share=new URL(links[0][1].replaceAll('&amp;','&'));
+ assert.equal(share.origin,'https://twitter.com');
+ assert.equal(share.pathname,'/intent/tweet');
+ assert.deepEqual(share.searchParams.getAll('url'),[newLink]);
+ assert.match(share.searchParams.get('text'),/probni pregled Hrvatske/);
+});
