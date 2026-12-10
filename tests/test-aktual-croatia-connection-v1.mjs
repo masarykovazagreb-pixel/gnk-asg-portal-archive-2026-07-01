@@ -34,7 +34,7 @@ test('Both GNK Aktual landing pages keep visual sections, live directory and cor
    assert.ok(page.includes(`class="${cls}" href="${newLink}"`), prefix+cls);
   }
   assert.ok(page.includes(`class="am-zg-actions"><a href="${newLink}"`), prefix);
-  assert.ok(page.includes('href="/gnk-aktual/novosti/world-live/povezana-izdanja/"'), prefix);
+  assert.ok(page.includes('href="https://gnk-asg.hr/gnk-aktual/novosti/world-live/povezana-izdanja/"'), prefix);
   assert.ok(!page.includes('j1hex9qg03f0-d.space-z.ai'), prefix);
  }
 });
@@ -78,7 +78,7 @@ test('regeneration preserves both languages, approved targets and single promo l
   assert.equal(result.split('id="amPromoModal"').length-1,1);
   assert.ok(result.includes(lang==='en'?'CLOSER THAN EVER.':'BLIŽE NEGO IKAD.'));
   assert.ok(result.includes(`class="am-zg-actions"><a href="${newLink}"`));
-  assert.ok(result.includes('href="/gnk-aktual/novosti/world-live/povezana-izdanja/"'));
+  assert.ok(result.includes('href="https://gnk-asg.hr/gnk-aktual/novosti/world-live/povezana-izdanja/"'));
   assert.ok(!result.includes('j1hex9qg03f0-d.space-z.ai'));
   assert.equal(normalizeLandingWorldLinks(applyWorldPreview(result,lang)),result);
  }
