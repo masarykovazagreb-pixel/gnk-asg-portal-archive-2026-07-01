@@ -73,13 +73,25 @@
   };
   const safeItems = data => {
     const src=Array.isArray(data)?data:(Array.isArray(data?.items)?data.items:[]);
-    return src.filter(x=>{
-      if(!x || !txt(x.title) || !txt(x.source) || x.verified===false) return false;
-      const when=Date.parse(x.published_at||x.publishedAt||'');
-      if(!Number.isFinite(when) || when>Date.now()) return false;
-      try { const u=new URL(String(x.url||'')); return u.protocol==='https:' && !u.username && !u.password; }
-      catch { return false; }
-    }).map(x=>({...x,_group:normGroup(x),_published:x.published_at||x.publishedAt||''}))
+    return src.map(x=>{
+      if(!x || typeof x!=='object' || x.verified===false || x.sourceGroup==='fallback') return null;
+      // The public Worker returns link/sourceTitle/imageUrl; static bundles use url/source/image.
+      const item={...x,
+        url:txt(x.url)||txt(x.link),
+        source:txt(x.source)||txt(x.sourceTitle),
+        summary:txt(x.summary)||txt(x.excerpt)||txt(x.text),
+        image:txt(x.image)||(/^\/assets\//.test(txt(x.imageUrl)) && x.imageFallback!==true?txt(x.imageUrl):''),
+        group:txt(x.group)||(x.sourceGroup==='local'&&x.category==='vijesti'?'hrvatska':'')
+      };
+      if(!txt(item.title) || !item.source) return null;
+      const when=Date.parse(item.published_at||item.publishedAt||'');
+      if(!Number.isFinite(when) || when>Date.now()) return null;
+      try {
+        const u=new URL(item.url);
+        if(u.protocol!=='https:' || u.username || u.password) return null;
+      } catch { return null; }
+      return {...item,_group:normGroup(item),_published:item.published_at||item.publishedAt||''};
+    }).filter(Boolean)
       .sort((a,b)=>new Date(b._published)-new Date(a._published));
   };
   const storyLink = item => '<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(item.title)+'</a>';
