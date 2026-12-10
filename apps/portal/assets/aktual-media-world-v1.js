@@ -2,6 +2,9 @@
   'use strict';
   const root = document.documentElement;
   const lang = root.lang === 'en' ? 'en' : 'hr';
+  const croatiaPreview = /^\/gnk-aktual(?:\/index\.html|\/)?$/.test(document.location?.pathname || '')
+    ? 'https://aktual-media-gnk-asg-nlcc.zai-ai.site/'
+    : 'https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska';
   const view = document.body?.dataset?.aktualView || 'home';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const txt = v => String(v ?? '').replace(/\s+/g,' ').trim();
@@ -203,7 +206,7 @@
     const fixed=[
       ...(document.getElementById('sve-aktual-media')?central:[]),
       '<a href="#amLead">'+esc(labels.latest)+'</a>',
-      '<a href="https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska" rel="external noopener noreferrer">'+(lang==='hr'?'Hrvatska · vanjsko probno izdanje':'Croatia · external test edition')+'</a>',
+      '<a href="'+croatiaPreview+'" rel="external noopener noreferrer">'+(lang==='hr'?'Hrvatska · vanjsko probno izdanje':'Croatia · external test edition')+'</a>',
       ...required,
       ...extras,
       '<a href="'+(lang==='hr'?'/gnk-aktual/tjedni/':'/en/gnk-aktual/weekly/')+'">'+(lang==='hr'?'Tjednik':'Weekly')+'</a>',
@@ -272,8 +275,8 @@
     const lead=document.getElementById('amLead');
     if(!lead) return;
     lead.innerHTML=lang==='hr'
-      ? '<div class="am-lead-copy"><h2>Naslovi trenutačno nisu dostupni</h2><p>Provjerite izvore i datume na povezanom izdanju. Vanjski portal može sadržavati automatski obrađene ili demonstracijske vijesti.</p><p><a href="/gnk-aktual/media/hrvatska/">Izvori za Hrvatsku</a> · <a href="https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska" rel="external noopener noreferrer">Vanjski pregled Hrvatske ↗</a></p></div>'
-      : '<div class="am-lead-copy"><h2>Headlines are currently unavailable</h2><p>Check sources and dates on the linked edition. The external portal may contain automated or demonstration stories.</p><p><a href="/gnk-aktual/media/hrvatska/">Sources for Croatia</a> · <a href="https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska" rel="external noopener noreferrer">External Croatia edition ↗</a></p></div>';
+      ? '<div class="am-lead-copy"><h2>Naslovi trenutačno nisu dostupni</h2><p>Provjerite izvore i datume na povezanom izdanju. Vanjski portal može sadržavati automatski obrađene ili demonstracijske vijesti.</p><p><a href="/gnk-aktual/media/hrvatska/">Izvori za Hrvatsku</a> · <a href="'+croatiaPreview+'" rel="external noopener noreferrer">Vanjski pregled Hrvatske ↗</a></p></div>'
+      : '<div class="am-lead-copy"><h2>Headlines are currently unavailable</h2><p>Check sources and dates on the linked edition. The external portal may contain automated or demonstration stories.</p><p><a href="/gnk-aktual/media/hrvatska/">Sources for Croatia</a> · <a href="'+croatiaPreview+'" rel="external noopener noreferrer">External Croatia edition ↗</a></p></div>';
   }
   async function boot(){
     let items=[];
