@@ -4,20 +4,19 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-09T17:01:56.990Z",
+  "updatedAt": "2026-12-10T00:53:59.700Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
-      "url": "https://www.agerpres.ro/rss",
-      "ok": false,
-      "fetched": 0,
+      "url": "https://www.agerpres.ro/rss/",
+      "ok": true,
+      "fetched": 20,
       "corrupt": 0,
       "errors": [
-        "https://www.agerpres.ro/rss: This operation was aborted",
-        "https://www.agerpres.ro/rss/: This operation was aborted"
+        "https://www.agerpres.ro/rss: HTTP 408"
       ],
-      "checkedAt": "2026-12-09T17:01:47.680Z"
+      "checkedAt": "2026-12-10T00:53:52.230Z"
     },
     {
       "id": "hotnews",
@@ -27,7 +26,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T17:01:47.974Z"
+      "checkedAt": "2026-12-10T00:53:52.458Z"
     },
     {
       "id": "zf",
@@ -37,7 +36,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T17:01:50.825Z"
+      "checkedAt": "2026-12-10T00:53:54.355Z"
     },
     {
       "id": "profit",
@@ -47,17 +46,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T17:01:51.056Z"
+      "checkedAt": "2026-12-10T00:53:54.614Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 268,
+      "fetched": 264,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T17:01:54.236Z"
+      "checkedAt": "2026-12-10T00:53:57.837Z"
     },
     {
       "id": "g4media",
@@ -67,7 +66,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T17:01:56.024Z"
+      "checkedAt": "2026-12-10T00:53:59.310Z"
     },
     {
       "id": "newsro",
@@ -77,10 +76,679 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-09T17:01:56.988Z"
+      "checkedAt": "2026-12-10T00:53:59.697Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-10-agerpres-carney-indeamna-la-crearea-unui-consiliu-61a5e8",
+      "title": "Carney îndeamnă la crearea unui 'consiliu internațional pentru stabilitate tehnologică'",
+      "summary": "",
+      "date": "2026-12-10T00:53:52.231Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/10/carney-indeamna-la-crearea-unui-consiliu-international-pentru-stabilitate-tehnologica--1620938",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Carney îndeamnă la crearea unui 'consiliu internațional pentru stabilitate tehnologică'",
+      "addedAt": "2026-12-10T00:53:52.231Z"
+    },
+    {
+      "slug": "bukurest-2026-12-10-agerpres-trump-acuza-fed-ca-vrea-sa-ucida-economia-0d52d0",
+      "title": "Trump acuză Fed că vrea să 'ucidă' economia cu majorarea dobânzii",
+      "summary": "",
+      "date": "2026-12-10T00:53:52.231Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/10/trump-acuza-fed-ca-vrea-sa-ucida-economia-cu-majorarea-dobanzii--1620937",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "Trump acuză Fed că vrea să 'ucidă' economia cu majorarea dobânzii",
+      "addedAt": "2026-12-10T00:53:52.231Z"
+    },
+    {
+      "slug": "bukurest-2026-12-10-agerpres-fotbal-real-madrid-a-invins-o-pe-arsenal-la-eb3ad1",
+      "title": "Fotbal: Real Madrid a învins-o pe Arsenal la Londra cu 4-2, în Liga Campionilor; înfrângeri pentru Inter și Liverpool",
+      "summary": "",
+      "date": "2026-12-10T00:53:52.231Z",
+      "url": "https://agerpres.ro/sport-extern/2026/12/10/fotbal-real-madrid-a-invins-o-pe-arsenal-la-londra-cu-4-2-in-liga-campionilor-infrangeri-pentru-inte--1620936",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Fotbal: Real Madrid a învins-o pe Arsenal la Londra cu 4-2, în Liga Campionilor; înfrângeri pentru Inter și Liverpool",
+      "addedAt": "2026-12-10T00:53:52.231Z"
+    },
+    {
+      "slug": "bukurest-2026-12-10-agerpres-video-columbia-presedintele-denunta-un-39efd3",
+      "title": "VIDEO Columbia: Președintele denunță un atentat îndreptat împotriva elicopterului său, soldat cu o victimă",
+      "summary": "",
+      "date": "2026-12-10T00:53:52.231Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/10/video-columbia-presedintele-denunta-un-atentat-indreptat-impotriva-elicopterului-sau-soldat-cu-o-vic--1620935",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "VIDEO Columbia: Președintele denunță un atentat îndreptat împotriva elicopterului său, soldat cu o victimă",
+      "addedAt": "2026-12-10T00:53:52.231Z"
+    },
+    {
+      "slug": "bukurest-2026-12-10-agerpres-baschet-masculin-u-bt-cluj-napoca-invinsa-d6b761",
+      "title": "Baschet masculin: U-BT Cluj-Napoca, învinsă clar în EuroCup",
+      "summary": "",
+      "date": "2026-12-10T00:53:52.231Z",
+      "url": "https://agerpres.ro/sport-extern/2026/12/09/baschet-masculin-u-bt-cluj-napoca-invinsa-clar-in-eurocup--1620934",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Baschet masculin: U-BT Cluj-Napoca, învinsă clar în EuroCup",
+      "addedAt": "2026-12-10T00:53:52.231Z"
+    },
+    {
+      "slug": "bukurest-2026-12-10-agerpres-seful-fbi-a-mers-la-moscova-presa-4fe94a",
+      "title": "Șeful FBI a mers la Moscova (presă)",
+      "summary": "",
+      "date": "2026-12-10T00:53:52.231Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/09/seful-fbi-a-mers-la-moscova-presa--1620933",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Șeful FBI a mers la Moscova (presă)",
+      "addedAt": "2026-12-10T00:53:52.231Z"
+    },
+    {
+      "slug": "bukurest-2026-12-10-newsro-indignare-la-chisinau-dupa-ce-deputatul-424a22",
+      "title": "Indignare la Chişinău, după ce deputatul Vasile Costiuc a publicat o scrisoare falsă afirmând că trenul Kiev-Chişinău ar fi fost folosit pentru transportul de muniţii…",
+      "summary": "Preşedintele Comisiei pentru securitate naţională, apărare şi ordine publică din Parlamentul de la Chişinău, Lilian Carp, a sesizat Procuratura Generală după ce deputatul de opoziţie Vasile Costiuc a publicat o scrisoare ce afirma că trenul de pasageri Kiev-Chişinău ar fi fost folosit pentru transportul de arme şi muniţii. Chiar dacă la scurt timp Costiuc a dezminţit informaţia, aceasta a fost preluată imediat de presa propagandistică din Federaţia Rusă, iar Lilian Carp spune că este periclitată siguranţa pasagerilor.",
+      "date": "2026-12-10T00:16:54.000Z",
+      "url": "https://www.news.ro/externe/indignare-chisinau-dupa-deputatul-vasile-costiuc-publicat-scrisoare-falsa-afirmand-trenul-kiev-chisinau-ar-folosit-transportul-munitii-presedintele-comisiei-securitate-lilian-carp-sesizat-1922401610542026120223043585",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "Indignare la Chişinău, după ce deputatul Vasile Costiuc a publicat o scrisoare falsă afirmând că trenul Kiev-Chişinău ar fi fost folosit pentru transportul de muniţii. Preşedintele",
+      "addedAt": "2026-12-10T00:53:59.698Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-presedintele-columbiei-anunta-ca-a-fost-69392e",
+      "title": "Preşedintele Columbiei anunţă că a fost ţinta unui atac cu dronă în urma căruia o persoană a murit",
+      "summary": "Preşedintele columbian, Abelardo De La Espriella, a afirmat miercuri că a fost ţinta unui atac cu dronă care a provocat moartea unei persoane în provincia Nariño, din sud-vestul ţării, relatează Reuters.",
+      "date": "2026-12-09T23:50:16.000Z",
+      "url": "https://www.news.ro/externe/presedintele-columbiei-anunta-ca-a-fost-tinta-unui-atac-cu-drona-in-urma-caruia-o-persoana-a-murit-1922405010162026120123043884",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Preşedintele Columbiei anunţă că a fost ţinta unui atac cu dronă în urma căruia o persoană a murit",
+      "addedAt": "2026-12-10T00:53:59.698Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-cu-china-in-minte-bruxelles-ul-lanseaza-87ba81",
+      "title": "Cu China în minte, Bruxelles-ul lansează „ReadyEU”, un mecanism pentru a reacţiona imediat la acţiunile ostile din domeniul comercial",
+      "summary": "Uniunea Europeană a prezentat miercuri un nou mecanism pentru a se apăra mai rapid şi mai eficient în cazul unui conflict comercial cu o ţară terţă. Acest mecanism, denumit „ReadyEU”, va permite o reacţie imediată în cazul în care o ţară terţă ameninţă sau atacă Europa pe plan economic, a explicat jurnaliştilor vicepreşedintele Comisiei Europene, Stéphane Séjourné, relatează AFP.",
+      "date": "2026-12-09T23:15:58.000Z",
+      "url": "https://www.news.ro/externe/cu-china-in-minte-bruxelles-ul-lanseaza-readyeu-un-mecanism-pentru-a-reactiona-imediat-la-actiunile-ostile-din-domeniul-comercial-1922401510582026120123043883",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Cu China în minte, Bruxelles-ul lansează „ReadyEU”, un mecanism pentru a reacţiona imediat la acţiunile ostile din domeniul comercial",
+      "addedAt": "2026-12-10T00:53:59.698Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-macroregiuni-singura-conurbatie-in-formare-e871b0",
+      "title": "Macroregiuni, singura conurbație în formare, poli de dezvoltare. Cum ar putea arăta România în urma reformei administrativ-teritoriale",
+      "summary": "Radu Săgeată, cercetător la Institutul de Geografie al Academiei Române și coordonatorul studiului pentru reforma administrativ-teritorială a României, a explicat, miercuri seară, la Digi24, cum ar putea arăta noile regiuni formate în jurul centrilor de dezvoltare. El spune că se disting două mari tendințe de abordare: crearea unor macroregiuni, lăsând județele în forma actuală, sau refacerea limitelor de județ pe zonele de polarizare urbană.",
+      "date": "2026-12-09T22:51:39.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/politica/macroregiuni-singura-conurbatie-in-formare-poli-de-dezvoltare-cum-ar-putea-arata-romania-in-urma-reformei-administrativ-teritoriale-4073031",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA5JTJGMzEyMDIxOF8zMTIw/MjE4X1NjcmVlbnNob3QtMjAyNi0xMi0w/OS0yMzI3MjMucG5nJmhhc2g9OGZiOTlk/YjE3ZDQ2NjY0NTgwOTMzODQ1OTc0ZjNlNDA=.png",
+      "imageAlt": "Macroregiuni, singura conurbație în formare, poli de dezvoltare. Cum ar putea arăta România în urma reformei administrativ-teritoriale",
+      "addedAt": "2026-12-10T00:53:57.839Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-andrew-tate-este-acuzat-in-marea-britanie-d4eafb",
+      "title": "Andrew Tate este acuzat în Marea Britanie de noi infracţiuni sexuale asupra unei minore de 15 ani",
+      "summary": "Influencerul Andrew Tate a fost pus sub acuzare în Regatul Unit pentru patru noi infracţiuni sexuale în legătură cu o minoră de 15 ani, fapte care ar data din 2012, a anunţat miercuri Parchetul britanic, relatează AFP şi Reuters.",
+      "date": "2026-12-09T22:51:34.000Z",
+      "url": "https://www.news.ro/externe/andrew-tate-este-acuzat-in-marea-britanie-de-noi-infractiuni-sexuale-asupra-unei-minore-de-15-ani-1922405110342026120023043844",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Andrew Tate este acuzat în Marea Britanie de noi infracţiuni sexuale asupra unei minore de 15 ani",
+      "addedAt": "2026-12-10T00:53:59.698Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-principala-favorita-la-prezidentialele-din-f1d3aa",
+      "title": "Principala favorită la prezidențialele din Franța a „renunțat” să mai vorbească engleza. Din motivele invocate, unul este nonșalant",
+      "summary": "„J’ai abandonné à l’idée de parler anglais” („Am renunțat la ideea de a vorbi engleza”, n.r.), a declarat ea. Lidera extremei-drepte franceze, Marine Le Pen, a spus că a renunțat să mai învețe limba engleză, susținând că președintele Franței ar trebui să vorbească franceza. „Nu, am renunțat la ideea de a vorbi engleza și, în …",
+      "date": "2026-12-09T22:50:03.000Z",
+      "url": "https://hotnews.ro/marine-le-pen-spune-ca-a-renuntat-sa-mai-vorbeasca-limba-engleza-2427376",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International",
+        "franta",
+        "Jordan Bardella"
+      ],
+      "author": "Andrei Stan",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Principala favorită la prezidențialele din Franța a „renunțat” să mai vorbească engleza. Din motivele invocate, unul este nonșalant",
+      "addedAt": "2026-12-10T00:53:52.459Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-germania-pregateste-o-ampla-reforma-in-f8fe3b",
+      "title": "Germania pregătește o amplă reformă în Apărare, inclusiv înființarea a 150 de noi unități militare",
+      "summary": "Ministrul german al apărării, Boris Pistorius, plănuiește să înființeze 150 de noi unități militare și birouri în următorii trei ani pentru a consolida apărarea țării. Planul prevede 230.000 de posturi militare până în 2029, peste obiectivele anterioare privind personalul, pentru a oferi forțelor armate o mai mare flexibilitate pe măsura extinderii efectivelor. Boris Pistorius și …",
+      "date": "2026-12-09T22:32:00.000Z",
+      "url": "https://hotnews.ro/germania-pregateste-o-ampla-reforma-in-aparare-inclusiv-infiintarea-a-150-de-noi-unitati-militare-2427382",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Viorela Marin",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Germania pregătește o amplă reformă în Apărare, inclusiv înființarea a 150 de noi unități militare",
+      "addedAt": "2026-12-10T00:53:52.459Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-cel-putin-opt-morti-si-78-de-raniti-intr-un-b8fa2f",
+      "title": "Cel puţin opt morţi şi 78 de răniţi într-un „atac masiv” ucrainean la Taganrog. Autorităţile ruse vorbesc de o „tragedie de proporţii”",
+      "summary": "Cel puţin opt persoane au fost ucise şi 78 rănite miercuri într-un „atac masiv” cu rachete şi drone ucrainene care a vizat oraşul portuar Taganrog, din sudul Rusiei, au anunţat autorităţile locale, care vorbesc despre o „tragedie de proporţii”, relatează AFP şi Reuters.",
+      "date": "2026-12-09T22:31:47.000Z",
+      "url": "https://www.news.ro/externe/cel-putin-opt-morti-si-78-de-raniti-intr-un-atac-masiv-ucrainean-la-taganrog-autoritatile-ruse-vorbesc-de-o-tragedie-de-proportii-1922403110472026120023043669",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Cel puţin opt morţi şi 78 de răniţi într-un „atac masiv” ucrainean la Taganrog. Autorităţile ruse vorbesc de o „tragedie de proporţii”",
+      "addedAt": "2026-12-10T00:53:59.698Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-zf-nvidia-i-a-redus-salariul-lui-jensen-huang-7a7222",
+      "title": "Nvidia i-a redus salariul lui Jensen Huang la 1 dolar. Directoarea financiară care l-a înlocuit pentru scurt timp a primit 20 mil. dolari în acţiuni",
+      "summary": "",
+      "date": "2026-12-09T22:27:41.000Z",
+      "url": "https://www.zf.ro/zf-24/nvidia-i-a-redus-salariul-lui-jensen-huang-la-1-dolar-directoarea-financiara-care-l-a-inlocuit-pentru-scurt-timp-a-primit-20-mil-dolari-in-actiuni-23300013",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "ZF 24"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/25326/23300013/1/hepta-9201788.jpg?width=700",
+      "imageAlt": "Nvidia i-a redus salariul lui Jensen Huang la 1 dolar. Directoarea financiară care l-a înlocuit pentru scurt timp a primit 20 mil. dolari în acţiuni",
+      "addedAt": "2026-12-10T00:53:54.355Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-real-madrid-o-zdrobeste-pe-campioana-73000c",
+      "title": "Real Madrid o zdrobește pe campioana Angliei la Londra / Inter pierde pe final la Dortmund / Rezultatele serii din Liga Campionilor",
+      "summary": "Real Madrid nu i-a dat nicio șansă campioanei Angliei la Londra, miercuri seară, în runda a 6-a din Liga Campionilor: victorie 4-2 împotriva lui Arsenal. Meciul a început cum nu se putea mai rău pentru „Tunari”, care au încasat două goluri într-un interval de patru minute de la fluierul de start. Kylian Mbappe a preluat […] © G4Media.ro .",
+      "date": "2026-12-09T22:17:59.000Z",
+      "url": "https://www.g4media.ro/real-madrid-o-zdrobeste-pe-campioana-angliei-la-londra-inter-pierde-pe-final-la-dortmund-rezultatele-serii-din-liga-campionilor.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "arsenal",
+        "Borussia Dortmund",
+        "inter milano"
+      ],
+      "author": "Andrei Ciobanu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/10/profimedia-1146618493-scaled.jpg",
+      "imageAlt": "Real Madrid o zdrobește pe campioana Angliei la Londra / Inter pierde pe final la Dortmund / Rezultatele serii din Liga Campionilor",
+      "addedAt": "2026-12-10T00:53:59.310Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-retragerea-oricarei-sume-de-la-bancomat-va-10ca5f",
+      "title": "Retragerea oricărei sume de la bancomat va fi posibilă și pentru clienții altor bănci, conform unui proiect adoptat în Parlament",
+      "summary": "Clienții băncilor ar putea scoate orice sumă din bancomat, fără să mai fie nevoiți să aleagă dintre variantele afișate pe ecran. Măsura a fost adoptată printr-un proiect de lege aflat la votul final în Camerei Deputaților și s-ar aplica inclusiv celor care folosesc carduri de la alte bănci.",
+      "date": "2026-12-09T22:13:46.000Z",
+      "url": "https://www.digi24.ro/stiri/economie/retragerea-oricarei-sume-de-la-bancomat-va-fi-posibila-si-pentru-clientii-altor-banci-conform-unui-proiect-adoptat-in-parlament-4073077",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjQl/MkYwNSUyRjE1JTJGMTk3NTU1MV8xOTc1/NTUxX0dldHR5SW1hZ2VzLTE5NjI5NTI1/OTguanBnJmhhc2g9MzY3YmNhMjRjNDYxM2EyYWY0NWQwYTYzNzhiYjIwOTI=.jpg",
+      "imageAlt": "Retragerea oricărei sume de la bancomat va fi posibilă și pentru clienții altor bănci, conform unui proiect adoptat în Parlament",
+      "addedAt": "2026-12-10T00:53:57.840Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-vizita-lui-zelenski-la-paris-amanata-in-9e0c27",
+      "title": "Vizita lui Zelenski la Paris, amânată în ultimul moment",
+      "summary": "Preşedintele francez urma să-l primească joi pe omologul său ucrainean la Palatul Élysée pentru a-i reafirma sprijinul Franţei faţă de Ucraina, dar această vizită a fost amânată şi va avea loc „în curând”, relatează AFP. Emmanuel Macron nu îl va primi, în cele din urmă, pe preşedintele ucrainean Volodimir Zelenski la Palatul Élysée joi, 10 …",
+      "date": "2026-12-09T22:11:35.000Z",
+      "url": "https://hotnews.ro/vizita-lui-zelenski-la-paris-amanata-in-ultimul-moment-2427349",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Viorela Marin",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Vizita lui Zelenski la Paris, amânată în ultimul moment",
+      "addedAt": "2026-12-10T00:53:52.459Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-finala-masterchef-2026-cine-este-roxana-2b59d3",
+      "title": "Finala MasterChef 2026. Cine este Roxana Iepan, finalista MasterChef 2026 care a pierdut în fața lui Giani Candrea",
+      "summary": "Roxana Iepan a fost învinsa din marea finală a celei de-a 11-a ediții a concursului MasterChef de la Pro TV. În ultimul act al cunoscutului show culinar, difuzat miercuri seară, Roxana pierdut trofeul și marele premiu, în valoare de 75.000 de euro, în fața lui Florin (Giani) Candrea. Giani Candrea a câștigat inclusiv premiul de …",
+      "date": "2026-12-09T22:10:27.000Z",
+      "url": "https://hotnews.ro/masterchef-2026-cine-este-roxana-iepan-finalista-masterchef-2026-care-a-pierdut-in-fata-lui-giani-candrea-2427105",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "castigator masterchef",
+        "Giani Candrea",
+        "Masterchef"
+      ],
+      "author": "Adrian Ilie",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Finala MasterChef 2026. Cine este Roxana Iepan, finalista MasterChef 2026 care a pierdut în fața lui Giani Candrea",
+      "addedAt": "2026-12-10T00:53:52.459Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-telefonica-poate-forta-digi-sa-majoreze-2cd9fe",
+      "title": "Telefónica poate forța Digi să majoreze tarifele în Spania. În România, Digi a ales să sacrifice profitul pentru a oferi prețuri mici clienților",
+      "summary": "Tarifele accesibile pentru serviciile prin fibră optică, care au permis Digi Communications să câștige milioane de utilizatori în Spania, pot fi puse în pericol de anul viitor, dacă principalul concurent Telefonica obține majorarea tarifelor percepute altor operatori pentru accesul la infrastructura sa.",
+      "date": "2026-12-09T22:10:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/it-c/telef-nica-poate-forta-digi-sa-majoreze-tarifele-in-spania-in-romania-digi-a-ales-sa-sacrifice-profitul-pentru-a-oferi-preturi-mici-clientilor-23043069?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "IT&C"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33216/23043069/1/digi.jpg?width=800",
+      "imageAlt": "Telefónica poate forța Digi să majoreze tarifele în Spania. În România, Digi a ales să sacrifice profitul pentru a oferi prețuri mici clienților",
+      "addedAt": "2026-12-10T00:53:54.615Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-zf-exclusiv-studiu-pwc-realizat-in-cadrul-unui-a0596e",
+      "title": "Exclusiv: studiu PwC realizat în cadrul unui proiect cu Ziarul Financiar. Harta antreprenoriatului. Câtă valoare creează antreprenorii de top în economia României?",
+      "summary": "",
+      "date": "2026-12-09T22:08:00.000Z",
+      "url": "https://www.zf.ro/companii/exclusiv-studiu-pwc-realizat-in-cadrul-unui-proiect-cu-ziarul-financiar-harta-antreprenoriatului-cata-valoare-creeaza-antreprenorii-de-top-in-economia-romaniei-23299894",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Companii"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/32906/23299894/1/1-tabel.jpg?width=700",
+      "imageAlt": "Exclusiv: studiu PwC realizat în cadrul unui proiect cu Ziarul Financiar. Harta antreprenoriatului. Câtă valoare creează antreprenorii de top în economia României?",
+      "addedAt": "2026-12-10T00:53:54.355Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-exclusiv-germanii-de-la-schmuhl-intra-in-37a76c",
+      "title": "EXCLUSIV Germanii de la Schmuhl intră în România, cu producție la Craiova pentru Diehl Aviation",
+      "summary": "Compania industrială germană Schmuhl, furnizor de componente și sisteme din materiale compozite pentru industria aeronautică, automotive, tehnologie medicală și construcția de utilaje, a intrat în România, unde va avea activități de producție, relevă date analizate de Profit.ro.",
+      "date": "2026-12-09T22:08:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/auto-transporturi/exclusiv-germanii-de-la-schmuhl-intra-in-romania-cu-productie-la-craiova-pentru-diehl-aviation-23041324?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Auto/Transporturi"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33217/23041324/1/diehl-aviation-1.png?width=800",
+      "imageAlt": "EXCLUSIV Germanii de la Schmuhl intră în România, cu producție la Craiova pentru Diehl Aviation",
+      "addedAt": "2026-12-10T00:53:54.615Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-zf-zf-tech-day-cristian-turcin-orange-business-e688d9",
+      "title": "ZF Tech Day. Cristian Turcin, Orange Business: Aducem în România, pentru companii şi instituţii publice, platforma de inteligenţă artificială generativă folosită lunar de 50.000…",
+      "summary": "Orange România, liderul pie­ţei locale de telecom şi unul dintre cei mai mari furni­zori de soluţii IT&C inte­gra­te, aduce pe piaţa locală, pen­tru companii şi instituţii publice, plat­forma de inteligenţă artificială generativă Live Intelligence, construită de grupul Orange şi folosită şi de propriii angajaţi, aproximativ 50.000 dintre aceştia în fiecare lună.",
+      "date": "2026-12-09T22:07:00.000Z",
+      "url": "https://www.zf.ro/techday/zf-tech-day-cristian-turcin-orange-business-aducem-romania-companii-institutii-publice-platforma-inteligenta-artificiala-generativa-folosita-lunar-50-000-dintre-angajatii-grupului-ganditi-primul-23297222",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "TechDay"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21332/23297222/2/11-cristian-turcin-orange-business.jpg?width=700",
+      "imageAlt": "ZF Tech Day. Cristian Turcin, Orange Business: Aducem în România, pentru companii şi instituţii publice, platforma de inteligenţă artificială generativă folosită lunar de 50.000 di",
+      "addedAt": "2026-12-10T00:53:54.356Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-zf-concordia-hub-nord-vest-forum-pentru-17efa3",
+      "title": "CONCORDIA HUB NORD-VEST - Forum pentru dezvoltare: Antreprenorii cer predictibilitate, stabilitate fiscală şi un stat care să le fie partener, nu o sursă permanentă de…",
+      "summary": "Corectitudine, încre­de­re şi o relaţie simetrică cu statul este ceea ce îşi do­resc antrepre­norii ro­mâni pentru a-şi putea dezvolta afacerile într-un mediu sta­bil. Schimbările legislative anunţate uneori cu doar câteva zile înainte de intrarea în vigoare au obli­gat mediul de afaceri să devină agil şi să se adap­teze permanent, însă capacitatea antre­prenorilor de a reacţiona cât mai rapid nu poate înlocui stabilitatea unui cadru fiscal.",
+      "date": "2026-12-09T22:07:00.000Z",
+      "url": "https://www.zf.ro/imm/concordia-hub-nord-vest-forum-dezvoltare-antreprenorii-cer-predictibilitate-stabilitate-fiscala-stat-le-fie-partener-sursa-permanenta-incertitudine-companiile-sustin-economia-23299780",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "IMM"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/32906/23299780/1/concordia-nv-2026-panel-3-9.jpg?width=700",
+      "imageAlt": "CONCORDIA HUB NORD-VEST - Forum pentru dezvoltare: Antreprenorii cer predictibilitate, stabilitate fiscală şi un stat care să le fie partener, nu o sursă permanentă de incertitudin",
+      "addedAt": "2026-12-10T00:53:54.356Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-zf-divortul-anului-ruperea-de-algoritm-de-la-e4b1d8",
+      "title": "Divorţul anului. Ruperea de algoritm. De la călătorii la modă sau gastronomie, obiectivul pentru 2027 este revenirea către tine. Cum faci asta",
+      "summary": "„Potrivit raportului anual «Pinterest predicts» al Pinterest pentru anul 2027, consumatorii se îndepărtează de tendinţele determinate de algoritmi, preferând individualitatea, relaţiile din viaţa reală şi experienţele mai conştiente. Raportul identifică 21 de tendinţe emergente în domeniile modei, frumuseţii, călătoriilor, gastronomiei, divertismentului şi stilului de viaţă, evidenţiind o schimbare mai amplă de la o cultură copy-paste către descoperirea de sine şi exprimarea personală“, se arată pe Marketing-Interactive.com.",
+      "date": "2026-12-09T22:07:00.000Z",
+      "url": "https://www.zf.ro/zf-gen-z/lifestyle/divortul-anului-ruperea-de-algoritm-de-la-calatorii-la-moda-sau-gastronomie-obiectivul-pentru-2027-este-revenirea-catre-tine-cum-faci-asta-23299783",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Lifestyle"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/25326/23299783/1/9-gen-z.jpg?width=700",
+      "imageAlt": "Divorţul anului. Ruperea de algoritm. De la călătorii la modă sau gastronomie, obiectivul pentru 2027 este revenirea către tine. Cum faci asta",
+      "addedAt": "2026-12-10T00:53:54.356Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-exclusiv-romania-devine-centru-strategic-d2685e",
+      "title": "EXCLUSIV România devine centru strategic pentru un gigant francez. Coface, cu afaceri de aproape 2 miliarde de euro, și-a mărit cu 50% birourile din Globalworth Plaza și a trecut…",
+      "summary": "Gigantul francez Coface, care are în acționariat marile fonduri de investiții ale lumii, a semnat cu dezvoltatorul imobiliar Globalworth un contract de prelungire și extindere cu 50% a suprafeței de birouri ocupate în turnul Globalworth Plaza, din București, pe fondul creșterii semnificative a numărului său de angajați din România și transformarea biroului local într-un centru strategic, potrivit surselor Profit.ro.",
+      "date": "2026-12-09T22:06:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/real-estate-constructii/exclusiv-romania-devine-centru-strategic-pentru-un-gigant-francez-coface-cu-afaceri-de-aproape-2-miliarde-de-euro-si-a-marit-cu-50-birourile-din-globalworth-plaza-si-a-trecut-de-500-de-angajati-23042465?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Real Estate&Construcții"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33219/23042465/1/globalworth-plaza-1.jpg?width=800",
+      "imageAlt": "EXCLUSIV România devine centru strategic pentru un gigant francez. Coface, cu afaceri de aproape 2 miliarde de euro, și-a mărit cu 50% birourile din Globalworth Plaza și a trecut d",
+      "addedAt": "2026-12-10T00:53:54.615Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-exclusiv-record-jysk-in-romania-pregateste-b32b78",
+      "title": "EXCLUSIV Record JYSK în România. Pregătește acum 15 magazine noi pe an, dar cea mai mare provocare este găsirea spațiilor potrivite",
+      "summary": "Retailerul danez de mobilă și decorațiuni interioare JYSK a încheiat anul financiar 2026 cu afaceri record de 1,5 miliarde de lei în România, în creștere cu 8,1%, și vizează depășirea pragului de 180 de magazine pe piața locală în 2027, de la 169 în prezent.",
+      "date": "2026-12-09T22:04:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/exclusiv-record-jysk-in-romania-pregateste-acum-15-magazine-noi-pe-an-dar-cea-mai-mare-provocare-este-gasirea-spatiilor-potrivite-23027009?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23027009/4/alex-bratu-jysk.jpg?width=800",
+      "imageAlt": "EXCLUSIV Record JYSK în România. Pregătește acum 15 magazine noi pe an, dar cea mai mare provocare este găsirea spațiilor potrivite",
+      "addedAt": "2026-12-10T00:53:54.615Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-newsro-liga-campionilor-inter-milano-a-pierdut-la-73c027",
+      "title": "Liga Campionilor: Inter Milano a pierdut la Dortmund, în prelungiri, 1-2 cu Borussia",
+      "summary": "Echipa italiană Inter Milano, antrenată de românul Cristian Chivu, a pierdut miercuri seara, în deplasare, scor 1-2, cu formaţia germană Borussia Dortmund, în etapa a 6-a din Liga Campionilor.",
+      "date": "2026-12-09T22:03:18.000Z",
+      "url": "https://www.news.ro/sport/liga-campionilor-inter-milano-a-pierdut-la-dortmund-in-prelungiri-1-2-cu-borussia-1922400310182026120023043743",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Liga Campionilor: Inter Milano a pierdut la Dortmund, în prelungiri, 1-2 cu Borussia",
+      "addedAt": "2026-12-10T00:53:59.699Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-profit-exclusiv-vin-in-romania-cei-care-e9b38b",
+      "title": "EXCLUSIV Vin în România cei care gestionează averile a zeci de bogați lituanieni, după o tranzacție cu puternica familie libanezo-belgiană Nesr. Perpetus Wealth a intrat pe piața…",
+      "summary": "Compania Perpetus Wealth, care administrează averile a peste 30 de familii înstărite din Lituania, a intrat pe piața imobiliară românească prin achiziția unui vehicul investițional de la grupul Solida Capital, deținut de familia libanezo-belgiană Nesr, care gestionează conglomeratul Webcor Group, potrivit documentelor analizate de Profit.ro.",
+      "date": "2026-12-09T22:02:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/real-estate-constructii/exclusiv-vin-romania-cei-gestioneaza-averile-zeci-bogati-lituanieni-dupa-tranzactie-puternica-familie-libanezo-belgiana-nesr-perpetus-wealth-intrat-piata-romaneasca-achizitia-unui-vehicul-solida-23024849?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Real Estate&Construcții"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://i0.1616.ro/media/2/2621/33219/23024849/1/perpetus-wealth-in-romania.png?width=800",
+      "imageAlt": "EXCLUSIV Vin în România cei care gestionează averile a zeci de bogați lituanieni, după o tranzacție cu puternica familie libanezo-belgiană Nesr. Perpetus Wealth a intrat pe piața r",
+      "addedAt": "2026-12-10T00:53:54.616Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-castigator-finala-masterchef-2026-cine-este-454f54",
+      "title": "Câștigător finala MasterChef 2026. Cine este Giani Candrea, marele câștigător al MasterChef 2026",
+      "summary": "Florin (Giani) Candrea este câștigătorul celui de-al 11 sezon al show-ului culinar MasterChef România, difuzat de ProTV, după ce a învins-o în marea finală de miercuri seară pe cealaltă concurentă care aspira să obțină trofeul emisiunii, Roxana Iepan. Cu o seară înainte, postul de televiziune a difuzat semifinala competiției, în care se calificaseră trei concurenți. …",
+      "date": "2026-12-09T21:50:17.000Z",
+      "url": "https://hotnews.ro/castigator-masterchef-2026-cine-este-florin-giani-candrea-castigatorul-finalei-masterchef-2026-2427303",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "finala masterchef",
+        "Florin Candrea",
+        "Giani Candrea"
+      ],
+      "author": "Andrei Stan",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Câștigător finala MasterChef 2026. Cine este Giani Candrea, marele câștigător al MasterChef 2026",
+      "addedAt": "2026-12-10T00:53:52.460Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-hotnews-castigator-masterchef-romania-2026-cine-175bed",
+      "title": "Câștigător MasterChef România 2026. Cine este marele câștigător al finalei de la Pro TV",
+      "summary": "Giani Candrea a reuşit să-i impresioneze pe cei trei jurați de la MasterChef, adjudecându-şi marele premiu în valoare de 75.000 de euro şi titlul de MasterChef România 2026. Marea finală a show-ului culinar MasterChef România 2026 a fost difuzată miercuri seară la Pro TV și pe platforma Voyo. Iar pentru ultima confruntare a sezonului, în …",
+      "date": "2026-12-09T21:48:55.000Z",
+      "url": "https://hotnews.ro/https-hotnews-ro-castigator-masterchef-romania-2026-giani-candrea-castigator-al-finala-pro-tv-2427305-2427305",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Viorela Marin",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Câștigător MasterChef România 2026. Cine este marele câștigător al finalei de la Pro TV",
+      "addedAt": "2026-12-10T00:53:52.460Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-grindeanu-nu-il-schimbam-pe-nazare-din-3df22e",
+      "title": "Grindeanu: Nu îl schimbăm pe Nazare din funcție. Indexăm pensiile cu 7,3% din 1 ianuarie. Nu se măresc taxele. Ministrul Nazare găsește bani, bugetul se construiește în funcție de…",
+      "summary": "Liderul PSD Sorin Grindeanu a relansat promisiunea că taxele nu se măresc și că toate pensiile vor fi indexate, de la 1 ianuarie 2027, cu 7,3%. Sorin Grindeanu a ținut să sublinieze că ministrul Finanțelor Alexandru Nazare nu va si schimbat din funcție. „Am fost membru în câteva guverne, era la ministerul finanțelor dl Boloș […] © G4Media.ro .",
+      "date": "2026-12-09T21:47:37.000Z",
+      "url": "https://www.g4media.ro/grindeanu-nu-il-schimbam-pe-nazare-din-functie-indexam-pensiile-cu-73-din-1-ianuarie-nu-se-maresc-taxele-ministrul-nazare-gaseste-bani-bugetul-se-construieste-in-functie-de-prioritati.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "alexandru nazare",
+        "indexare pensii",
+        "nazare"
+      ],
+      "author": "Cosmina Fernoagă",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/11/CONFERINTA_MF_NAZARE_009_INQUAM_Photos_Octav_Ganea.jpg",
+      "imageAlt": "Grindeanu: Nu îl schimbăm pe Nazare din funcție. Indexăm pensiile cu 7,3% din 1 ianuarie. Nu se măresc taxele. Ministrul Nazare găsește bani, bugetul se construiește în funcție de ",
+      "addedAt": "2026-12-10T00:53:59.311Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-juventus-joaca-joi-la-bucuresti-in-europa-b6855f",
+      "title": "Juventus joacă joi la Bucureşti, în Europa League. Spalletti: Starea terenului cu siguranţă nu ne ajută, dar trebuie să câştigăm",
+      "summary": "Echipa Juventus Torino va înfrunta formaţia Hapoel Beer-Sheva la Bucureşti, pe stadionul Giuleşti, joi seară, de la ora 19:45, în Liga Europa. Tehnicianul Luciano Spalletti a declarat că starea terenului nu ajută, dar echipa sa va încerca să se impună pentru a-şi consolida progresul în competiţie.",
+      "date": "2026-12-09T21:42:34.000Z",
+      "url": "https://www.digi24.ro/stiri/sport/fotbal/juventus-joaca-joi-la-bucuresti-in-europa-league-spalletti-starea-terenului-cu-siguranta-nu-ne-ajuta-dar-trebuie-sa-castigam-4073059",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA5JTJGMzEyMDIyNl8zMTIw/MjI2X2p1dmVudHVzLXByb2ZpbWVkaWEt/MTE1ODUyNDUyNi5wbmcmaGFzaD01YmI2/YjVkM2QzOGJkMTlhYjgwOGZjYTIzZjk5NTIyYQ==.png",
+      "imageAlt": "Juventus joacă joi la Bucureşti, în Europa League. Spalletti: Starea terenului cu siguranţă nu ne ajută, dar trebuie să câştigăm",
+      "addedAt": "2026-12-10T00:53:57.840Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-vizita-lui-volodimir-zelenski-la-paris-care-bbc102",
+      "title": "Vizita lui Volodimir Zelenski la Paris, care trebuia să aibă loc joi, a fost amânată",
+      "summary": "Preşedintele francez urma să-l primească joi pe omologul său ucrainean la Palatul Élysée pentru a-i reafirma sprijinul Franţei faţă de Ucraina, dar această vizită a fost amânată şi va avea loc „în curând”, a declarat o sursă diplomatică pentru AFP.",
+      "date": "2026-12-09T21:37:28.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/vizita-lui-volodimir-zelenski-la-paris-care-trebuia-sa-aiba-loc-joi-a-fost-amanata-4073043",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYwMyUyRjIwJTJGMjIxNzMxNF8yMjE3/MzE0X0dldHR5SW1hZ2VzLTEyNDEzNDgx/MjQtc2NhbGVkLTEuanBnJmhhc2g9ZWZj/Y2Q4MzI5ZjYyNzkyMWU4N2QxNGNhNGI3M2I5MzA=.jpg",
+      "imageAlt": "Vizita lui Volodimir Zelenski la Paris, care trebuia să aibă loc joi, a fost amânată",
+      "addedAt": "2026-12-10T00:53:57.840Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-manuela-schwesig-o-figura-notorie-a-social-0abf8f",
+      "title": "Manuela Schwesig, o figură notorie a social-democraţilor germani va candida la preşedinţia partidului",
+      "summary": "Manuela Schwesig, aflată la conducerea unui land din nord-estul Germaniei, şi-a anunţat miercuri candidatura pentru funcţia de copreşedinte al social-democraţilor (SPD), declanşând schimbarea conducerii partidului membru în coaliţia nepopulară a cancelarului Merz, pe fondul ascensiunii extremei drepte, relatează Agerpres. În vârstă de 54 de ani, Manuela Schwesig este una dintre personalităţile aripii de stânga a […] © G4Media.ro .",
+      "date": "2026-12-09T21:30:57.000Z",
+      "url": "https://www.g4media.ro/manuela-schwesig-o-figura-notorie-a-social-democratilor-germani-va-candida-la-presedintia-partidului.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Redacția",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/Manuela-Schwesig.jpg",
+      "imageAlt": "Manuela Schwesig, o figură notorie a social-democraţilor germani va candida la preşedinţia partidului",
+      "addedAt": "2026-12-10T00:53:59.311Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-grindeanu-intrebat-daca-s-a-lamurit-de-ce-s-720c6d",
+      "title": "Grindeanu, întrebat dacă s-a lămurit de ce s-au anulat alegerile: „Nu. La fel ca orice român de bună credinţă, aştept acel raport”",
+      "summary": "Preşedintele PSD, Sorin Grindeanu, a afirmat, miercuri seară, că nu s-a lămurit de ce au fost anulate alegerile prezidenţiale din 2024 şi consideră că trebuie prezentat raportul referitor la această temă. El a afirmat, totuşi, că decizia CCR a fost luată în unanimitate, ceea ce-l face să creadă că „au existat şi argumente”.",
+      "date": "2026-12-09T21:19:36.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/politica/grindeanu-intrebat-daca-s-a-lamurit-de-ce-s-au-anulat-alegerile-nu-la-fel-ca-orice-roman-de-buna-credinta-astept-acel-raport-4073029",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwNCUyRjIyJTJGMjY5Mzc2MF8yNjkz/NzYwX0lOU1RBTlRfQ09OU1VMVEFSSV9Q/U0RfNjZfSU5RVUFNX1Bob3Rvc19PY3Rh/dl9HYW5lYS5qcGcmaGFzaD03NDhkZmNh/Njk4NTA4OThiZjI5NWQ3ZGE2ZWM2MTU5MQ==.jpg",
+      "imageAlt": "Grindeanu, întrebat dacă s-a lămurit de ce s-au anulat alegerile: „Nu. La fel ca orice român de bună credinţă, aştept acel raport”",
+      "addedAt": "2026-12-10T00:53:57.840Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-grindeanu-nervos-pe-bolojan-pe-tema-0fff82",
+      "title": "Grindeanu, nervos pe Bolojan pe tema proiectului de la Doicești: „12 ani PNL a condus Ministerul Energiei. Cine a investit la Doicești, cine a cumpărat terenul acolo, cine a…",
+      "summary": "Liderul PSD Sorin Grindeanu a răbufnit miercuri seara, în emisiunea la România TV, la adresa liberalului Ilie Bolojan, fostul premier al României care remarca într-o postare pe facebook că Nuclearelectrica a renunțat oficial la proiectul SMR de la Doicești. Bolojan a reamintit că în momentul în care a expus părțile negative ale proiectului de la […] © G4Media.ro .",
+      "date": "2026-12-09T21:19:33.000Z",
+      "url": "https://www.g4media.ro/grindeanu-nervos-pe-bolojan-pe-tema-proiectului-de-la-doicesti-12-ani-pnl-a-condus-ministerul-energiei-cine-a-investit-la-doicesti-cine-a-cumparat-terenul-acolo-cine-a-aprobat-plata-a-20.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "fratii muresan",
+        "ilie bolojan",
+        "Mircea Abrudean"
+      ],
+      "author": "Cosmina Fernoagă",
+      "theme": "ai",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/10/ID321132_INQUAM_Photos_Simion-Sebastian_Tataru.jpg",
+      "imageAlt": "Grindeanu, nervos pe Bolojan pe tema proiectului de la Doicești: „12 ani PNL a condus Ministerul Energiei. Cine a investit la Doicești, cine a cumpărat terenul acolo, cine a aproba",
+      "addedAt": "2026-12-10T00:53:59.311Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-digi24-seful-fbi-vizita-discreta-la-moscova-in-7030cf",
+      "title": "Șeful FBI, vizită discretă la Moscova, în premieră după 13 ani. Cu cine s-a întâlnit (Axios)",
+      "summary": "Directorul FBI, Kash Patel, s-a deplasat duminică la Moscova, unde s-a întâlnit cu oficiali ruși, potrivit a patru surse familiarizate cu situația, citate de Axios. Este prima vizită în capitala Rusiei a unui director al FBI din 2013, când Robert Mueller s-a deplasat la Moscova. Vizita nu a fost anunțată oficial, iar scopul exact al întâlnirilor rămâne necunoscut, relatează News.ro.",
+      "date": "2026-12-09T20:55:54.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/rusia/seful-fbi-vizita-discreta-la-moscova-in-premiera-dupa-13-ani-cu-cine-s-a-intalnit-axios-4073019",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjA5JTJGMzEyMDE5M18zMTIw/MTkzX3Bob3RvLWNvbGxhZ2VfcG5nLTIw/MjYtMTItMDlUMjI1MjM5Xzk0Ny5wbmcm/aGFzaD0xOWFlOWE2YWZjMGY1YTZlOGVlZGRmN2Q5MjkxYmYzOQ==.png",
+      "imageAlt": "Șeful FBI, vizită discretă la Moscova, în premieră după 13 ani. Cu cine s-a întâlnit (Axios)",
+      "addedAt": "2026-12-10T00:53:57.840Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-grindeanu-sageti-catre-pislaru-pe-tema-2de112",
+      "title": "Grindeanu, săgeți către Pîslaru pe tema banilor din PNRR: Vă dau o veste în premieră, din 6,4 miliarde cât trebuia să fie pe cererea 5 și 6, se pare că vom atrage undeva la 4,2…",
+      "summary": "Liderul PSD, Sorin Grindeanu, l-a ironizat pe fostul ministru al Fondurilor Europene, Dragoș Pîslaru, în contextul în care acesta lansa avertismente asupra blocării cererilor de plată din PNRR, în contextul discuțiilor privind creșterea salariilor pentru demnitari până în 2031. Reamintim, legea salarizării unitare a fost stabilită ca jalon esențial pentru deblocarea cererilor 5 și 6. […] © G4Media.ro .",
+      "date": "2026-12-09T20:45:14.000Z",
+      "url": "https://www.g4media.ro/grindeanu-sageti-catre-pislaru-pe-tema-banilor-din-pnrr-va-dau-o-veste-in-premiera-din-64-miliarde-cat-trebuia-sa-fie-pe-cererea-5-si-6-se-pare-ca-vom-atrage-undeva-la-42-miliarde.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "PNRR",
+        "sorin grindeanu"
+      ],
+      "author": "Cosmina Fernoagă",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/03/INSTANT_COALITIE_BUGET_15_INQUAM_Photos_Octav_Ganea.jpg",
+      "imageAlt": "Grindeanu, săgeți către Pîslaru pe tema banilor din PNRR: Vă dau o veste în premieră, din 6,4 miliarde cât trebuia să fie pe cererea 5 și 6, se pare că vom atrage undeva la 4,2 mil",
+      "addedAt": "2026-12-10T00:53:59.311Z"
+    },
+    {
+      "slug": "bukurest-2026-12-09-g4media-mae-confirma-decesul-celor-doi-romani-mama-ed1fc7",
+      "title": "MAE confirmă decesul celor doi români (mama, medic stomatolog, și fiul ei), în vacanța din Vietnam: Nu pot fi oferite detalii cu privire la cauzele deceselor, investigațiile…",
+      "summary": "Informația privind moartea celor doi români, aflați în vacanță în Vietnam (mama medic stomatolog de profesie și fiul ei) este confirmată de Ministerul Afacerilor Externe. „Ministerul Afacerilor Externe (MAE), prin intermediul Ambasadei României la Hanoi, a fost informat de autoritățile vietnameze cu privire la decesul a doi cetățeni români, survenit la data de 4 decembrie […] © G4Media.ro .",
+      "date": "2026-12-09T20:15:58.000Z",
+      "url": "https://www.g4media.ro/mae-confirma-decesul-celor-doi-romani-mama-medic-stomatolog-si-fiul-ei-in-vacanta-din-vietnam-nu-pot-fi-oferite-detalii-cu-privire-la-cauzele-deceselor-investigatiile-autoritatilor-vietnameze-f.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "hanoi",
+        "romani morti in vietnam",
+        "turisti morti in vietnam"
+      ],
+      "author": "Laura Nițulescu",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/07/dreamstime_s_108771128-1.jpg",
+      "imageAlt": "MAE confirmă decesul celor doi români (mama, medic stomatolog, și fiul ei), în vacanța din Vietnam: Nu pot fi oferite detalii cu privire la cauzele deceselor, investigațiile autori",
+      "addedAt": "2026-12-10T00:53:59.311Z"
+    },
     {
       "slug": "bukurest-2026-12-09-hotnews-canada-oficializeaza-doctrina-carney-prin-d56e37",
       "title": "Canada oficializează „Doctrina Carney”, prin care se distanțează de SUA. Care este obiectivul în relația cu UE",
