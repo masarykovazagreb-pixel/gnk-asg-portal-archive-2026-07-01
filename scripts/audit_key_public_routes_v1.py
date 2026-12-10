@@ -23,6 +23,10 @@ ROUTES = (
     "/digital-workforce/",
     "/objave/likvidnosni-jaz-i-upravljanje-obrtnim-kapitalom/",
 )
+# These public paths are owned by the independent aktual-novosti-hr Worker.
+# A local portal server cannot serve them. Check the real URL, not a local stub.
+SCOPED_PUBLIC_ROUTES = frozenset(("/gnk-aktual/novosti/","/gnk-aktual/novosti/world-live/povezana-izdanja/"))
+
 REQUIRED_META = (
     "description",
     "robots",
@@ -158,19 +162,39 @@ def validate_page(base: str, route: str, check_internal_links: bool) -> dict[str
             parsed = urllib.parse.urlparse(absolute)
             if parsed.netloc not in {"127.0.0.1:4173", "localhost:4173"}:
                 continue
-            normalized = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", "", ""))
+            scoped = parsed.path in SCOPED_PUBLIC_ROUTES
+            if checked_links >= 40 and not scoped:
+                continue
+            normalized = (
+                LIVE_BASE + parsed.path
+                if scoped
+                else urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", "", ""))
+            )
             if normalized in seen:
                 continue
             seen.add(normalized)
             try:
-                link_status, _, _ = request(normalized, attempts=2, timeout=10)
+                link_status, linked_html, linked_headers = request(normalized, attempts=2, timeout=10)
+                if scoped:
+                    destination = PageParser()
+                    destination.feed(linked_html)
+                    if (
+                        link_status != 200
+                        or "text/html" not in linked_headers.get("content-type", "")
+                        or destination.canonical != normalized
+                        or not destination.title.strip()
+                        or re.search(r"\bnoindex\b", " ".join((
+                            destination.meta.get("robots", ""),
+                            destination.meta.get("googlebot", ""),
+                            linked_headers.get("x-robots-tag", ""),
+                        )), re.I)
+                    ):
+                        fail(errors, f"{route}: invalid deployed Novosti destination {href}")
                 checked_links += 1
                 if link_status >= 400:
                     fail(errors, f"{route}: broken internal link {href} -> {link_status}")
             except RuntimeError as exc:
                 fail(errors, f"{route}: broken internal link {href}: {exc}")
-            if checked_links >= 40:
-                break
 
     return {
         "route": route,
