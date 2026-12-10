@@ -95,7 +95,8 @@ function deskStrip(lang) {
   const hub = `<li><a href="${en ? '/en/gnk-aktual/' : '/gnk-aktual/'}"><b>AKTUAL MEDIA</b><span>${en ? 'hub' : 'središte'}</span></a></li>`;
   const satellites = `<li><a href="https://gnk-asg-arhiva.pages.dev/${en ? 'en/' : ''}" rel="external noopener"><b>${en ? 'AKTUAL ARCHIVE' : 'AKTUAL ARHIVA'}</b><span>${en ? 'portal' : 'portal'}</span></a></li><li><a href="https://gnk-asg-dnevnik.pages.dev/${en ? 'en/' : ''}" rel="external noopener"><b>${en ? 'AKTUAL DAILY' : 'AKTUAL DNEVNIK'}</b><span>${en ? 'portal' : 'portal'}</span></a></li>`;
   const week = `<li><a href="https://gnk-asg-tjednik.pages.dev/tjednik/2026-W43/" rel="external noopener"><b>Tjednik W43</b><span>${en ? 'this week' : 'ovaj tjedan'}</span></a></li>`;
-  return `<ul class="amz-net" aria-label="${en ? 'Desks, radio and other AKTUAL MEDIA pages' : 'Deskovi, radio i ostale stranice AKTUAL MEDIA'}">${desk}${tail}${gallery}${channels}${tjednik}${hub}${satellites}${week}</ul>`;
+  const national = `<li><a href="https://gnk-asg.hr/gnk-aktual/novosti/world-live/povezana-izdanja/"><b>${en ? 'National editions' : 'Nacionalna izdanja'}</b><span>Aktual Media</span></a></li>`;
+  return `<ul class="amz-net" aria-label="${en ? 'Desks, radio and other AKTUAL MEDIA pages' : 'Deskovi, radio i ostale stranice AKTUAL MEDIA'}">${national}${desk}${tail}${gallery}${channels}${tjednik}${hub}${satellites}${week}</ul>`;
 }
 
 function tagRow(lang) {
@@ -208,8 +209,8 @@ function main() {
   if (hr.tiles || en.tiles) problems.push(`tile slike HR=${hr.tiles} EN=${en.tiles}`);
   // /en/ pregled postoji samo za izdanja koja nisu na engleskom.
   if (en.circlesEn !== expected - englishChannelCount) problems.push(`EN linkovi na /en/=${en.circlesEn} (očekivano ${expected - englishChannelCount})`);
-  // 17 = 9 deskovi + radio + galerija + svi kanali + tjednik + hub + ARHIVA + DNEVNIK + tjednik W43
-  if (hr.desks !== 17 || en.desks !== 17) problems.push(`deskovi HR=${hr.desks} EN=${en.desks}`);
+  // 18 = nacionalna izdanja + 9 deskovi + radio + galerija + svi kanali + tjednik + hub + ARHIVA + DNEVNIK + tjednik W43
+  if (hr.desks !== 18 || en.desks !== 18) problems.push(`deskovi HR=${hr.desks} EN=${en.desks}`);
   if (hr.tags !== 1 || en.tags !== 1) problems.push(`hashtag red HR=${hr.tags} EN=${en.tags}`);
   const hrIds = new Set(hr.ids);
   const enIds = new Set(en.ids);
