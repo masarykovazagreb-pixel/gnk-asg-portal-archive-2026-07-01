@@ -23,7 +23,7 @@ import { CHANNELS, HUB } from './build.mjs';
 import { logoFor, logoAlternate, logoJsonLd } from './brand.mjs';
 import { deskArt, deskArtPath } from './desk-art.mjs';
 import { chromeOf } from '../src/chrome.mjs';
-import { applyWorldPreview } from './world-external-promo-v1.mjs';
+import { applyWorldPreview, normalizeLandingWorldLinks } from './world-external-promo-v1.mjs';
 
 /* Broj jezika se računa iz channels.json, ne prepisuje u tekst: kad se doda
    izdanje na novom jeziku, naslov i opis ne smiju ostati na starom broju. */
@@ -1451,7 +1451,7 @@ ${adHtml}
   html = externalizeCatalogCss(html);
   html = withCatalogLink(html, writeCatalogSheet());
   html = strengthenAktualBrand(html, 'hr', jsonld);
-  writeFileSync(FILE, withSearchAssets(withPublisher(html)));
+  writeFileSync(FILE, normalizeLandingWorldLinks(withSearchAssets(withPublisher(html))));
 
   /* Engleska stranica dobiva istu traku krugova, s engleskim natpisima. */
   const EN = join(PORTAL, 'en', 'gnk-aktual', 'index.html');
@@ -1500,13 +1500,13 @@ ${adHtml}
     } else if (en.includes('<!-- AKTUAL-MREZA-BAND:START -->')) {
       en = en.replace('<!-- AKTUAL-MREZA-BAND:START -->', `${enBlock}\n<!-- AKTUAL-MREZA-BAND:START -->`);
     }
-    en = withPromo(en, 'en');
+    en = applyWorldPreview(withPromo(en, 'en'), 'en');
     en = withAtlas(en, 'en');
     en = addPerf(addLogoAlternates(en, ['aktual-media-en', 'aktual-media-hr']));
     en = externalizeCatalogCss(en);
     en = withCatalogLink(en, writeCatalogSheet());
     en = strengthenAktualBrand(en, 'en', jsonld);
-    writeFileSync(EN, withSearchAssets(withPublisher(en)));
+    writeFileSync(EN, normalizeLandingWorldLinks(withSearchAssets(withPublisher(en))));
   }
 
   return { ok: true, items: items.length, sources: sources.size, channels: CHANNELS.length, tiles: 15, river: river.length, moda };
