@@ -14,7 +14,7 @@
 
 import { REGION_IMAGE_HOST_LIST } from './image-hosts-v1.js';
 
-export const IMAGE_PROXY_VERSION = 'GNK_ASG_IMAGE_PROXY_V1_20261022';
+export const IMAGE_PROXY_VERSION = 'GNK_ASG_IMAGE_PROXY_V1_20261211';
 export const IMAGE_PROXY_PATH = '/api/img';
 
 /* Hostovi iz apps/portal/data/news.json — jedini koje portal stvarno
@@ -165,7 +165,12 @@ export async function handleImageProxy(request, env, ctx) {
     return json({ ok: false, error: lastError || 'upstream_unreachable' }, 502);
   }
 
-  if (!upstream.ok) return json({ ok: false, error: 'upstream_status', status: upstream.status }, 502);
+  if (!upstream.ok) {
+    // Preserve unavailability or rate limiting instead of reporting a
+    // gateway outage. The error response remains no-store.
+    const status = [403, 404, 410, 429].includes(upstream.status) ? upstream.status : 502;
+    return json({ ok: false, error: 'upstream_status', status: upstream.status }, status);
+  }
 
   // Izdavači često preusmjeravaju slike na svoj CDN. Preusmjeravanje smije
   // završiti samo na hostu s popisa — inače bi posrednik vodio bilo kamo.
