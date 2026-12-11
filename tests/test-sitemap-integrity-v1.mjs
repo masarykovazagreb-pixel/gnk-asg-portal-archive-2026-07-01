@@ -15,7 +15,7 @@
  *
  * Test ne piše ništa i ne pristupa mreži.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -54,7 +54,25 @@ const toFile = (url) => {
   try {
     if (statSync(file).isDirectory()) file = join(file, 'index.html');
   } catch {
-    return file;
+    // The production route owns these extensionless canonicals using a
+    // sibling .html asset. Do not extend the fallback to other namespaces,
+    // percent-encoded paths, trailing slashes, XML, or mismatched canonicals.
+    if (!/^autorske-objave\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)) return file;
+    const asset = file + '.html';
+    try {
+      if (!lstatSync(asset).isFile()) return file;
+      const text = readFileSync(asset, 'utf8');
+      const head = text.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0] || '';
+      const attrs = (tag, name) => tag.match(new RegExp(
+        '\\s+' + name + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27)', 'i'
+      ))?.slice(1).find((value) => value !== undefined);
+      const canonicals = (head.match(/<link\b[^>]*>/gi) || []).filter(
+        (tag) => (attrs(tag, 'rel') || '').toLowerCase().split(/\s+/).includes('canonical')
+      );
+      return canonicals.length === 1 && attrs(canonicals[0], 'href') === url ? asset : file;
+    } catch {
+      return file;
+    }
   }
   return file;
 };
