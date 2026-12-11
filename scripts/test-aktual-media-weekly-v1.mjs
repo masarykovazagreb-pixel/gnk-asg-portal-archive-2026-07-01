@@ -61,7 +61,7 @@ function schemaNodes(schemas) {
   }
   return nodes;
 }
-function verifyArchivePage({ html, file, canonical, hr, en, expectedItems, expectedDate, expectedImage, label, archiveIndex = false }) {
+function verifyArchivePage({ html, file, canonical, hr, en, expectedItems, expectedCoverage, actualPublicationDate, expectedImage, label, archiveIndex = false }) {
   if (!html.includes('<title>') || !html.includes('AKTUAL MEDIA')) fail(`${label}: branded title is missing`);
   if (canonicalOf(html) !== canonical) fail(`${label}: canonical mismatch`);
   if (!/<meta\s+name=["']description["'][^>]*content=["'][^"']{45,}/i.test(html)) fail(`${label}: useful meta description is missing`);
@@ -88,7 +88,11 @@ function verifyArchivePage({ html, file, canonical, hr, en, expectedItems, expec
     const cardAlts = [...html.matchAll(/<article class=["']tw-card["'][^>]*>[\s\S]*?<img\b[^>]*\balt=["']([^"']*)["'][^>]*>/gi)].map((match) => match[1].trim());
     if (cardAlts.length !== expectedItems || cardAlts.some((alt) => !alt)) fail(`${label}: each source card must have meaningful image alt text (${cardAlts.length}/${expectedItems})`);
   }
-  if (expectedDate && collections.length && collections[0].datePublished !== expectedDate) fail(`${label}: CollectionPage datePublished does not match issue_week`);
+  if (expectedCoverage && collections.length) {
+    if (collections[0].temporalCoverage !== expectedCoverage) fail(`${label}: CollectionPage temporalCoverage does not match issue range`);
+    if (actualPublicationDate && !/^\d{4}-\d{2}-\d{2}(?:T.+)?$/.test(actualPublicationDate)) fail(`${label}: verified publication date format is invalid`);
+    if (collections[0].datePublished !== (actualPublicationDate || undefined)) fail(`${label}: CollectionPage datePublished does not match verified publication date`);
+  }
   if (collections.length && collections[0].url !== canonical) fail(`${label}: CollectionPage URL does not match canonical`);
   if (collections.length && collections[0].editor?.['@id'] !== PERSON_ID) fail(`${label}: Nermin must be an editor, not an inferred article author`);
   if (collections.length && collections[0].author !== undefined) fail(`${label}: weekly selection must not claim an individual article author`);
@@ -218,13 +222,13 @@ const indexIssues = (fs.readdirSync('apps/portal/data/aktual-weekly-archives') |
 verifyArchivePage({
   html: hrIssueHtml, file: issueHrFile, canonical: `https://gnk-asg.hr${issueHrPath}`,
   hr: `https://gnk-asg.hr${issueHrPath}`, en: `https://gnk-asg.hr${issueEnPath}`,
-  expectedItems: selected.length, expectedDate: issue.issue_week, expectedImage: issue.cover_image_hr,
+  expectedItems: selected.length, expectedCoverage: `${issue.issue_range.from}/${issue.issue_range.to}`, actualPublicationDate: archived.publication_date, expectedImage: issue.cover_image_hr,
   label: 'HR weekly issue',
 });
 verifyArchivePage({
   html: enIssueHtml, file: issueEnFile, canonical: `https://gnk-asg.hr${issueEnPath}`,
   hr: `https://gnk-asg.hr${issueHrPath}`, en: `https://gnk-asg.hr${issueEnPath}`,
-  expectedItems: selected.length, expectedDate: issue.issue_week, expectedImage: issue.cover_image_en,
+  expectedItems: selected.length, expectedCoverage: `${issue.issue_range.from}/${issue.issue_range.to}`, actualPublicationDate: archived.publication_date, expectedImage: issue.cover_image_en,
   label: 'EN weekly issue',
 });
 verifyArchivePage({
@@ -267,3 +271,4 @@ console.log(JSON.stringify({
   failures,
 }, null, 2));
 if (failures.length) process.exit(1);
+
