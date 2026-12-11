@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const site = 'https://gnk-asg.hr';
-const target = `${site}/autorske-objave/hrvatski-softver-izvoz-nevidljivi-lider.html`;
+// The .html file is the backing asset; the public canonical route has no extension.
+const target = `${site}/autorske-objave/hrvatski-softver-izvoz-nevidljivi-lider`;
 const aliases = [
   {
     file: 'apps/portal/komentari/hrvatski-softver-izvoz-nevidljivi-lider/index.html',
