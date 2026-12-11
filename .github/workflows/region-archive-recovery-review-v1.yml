@@ -1,0 +1,54 @@
+name: REGION archive recovery review 20261211
+on:
+  push:
+    branches: [fix/archive-recovery-20261211]
+    paths: ['.github/workflows/region-archive-recovery-review-v1.yml']
+permissions:
+  contents: read
+concurrency:
+  group: region-archive-recovery-review-20261211
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/fix/archive-recovery-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact historical snapshots without changing main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin a77537232b9f308f77fcee3f7d7708956ac5eafb 786aa7a81d40391c364cfaa5f5d65a9d93452adc
+          node --check apps/region/engine/daily.mjs
+          node --check apps/region/engine/backfill.mjs
+          node --check apps/region/engine/build.mjs
+          node scripts/region/restore-historical-archive-v1.mjs --plan | tee "$RUNNER_TEMP/region-recovery-plan.json"
+      - name: Restore historical records and regenerate original URLs in isolated review worktree
+        run: |
+          set -euo pipefail
+          node scripts/region/restore-historical-archive-v1.mjs --apply | tee "$RUNNER_TEMP/region-recovery-result.txt"
+          git add apps/region/data apps/portal/kanal
+          git diff --cached --check
+          git diff --cached --name-status > "$RUNNER_TEMP/region-recovery-paths.txt"
+          if git diff --cached --name-only --diff-filter=D | grep -E '^apps/portal/kanal/[^/]+/clanak/[^/]+/index.html$'; then
+            echo "::error::Existing article URL would be deleted; review package rejected"
+            exit 1
+          fi
+          git diff --cached --binary > "$RUNNER_TEMP/region-recovery.patch"
+      - name: Preserve recovery evidence and review patch
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: region-archive-recovery-review
+          path: |
+            ${{ runner.temp }}/region-recovery-plan.json
+            ${{ runner.temp }}/region-recovery-result.txt
+            ${{ runner.temp }}/region-recovery-paths.txt
+            ${{ runner.temp }}/region-recovery.patch
+          retention-days: 7
