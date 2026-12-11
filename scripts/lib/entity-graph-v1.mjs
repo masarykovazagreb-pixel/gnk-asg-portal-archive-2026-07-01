@@ -44,14 +44,16 @@ const organizationAsg = () => ({
   address: { '@type': 'PostalAddress', addressLocality: 'Zagreb', addressCountry: 'HR' },
   founder: { '@id': PERSON },
   parentOrganization: { '@id': ORG_DINAMO },
-  sameAs: [`${SITE}/`, `${SITE}/gnk-aktual/`, `${SITE}/nermin-sefic/`, `${SITE}/mreza/`, LINKEDIN]
+  // These are related pages, not interchangeable identities.
+  subjectOf: { '@type': 'WebPage', url: EXPLAINER }
 });
 
 const organizationDinamo = () => ({
   '@type': 'Organization',
   '@id': ORG_DINAMO,
   name: 'GNK DINAMO Ltd.',
-  url: EXPLAINER,
+  url: `${SITE}/usa/`,
+  alternateName: ['GNK DINAMO LTD', 'GNK DINAMO Ltd'],
   address: { '@type': 'PostalAddress', addressLocality: 'Boulder', addressRegion: 'Colorado', addressCountry: 'US' },
   /* Zabuna s nogometnim klubom je stvarna; ovdje je jasno razdvojena. */
   disambiguatingDescription:
