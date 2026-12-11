@@ -198,6 +198,50 @@ def validate_discovery(base: str) -> list[dict[str, object]]:
     return results
 
 
+SCOPED_NEWS_DIRECTORY = "/gnk-aktual/novosti/world-live/povezana-izdanja/"
+
+
+def scoped_news_body_errors(url: str, body: str, robots_header: str = "") -> list[str]:
+    parser = PageParser()
+    parser.feed(body)
+    errors: list[str] = []
+    if parser.canonical != url:
+        errors.append("independent directory is not self-canonical")
+    tokens = re.split(r"[^a-z]+", f"{parser.meta.get('robots', '')} {parser.meta.get('googlebot', '')} {robots_header}".lower())
+    if "noindex" in tokens or "none" in tokens:
+        errors.append("independent directory is not indexable")
+    if not re.search(r'data-wb-active="true"', body):
+        errors.append("independent directory contains no active edition")
+    return errors
+
+
+def audit_scoped_news_directory() -> dict[str, object]:
+    # Its exact canonical URL is served by the scoped Novosti Worker, not by localhost.
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+
+    url = LIVE_BASE + SCOPED_NEWS_DIRECTORY
+    out: dict[str, object] = {"route": SCOPED_NEWS_DIRECTORY, "url": url, "status": None, "errors": []}
+    opener = urllib.request.build_opener(NoRedirect())
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "GNK-ASG-CI-Audit/1.0"})
+        with opener.open(req, timeout=15) as response:
+            out["status"] = response.status
+            if response.status != 200 or response.headers.get_content_type() != "text/html":
+                out["errors"] = ["independent directory did not return HTTP 200 HTML"]
+                return out
+            limit = 2 * 1024 * 1024
+            body = response.read(limit + 1)
+            if len(body) > limit:
+                out["errors"] = ["independent directory exceeds the allowed response size"]
+                return out
+            out["errors"] = scoped_news_body_errors(url, body.decode("utf-8", errors="replace"), response.headers.get("X-Robots-Tag", ""))
+    except (urllib.error.URLError, TimeoutError) as exc:
+        out["errors"] = [f"independent directory unavailable or redirected: {exc}"]
+    return out
+
+
 def main() -> int:
     if not PORTAL.exists():
         raise SystemExit("apps/portal not found")
@@ -206,6 +250,8 @@ def main() -> int:
     base = LIVE_BASE if mode == "--live" else LOCAL_BASE
     reports = [validate_page(base, route, check_internal_links=(mode == "--local")) for route in ROUTES]
     reports.extend(validate_discovery(base))
+    if mode == "--live":
+        reports.append(audit_scoped_news_directory())
     errors = [error for report in reports for error in report["errors"]]
 
     output = {
