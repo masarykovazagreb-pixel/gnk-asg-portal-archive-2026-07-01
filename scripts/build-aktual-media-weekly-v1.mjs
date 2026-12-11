@@ -12,11 +12,17 @@ const READINESS=process.argv.includes('--readiness');
 
 const raw=JSON.parse(fs.readFileSync(NEWS,'utf8'));
 const source=Array.isArray(raw)?raw:(raw.items||[]);
-const items=source
+// Pinning the reference instant is useful for deterministic review/test runs.
+const asOf=process.env.AKTUAL_WEEKLY_AS_OF ? Date.parse(process.env.AKTUAL_WEEKLY_AS_OF) : Date.now();
+if(!Number.isFinite(asOf)) throw new Error('Invalid AKTUAL_WEEKLY_AS_OF');
+const dated=source
   .filter(x=>x&&x.title&&x.url&&x.image&&x.verified!==false)
   .map(x=>({...x,_published:x.published_at||x.publishedAt||''}))
-  .filter(x=>!Number.isNaN(new Date(x._published).getTime()))
-  .sort((a,b)=>new Date(b._published)-new Date(a._published));
+  .filter(x=>Number.isFinite(Date.parse(x._published)));
+const futureCount=dated.filter(x=>Date.parse(x._published)>asOf).length;
+const items=dated
+  .filter(x=>Date.parse(x._published)<=asOf)
+  .sort((a,b)=>Date.parse(b._published)-Date.parse(a._published));
 
 if(!items.length) throw new Error('news.json has no valid source-linked items');
 
@@ -37,6 +43,7 @@ if(READINESS){
     ready:curated.length>=8,
     issue_week:issueWeek,
     curated_count:curated.length,
+    future_items_held:futureCount,
     required:8,
     curation_issue_week:curationDocument?.issue_week||null
   }));
