@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWithdrawnItem } from './withdrawals.mjs';
+import { readArchiveData, mergeArchiveItems, assertPreservesPublishedPages } from './archive-retention-v1.mjs';
 import { esc, longDate, shortDate, stampLocal, slugify, isoWeek, themeFor, scoreFromTitle, truncate, safeJson } from './lib.mjs';
 import { t, ANALYSIS } from '../src/strings.mjs';
 import { logoFor, logoAlternate, channelLogoSlug, LOGO_W, LOGO_H } from './brand.mjs';
@@ -347,8 +348,7 @@ ${footer(channel, strings)}`;
 
 export function loadChannel(channel) {
   const file = join(DATA, `${channel.id}.json`);
-  if (!existsSync(file)) return { version: 1, channel: channel.id, updatedAt: '', items: [] };
-  return JSON.parse(readFileSync(file, 'utf8'));
+  return readArchiveData(file,channel.id);
 }
 
 const relRoot = '';
@@ -1345,9 +1345,7 @@ export function buildChannel(channel) {
   buildFrameCache = new WeakMap();
   const strings = t(channel.lang).ui;
   const data = loadChannel(channel);
-  data.items = [...data.items]
-    .filter((i) => i && i.slug && i.title && i.url && !isWithdrawnItem(i))
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  data.items = mergeArchiveItems(data.items,[]);
   // Dopunski izvori (optional) dobivaju stranicu i chip tek kada stvarno daju zapise.
   channel = {
     ...channel,
@@ -1356,6 +1354,7 @@ export function buildChannel(channel) {
   };
 
   const dir = join(SITE, channel.id);
+  assertPreservesPublishedPages(dir,data.items);
   if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, 'assets'), { recursive: true });
 
