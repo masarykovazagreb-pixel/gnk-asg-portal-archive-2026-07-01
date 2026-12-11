@@ -1356,6 +1356,13 @@ export function buildChannel(channel) {
   };
 
   const dir = join(SITE, channel.id);
+  // Refuse to rebuild if it would delete a previously published article URL.
+  const retained = new Set(data.items.map(item => item.slug));
+  const articles = join(dir, 'clanak');
+  if (existsSync(articles)) {
+    const missing = readdirSync(articles).filter(slug => existsSync(join(articles, slug, 'index.html')) && !retained.has(slug) && !isWithdrawnItem({slug}));
+    if (missing.length) throw Error(`Archive retention violation: ${channel.id} would remove ${missing.length} existing articles; recover their records first`);
+  }
   if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, 'assets'), { recursive: true });
 

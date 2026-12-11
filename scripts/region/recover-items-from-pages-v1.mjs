@@ -24,6 +24,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decode, isCorrupt, stripTags, themeFor } from '../../apps/region/engine/lib.mjs';
 
+import { isWithdrawnItem } from '../../apps/region/engine/withdrawals.mjs';
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DATA = join(ROOT, 'apps', 'region', 'data');
 const SITE = join(ROOT, 'apps', 'portal', 'kanal');
@@ -104,7 +106,7 @@ function run() {
     for (const slug of orphans.sort()) {
       const res = parsePage(readFileSync(join(clanci, slug, 'index.html'), 'utf8'), channel, slug);
       if (res.error) failed.push(`${slug}: ${res.error}`);
-      else added.push(res.item);
+      else if (!isWithdrawnItem(res.item)) added.push(res.item);
     }
     totalFailed += failed.length;
     report.push({ channel: channel.id, orphans: orphans.length, added: added.length, failed });
