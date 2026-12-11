@@ -130,7 +130,7 @@ function collectionSchema(issue, language, canonical, description, entries) {
   ] };
   const collection = {
     '@type': 'CollectionPage', '@id': `${canonical}#page`, name: title, url: canonical,
-    description, inLanguage: language === 'en' ? 'en' : 'hr', datePublished: issue.issue_week, mainEntity: { '@id': `${canonical}#stories` },
+    description, inLanguage: language === 'en' ? 'en' : 'hr', ...(issue.publication_date ? { datePublished: issue.publication_date } : {}), temporalCoverage: `${issue.issue_range.from}/${issue.issue_range.to}`, mainEntity: { '@id': `${canonical}#stories` },
     image: { '@type': 'ImageObject', url: `${SITE}${coverImage}`, width: 1200, height: 630, caption: coverAlt },
     breadcrumb: { '@id': `${canonical}#breadcrumb` },
     isPartOf: { '@type': 'CollectionPage', '@id': `${SITE}${indexPath}#archive`, name: language === 'en' ? 'AKTUAL MEDIA WEEKLY archive' : 'Arhiva AKTUAL MEDIA TJEDNI', url: `${SITE}${indexPath}` },
@@ -300,3 +300,4 @@ for (const language of ['hr', 'en']) {
   fs.writeFileSync(file, html);
 }
 console.log(JSON.stringify({ version: 'AKTUAL_WEEKLY_STATIC_ARCHIVE_V1', issue_week: currentWeek, issue_date: currentIssue.issue_date, stableRoutes: [currentIssue.issue_path_hr, currentIssue.issue_path_en], archiveCount: issues.length, selectedItems: currentIssue.counts.selected_items, sources: currentIssue.counts.sources, refreshed: REFRESH, staticHtml: true }, null, 2));
+
