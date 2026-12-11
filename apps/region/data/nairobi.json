@@ -4,7 +4,7 @@
   "lang": "en",
   "city": "Nairobi",
   "country": "Kenija",
-  "updatedAt": "2026-12-11T15:01:02.172Z",
+  "updatedAt": "2026-12-11T21:25:40.824Z",
   "sources": [
     {
       "id": "capitalfm",
@@ -14,19 +14,20 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T15:00:42.848Z"
+      "checkedAt": "2026-12-11T21:25:22.751Z"
     },
     {
       "id": "nation",
       "name": "Daily Nation",
-      "url": "https://nation.africa/kenya/rss.xml",
-      "ok": true,
-      "fetched": 25,
+      "url": "https://nation.africa/kenya/rss",
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://nation.africa/kenya/rss: HTTP 403"
+        "https://nation.africa/kenya/rss: HTTP 403",
+        "https://nation.africa/kenya/rss.xml: HTTP 404"
       ],
-      "checkedAt": "2026-12-11T15:00:43.741Z"
+      "checkedAt": "2026-12-11T21:25:24.328Z"
     },
     {
       "id": "standard",
@@ -36,7 +37,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T15:00:44.917Z"
+      "checkedAt": "2026-12-11T21:25:27.282Z"
     },
     {
       "id": "star",
@@ -48,7 +49,7 @@
       "errors": [
         "https://www.the-star.co.ke/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-11T15:00:46.947Z"
+      "checkedAt": "2026-12-11T21:25:29.176Z"
     },
     {
       "id": "businessdaily",
@@ -60,7 +61,7 @@
       "errors": [
         "https://www.businessdailyafrica.com/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-11T15:00:48.069Z"
+      "checkedAt": "2026-12-11T21:25:30.070Z"
     },
     {
       "id": "citizen",
@@ -72,7 +73,7 @@
       "errors": [
         "https://www.citizen.digital/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-11T15:00:56.735Z"
+      "checkedAt": "2026-12-11T21:25:37.630Z"
     },
     {
       "id": "kbc",
@@ -82,7 +83,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T15:01:00.302Z"
+      "checkedAt": "2026-12-11T21:25:39.629Z"
     },
     {
       "id": "eastafrican",
@@ -94,10 +95,135 @@
       "errors": [
         "https://www.theeastafrican.co.ke/rss: HTTP 403"
       ],
-      "checkedAt": "2026-12-11T15:01:02.172Z"
+      "checkedAt": "2026-12-11T21:25:40.824Z"
     }
   ],
   "items": [
+    {
+      "slug": "nairobi-2026-12-11-kbc-prince-moulay-abdellah-stadium-wins-67516e",
+      "title": "Prince Moulay Abdellah stadium wins international recognition by Prix Versailles",
+      "summary": "This architectural landmark is the result of 100% Moroccan expertise, designed and built by domestic companies, Moroccan engineers, architects, and workers. The post Prince Moulay Abdellah stadium wins international recognition by Prix Versailles appeared first on KBC Digital .",
+      "date": "2026-12-11T21:17:00.000Z",
+      "url": "https://www.kbc.co.ke/prince-moulay-abdellah-stadium-wins-international-recognition-by-prix-versailles/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "Football",
+        "Sports",
+        "Morocco",
+        "Paris"
+      ],
+      "author": "Dismas Otuke",
+      "theme": "drustvo",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/Screenshot-2026-12-12-at-12.04.13-AM.png",
+      "imageAlt": "Prince Moulay Abdellah stadium wins international recognition by Prix Versailles",
+      "addedAt": "2026-12-11T21:25:39.629Z"
+    },
+    {
+      "slug": "nairobi-2026-12-11-standard-ruto-s-jamhuri-promises-under-scrutiny-as-fa6761",
+      "title": "Ruto's Jamhuri promises under scrutiny as he makes more today",
+      "summary": "At the heart of Ruto's economic promise was a commitment to improve the lives of ordinary Kenyans, particularly those at the bottom of the economic pyramid.",
+      "date": "2026-12-11T21:00:00.000Z",
+      "url": "https://www.standardmedia.co.ke/article/2001564102/ruto-s-jamhuri-promises-under-scrutiny-as-he-makes-more-today",
+      "source": "standard",
+      "sourceName": "The Standard",
+      "categories": [],
+      "author": "Standard Digital",
+      "theme": "drustvo",
+      "image": "https://cdn.standardmedia.co.ke/images/articles/thumbnails/1jZMhyMVgfIDMzZlWhSmaKc78BNQTYujmw8rDVeZ.jpg",
+      "imageAlt": "Ruto's Jamhuri promises under scrutiny as he makes more today",
+      "addedAt": "2026-12-11T21:25:27.283Z"
+    },
+    {
+      "slug": "nairobi-2026-12-11-capitalfm-ending-the-world-s-leading-infectious-cause-6d0909",
+      "title": "Ending the world’s leading infectious cause of blindness is within reach as donors pledge US$250 million at the UN Water Conference",
+      "summary": "The world has never been closer to eliminating trachoma. Since 2002, the number of people living in areas at risk of the disease has fallen by more than 90% – from approximately 1.5 billion to 92 million. Thirty-five countries have been validated by the World Health Organization (WHO) as having eliminated trachoma as a public health problem, most recently Namibia in December 2026.",
+      "date": "2026-12-11T20:54:14.000Z",
+      "url": "https://capitalfm.africa/ending-the-worlds-leading-infectious-cause-of-blindness-is-within-reach-as-donors-pledge-us250-million-at-the-un-water-conference/?utm_source=rss&utm_medium=feed&utm_campaign=feed-news",
+      "source": "capitalfm",
+      "sourceName": "Capital FM Kenya",
+      "categories": [
+        "News"
+      ],
+      "author": "CONTRIBUTOR",
+      "theme": "drustvo",
+      "image": "https://capitalfm.africa/wp-content/uploads/2026/12/AF393470-C2D4-4E59-B6D0-DF8FD9E121A4-1200x630.png",
+      "imageAlt": "Ending the world’s leading infectious cause of blindness is within reach as donors pledge US$250 million at the UN Water Conference",
+      "addedAt": "2026-12-11T21:25:22.751Z"
+    },
+    {
+      "slug": "nairobi-2026-12-11-standard-uhuru-returns-to-gusii-to-rally-jubilee-c2d68e",
+      "title": "Uhuru returns to Gusii to rally Jubilee support behind Matiang'i",
+      "summary": "The high-profile meeting at Matiang'i's Simbauti farm in Borabu Constituency comes at a critical moment for Jubilee as it seeks to reposition itself ahead of the August 2027 polls",
+      "date": "2026-12-11T17:46:31.000Z",
+      "url": "https://www.standardmedia.co.ke/article/2001564112/uhuru-returns-to-gusii-to-rally-jubilee-support-behind-matiang-i",
+      "source": "standard",
+      "sourceName": "The Standard",
+      "categories": [],
+      "author": "Standard Digital",
+      "theme": "drustvo",
+      "image": "https://cdn.standardmedia.co.ke/images/articles/thumbnails/YUuU5SCEa5Mcl30avscUap6BU9TyiaZ8LlCvEYri.jpg",
+      "imageAlt": "Uhuru returns to Gusii to rally Jubilee support behind Matiang'i",
+      "addedAt": "2026-12-11T21:25:27.283Z"
+    },
+    {
+      "slug": "nairobi-2026-12-11-kbc-konza-technopolis-advances-kenya-s-global-234ce7",
+      "title": "Konza Technopolis advances Kenya’s global digital economy ambition",
+      "summary": "Kenya’s drive to strengthen its position in the global digital economy is taking shape at Konza Technopolis, where investment in infrastructure, technology and enterprise is laying the foundation for a modern innovation ecosystem. Konza Technopolis reflects the 2026 Jamhuri Day theme of Infrastructure and Innovation, which runs from 7–11 December. Its development illustrates how investment […] The post Konza Technopolis advances Kenya’s global digital economy ambition appeared first on KBC Digital .",
+      "date": "2026-12-11T17:32:33.000Z",
+      "url": "https://www.kbc.co.ke/konza-technopolis-advances-kenyas-global-digital-economy-ambition/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "Technology",
+        "Digital Economy",
+        "Konza technopolis"
+      ],
+      "author": "Muraya Kamunde",
+      "theme": "ekonomija",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/IMG-20261211-WA0010.jpg",
+      "imageAlt": "Konza Technopolis advances Kenya’s global digital economy ambition",
+      "addedAt": "2026-12-11T21:25:39.629Z"
+    },
+    {
+      "slug": "nairobi-2026-12-11-kbc-gov-t-strengthens-maternal-and-newborn-f4fb16",
+      "title": "Gov’t strengthens maternal and newborn healthcare in underserved counties",
+      "summary": "Efforts to reduce preventable maternal and newborn deaths have received a significant boost following the rollout of essential medical equipment and supplies to 485 health facilities across Mandera, Wajir, Garissa, and Isiolo counties. Cabinet Secretary for Health Aden Duale presided over the flagging-off of the equipment and supplies in Nairobi, supported by USD 1.1 million […] The post Gov’t strengthens maternal and newborn healthcare in underserved counties appeared first on KBC Digital .",
+      "date": "2026-12-11T17:19:37.000Z",
+      "url": "https://www.kbc.co.ke/govt-strengthens-maternal-and-newborn-healthcare-in-underserved-counties/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "County News",
+        "Health CS Aden Duale",
+        "Maternal and newborn healthcare"
+      ],
+      "author": "KNA",
+      "theme": "drustvo",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/health-supplies.jpg",
+      "imageAlt": "Gov’t strengthens maternal and newborn healthcare in underserved counties",
+      "addedAt": "2026-12-11T21:25:39.629Z"
+    },
+    {
+      "slug": "nairobi-2026-12-11-kbc-who-widening-health-financing-gap-threatens-448e56",
+      "title": "WHO: Widening health financing gap threatens Universal Health Coverage",
+      "summary": "WHO warns declining health aid, rising debt and low domestic investment threaten gains in healthcare access and financial protection. The post WHO: Widening health financing gap threatens Universal Health Coverage appeared first on KBC Digital .",
+      "date": "2026-12-11T17:06:53.000Z",
+      "url": "https://www.kbc.co.ke/widening-health-financing-gap-threatens-universal-health-coverage-who-warns/",
+      "source": "kbc",
+      "sourceName": "KBC",
+      "categories": [
+        "International News",
+        "Local News",
+        "Universal Health Coverage",
+        "Universal Health Coverage Day"
+      ],
+      "author": "Prudence Wanza",
+      "theme": "drustvo",
+      "image": "https://www.kbc.co.ke/wp-content/uploads/2026/12/UHC.jpg",
+      "imageAlt": "WHO: Widening health financing gap threatens Universal Health Coverage",
+      "addedAt": "2026-12-11T21:25:39.629Z"
+    },
     {
       "slug": "nairobi-2026-12-11-kbc-smes-lead-in-credit-demand-to-meet-orders-f952e8",
       "title": "SMEs lead in credit demand to meet orders during festive season",
