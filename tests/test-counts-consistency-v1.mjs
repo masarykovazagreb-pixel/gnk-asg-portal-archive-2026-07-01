@@ -14,8 +14,8 @@
  *      razlikuje od izračunatog (dopušten je regionalni podskup, ali mora
  *      pisati da je podskup).
  */
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,17 +32,29 @@ if (!counts) { console.log(JSON.stringify({ ok: false, failures: fails.length })
 
 /* --- 1. zapis odgovara podacima --- */
 const regionDir = join(ROOT, 'apps/region/data');
+const registry = readJSON(join(ROOT, 'apps/region/channels.json'));
+const cityIds = Array.isArray(registry?.channels) ? registry.channels.map(channel => channel?.id) : [];
+const validIds = cityIds.every(id => typeof id === 'string' && /^[a-z0-9-]+$/.test(id));
+check(cityIds.length > 0 && validIds && new Set(cityIds).size === cityIds.length, 'neispravan registar gradskih kanala');
 let realTexts = 0;
-let channels = 0;
-for (const name of readdirSync(regionDir)) {
-  if (!name.endsWith('.json') || name.startsWith('_')) continue;
-  const data = readJSON(join(regionDir, name), { items: [] });
-  realTexts += (data.items || []).length;
-  channels += 1;
+const actualById = new Map();
+// This directory also contains editorial policy metadata. Only registered cities have an archive.
+for (const id of validIds ? cityIds : []) {
+  const data = readJSON(join(regionDir, `${id}.json`));
+  if (!Array.isArray(data?.items)) {
+    check(false, `nedostaje valjana arhiva gradskog kanala ${id}`);
+    continue;
+  }
+  realTexts += data.items.length;
+  actualById.set(id, data.items.length);
 }
 check(counts.texts === realTexts, `zapis kaže ${counts.texts} tekstova, podaci ${realTexts}`);
-check(counts.cities === channels, `zapis kaže ${counts.cities} gradova, podaci ${channels}`);
-check(Array.isArray(counts.channels) && counts.channels.length === channels, 'po kanalu nema svih zapisa');
+check(counts.cities === cityIds.length, `zapis kaže ${counts.cities} gradova, registar ${cityIds.length}`);
+const totals = Array.isArray(counts.channels) ? counts.channels : [];
+check(totals.length === cityIds.length && new Set(totals.map(row => row?.id)).size === totals.length, 'po kanalu nema svih jedinstvenih zapisa');
+for (const row of totals) {
+  check(actualById.has(row?.id) && actualById.get(row.id) === row.count, `netočan zapis kanala ${String(row?.id)}`);
+}
 check(/^\d{4}-\d{2}-\d{2}$/.test(counts.dataDay || ''), 'nema podatkovnog dana');
 
 /* --- 2. javne stranice ne nose stari zbroj --- */
