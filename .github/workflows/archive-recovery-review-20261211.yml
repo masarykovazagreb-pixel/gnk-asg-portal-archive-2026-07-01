@@ -51,6 +51,7 @@ jobs:
           print('Validated scoped paths:',len(paths),'added HTML:',sum(line.startswith('A\t') for line in paths))
           PY
       - name: Preserve recovery audit
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: archive-recovery-review

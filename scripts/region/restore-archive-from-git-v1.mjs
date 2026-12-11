@@ -70,7 +70,9 @@ for(const channel of channels){
 }
 // The complete candidate set is inspected before the first write.
 for(const p of plans){
- for(const r of p.restored)if(!fs.existsSync(r.article)){fs.mkdirSync(path.dirname(r.article),{recursive:true});fs.writeFileSync(r.article,r.html);}
+ for(const r of p.restored)if(!fs.existsSync(r.article)){fs.mkdirSync(path.dirname(r.article),{recursive:true});// Remove historical source-format trailing spaces only on newly restored files.
+  // Keep the original article content, canonical URL and publication date.
+  fs.writeFileSync(r.article,r.html.replace(/[ \t]+(?=\r?$)/gm,''));}
  fs.writeFileSync(p.file,JSON.stringify({...p.current,items:p.items},null,2)+'\n');
  fs.writeFileSync(p.sitemap,p.xml);
  for(const r of p.restored){
