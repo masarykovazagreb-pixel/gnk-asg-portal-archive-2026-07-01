@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { stripOwnedCrossWorkerAnchorHrefs } from './lib/cross-worker-public-anchors-v1.mjs';
 import assert from 'node:assert/strict';
 
 const ROOT=path.resolve('apps/portal');
@@ -65,7 +66,8 @@ for(const file of walk(ROOT)){
  const viewport=/<meta\b[^>]*name=["']viewport["']/i.test(html);
  const robots=html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1]||'';
  const htmlForRefScan=html.replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,'');
- const refs=[...extract(htmlForRefScan,'href'),...extract(htmlForRefScan,'src')];
+ const scanHtml=stripOwnedCrossWorkerAnchorHrefs(htmlForRefScan,route);
+ const refs=[...extract(scanHtml,'href'),...extract(scanHtml,'src')];
  const broken=[...new Set(refs.filter(ref=>!targetExists(ref,file)&&!edgeNormalizedRef(ref,file)))];
  const logoRefs=extract(html,'src').filter(src=>/(?:^|\/)(?:logo[-_][^/]+|gnk[-_]gold[-_]logo|GNK_ASG_logo_gold_transparent)\.(?:svg|png|jpe?g)(?:[?#]|$)/i.test(src));
  const nonCanonicalLogoRefs=logoRefs.filter(src=>legacyLogoRef(src));

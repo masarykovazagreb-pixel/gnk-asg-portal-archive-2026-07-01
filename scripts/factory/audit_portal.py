@@ -24,6 +24,8 @@ import urllib.parse
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PORTAL = os.path.join(ROOT, "apps", "portal")
+with open(os.path.join(ROOT, "tests", "fixtures", "cross-worker-public-links-v1.json"), encoding="utf-8") as f:
+    CROSS_WORKER_LINKS = json.load(f)
 OUT = os.path.join(ROOT, "artifacts", "factory", "audit.json")
 
 ENTITIES = {
@@ -119,7 +121,16 @@ def main():
                 continue
             if not os.path.isfile(os.path.join(PORTAL, urllib.parse.unquote(src).lstrip("/"))):
                 broken_img[src] += 1
-        for href in set(re.findall(r'<a [^>]*href="(/[^"#?]*)', html)):
+        relative_source = os.path.relpath(p, PORTAL).replace(os.sep, "/")
+        source_route = "/" + (relative_source[:-10] if relative_source.endswith("index.html") and
+                              (relative_source == "index.html" or relative_source.endswith("/index.html"))
+                              else relative_source)
+        raw_hrefs = re.findall(r'<a(?= )[^>]*(\s|-)href="(/[^"]*)', html)
+        local_hrefs = {
+            re.split(r"[#?]", raw_href, maxsplit=1)[0] for separator, raw_href in raw_hrefs
+            if separator == "-" or source_route not in CROSS_WORKER_LINKS.get(raw_href, ())
+        }
+        for href in local_hrefs:
             if "'" in href or "$" in href or "+" in href:
                 continue
             if not resolves(urllib.parse.unquote(href)):
