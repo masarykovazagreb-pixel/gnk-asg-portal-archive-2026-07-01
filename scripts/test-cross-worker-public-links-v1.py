@@ -65,9 +65,12 @@ class CrossWorkerLinkTests(unittest.TestCase):
         if add_target:
             self.assertIn(LOCAL+TARGET, requested)
 
-    def test_exact_owned_path_from_both_pages(self):
-        self.local_pair("/", TARGET, False)
-        self.local_pair("/gnk-aktual/", TARGET, False)
+    def test_exact_owned_path_from_all_five_public_sources(self):
+        sources = ("/", "/gnk-aktual/", "/en/", "/en/gnk-aktual/", "/en/aktual-media/")
+        self.assertEqual(set(audit.CROSS_WORKER_LINKS[TARGET]), set(sources))
+        for source in sources:
+            with self.subTest(source=source):
+                self.local_pair(source, TARGET, False)
 
     def test_local_copy_if_present_is_not_exempt_from_local_http_probe(self):
         self.local_pair("/", TARGET, False, add_target=True)
