@@ -1,0 +1,72 @@
+name: Archive recovery review 2026-12-11
+on:
+  push:
+    branches: [fix/archive-retention-recovery-20261211]
+    paths: ['.github/workflows/archive-recovery-review-20261211.yml']
+permissions:
+  contents: write
+concurrency:
+  group: archive-recovery-review-20261211
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/fix/archive-retention-recovery-20261211' && vars.GNK_ASG_RELEASE_FENCE != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate retention and recover exact historical archive records
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --test tests/test-region-archive-retention-v1.mjs
+          node --check apps/region/engine/daily.mjs
+          node --check apps/region/engine/backfill.mjs
+          node --check apps/region/engine/build.mjs
+          refs=(a77537232b9f308f77fcee3f7d7708956ac5eafb 786aa7a81d40391c364cfaa5f5d65a9d93452adc 800910b5edeb1981bcef590e368d785f4e3a247c 0d897607ce1737f68b1d6ba7b37f4d941b42b804)
+          for sha in "${refs[@]}"; do git fetch --no-tags --depth=1 origin "$sha"; done
+          node scripts/region/restore-archive-from-git-v1.mjs "${refs[@]}" | tee "$RUNNER_TEMP/archive-recovery.json"
+          node scripts/build-network-counts-v1.mjs
+      - name: Validate no public article deletion or overwrite and exact allowed scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- apps/region/data apps/portal/kanal apps/portal/data/network-counts-v1.json
+          git diff --cached --check
+          git diff --cached --name-status > "$RUNNER_TEMP/archive-paths.txt"
+          python3 - <<'PY'
+          import os,re,pathlib
+          paths=pathlib.Path(os.environ['RUNNER_TEMP'],'archive-paths.txt').read_text().splitlines()
+          for line in paths:
+              status,p=line.split('\t',1)
+              if status=='A' and re.fullmatch(r'apps/portal/kanal/[a-z]+/clanak/[a-z0-9-]+/index\.html',p): continue
+              if status=='M' and (re.fullmatch(r'apps/region/data/[a-z]+\.json',p) or re.fullmatch(r'apps/portal/kanal/[a-z]+/sitemap\.xml',p) or p=='apps/portal/data/network-counts-v1.json'): continue
+              raise SystemExit('Unexpected archive change: '+line)
+          print('Validated scoped paths:',len(paths),'added HTML:',sum(line.startswith('A\t') for line in paths))
+          PY
+      - name: Preserve recovery audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-recovery-review
+          path: |
+            ${{ runner.temp }}/archive-recovery.json
+            ${{ runner.temp }}/archive-paths.txt
+          retention-days: 7
+      - name: Commit only on the review branch; no production deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=fix/archive-retention-recovery-20261211
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          if git diff --cached --quiet; then echo 'Nothing eligible to restore'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore eligible historical article URLs and their original publication dates'
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review-only recovery commit $(git rev-parse HEAD)"
