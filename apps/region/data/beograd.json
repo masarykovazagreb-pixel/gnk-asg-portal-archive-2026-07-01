@@ -4,7 +4,7 @@
   "lang": "sr",
   "city": "Beograd",
   "country": "Srbija",
-  "updatedAt": "2026-12-11T03:50:41.208Z",
+  "updatedAt": "2026-12-11T09:10:34.230Z",
   "sources": [
     {
       "id": "n1",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T03:50:36.416Z"
+      "checkedAt": "2026-12-11T09:10:27.293Z"
     },
     {
       "id": "danas",
@@ -24,7 +24,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T03:50:37.089Z"
+      "checkedAt": "2026-12-11T09:10:27.657Z"
     },
     {
       "id": "nova",
@@ -34,17 +34,19 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T03:50:37.642Z"
+      "checkedAt": "2026-12-11T09:10:28.289Z"
     },
     {
       "id": "politika",
       "name": "Politika",
-      "url": "https://www.politika.rs/rss",
+      "url": "https://www.politika.rs/rss/",
       "ok": true,
       "fetched": 20,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-11T03:50:37.897Z"
+      "errors": [
+        "https://www.politika.rs/rss: HTTP 520"
+      ],
+      "checkedAt": "2026-12-11T09:10:30.944Z"
     },
     {
       "id": "rts",
@@ -56,7 +58,7 @@
       "errors": [
         "https://www.rts.rs/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-11T03:50:39.815Z"
+      "checkedAt": "2026-12-11T09:10:32.858Z"
     },
     {
       "id": "b92",
@@ -68,10 +70,438 @@
       "errors": [
         "https://www.b92.net/rss: nije feed"
       ],
-      "checkedAt": "2026-12-11T03:50:41.208Z"
+      "checkedAt": "2026-12-11T09:10:34.229Z"
     }
   ],
   "items": [
+    {
+      "slug": "beograd-2026-12-11-danas-ursula-fon-der-lajen-i-antonio-kosta-u-4a09c9",
+      "title": "Ursula fon der Lajen i Antonio Košta u nedelju sa Si Đinpingom u Majamiju",
+      "summary": "Predsednica Evropske komisije Ursula fon der Lajen i predsednik Evropskog saveta Antonio Košta sastaće se u nedelju sa kineskim predsednikom Si Đinpingom na marginama samita Grupe 20 (G20) u Majamiju, objavio je briselski portal Politiko, pozivajući se na dva izvora iz Evropske unije (EU).",
+      "date": "2026-12-11T09:05:59.000Z",
+      "url": "https://www.danas.rs/svet/ursula-fon-der-lajen-kosta-si-djinping/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Svet",
+        "Antonio Kosta",
+        "Si Đinping",
+        "Ursula fon der Lajen"
+      ],
+      "author": "Ivana Sundic",
+      "theme": "politika",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/12/13215298-e1796979872875-300x169.jpg",
+      "imageAlt": "Ursula fon der Lajen i Antonio Košta u nedelju sa Si Đinpingom u Majamiju",
+      "addedAt": "2026-12-11T09:10:27.657Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-nova-foto-video-maldivi-proglasili-stanje-d76f9d",
+      "title": "FOTO, VIDEO Maldivi proglasili stanje nacionalne katastrofe: Snažan ciklon pogodio turistički raj",
+      "summary": "Maldivi su proglasili stanje nacionalne katastrofe nakon što je ciklon Kani u petak pogodio ovu ostrvsku državu u Indijskom okeanu, pošto je prethodno",
+      "date": "2026-12-11T09:04:47.000Z",
+      "url": "https://nova.rs/vesti/svet/foto-video-maldivi-proglasili-stanje-nacionalne-katastrofe-snazan-ciklon-pogodio-turisticki-raj/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Svet",
+        "ciklon",
+        "maldivi"
+      ],
+      "author": "",
+      "theme": "potres",
+      "image": "https://nova.rs/media/images/2026/12/11/1796979842_profimedia-1159269306.width-1200.jpg",
+      "imageAlt": "FOTO, VIDEO Maldivi proglasili stanje nacionalne katastrofe: Snažan ciklon pogodio turistički raj",
+      "addedAt": "2026-12-11T09:10:28.289Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-danas-soro-o-razlozima-gasenja-crvene-zvezde-ad4bdc",
+      "title": "Soro o razlozima gašenja Crvene zvezde",
+      "summary": "Predsednik Srpskog vaterpolo Saveza, Slobodan Soro, gostovao je u podkastu “Ćao Nevena” autorke Nevene Madžarević.",
+      "date": "2026-12-11T09:04:17.000Z",
+      "url": "https://www.danas.rs/sport/soro-o-zvezdi/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Sport",
+        "Slobodan Soro",
+        "VK Crvena zvezda"
+      ],
+      "author": "Mirko Letunica",
+      "theme": "politika",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/06/VKNBG-Zodiac-130526_032-e1782231779116-300x169.jpg",
+      "imageAlt": "Soro o razlozima gašenja Crvene zvezde",
+      "addedAt": "2026-12-11T09:10:27.657Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-danas-policija-trazi-od-telegrama-gasenje-kanala-514cbd",
+      "title": "Policija traži od Telegrama gašenje kanala Medenice: Sporni snimak uklonjen, zahtevi još na čekanju",
+      "summary": "Uprava policije zatražila je od Telegrama ne samo uklanjanje snimka seksualnog zlostavljanja maloletne osobe u Nikšiću, već i uklanjanje i gašenje kanala na kojima se sporni sadržaj distribuirao. Dok je snimak uklonjen, postupanje platforme po ostalim zahtevima policije još traje.",
+      "date": "2026-12-11T09:03:40.000Z",
+      "url": "https://www.danas.rs/svet/policija-trazi-od-telegrama-gasenje-kanala-medenice-sporni-snimak-uklonjen-zahtevi-jos-na-cekanju/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Svet",
+        "Region",
+        "Crna Gora",
+        "Miloš Medenica"
+      ],
+      "author": "Jelena Diković",
+      "theme": "ai",
+      "image": "https://www.danas.rs/wp-content/uploads/2024/03/shutterstock_1463648636-e1711698713976.jpg",
+      "imageAlt": "Policija traži od Telegrama gašenje kanala Medenice: Sporni snimak uklonjen, zahtevi još na čekanju",
+      "addedAt": "2026-12-11T09:10:27.657Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-politika-generalni-sekretar-bie-obilazi-gradiliste-a6865d",
+      "title": "Генерални секретар БИЕ обилази градилиште Експо комплекса у Сурчину",
+      "summary": "Усаглашавање даљих активности и рокова за завршетак припрема међународне специјализоване изложбе",
+      "date": "2026-12-11T09:02:00.000Z",
+      "url": "https://www.politika.rs/scc/clanak/810640/generalni-sekretar-bie-obilazi-gradiliste-ekspo-kompleksa-u-surcinu",
+      "source": "politika",
+      "sourceName": "Politika",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.politika.rs/thumbs/upload/Article/Image/2026_12//160z120_ekspo-gradiliste.jpg",
+      "imageAlt": "Генерални секретар БИЕ обилази градилиште Експо комплекса у Сурчину",
+      "addedAt": "2026-12-11T09:10:30.944Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-danas-ekstremno-zagaden-vazduh-u-arilju-2dd5c0",
+      "title": "Ekstremno zagađen vazduh u Arilju",
+      "summary": "Prosečna koncentracija suspendovanih čestica PM2,5 u vazduhu u Arilju u protekla 24 sata iznosila je 215 mikrograma po kubnom metru, što je više od desetostruke vrednosti godišnjeg zakonskog limita, a lokalne vlasti nisu izdale upozorenje stanovništvu, saopštilo je danas neformalno udruženje građana \"Ariljski razgovori\".",
+      "date": "2026-12-11T09:01:02.000Z",
+      "url": "https://www.danas.rs/vesti/drustvo/ekstremno-zagadjen-vazduh-u-arilju/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Društvo",
+        "Zagađen vazduh"
+      ],
+      "author": "Radmila Marković",
+      "theme": "drustvo",
+      "image": "https://www.danas.rs/wp-content/uploads/2023/01/0903foto-BETAPHOTO-SASA-DJORDJEVIC-e1765916014569.jpg",
+      "imageAlt": "Ekstremno zagađen vazduh u Arilju",
+      "addedAt": "2026-12-11T09:10:27.658Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-n1-institut-za-tranfsuziju-krvi-pokrece-novu-32fee9",
+      "title": "Institut za tranfsuziju krvi pokreće novu kampanju \"Misija četiri posto\"",
+      "summary": "Institut za transfuziju krvi Srbije saopštio je danas da će u nedelju, 13. decembra započeti kampanju pod nazivom \"Misija četiri posto\", kada će biti",
+      "date": "2026-12-11T09:01:00.000Z",
+      "url": "https://n1info.rs/vesti/institut-za-tranfsuziju-krvi-kampanja-misija-cetiri-posto/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Vesti",
+        "dobrovoljno davanje krvi",
+        "akcija",
+        "krv"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://n1info.rs/media/images/2026/1/1768412209_krv_.width-1200.jpg",
+      "imageAlt": "Institut za tranfsuziju krvi pokreće novu kampanju \"Misija četiri posto\"",
+      "addedAt": "2026-12-11T09:10:27.305Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-politika-crno-beli-se-izvukli-iz-gliba-b68dff",
+      "title": "„Црно-бели” се извукли из глиба",
+      "summary": "У последњој утакмици ове године у нашој лиги Партизан је победио у Крагујевцу с 3:1",
+      "date": "2026-12-11T09:00:00.000Z",
+      "url": "https://www.politika.rs/scc/clanak/810637/sport/crno-beli-se-izvukli-iz-gliba",
+      "source": "politika",
+      "sourceName": "Politika",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.politika.rs/thumbs/upload/Article/Image/2026_12//160z120_Vukotic-1112.jpg",
+      "imageAlt": "„Црно-бели” се извукли из глиба",
+      "addedAt": "2026-12-11T09:10:30.945Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-danas-ukc-kragujevac-pacijent-preminuo-usled-b2af0c",
+      "title": "UKC Kragujevac: Pacijent preminuo usled multiorganske disfunkcije, tačan uzrok se još uvek ne zna",
+      "summary": "Pacijent upućen iz Opšte bolnice Ćuprija u četvrtak 10. decembra primljen je u Urgentni centar UKC Kragujevac oko 18 sati, u stanju septičnog šoka sa veoma visokim parametrima sistemske inflamacije, obavestili su javnost i medije iz kragujevačkog Univerzitetskog kliničkog centra.",
+      "date": "2026-12-11T08:59:52.000Z",
+      "url": "https://www.danas.rs/vesti/drustvo/ukc-kragujevac-pacijent-preminuo-usled-multiorganske-disfunkcije-tacan-uzrok-se-jos-uvek-ne-zna/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Društvo",
+        "Opšta bolnica Ćuprija",
+        "Preminuo pacijent",
+        "UKC"
+      ],
+      "author": "Zoran Misic",
+      "theme": "drustvo",
+      "image": "https://www.danas.rs/wp-content/uploads/2025/11/UKC-Kragujevac-scaled-e1796979460398-300x188.jpg",
+      "imageAlt": "UKC Kragujevac: Pacijent preminuo usled multiorganske disfunkcije, tačan uzrok se još uvek ne zna",
+      "addedAt": "2026-12-11T09:10:27.658Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-politika-uhapsen-rukovalac-krana-osumnjicen-da-je-8b1e38",
+      "title": "Ухапшен руковалац крана осумњичен да је изазвао несрећу у Смедереву",
+      "summary": "Осумњичен за кривично дело тешка дела против опште сигурности",
+      "date": "2026-12-11T08:59:00.000Z",
+      "url": "https://www.politika.rs/scc/clanak/810646/uhapsen-rukovalac-krana-osumnjicen-da-je-izazvao-nesrecu-u-smederevu",
+      "source": "politika",
+      "sourceName": "Politika",
+      "categories": [],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://www.politika.rs/thumbs/upload/Article/Image/2026_12//160z120_Policija-1112.jpg",
+      "imageAlt": "Ухапшен руковалац крана осумњичен да је изазвао несрећу у Смедереву",
+      "addedAt": "2026-12-11T09:10:30.945Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-danas-milorad-i-igor-dodik-cestitali-ajzenkotu-f3e1f5",
+      "title": "Milorad i Igor Dodik čestitali Ajzenkotu",
+      "summary": "\"Čestitam Gadiju Ajzenkotu izbor za predsjednika Vlade Države Izrael, uz najbolje želje za uspješan rad\", napisao je na Iksu predsednik SNSD-a, Milorad Dodik.",
+      "date": "2026-12-11T08:57:04.000Z",
+      "url": "https://www.danas.rs/svet/milorad-i-igor-dodik-cestitali-ajzenkotu/",
+      "source": "danas",
+      "sourceName": "Danas",
+      "categories": [
+        "Svet",
+        "Region",
+        "Gadi Ajzenkot",
+        "Igor Dodik"
+      ],
+      "author": "Jelena Diković",
+      "theme": "politika",
+      "image": "https://www.danas.rs/wp-content/uploads/2026/04/1-65-e1775647989140.jpg",
+      "imageAlt": "Milorad i Igor Dodik čestitali Ajzenkotu",
+      "addedAt": "2026-12-11T09:10:27.658Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-politika-si-djinping-putuje-u-majami-na-samit-g20-2ba820",
+      "title": "Си Ђинпинг путује у Мајами на самит Г20",
+      "summary": "Кина изразила спремност за сарадњу у решавању глобалних изазова и унапређењу међународне економске сарадње",
+      "date": "2026-12-11T08:56:00.000Z",
+      "url": "https://www.politika.rs/scc/clanak/810645/si-dinping-putuje-u-majami-na-samit-g20",
+      "source": "politika",
+      "sourceName": "Politika",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.politika.rs/thumbs/upload/Article/Image/2026_12//160z120_904z509_cb_14435274.jpg",
+      "imageAlt": "Си Ђинпинг путује у Мајами на самит Г20",
+      "addedAt": "2026-12-11T09:10:30.945Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-nova-generalni-sekretar-biroa-za-izlozbe-33889a",
+      "title": "Generalni sekretar Biroa za izložbe Dimitrije Kerkenzes obilazi gradilište u Surčinu: Održavanje Ekspa zavisi od nove vlade, predstavnici studenata nisu to kategorički odbili",
+      "summary": "Generalni sekretar Međunarodnog biroa za izložbe Dimitrije Kerkenzes obilazi gradilište na kom se završavaju objekti za Ekspo u Surčinu. On je izjavio",
+      "date": "2026-12-11T08:55:54.000Z",
+      "url": "https://nova.rs/vesti/biznis/generalni-sekretar-bie-dimitrije-kerkenzes-obilazi-gradilite-ekspa/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Biznis",
+        "međunarodni biro za izložbe",
+        "bie",
+        "dimitrije kerkenzes"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/images/2026/2/1770025981_Najnovija_vest_XSexw5W.width-1200.jpg",
+      "imageAlt": "Generalni sekretar Biroa za izložbe Dimitrije Kerkenzes obilazi gradilište u Surčinu: Održavanje Ekspa zavisi od nove vlade, predstavnici studenata nisu to kategorički odbili",
+      "addedAt": "2026-12-11T09:10:28.290Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-n1-u-etiopiji-pronadeni-najstariji-dokazi-da-3a700d",
+      "title": "U Etiopiji pronađeni najstariji dokazi da su ljudski preci jeli slonovsko meso",
+      "summary": "Naučnici su u Etiopiji pronašli najstarije poznate dokaze da su evolutivni srodnici savremenog čoveka koristili meso slonova u ishrani još pre 2,6 mil",
+      "date": "2026-12-11T08:53:14.000Z",
+      "url": "https://n1info.rs/magazin/scitech/u-etiopiji-pronadjeni-najstariji-dokazi-da-su-ljudski-preci-jeli-slonovsko-meso/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "SciTech",
+        "meso",
+        "evolucija",
+        "etiopija"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://n1info.rs/media/images/1796979179_2026-12-09T160009Z_523476632_RC2V2F9X18XK_RTRMADP_3_.width-1200.JPG",
+      "imageAlt": "U Etiopiji pronađeni najstariji dokazi da su ljudski preci jeli slonovsko meso",
+      "addedAt": "2026-12-11T09:10:27.306Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-nova-pukotine-se-sire-ne-znamo-da-li-je-bezbedno-e6ed48",
+      "title": "\"Pukotine se šire, ne znamo da li je bezbedno za život\": Posle Kinoteke, strahuju i stanari zgrade pored hotela Union",
+      "summary": "Stanari stambene zgrade u Kosovskoj ulici broj 11 u centru Beograda, koja se nalaze u neposrednoj blizini hotela Union u rekonstrukciji, ali i bioskop",
+      "date": "2026-12-11T08:52:59.000Z",
+      "url": "https://nova.rs/vesti/drustvo/pukotine-se-sire-ne-znamo-da-li-je-bezbedno-za-zivot-posle-kinoteke-strahuju-i-stanari-zgrade-pored-hotela-union/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Društvo",
+        "kosovska ulica",
+        "jugoslovenska kinoteka",
+        "zgrada"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/images/2026/12/11/1796979091_Screenshot_2026-12-11_095056.width-1200.png",
+      "imageAlt": "\"Pukotine se šire, ne znamo da li je bezbedno za život\": Posle Kinoteke, strahuju i stanari zgrade pored hotela Union",
+      "addedAt": "2026-12-11T09:10:28.290Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-nova-partizan-16-godina-nije-pobedio-barselonu-f92b47",
+      "title": "Partizan 16 godina nije pobedio Barselonu - vreme je",
+      "summary": "Trener crno-belih Đoan Penjaroja svestan je izazova koji očekuje njegovu ekipu u 16. kolu Evrolige protiv španskog giganta, koga je ekipa iz Humske po",
+      "date": "2026-12-11T08:52:30.000Z",
+      "url": "https://nova.rs/sport/evroliga/partizan-barselona-najava-poslednja-pobeda/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Evroliga",
+        "đoan penjaroja",
+        "kk partizan"
+      ],
+      "author": "",
+      "theme": "sport",
+      "image": "https://nova.rs/media/images/2026/11/5/1793884920_real-partizan-27118.width-1200.JPG",
+      "imageAlt": "Partizan 16 godina nije pobedio Barselonu - vreme je",
+      "addedAt": "2026-12-11T09:10:28.290Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-politika-odlozeni-ulazak-u-odraslo-doba-nije-5fe2b9",
+      "title": "Одложени улазак у одрасло доба није карактерна мана већ последица околности",
+      "summary": "Млади све чешће остају да живе са родитељима",
+      "date": "2026-12-11T08:51:00.000Z",
+      "url": "https://www.politika.rs/scc/clanak/810644/odlozeni-ulazak-u-odraslo-doba-nije-karakterna-mana-vec-posledica-okolnosti",
+      "source": "politika",
+      "sourceName": "Politika",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.politika.rs/thumbs/upload/Article/Image/2026_12//160z120_Gen-Z-1112.jpg",
+      "imageAlt": "Одложени улазак у одрасло доба није карактерна мана већ последица околности",
+      "addedAt": "2026-12-11T09:10:30.945Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-nova-jedem-cvarke-i-pihtije-tamara-dragicevic-6ede09",
+      "title": "\"Jedem čvarke i pihtije\": Tamara Dragičević izbacila samo jednu stvar i dovela liniju do savršenstva",
+      "summary": "Glumica Tamara Dragičević sa kolegom Petrom Benčinom ima troje dece, ali uprkos tome je uspela da održi devojačku liniju.",
+      "date": "2026-12-11T08:47:31.000Z",
+      "url": "https://nova.rs/zabava/showbiz/kako-je-tamara-dragicevic-smrsala/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Showbiz",
+        "tamara dragičević"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://nova.rs/media/images/2026/6/9/1781006750_image00041.width-1200.jpeg",
+      "imageAlt": "\"Jedem čvarke i pihtije\": Tamara Dragičević izbacila samo jednu stvar i dovela liniju do savršenstva",
+      "addedAt": "2026-12-11T09:10:28.290Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-nova-uhapsen-rukovalac-krana-u-smederevu-d6ef77",
+      "title": "Uhapšen rukovalac krana u Smederevu: Nepažnjom oborio dizalicu sa trojicom radnika, jedan umro",
+      "summary": "Pripadnici Ministarstva unutrašnjih poslova u Smederevu, po nalogu osnovnog javnog tužioca u Smederevu, uhapsili su F. U. (34) zbog postojanja osnova",
+      "date": "2026-12-11T08:45:50.000Z",
+      "url": "https://nova.rs/vesti/hronika/uhapsen-rukovalac-krana-u-smederevu-nepaznjom-oborio-dizalicu-sa-trojicom-radnika-jedan-umro/",
+      "source": "nova",
+      "sourceName": "Nova.rs",
+      "categories": [
+        "Hronika",
+        "smederevo",
+        "kran",
+        "nesreća"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://nova.rs/media/images/2026/1/1769617725_1715263035-1690279790-1690279510538-1024x683.width-1200.jpg",
+      "imageAlt": "Uhapšen rukovalac krana u Smederevu: Nepažnjom oborio dizalicu sa trojicom radnika, jedan umro",
+      "addedAt": "2026-12-11T09:10:28.290Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-n1-nova-vlada-izraela-pet-stranaka-pet-4a4dcd",
+      "title": "Nova vlada Izraela: Pet stranaka, pet političkih svetova",
+      "summary": "Kneset je izglasao poverenje vladi Gadija Ajzenkota. Novog premijera Izraela podržava neuobičajeno široka koalicija, koja obuhvata sve – od političke",
+      "date": "2026-12-11T08:43:12.000Z",
+      "url": "https://n1info.rs/svet/nova-vlada-izraela-pet-stranaka-pet-politickih-svetova/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Svet",
+        "gadi ajzenkot",
+        "benjamin netanjahu",
+        "izrael"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://n1info.rs/media/images/1796936165_2026-12-10T204936Z_504152809_RC275PAHRSK3_RTRMADP_3_.width-1200.JPG",
+      "imageAlt": "Nova vlada Izraela: Pet stranaka, pet političkih svetova",
+      "addedAt": "2026-12-11T09:10:27.306Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-n1-bie-chief-proposes-independent-8754d6",
+      "title": "BIE chief proposes independent international safety assessment for EXPO 2027",
+      "summary": "Serbian Parliament Speaker Aleksandar Cupic and members of the parliamentary majority told a visiting delegation from the Bureau International des Exp",
+      "date": "2026-12-11T08:42:25.000Z",
+      "url": "https://n1info.rs/english/news/bie-chief-proposes-independent-international-safety-assessment-for-expo-2027/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "News",
+        "expo 2027",
+        "dimitri kerkentzes",
+        "bie"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://n1info.rs/media/images/2026/12/10/1796912977_Cupic_EXPO.width-1200.JPG",
+      "imageAlt": "BIE chief proposes independent international safety assessment for EXPO 2027",
+      "addedAt": "2026-12-11T09:10:27.306Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-n1-potraga-za-tigrom-koji-je-pobegao-iz-e9381a",
+      "title": "Potraga za tigrom koji je pobegao iz zoološkog vrta u Indiji prerasla u nacionalnu opsesiju: Životinja postala zvezda mimova i reklama",
+      "summary": "Ono što je počelo kao hitna potraga za \"tigrom ubicom\" koji je pobegao iz zoološkog vrta u Indiji, pretvorilo se u gotovo nedelju dana dugu nacionalnu",
+      "date": "2026-12-11T08:41:50.000Z",
+      "url": "https://n1info.rs/svet/tigar-radnici-pobegao-potraga-medijski-spektakl/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Svet",
+        "indija",
+        "zoološki vrt",
+        "potraga"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://n1info.rs/media/images/1796977819_2026-12-10T125841Z_175951560_RC205PA3TIKX_RTRMADP_3_.width-1200.JPG",
+      "imageAlt": "Potraga za tigrom koji je pobegao iz zoološkog vrta u Indiji prerasla u nacionalnu opsesiju: Životinja postala zvezda mimova i reklama",
+      "addedAt": "2026-12-11T09:10:27.306Z"
+    },
+    {
+      "slug": "beograd-2026-12-11-n1-uhapsen-rukovalac-krana-zbog-nesrece-u-3b5b70",
+      "title": "Uhapšen rukovalac krana zbog nesreće u fabrici u Smederevu: Jedan radnik poginuo, dvojica teško povređena",
+      "summary": "Ministarstvo unutrašnjih poslova saopštilo je da je zbog nesreće u fabrici u Smederevu u kojoj je jedan radnik poginuo, a dvojica teško povređena, uha",
+      "date": "2026-12-11T08:40:09.000Z",
+      "url": "https://n1info.rs/vesti/uhapsen-rukovalac-krana-zbog-nesrece-u-fabrici-u-smederevu-jedan-radnik-poginuo-dvojica-tesko-povredjena/",
+      "source": "n1",
+      "sourceName": "N1 Srbija",
+      "categories": [
+        "Vesti",
+        "nesreća na radu",
+        "smederevo",
+        "povređeni radnici"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://n1info.rs/media/images/2026/5/8/1778267620_policija_opste.width-1200.jpg",
+      "imageAlt": "Uhapšen rukovalac krana zbog nesreće u fabrici u Smederevu: Jedan radnik poginuo, dvojica teško povređena",
+      "addedAt": "2026-12-11T09:10:27.307Z"
+    },
     {
       "slug": "beograd-2026-12-11-politika-oblacno-s-kisom-temperatura-do-10-stepeni-199c80",
       "title": "Облачно с кишом, температура до 10 степени",
