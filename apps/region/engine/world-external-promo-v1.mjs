@@ -1,5 +1,5 @@
 // Promotional link to an external preview. Keep it separate from news and feeds.
-const URL = 'https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska';
+const URL = 'https://aktual-media-gnk-asg-nlcc.zai-ai.site/';
 const START = '<!-- AKTUAL-WORLD-PREVIEW:START -->';
 const END = '<!-- AKTUAL-WORLD-PREVIEW:END -->';
 

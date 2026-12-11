@@ -12,10 +12,11 @@ const READINESS=process.argv.includes('--readiness');
 
 const raw=JSON.parse(fs.readFileSync(NEWS,'utf8'));
 const source=Array.isArray(raw)?raw:(raw.items||[]);
+const publicationCutoff=Date.now();
 const items=source
   .filter(x=>x&&x.title&&x.url&&x.image&&x.verified!==false)
   .map(x=>({...x,_published:x.published_at||x.publishedAt||''}))
-  .filter(x=>!Number.isNaN(new Date(x._published).getTime()))
+  .filter(x=>{const ms=Date.parse(x._published);return Number.isFinite(ms)&&ms<=publicationCutoff;})
   .sort((a,b)=>new Date(b._published)-new Date(a._published));
 
 if(!items.length) throw new Error('news.json has no valid source-linked items');

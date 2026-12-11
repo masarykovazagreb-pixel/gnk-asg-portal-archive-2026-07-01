@@ -10,12 +10,12 @@ test('portal and AKTUAL entry points visibly link to the external Croatia test e
   ['apps/portal/aktual-media/index.html','Hrvatska: vanjsko probno izdanje'],['apps/portal/en/aktual-media/index.html','Croatia: external test edition'],
   ['apps/portal/gnk-aktual/index.html','Hrvatska · vanjsko probno izdanje'],['apps/portal/en/gnk-aktual/index.html','Croatia · external test edition'],
  ]){
-  const html=fs.readFileSync(file,'utf8');const expected=file==='apps/portal/gnk-aktual/index.html'?newLink:link;assert.ok(html.includes(`href="${expected}" rel="external noopener noreferrer">${label}`),file);
+  const html=fs.readFileSync(file,'utf8');const expected=newLink;assert.ok(!html.includes(link),file);assert.ok(html.includes(`href="${expected}" rel="external noopener noreferrer">${label}`),file);
   for(const tag of ['#NerminSefić','#NerminSefic','#AKTUALMEDIA']) assert.ok(html.toLowerCase().includes(tag.toLowerCase()),`${file}: ${tag}`);
   assert.match(html,/<link rel="canonical" href="https:\/\/gnk-asg\.hr\//,file);
  }
- const source=fs.readFileSync('apps/region/engine/data-desk.mjs','utf8');assert.ok(source.includes(link));assert.ok(source.includes('Croatia: external test edition'));
- const js=fs.readFileSync('apps/portal/assets/aktual-media-world-v1.js','utf8');assert.ok(js.includes(link));assert.ok(js.includes('Hrvatska · vanjsko probno izdanje'));
+ const source=fs.readFileSync('apps/region/engine/data-desk.mjs','utf8');assert.ok(source.includes(newLink));assert.ok(source.includes('Croatia: external test edition'));
+ const js=fs.readFileSync('apps/portal/assets/aktual-media-world-v1.js','utf8');assert.ok(js.includes(newLink));assert.ok(js.includes('Hrvatska · vanjsko probno izdanje'));
 });
 test('Croatian hub meta descriptions are consistent, meaningful and stable',()=>{
  const html=fs.readFileSync('apps/portal/gnk-aktual/index.html','utf8');
@@ -32,13 +32,14 @@ test('GNK Aktual replaces all five Croatia preview hrefs, including its pop-up',
  assert.ok(html.includes('class="am-promo-cta" href="'+newLink+'"'));
  assert.ok(html.includes('class="am-world-preview__cta" href="'+newLink+'"'));
 });
-test('runtime reinserts the new href only on GNK Aktual, including feed failure',()=>{
+test('runtime reinserts the approved Croatia href, including feed failure',()=>{
  const source=fs.readFileSync('apps/portal/assets/aktual-media-world-v1.js','utf8');
  const start="  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot,{once:true}); else boot();";
  assert.equal(source.split(start).length,2);
  for(const [pathname,lang,expected,unexpected] of [
   ['/gnk-aktual/','hr',newLink,link],['/gnk-aktual','hr',newLink,link],['/gnk-aktual/index.html','hr',newLink,link],
-  ['/en/gnk-aktual/','en',link,newLink],['/gnk-aktual/media/','hr',link,newLink],
+  ['/en/gnk-aktual/','en',newLink,link],['/gnk-aktual/media/','hr',newLink,link],
+  ['/aktual-media/','hr',newLink,link],['/en/aktual-media/','en',newLink,link],
  ]){
   const sections={amSectionNav:{},amLead:{}};
   const document={location:{pathname}, documentElement:{lang}, body:{dataset:{}},addEventListener(){},getElementById:name=>sections[name]};
@@ -59,4 +60,17 @@ test('GNK Aktual pop-up shares the new link, without changing its share action',
  assert.equal(share.pathname,'/intent/tweet');
  assert.deepEqual(share.searchParams.getAll('url'),[newLink]);
  assert.match(share.searchParams.get('text'),/probni pregled Hrvatske/);
+});
+
+
+test('regenerating the Croatia promotion cannot restore the retired link',async()=>{
+ const {applyWorldPreview}=await import('../apps/region/engine/world-external-promo-v1.mjs');
+ const input=fs.readFileSync('apps/portal/gnk-aktual/index.html','utf8');
+ const generated=applyWorldPreview(input);
+ assert.ok(generated.includes('href="'+newLink+'"'));
+ assert.ok(!generated.includes('href="'+link+'"'));
+ assert.ok(!generated.includes(encodeURIComponent(link)));
+ assert.ok(generated.includes('href="https://j1hex9qg03f0-d.space-z.ai/"'));
+ assert.ok(generated.includes('href="https://j1hex9qg03f0-d.space-z.ai/?city=zagreb"'));
+ assert.equal(applyWorldPreview(generated),generated);
 });
