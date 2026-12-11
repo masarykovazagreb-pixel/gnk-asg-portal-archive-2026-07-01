@@ -3,7 +3,6 @@
   const KEY = 'gnk_asg_language';
   const pathname = window.location.pathname;
   const isEnglishPage = /\/en(?:\/|$)/.test(pathname);
-  const isAutomatedBrowser = navigator.webdriver === true;
 
   function hrefToSameOriginPath(href) {
     if (!href) return null;
@@ -32,22 +31,9 @@
     return alternateHref(lang);
   }
 
-  // First-time visitor default: redirect only when this exact HR page declares
-  // a real EN counterpart. This keeps preview/test hosts on-origin and prevents
-  // a generic /en/ fallback from masking a missing page-level translation.
-  if (!isEnglishPage && !isAutomatedBrowser) {
-    let hasStoredPreference = true;
-    try { hasStoredPreference = localStorage.getItem(KEY) !== null; } catch (error) {}
-    if (!hasStoredPreference) {
-      const target = alternateHref('en');
-      if (target) {
-        try { localStorage.setItem(KEY, 'en'); } catch (error) {}
-        window.location.replace(target);
-        return;
-      }
-    }
-  }
-
+  // The URL controls the language for every visit, including when storage is empty.
+  // Never navigate on load: it can make search engines index the other language
+  // under the requested URL. Keep language changes an explicit user action.
   const current = isEnglishPage ? 'en' : 'hr';
   try { localStorage.setItem(KEY, current); } catch (error) {}
 
