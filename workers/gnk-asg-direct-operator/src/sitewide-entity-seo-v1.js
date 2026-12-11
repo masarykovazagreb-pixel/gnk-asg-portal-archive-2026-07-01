@@ -60,7 +60,7 @@ function buildBlock({canonical,image,isEnglish,editorial,html}){
  const design=editorial?`\n<link rel="stylesheet" href="${EDITORIAL_CSS}" data-gnk-corporate-editorial="v2">`:'';
  const json=additions.length?`<script type="application/ld+json" id="gnk-global-entity-graph">${safeJson({'@context':'https://schema.org','@graph':additions})}</script>\n`:'';
  // An organization or editorial association is not evidence of personal authorship.
- return `\n<!-- GNK ASG entity SEO -->\n<meta ${MARKER}>\n${!/<meta\\b[^>]*property=["']og:image:alt["']/i.test(html)&&image?`<meta property="og:image:alt" content="${imageAlt}">\n`:''}${design}\n${json}`;
+ return `\n<!-- GNK ASG entity SEO -->\n<meta ${MARKER}>\n${!/<meta\b[^>]*property=["']og:image:alt["']/i.test(html)&&image?`<meta property="og:image:alt" content="${imageAlt}">\n`:''}${design}\n${json}`;
 }
 
 export async function enhancePublicEntitySeo(response,request){
