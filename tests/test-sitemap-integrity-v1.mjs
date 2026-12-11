@@ -100,10 +100,26 @@ else {
     .map((loc) => loc.slice(ORIGIN.length)));
   for (const [rel] of perSitemap) {
     if (rel === 'sitemap-index.xml') continue;
+    if (rel === 'image-sitemap.xml' && perSitemap.get(rel).index) {
+      // Sitemaps.org/Google require index entries to be leaf URL sets.
+      // Keep the standalone image index valid, and require every one of its
+      // image parts to be a real leaf directly present in the root index.
+      const imageXml = readFileSync(join(PORTAL, rel), 'utf8');
+      const children = [...imageXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1].trim());
+      if (indexed.has(rel)) fail('sitemap-index.xml ne smije sadržavati ugniježđeni image-sitemap.xml');
+      for (const child of children) {
+        const part = child.startsWith(ORIGIN) ? child.slice(ORIGIN.length) : '';
+        if (!perSitemap.has(part) || perSitemap.get(part).index || !indexed.has(part)) {
+          fail(`image-sitemap.xml: ${child} mora biti izravni URL-set u sitemap-index.xml`);
+        }
+      }
+      continue;
+    }
     if (!indexed.has(rel)) fail(`sitemap-index.xml ne navodi ${rel}`);
   }
   for (const loc of indexed) {
     if (!existsSync(join(PORTAL, loc))) fail(`sitemap-index.xml vodi na ${loc}, koji ne postoji`);
+    else if (!perSitemap.has(loc) || perSitemap.get(loc).index) fail(`sitemap-index.xml: ${loc} nije izravni URL-set`);
   }
   if (indexed.size < sitemaps.length - 1) notes.push(`indeks ima ${indexed.size} unosa za ${sitemaps.length - 1} sitemapa`);
 }
