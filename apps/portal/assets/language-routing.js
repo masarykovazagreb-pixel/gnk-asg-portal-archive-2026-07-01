@@ -35,7 +35,11 @@
   // First-time visitor default: redirect only when this exact HR page declares
   // a real EN counterpart. This keeps preview/test hosts on-origin and prevents
   // a generic /en/ fallback from masking a missing page-level translation.
-  if (!isEnglishPage && !isAutomatedBrowser) {
+  // Primary public landing pages must honor the URL chosen by the visitor.
+  // Keep the manual reciprocal language switch; keep existing behavior elsewhere.
+  const explicitPublicLandings = new Set(['/', '/gnk-aktual', '/aktual-media', '/nermin-sefic', '/usa', '/gnk-aktual/novosti']);
+  const explicitPath = pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+  if (!isEnglishPage && !isAutomatedBrowser && !explicitPublicLandings.has(explicitPath)) {
     let hasStoredPreference = true;
     try { hasStoredPreference = localStorage.getItem(KEY) !== null; } catch (error) {}
     if (!hasStoredPreference) {
