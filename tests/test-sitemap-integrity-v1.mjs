@@ -9,13 +9,13 @@
  *   1. sitemap je dobro oblikovan (urlset ili sitemapindex) i ima barem jednu
  *      adresu;
  *   2. svaka adresa na gnk-asg.hr ima stvarnu datoteku (ili index.html u mapi);
- *   3. svaki sitemap je naveden u sitemap-index.xml, a svaki unos indeksa
+ *   3. svaki urlset je naveden izravno u sitemap-index.xml, a svaki unos indeksa
  *      pokazuje na postojeći sitemap;
  *   4. nijedan sitemap nije prazan i nijedna adresa nije prazna.
  *
  * Test ne piše ništa i ne pristupa mreži.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -54,7 +54,25 @@ const toFile = (url) => {
   try {
     if (statSync(file).isDirectory()) file = join(file, 'index.html');
   } catch {
-    return file;
+    // The production route owns these extensionless canonicals using a
+    // sibling .html asset. Do not extend the fallback to other namespaces,
+    // percent-encoded paths, trailing slashes, XML, or mismatched canonicals.
+    if (!/^autorske-objave\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)) return file;
+    const asset = file + '.html';
+    try {
+      if (!lstatSync(asset).isFile()) return file;
+      const text = readFileSync(asset, 'utf8');
+      const head = text.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0] || '';
+      const attrs = (tag, name) => tag.match(new RegExp(
+        '\\s+' + name + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27)', 'i'
+      ))?.slice(1).find((value) => value !== undefined);
+      const canonicals = (head.match(/<link\b[^>]*>/gi) || []).filter(
+        (tag) => (attrs(tag, 'rel') || '').toLowerCase().split(/\s+/).includes('canonical')
+      );
+      return canonicals.length === 1 && attrs(canonicals[0], 'href') === url ? asset : file;
+    } catch {
+      return file;
+    }
   }
   return file;
 };
@@ -100,10 +118,26 @@ else {
     .map((loc) => loc.slice(ORIGIN.length)));
   for (const [rel] of perSitemap) {
     if (rel === 'sitemap-index.xml') continue;
+    if (rel === 'image-sitemap.xml' && perSitemap.get(rel).index) {
+      // Sitemaps.org/Google require index entries to be leaf URL sets.
+      // Keep the standalone image index valid, and require every one of its
+      // image parts to be a real leaf directly present in the root index.
+      const imageXml = readFileSync(join(PORTAL, rel), 'utf8');
+      const children = [...imageXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1].trim());
+      if (indexed.has(rel)) fail('sitemap-index.xml ne smije sadržavati ugniježđeni image-sitemap.xml');
+      for (const child of children) {
+        const part = child.startsWith(ORIGIN) ? child.slice(ORIGIN.length) : '';
+        if (!perSitemap.has(part) || perSitemap.get(part).index || !indexed.has(part)) {
+          fail(`image-sitemap.xml: ${child} mora biti izravni URL-set u sitemap-index.xml`);
+        }
+      }
+      continue;
+    }
     if (!indexed.has(rel)) fail(`sitemap-index.xml ne navodi ${rel}`);
   }
   for (const loc of indexed) {
     if (!existsSync(join(PORTAL, loc))) fail(`sitemap-index.xml vodi na ${loc}, koji ne postoji`);
+    else if (!perSitemap.has(loc) || perSitemap.get(loc).index) fail(`sitemap-index.xml: ${loc} nije izravni URL-set`);
   }
   if (indexed.size < sitemaps.length - 1) notes.push(`indeks ima ${indexed.size} unosa za ${sitemaps.length - 1} sitemapa`);
 }

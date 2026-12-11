@@ -196,12 +196,18 @@ try {
   check((await response.text()) === 'stara-slika', 'stale kopija mora vratiti spremljenu sliku');
   if (realCaches === undefined) delete globalThis.caches; else globalThis.caches = realCaches;
 
-  globalThis.fetch = async () => new Response('nope', { status: 404 });
-  response = await handleImageProxy(
-    new Request(workerUrl(IMAGE_PROXY_PATH, '?u=https%3A%2F%2Fi.guim.co.uk%2Fa.jpg')),
-    {}, ctx
-  );
-  check(response?.status === 502, 'pad izvora mora biti 502');
+  for (const status of [403, 404, 410, 429]) {
+    let calls = 0;
+    globalThis.fetch = async () => { calls++; return new Response('publisher', { status }); };
+    response = await handleImageProxy(
+      new Request(workerUrl(IMAGE_PROXY_PATH, '?u=https%3A%2F%2Fi.guim.co.uk%2Fa.jpg')),
+      {}, ctx
+    );
+    check(response?.status === status, `status izdavača ${status} mora ostati ${status}`);
+    check(response?.headers.get('cache-control') === 'no-store', `status ${status} se ne smije keširati`);
+    check(calls === 1, `status ${status} ne treba ponavljati`);
+    check((await response?.json()).status === status, `dijagnostika mora zadržati status ${status}`);
+  }
 
   globalThis.fetch = async () => { throw new Error('offline'); };
   response = await handleImageProxy(

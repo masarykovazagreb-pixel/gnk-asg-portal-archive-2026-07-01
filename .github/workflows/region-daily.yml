@@ -136,6 +136,7 @@ jobs:
           node scripts/audit-aktual-brand-indexability-v1.mjs --strict
           test -f apps/portal/izdanja/index.html
           test -f apps/portal/data/izdanja.json
+          node --test tests/test-aktual-croatia-connection-v1.mjs
 
       - name: Zapiši izdanja
         id: commit
@@ -189,6 +190,10 @@ jobs:
               git rebase --abort || true
               git stash drop >/dev/null 2>&1 || true
               break
+            fi
+            if ! node --test tests/test-aktual-croatia-connection-v1.mjs; then
+              echo "::error::AKTUAL MEDIA landing regression after rebase; refusing to publish."
+              exit 1
             fi
             if git push origin "HEAD:$ref"; then
               pushed=true

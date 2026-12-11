@@ -100,27 +100,52 @@ function writeSplit(entries) {
   return { mode: 'split', parts: names.length };
 }
 
-/* sitemap-index.xml mora navesti svaki sitemap koji postoji, pa i dijelove. */
+/* The standalone image index may list shards; the main index may only list URL sets. */
 function syncSiteIndex() {
   const file = join(PORTAL, 'sitemap-index.xml');
-  if (!existsSync(file)) return;
+  const image = join(PORTAL, IMAGE);
+  if (!existsSync(file) || !existsSync(image)) return;
   const xml = readFileSync(file, 'utf8');
-  const blocks = [...xml.matchAll(/<sitemap>[\s\S]*?<\/sitemap>/g)].map((match) => match[0]);
-  const parts = partsOnDisk();
-  const wanted = new Set(parts.map((name) => `${SITE}/${name}`));
-  const kept = blocks.filter((block) => {
-    const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
-    if (!PART_RE.test(loc.slice(SITE.length + 1))) return true;
-    return wanted.has(loc);
-  });
-  const have = new Set(kept.map((block) => (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || ''));
-  const added = [...wanted].filter((loc) => !have.has(loc))
-    .map((loc) => `  <sitemap>\n    <loc>${loc}</loc>\n    <lastmod>${today()}</lastmod>\n  </sitemap>`);
-  const body = `${XML_HEAD}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...kept, ...added].join('\n')}\n</sitemapindex>\n`;
-  if (body !== xml) {
-    writeFileSync(file, body);
-    console.log(`sitemap-index.xml — ${parts.length} dijelova slikovnog sitemapa navedeno.`);
+  const imageXml = readFileSync(image, 'utf8');
+  const split = /<sitemapindex\b/.test(imageXml.slice(0, 4000));
+  const umbrella = `${SITE}/${IMAGE}`;
+  const locOf = (block) => (block.match(/<loc>([^<]+)<\/loc>/) || [])[1]?.trim() || '';
+  const partPath = /^image-sitemap-\d{2,}\.xml$|^image-sitemaps\/part-\d{4,}\.xml$/;
+  const declared = [...imageXml.matchAll(/<sitemap>[\s\S]*?<\/sitemap>/g)].map((m) => locOf(m[0]));
+  const wanted = new Set(split ? declared : [umbrella]);
+  if (split) {
+    if (!wanted.size || wanted.size !== declared.length || declared.some((loc) => {
+      if (!loc.startsWith(`${SITE}/`)) return true;
+      const relative = loc.slice(SITE.length + 1);
+      const leaf = join(PORTAL, relative);
+      return !partPath.test(relative) || !existsSync(leaf)
+        || !/<urlset\b/.test(readFileSync(leaf, 'utf8').slice(0, 4000));
+    })) throw new Error('Invalid or missing image sitemap leaf; main sitemap was not modified.');
+  } else if (!/<urlset\b/.test(imageXml.slice(0, 4000))) {
+    throw new Error('Unknown image sitemap type; main sitemap was not modified.');
   }
+  const blocks = [...xml.matchAll(/<sitemap>[\s\S]*?<\/sitemap>/g)].map((m) => m[0]);
+  const seen = new Set();
+  let errors = 0;
+  const kept = blocks.filter((block) => {
+    const loc = locOf(block);
+    const isImage = loc === umbrella || (loc.startsWith(`${SITE}/`) && partPath.test(loc.slice(SITE.length + 1)));
+    if (!isImage) return true;
+    if (!wanted.has(loc) || seen.has(loc)) { errors++; return false; }
+    seen.add(loc);
+    return true;
+  });
+  const missing = [...wanted].filter((loc) => !seen.has(loc));
+  if (!errors && !missing.length) return;
+  if (CHECK) {
+    console.error('Invalid image sitemap topology in the main sitemap index; expected direct URL-set leaves only.');
+    process.exitCode = 1;
+    return;
+  }
+  const added = missing.map((loc) => `  <sitemap>\n    <loc>${loc}</loc>\n    <lastmod>${today()}</lastmod>\n  </sitemap>`);
+  const body = `${XML_HEAD}${INDEX_OPEN}\n${[...kept, ...added].join('\n')}\n</sitemapindex>\n`;
+  writeFileSync(file, body);
+  console.log(`sitemap-index.xml — ${wanted.size} direct image sitemap files.`);
 }
 
 /* ---------- 1. brisanje adresa kojih nema ---------- */
@@ -212,7 +237,7 @@ if (imageEntries && imageEntries.length) {
   missingFiles += 1;
 }
 
-if (!CHECK) syncSiteIndex();
+syncSiteIndex();
 
 if (!process.exitCode) {
   console.log(`SLIKOVNI SITEMAP — gotovo${totalDropped ? `, ukupno uklonjeno ${totalDropped}` : ''}${missingFiles ? ` (${missingFiles} datoteka nema)` : ''}.`);
