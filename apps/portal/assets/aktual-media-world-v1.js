@@ -2,9 +2,7 @@
   'use strict';
   const root = document.documentElement;
   const lang = root.lang === 'en' ? 'en' : 'hr';
-  const croatiaPreview = /^\/gnk-aktual(?:\/index\.html|\/)?$/.test(document.location?.pathname || '')
-    ? 'https://aktual-media-gnk-asg-nlcc.zai-ai.site/'
-    : 'https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska';
+  const croatiaPreview = 'https://aktual-media-gnk-asg-nlcc.zai-ai.site/';
   const view = document.body?.dataset?.aktualView || 'home';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const txt = v => String(v ?? '').replace(/\s+/g,' ').trim();
