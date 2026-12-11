@@ -19,6 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { fetchText, hash6, parseDate, slugify, themeFor, truncate, stripTags, decode } from './lib.mjs';
 import { looksLikeFeed, parseFeed } from './feed.mjs';
 import { buildChannel, CHANNELS } from './build.mjs';
+import { isWithdrawnItem } from './withdrawals.mjs';
+import { readArchiveData, mergeArchiveItems, assertPreservesPublishedPages } from './archive-retention-v1.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, '..');
@@ -237,17 +239,11 @@ async function harvestSource(channel, source, budget) {
 }
 
 async function runChannel(channel, report) {
-  const existing = readJSON(channelFile(channel.id), null);
-  const seen = new Map();
-  const records = [];
-
-  for (const item of existing?.items || []) {
-    if (!item?.url || !item?.title) continue;
-    const key = normUrl(item.url);
-    if (seen.has(key)) continue;
-    seen.set(key, item);
-    records.push(item);
-  }
+  const existing = readArchiveData(channelFile(channel.id),channel.id);
+  const records = mergeArchiveItems(existing.items,[]);
+  // Normalized URL dedup applies only to newly harvested entries. Previously
+  // published slugs must remain even when they share a source URL.
+  const seen = new Map(records.map(item=>[normUrl(item.url),item]));
 
   const sourceReport = [];
   let added = 0;
@@ -265,6 +261,7 @@ async function runChannel(channel, report) {
     let fresh = 0;
 
     for (const item of items) {
+      if (isWithdrawnItem(item)) continue;
       const key = normUrl(item.url);
       if (!key || seen.has(key)) continue;
       if (!isFresh(item.date)) continue;
@@ -285,6 +282,7 @@ async function runChannel(channel, report) {
         addedAt: new Date().toISOString(),
         backfilled: true
       };
+      if (isWithdrawnItem(record)) continue;
       seen.set(key, record);
       records.push(record);
       fresh += 1;
@@ -298,9 +296,8 @@ async function runChannel(channel, report) {
     });
   }
 
-  const items = records
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, STORE);
+  const items = mergeArchiveItems(existing.items,records);
+  assertPreservesPublishedPages(join(APP,'..','..','apps','portal','kanal',channel.id),items);
 
   const next = {
     version: 1,

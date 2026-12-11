@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWithdrawnItem } from './withdrawals.mjs';
+import { readArchiveData, mergeArchiveItems, assertPreservesPublishedPages } from './archive-retention-v1.mjs';
 import { fetchText, hash6, isCorrupt, ISO_DAY, parseDate, slugify, themeFor, truncate } from './lib.mjs';
 import { looksLikeFeed, parseFeed } from './feed.mjs';
 import { buildChannel, CHANNELS } from './build.mjs';
@@ -40,7 +41,8 @@ const ONLY = arg('--channel', '');
 // to keep each bounded source/build cycle within the Actions minute budget.
 const BATCH = arg('--batch', '');
 const MAX_AGE_DAYS = Number(arg('--days', '21'));
-const MAX_ITEMS = Number(arg('--max-items', '5000'));
+// Legacy --max-items must not truncate an already published archive.
+if (flag('--max-items')) console.warn('Archive retention: --max-items is deprecated; published URLs are preserved.');
 
 const readJSON = (path, fallback) => {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
@@ -53,9 +55,8 @@ const writeJSON = (path, value) => {
 function channelFile(id) { return join(DATA, `${id}.json`); }
 
 function loadChannelData(channel) {
-  const existing = readJSON(channelFile(channel.id), null);
-  if (existing && Array.isArray(existing.items)) return { ...existing, items: existing.items.filter((item) => !isWithdrawnItem(item)) };
-  return { version: 1, channel: channel.id, updatedAt: '', items: [], seen: {} };
+  const existing = readArchiveData(channelFile(channel.id),channel.id);
+  return { ...existing, items: mergeArchiveItems(existing.items,[]) };
 }
 
 const isFresh = (date) => {
@@ -145,9 +146,8 @@ export async function runChannel(channel, { dry = false, report = {} } = {}) {
   /* Zapis se ne smije odbaciti dok njegova stranica postoji: prije je ograničenje
      na 420 ostavljalo stranice bez zapisa (region-audit) i sitemap bez njih.
      Vidi scripts/region/recover-items-from-pages-v1.mjs. */
-  const merged = [...added, ...data.items]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, MAX_ITEMS);
+  const merged = mergeArchiveItems(data.items,added);
+  assertPreservesPublishedPages(join(ROOT,'apps','portal','kanal',channel.id),merged);
 
   const next = {
     version: 1,
