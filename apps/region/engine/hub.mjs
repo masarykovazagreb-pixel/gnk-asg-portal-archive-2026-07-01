@@ -946,10 +946,24 @@ export async function buildHub() {
   writePage('', hubPage());
   for (const [id, desk] of Object.entries(DESKS)) writePage(id, deskPage(id, desk));
 
+  /* lastmod se piše samo uz stvaran datum. Stranice koje ovaj ciklus gradi
+     (hub, deskovi, gradski kanali) mijenjaju se kad u svom opsegu dobiju novi
+     tekst, pa nose datum najnovijeg teksta. Statičke stranice (radio,
+     galerija, glavni gradovi…) datuma nemaju, pa ga ne izmišljamo. */
+  const sitemapDay = (value) => {
+    const day = String(value || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return '';
+    return day > TODAY ? TODAY : day;
+  };
+  const newestDay = (items) => (items || []).reduce((newest, item) => {
+    const day = sitemapDay(item && item.date);
+    return day > newest ? day : newest;
+  }, '');
+
   const entries = [
-    { loc: HUB, priority: '1.0' },
-    ...Object.keys(DESKS).map((id) => ({ loc: `${HUB}${id}/`, priority: '0.7' })),
-    ...CHANNELS.map((c) => ({ loc: c.base, priority: '0.9' })),
+    { loc: HUB, priority: '1.0', lastmod: newestDay(collect('*')) },
+    ...Object.entries(DESKS).map(([id, desk]) => ({ loc: `${HUB}${id}/`, priority: '0.7', lastmod: newestDay(collect(desk.theme, desk.filter || null)) })),
+    ...CHANNELS.map((c) => ({ loc: c.base, priority: '0.9', lastmod: newestDay(channelData(c.id).items) })),
     { loc: 'https://gnk-asg.hr/usa/', priority: '0.9' },
     // The external tjednik is linked from the hub and structured media graph, not submitted as our domain's sitemap URL.
     { loc: 'https://gnk-asg.hr/galerija/', priority: '0.6' },
@@ -960,12 +974,13 @@ export async function buildHub() {
     ...(CAPITALS.capitals || []).filter((c) => c.slug).map((c) => ({ loc: `https://gnk-asg.hr/glavni-gradovi/${c.slug}/`, priority: c.status === 'live' ? '0.8' : '0.6' })),
     ...(CAPITALS.capitals || []).filter((c) => c.slug).map((c) => ({ loc: `https://gnk-asg.hr/en/capitals/${c.slug}/`, priority: c.status === 'live' ? '0.7' : '0.5' })),
     { loc: 'https://gnk-asg.hr/radio/', priority: '0.9' },
+    { loc: 'https://gnk-asg.hr/en/radio/', priority: '0.9' },
     { loc: 'https://gnk-asg.hr/aktual-media/', priority: '0.8' },
     { loc: 'https://gnk-asg.hr/gnk-aktual/', priority: '1.0' }
   ];
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries.map((e) => `<url><loc>${e.loc}</loc><changefreq>daily</changefreq><priority>${e.priority}</priority></url>`).join('\n')}
+${entries.map((e) => `<url><loc>${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}<changefreq>daily</changefreq><priority>${e.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
 
