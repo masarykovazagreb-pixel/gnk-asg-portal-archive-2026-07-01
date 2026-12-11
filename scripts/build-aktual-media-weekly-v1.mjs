@@ -12,10 +12,13 @@ const READINESS=process.argv.includes('--readiness');
 
 const raw=JSON.parse(fs.readFileSync(NEWS,'utf8'));
 const source=Array.isArray(raw)?raw:(raw.items||[]);
+// A future-dated feed item must never move the editorial week forward.
+const now=Date.now();
+const futureDatedCount=source.filter(x=>Date.parse(x?.published_at||x?.publishedAt||'')>now).length;
 const items=source
   .filter(x=>x&&x.title&&x.url&&x.image&&x.verified!==false)
   .map(x=>({...x,_published:x.published_at||x.publishedAt||''}))
-  .filter(x=>!Number.isNaN(new Date(x._published).getTime()))
+  .filter(x=>Number.isFinite(Date.parse(x._published))&&Date.parse(x._published)<=now)
   .sort((a,b)=>new Date(b._published)-new Date(a._published));
 
 if(!items.length) throw new Error('news.json has no valid source-linked items');
@@ -38,6 +41,7 @@ if(READINESS){
     issue_week:issueWeek,
     curated_count:curated.length,
     required:8,
+    future_dated_excluded:futureDatedCount,
     curation_issue_week:curationDocument?.issue_week||null
   }));
   process.exit(0);
