@@ -202,6 +202,7 @@ const out={
   issue_id:issueId,
   issue_week:issueWeek,
   issue_date:issueDate,
+  ...(typeof curationDocument?.publication_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(curationDocument.publication_date) ? {publication_date:curationDocument.publication_date} : {}),
   curation_digest:curationDigest,
   issue_range:{from:issueWeek,to:weekEnd.toISOString().slice(0,10)},
   updated_at:maxDate.toISOString(),
