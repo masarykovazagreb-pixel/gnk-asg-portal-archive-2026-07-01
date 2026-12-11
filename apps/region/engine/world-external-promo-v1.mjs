@@ -87,7 +87,7 @@ export function applyWorldPreview(page, lang = 'hr') {
 
 // Used only for the two landing documents, after generated sections have been refreshed.
 export function normalizeLandingWorldLinks(page) {
-  return page.replace(/href="https:\/\/j1hex9qg03f0-d\.space-z\.ai\/(?:\?country=hrvatska|\?city=zagreb)?"/g, `href="${URL}"`)
+  return page.replace(/href="https:\/\/j1hex9qg03f0-d\.space-z\.ai\/\?country=hrvatska"/g, `href="${URL}"`)
     .replaceAll('href="/gnk-aktual/novosti/world-live/povezana-izdanja/"', 'href="https://gnk-asg.hr/gnk-aktual/novosti/world-live/povezana-izdanja/"')
     .replaceAll(encodeURIComponent('https://j1hex9qg03f0-d.space-z.ai/?country=hrvatska'), encodeURIComponent(URL))
     .replace('href="/gnk-aktual/media/"><strong>201 countries and territories', `href="${URL}"><strong>201 countries and territories`);

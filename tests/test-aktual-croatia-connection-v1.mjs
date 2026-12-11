@@ -10,7 +10,7 @@ test('portal and AKTUAL entry points visibly link to the external Croatia test e
   ['apps/portal/aktual-media/index.html','Hrvatska: vanjsko probno izdanje'],['apps/portal/en/aktual-media/index.html','Croatia: external test edition'],
   ['apps/portal/gnk-aktual/index.html','Hrvatska · vanjsko probno izdanje'],['apps/portal/en/gnk-aktual/index.html','Croatia · external test edition'],
  ]){
-  const html=fs.readFileSync(file,'utf8');const expected=file.endsWith('/gnk-aktual/index.html')?newLink:link;assert.ok(html.includes(`href="${expected}" rel="external noopener noreferrer">${label}`),file);
+  const html=fs.readFileSync(file,'utf8');const expected=(file==='apps/portal/index.html'||file.endsWith('/gnk-aktual/index.html'))?newLink:link;assert.ok(html.includes(`href="${expected}" rel="external noopener noreferrer">${label}`),file);
   for(const tag of ['#NerminSefić','#NerminSefic','#AKTUALMEDIA']) assert.ok(html.toLowerCase().includes(tag.toLowerCase()),`${file}: ${tag}`);
   assert.match(html,/<link rel="canonical" href="https:\/\/gnk-asg\.hr\//,file);
  }
@@ -30,12 +30,18 @@ test('Both GNK Aktual landing pages keep visual sections, live directory and cor
   const page=fs.readFileSync(`apps/portal/${prefix}gnk-aktual/index.html`,'utf8');
   assert.ok(page.includes(title), prefix);
   assert.ok(page.includes('<section class="am-zg-takeover"'), prefix);
-  for (const cls of ['am-promo-cta','am-world-preview__cta','am-zg-main','am-zg-sponsor']) {
+  for (const cls of ['am-promo-cta','am-world-preview__cta']) {
    assert.ok(page.includes(`class="${cls}" href="${newLink}"`), prefix+cls);
+  }
+  for (const cls of ['am-zg-main','am-zg-sponsor']) {
+   assert.ok(page.includes(`class="${cls}" href="https://j1hex9qg03f0-d.space-z.ai/"`), prefix+cls);
   }
   assert.ok(page.includes(`class="am-zg-actions"><a href="${newLink}"`), prefix);
   assert.ok(page.includes('href="https://gnk-asg.hr/gnk-aktual/novosti/world-live/povezana-izdanja/"'), prefix);
-  assert.ok(!page.includes('j1hex9qg03f0-d.space-z.ai'), prefix);
+  assert.ok(!page.includes('href="'+link+'"'), prefix);
+  assert.ok(!page.includes(encodeURIComponent(link)), prefix);
+  assert.ok(page.includes('href="https://j1hex9qg03f0-d.space-z.ai/"'), prefix);
+  assert.ok(page.includes('href="https://j1hex9qg03f0-d.space-z.ai/?city=zagreb"'), prefix);
  }
 });
 test('runtime reinserts the new href only on GNK Aktual, including feed failure',()=>{
@@ -79,7 +85,10 @@ test('regeneration preserves both languages, approved targets and single promo l
   assert.ok(result.includes(lang==='en'?'CLOSER THAN EVER.':'BLIŽE NEGO IKAD.'));
   assert.ok(result.includes(`class="am-zg-actions"><a href="${newLink}"`));
   assert.ok(result.includes('href="https://gnk-asg.hr/gnk-aktual/novosti/world-live/povezana-izdanja/"'));
-  assert.ok(!result.includes('j1hex9qg03f0-d.space-z.ai'));
+  assert.ok(!result.includes('href="'+link+'"'));
+  assert.ok(!result.includes(encodeURIComponent(link)));
+  assert.ok(result.includes('href="https://j1hex9qg03f0-d.space-z.ai/"'));
+  assert.ok(result.includes('href="https://j1hex9qg03f0-d.space-z.ai/?city=zagreb"'));
   assert.equal(normalizeLandingWorldLinks(applyWorldPreview(result,lang)),result);
  }
 });
