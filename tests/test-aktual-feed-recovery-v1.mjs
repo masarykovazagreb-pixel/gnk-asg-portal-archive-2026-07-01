@@ -21,7 +21,7 @@ test('retries network and invalid JSON, shows sourced news without requiring an 
   assert.equal(calls.length,2);assert.match(calls[1].url,/^\/data\/news\.json\?v=/);
   assert.match(nodes.amLead.innerHTML,/Original report/);assert.match(nodes.amLead.innerHTML,/https:\/\/example.org\/news/);
   assert.match(nodes.amLead.innerHTML,/class="am-plate"/);assert.match(nodes.amFeedStatus.textContent,/1 stavki/);
-  assert.match(nodes.amSectionNav.innerHTML,/country=hrvatska/);
+  assert.match(nodes.amSectionNav.innerHTML,/https:\/\/aktual-media-gnk-asg-nlcc\.zai-ai\.site\//);
  }
 });
 test('rejects unsafe, unsourced, undated, unverified and future headlines',async()=>{
@@ -34,7 +34,7 @@ test('empty or unavailable feed gives explicit alternatives instead of blank spa
  for(const lang of ['hr','en']){
   const {nodes,calls}=await run(lang,[{ok:false},{ok:false}]);assert.equal(calls.length,2);
   assert.match(nodes.amLead.innerHTML,/\/gnk-aktual\/media\/hrvatska\//);
-  assert.match(nodes.amLead.innerHTML,/https:\/\/j1hex9qg03f0-d\.space-z\.ai\/\?country=hrvatska/);
+  assert.match(nodes.amLead.innerHTML,/https:\/\/aktual-media-gnk-asg-nlcc\.zai-ai\.site\//);
   assert.match(nodes.amFeedStatus.textContent,lang==='hr'?/nema dostupnih naslova/:/No headlines/);
  }
 });
