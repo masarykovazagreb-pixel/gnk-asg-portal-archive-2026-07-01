@@ -36,29 +36,14 @@ jobs:
           for(const r of routes) if(r.pattern.includes('gnk-asg.hr/aktual')||r.pattern==='gnk-asg.hr/*')console.log(r.pattern,r.script||'bypass')
           const scripts=await check('accounts/'+ACCOUNT+'/workers/scripts','Workers scripts')
           console.log('Matching scripts',scripts.filter(s=>/aktual/i.test(s.id)).map(s=>s.id))
+          const base='accounts/'+ACCOUNT+'/'
+          const worker='workers/scripts/gnk-asg-aktual-v10-isolated/'
+          for(const [path,key] of [[worker+'deployments','version'],[worker+'schedules','cron'],['storage/kv/namespaces','KV'],['d1/database','D1'],['workers/account-settings','plan'],['workers/durable_objects/namespaces','DO']]){
+            try{
+              const result=await check(base+path,key)
+              if(key==='version')console.log('VERSION',result.deployments[0].versions)
+              if(key==='cron')console.log('CHECK cron',result.schedules?.map(s=>s.cron))
+              if(key==='plan')console.log('CHECK plan',result.usage_model,result.default_usage_model)
+            }catch(e){console.log('CHECK',key,e.message)}
+          }
           JS
-  publish:
-    needs: inspect
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: aktual-v10-edge
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /aktual-v10-edge/
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm ci --no-fund --no-audit --ignore-scripts
-      - run: node_modules/.bin/wrangler deploy --dry-run
-      - name: Deploy exact SHA and verify isolated routes
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_SEND_METRICS: 'false'
-        run: node deploy.mjs
