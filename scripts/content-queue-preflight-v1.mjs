@@ -133,7 +133,11 @@ export function preflightContentQueue({root=process.cwd(),now=new Date(process.e
     }
     dueRoutes.add(route);
     if(held.has(item.slug))errors.push(item.id+': active editorial hold');
-    try{readDeskCover(root,html);}catch(error){errors.push(item.id+': '+error.message);}
+    try{
+      const cover=readDeskCover(root,html);
+      const section=item.category==='kolumne'?'gnk-aktual/kolumne':item.category;
+      if(cover&&route!=='/'+section+'/'+item.slug+'/')throw new Error('desk canonical does not match the queue section and slug');
+    }catch(error){errors.push(item.id+': '+error.message);}
     checked.push({
       id:item.id,
       source,

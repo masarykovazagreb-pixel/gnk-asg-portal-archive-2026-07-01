@@ -64,6 +64,9 @@ try{
   write(intake,'wrong content');
   check('corrupt desk cover blocked before publication',1,/invalid desk cover bytes/);
   fs.writeFileSync(path.join(root,intake),deskCover);
+  write('content/factory-queue/komentari/test-odobrenje.html',htmlWithCover.replace('/komentari/test-odobrenje/','/analize/test-odobrenje/'));
+  check('a desk cover cannot publish under the wrong section',1,/desk canonical does not match/);
+  write('content/factory-queue/komentari/test-odobrenje.html',htmlWithCover);
   check('desk cover can accompany a content-only batch',0,/"ok": true/);
   assert.equal(fs.existsSync(path.join(root,delivery)),false,'preflight must not materialize public assets');
   write(delivery,'old asset is never overwritten');
