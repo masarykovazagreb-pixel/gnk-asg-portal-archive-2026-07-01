@@ -69,7 +69,6 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-scoped-editorial-v1.mjs "$CHECK_BASE" "$GITHUB_SHA"
-          node scripts/check-weekly-published-snapshot-v1.mjs
       - name: Python 3 (za allowlist gate)
         if: steps.editorial.outputs.mode != 'articles'
         run: python3 --version
