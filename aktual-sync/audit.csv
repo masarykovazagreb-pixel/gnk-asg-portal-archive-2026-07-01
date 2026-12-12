@@ -5,6 +5,19 @@ slovenija,Delo,https://www.delo.si/rss,200,rss,sl,sl,60,60,60,60,1797018296,1797
 slovenija,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 slovenija,Planet Siol.net,https://siol.net/feeds/latest2,200,rss,sl,sl,50,50,50,50,1797033600,1797043013,selected
 slovenija,Finance.si,https://www.finance.si/rss,404,,,,,,,,,1797043013,HTTPError
+slovenija,rtvslo.si,https://www.rtvslo.si/feeds/01.xml,200,rss,,sl,20,20,20,20,1797061231,1797069029,selected
+slovenija,dnevnik.si,https://www.dnevnik.si/rss,404,,,,,,,,,1797069029,HTTPError
+slovenija,siol.net,https://siol.net/feeds/latest,200,rss,sl,sl,15,15,15,15,1797068880,1797069029,same_publisher
+slovenija,zurnal24.si,https://www.zurnal24.si/feeds/latest,200,rss,sl,sl,50,50,50,50,1797067740,1797069029,selected
+slovenija,slovenskenovice.si,https://www.slovenskenovice.si/rss,200,rss,sl,sl,60,60,60,60,1797067380,1797069029,selected
+slovenija,sta.si,https://www.sta.si/rss,403,,,,,,,,,1797069029,HTTPError
+slovenija,n1info.si,https://n1info.si/feed/,200,rss,,sl,50,50,50,50,1797068912,1797069029,selected
+slovenija,sloveniatimes.com,https://sloveniatimes.com/rss,403,,,,,,,,,1797069029,HTTPError
+slovenija,english.sta.si,https://english.sta.si/rss,403,,,,,,,,,1797069029,HTTPError
+slovenija,mladina.si,https://www.mladina.si/rss/,404,,,,,,,,,1797069029,HTTPError
+slovenija,metropolitan.si,https://www.metropolitan.si/rss/,200,rss,sl,sl,20,20,20,20,1797066000,1797069029,selected
+slovenija,primorske.si,https://www.primorske.si/rss,404,,,,,,,,,1797069029,HTTPError
+slovenija,sportklub.si,https://www.sportklub.si/feed/,404,,,,,,,,,1797069029,HTTPError
 slovenija,Google News,https://news.google.com/rss?hl=sl&gl=SI&ceid=SI:sl,200,rss,sl,sl,34,34,0,0,1797026345,1797042929,selected
 slovenija,Google Sport,https://news.google.com/rss?hl=sl&gl=SI&ceid=SI:sl&topic=SPORT,200,rss,sl,sl,34,34,0,0,1797026345,1797042929,same_publisher
 hrvatska,Jutarnji list,https://www.jutarnji.hr/feed,200,rss,,hr,50,50,50,50,1797028509,1797042929,selected
@@ -31,15 +44,69 @@ hrvatska,www.rijekadanas.com,https://www.rijekadanas.com/feed/,200,rss,hr,hr,15,
 hrvatska,www.zadarskilist.hr,https://www.zadarskilist.hr/feed/,200,rss,en-US,hr,10,10,10,10,1797040812,1797043013,selected
 hrvatska,hr.n1info.com,https://hr.n1info.com/feed/,200,rss,,hr,50,50,50,50,1797025794,1797043014,selected
 hrvatska,netokracija.com,https://netokracija.com/feed,202,,,,,,,,,1797043014,ParseError
-hrvatska,www.croatiaweek.com,https://www.croatiaweek.com/feed/,200,rss,en-US,en,10,10,10,10,1797021238,1797043014,language
+hrvatska,www.croatiaweek.com,https://www.croatiaweek.com/feed/,200,rss,en-US,en,10,10,10,10,1797021238,1797043014,selected
+hrvatska,total-croatia-news.com,https://www.total-croatia-news.com/feed/,200,rss,en-US,en,10,10,10,0,1797034580,1797069029,selected
+hrvatska,thedubrovniktimes.com,https://www.thedubrovniktimes.com/news/croatia?format=feed&type=rss,403,,,,,,,,,1797069029,HTTPError
+hrvatska,timeout.com,https://www.timeout.com/croatia/news/rss,404,,,,,,,,,1797069029,HTTPError
+hrvatska,croatiansports.com,https://www.croatiansports.com/feed/,200,rss,en,en,10,10,10,0,1797044937,1797069030,selected
+hrvatska,croatiarecords.hr,https://www.croatiarecords.hr/feed/,0,,,,,,,,,1797069030,ProxyError
+hrvatska,muzika.hr,https://www.muzika.hr/feed/,200,rss,hr,hr,50,50,50,0,1797006734,1797069030,selected
+hrvatska,ravnododna.com,https://ravnododna.com/feed/,200,rss,hr,hr,10,10,10,10,1797065584,1797069030,selected
+hrvatska,sound-report.com,https://www.sound-report.com/rss,200,rss,en-US,hr,10,10,10,0,1797014723,1797069030,selected
+hrvatska,sportnet.hr,https://sportnet.hr/rss/,200,rss,hr,hr,50,50,50,50,1797068040,1797069030,selected
+hrvatska,germanijak.hr,https://www.germanijak.hr/rss,200,,,,,,,,,1797069030,ParseError
+hrvatska,jabuka.tv,https://www.jabuka.tv/feed/,200,,,,,,,,,1797069030,ParseError
+hrvatska,hns.family,https://www.hns.family/rss/,200,rss,hr,hr,50,50,50,50,1797019200,1797069030,selected
+hrvatska,fiuman.hr,https://www.fiuman.hr/feed/,200,rss,hr,hr,10,10,10,0,1797063379,1797069030,selected
+hrvatska,kompare.hr,https://kompare.hr/blog/feed/,404,,,,,,,,,1797069030,HTTPError
+hrvatska,ziher.hr,https://www.ziher.hr/feed/,200,rss,hr,hr,10,10,10,0,1797066027,1797069030,selected
+hrvatska,zivotinje.hr,https://www.zivotinje.hr/feed/,0,,,,,,,,,1797069030,ProxyError
+hrvatska,prijatelji-zivotinja.hr,https://www.prijatelji-zivotinja.hr/rss.php,404,,,,,,,,,1797069030,HTTPError
+hrvatska,veterina.com.hr,https://www.veterina.com.hr/feed/,200,rss,hr,hr,10,10,10,0,1796942771,1797069031,selected
+hrvatska,zagreb.info,https://www.zagreb.info/kucni-ljubimci/feed/,200,,,,,,,,,1797069031,ParseError
+hrvatska,pasoddy.com,https://www.pasoddy.com/feed/,403,,,,,,,,,1797069031,HTTPError
+hrvatska,novilist.hr,https://www.novilist.hr/life/ljubimci/feed/,404,,,,,,,,,1797069031,HTTPError
+hrvatska,dalmacijadanas.hr,https://www.dalmacijadanas.hr/category/ljubimci/feed/,200,rss,,,0,0,0,0,0,1797069031,empty
+hrvatska,glasistre.hr,https://www.glasistre.hr/rss,200,rss,,hr,50,50,50,50,1797068236,1797069031,selected
+hrvatska,glas-slavonije.hr,https://www.glas-slavonije.hr/rss,404,,,,,,,,,1797069031,HTTPError
+hrvatska,novosti.hr,https://www.novosti.hr/feed/,200,rss,hr,hr,10,10,10,0,1797066590,1797069031,selected
+hrvatska,vecernji.hr,https://www.vecernji.hr/rss/sport/,404,,,,,,,,,1797069031,HTTPError
+hrvatska,radiodalmacija.hr,https://www.radiodalmacija.hr/feed/,200,rss,hr,hr,10,10,10,0,1796374714,1797069031,stale_or_undated
+hrvatska,hrvatskarijec.rs,https://www.hrvatskarijec.rs/feed/,200,,,,,,,,,1797069031,ParseError
+hrvatska,autonet.hr,https://www.autonet.hr/feed/,200,,,,,,,,,1797069031,ParseError
+hrvatska,journal.hr,https://www.journal.hr/feed/,200,rss,hr,hr,10,10,10,0,1797068702,1797069032,selected
+hrvatska,zagorje.com,https://www.zagorje.com/rss,200,rss,,hr,50,50,50,0,1797068760,1797069032,selected
+hrvatska,sibenskiportal.hr,https://sibenskiportal.hr/feed/,200,,,,,,,,,1797069032,ParseError
+hrvatska,klikaj.hr,https://www.klikaj.hr/feed/,200,rss,hr,hr,10,10,10,10,1797060142,1797069032,selected
+hrvatska,osijek031.com,https://www.osijek031.com/rss.php,200,rss,hr,hr,10,10,10,0,1797068338,1797069032,selected
+hrvatska,zagreb.hr,https://www.zagreb.hr/rss.aspx,200,,,,,,,,,1797069032,ParseError
+hrvatska,zagorje-international.hr,https://www.zagorje-international.hr/feed/,200,rss,hr,hr,20,20,20,20,1797068489,1797069032,selected
+hrvatska,dubrovniknet.hr,https://www.dubrovniknet.hr/feed/,200,rss,hr,hr,10,10,10,0,1797059983,1797069032,selected
 hrvatska,Google News,https://news.google.com/rss?hl=hr&gl=HR&ceid=HR:hr,200,rss,en-US,en,38,38,0,0,1797042540,1797042929,wrong_country
 hrvatska,Google Sport,https://news.google.com/rss?hl=hr&gl=HR&ceid=HR:hr&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042929,wrong_country
 bih,Klix.ba,https://www.klix.ba/rss,200,rss,bs-ba,hr,30,30,30,30,1797029640,1797042930,selected
 bih,Avaz,https://www.avaz.ba/rss/novosti,200,rss,bs-ba,hr,10,10,10,10,1797032786,1797042930,selected
 bih,FENA,https://www.fena.ba/rss,200,rss,,hr,100,100,100,100,1797022184,1797042930,selected
 bih,Dnevnik.ba,https://www.dnevnik.ba/rss.xml,200,rss,,hr,81,81,81,81,1797013125,1797043014,selected
-bih,OCCRP,https://www.occrp.org/en/feed/,200,rss,en,en,60,60,60,60,1797013020,1797043014,language
+bih,OCCRP,https://www.occrp.org/en/feed/,200,rss,en,en,60,60,60,60,1797013020,1797043014,selected
 bih,BiznisInfo.ba,https://www.biznisinfo.ba/feed/,200,rss,bs-BA,hr,10,10,10,0,1797009993,1797043014,selected
+bih,sarajevotimes.com,https://www.sarajevotimes.com/feed/,200,rss,en-US,en,5,5,5,5,1797067800,1797069032,selected
+bih,sarajevotimes.com,https://sarajevotimes.com/feed/,200,rss,en-US,en,5,5,5,5,1797067800,1797069033,same_publisher
+bih,nezavisne.com,https://www.nezavisne.com/rss/novosti,200,rss,sr-Latn,hr,15,15,15,15,1797068602,1797069033,selected
+bih,vecernji.ba,https://www.vecernji.ba/rss,200,rss,hr-hr,hr,20,20,20,20,1797068160,1797069033,selected
+bih,slobodna-bosna.ba,https://www.slobodna-bosna.ba/rss,404,,,,,,,,,1797069033,HTTPError
+bih,radiosarajevo.ba,https://radiosarajevo.ba/rss,200,feed,,hr,25,25,25,25,1797068700,1797069033,selected
+bih,zenit.ba,https://www.zenit.ba/feed/,200,rss,bs-BA,hr,30,30,30,0,1797068645,1797069033,selected
+bih,ba.n1info.com,https://ba.n1info.com/feed/,200,rss,,hr,50,50,50,50,1797068922,1797069033,selected
+bih,n1info.ba,https://n1info.ba/feed/,200,rss,,hr,50,50,50,50,1797068922,1797069033,same_publisher
+bih,bljesak.info,https://www.bljesak.info/rss,404,,,,,,,,,1797069033,HTTPError
+bih,fokus.ba,https://www.fokus.ba/feed/,200,rss,bs-BA,hr,40,40,40,40,1797068969,1797069033,selected
+bih,oslobodjenje.ba,https://www.oslobodjenje.ba/rss,404,,,,,,,,,1797069033,HTTPError
+bih,jabuka.tv,https://www.jabuka.tv/feed/,200,,,,,,,,,1797069030,ParseError
+bih,hercegovina.info,https://www.hercegovina.info/rss,200,,,,,,,,,1797069034,ParseError
+bih,sport1.oslobodjenje.ba,https://www.sport1.oslobodjenje.ba/rss,0,,,,,,,,,1797069034,ProxyError
+bih,banjaluka.com,https://www.banjaluka.com/feed/,200,rss,bs-BA,hr,10,10,10,10,1797065372,1797069034,selected
+bih,buka.com,https://www.buka.com/feed/,0,,,,,,,,,1797069034,ProxyError
 bih,Google News,https://news.google.com/rss?hl=bs&gl=BA&ceid=BA:bs,200,rss,en-US,en,38,38,0,0,1797042540,1797042929,wrong_country
 bih,Google Sport,https://news.google.com/rss?hl=bs&gl=BA&ceid=BA:bs&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042930,wrong_country
 srbija,B92,https://www.b92.net/rss/vesti.xml,404,,,,,,,,,1797042930,HTTPError
@@ -47,16 +114,58 @@ srbija,Blic,https://www.blic.rs/rss/vesti,200,rss,,hr,70,70,70,0,1797033780,1797
 srbija,Danas,https://www.danas.rs/rss,200,rss,sr-RS,hr,50,50,50,50,1797031982,1797042930,selected
 srbija,Blic,https://www.blic.rs/rss/danasnje-vesti,200,rss,,hr,70,70,70,0,1797033780,1797043014,same_publisher
 srbija,Biznis.rs,https://biznis.rs/feed/,200,rss,sr-RS,hr,50,50,50,50,1797007560,1797043014,selected
+srbija,danas.rs,https://www.danas.rs/feed/,200,rss,sr-RS,hr,50,50,50,50,1797068977,1797069034,same_publisher
+srbija,politika.rs,https://www.politika.rs/rss/,403,,,,,,,,,1797069034,HTTPError
+srbija,n1info.rs,https://n1info.rs/feed/,200,rss,,hr,50,50,50,50,1797068842,1797069034,selected
+srbija,nova.rs,https://nova.rs/feed/,200,rss,,hr,50,50,50,50,1797068948,1797069034,selected
+srbija,vreme.com,https://vreme.com/feed/,200,rss,sr-RS,hr,12,12,12,12,1797068934,1797069034,selected
+srbija,rts.rs,https://www.rts.rs/vesti/rss.html,200,rss,sr,sr,20,20,20,0,1797068951,1797069034,selected
+srbija,telegraf.rs,https://www.telegraf.rs/rss,200,rss,,hr,20,20,20,0,1797068857,1797069034,selected
+srbija,bizlife.rs,https://www.bizlife.rs/feed/,200,rss,sr-RS,hr,10,10,10,0,1797067800,1797069034,selected
+srbija,021.rs,https://www.021.rs/rss/all,200,rss,,hr,10,10,10,10,1797068876,1797069034,selected
+srbija,serbianmonitor.com,https://www.serbianmonitor.com/en/feed/,200,rss,en-US,en,10,10,10,0,1797033996,1797069034,selected
+srbija,insajder.net,https://insajder.net/feed,200,rss,sr,hr,100,100,100,100,1797065400,1797069034,selected
+srbija,sportklub.n1info.rs,https://sportklub.n1info.rs/feed/,200,rss,,hr,50,50,50,0,1797066941,1797069035,selected
+srbija,juznevesti.com,https://www.juznevesti.com/feed/,200,rss,sr-RS,hr,10,10,10,10,1797064740,1797069035,selected
+srbija,balkaninsight.com,https://balkaninsight.com/feed/,200,rss,en-US,en,90,90,90,90,1797003250,1797069035,language
 srbija,Google News,https://news.google.com/rss?hl=sr&gl=RS&ceid=RS:sr,200,rss,sr,hr,33,33,0,0,1797028680,1797042930,selected
 srbija,Google Sport,https://news.google.com/rss?hl=sr&gl=RS&ceid=RS:sr&topic=SPORT,200,rss,sr,hr,33,33,0,0,1797028680,1797042930,same_publisher
 crna-gora,Vijesti.me,https://www.vijesti.me/rss,200,rss,,hr,30,30,30,30,1797026940,1797042930,selected
+crna-gora,cdm.me,https://www.cdm.me/feed/,403,,,,,,,,,1797069035,HTTPError
+crna-gora,portalanalitika.me,https://www.portalanalitika.me/rss,200,,,,,,,,,1797069035,ParseError
+crna-gora,dan.co.me,https://www.dan.co.me/rss,404,,,,,,,,,1797069035,HTTPError
+crna-gora,rtcg.me,https://www.rtcg.me/rss.xml,404,,,,,,,,,1797069035,HTTPError
+crna-gora,antenam.net,https://www.antenam.net/rss,404,,,,,,,,,1797069035,HTTPError
+crna-gora,bankar.me,https://www.bankar.me/feed/,200,rss,en-US,hr,4,4,4,0,1784030739,1797069035,stale_or_undated
+crna-gora,aktuelno.me,https://www.aktuelno.me/feed/,200,rss,cnr,hr,59,59,59,59,1797068520,1797069035,selected
+crna-gora,cdm.me,https://www.cdm.me/english/feed/,403,,,,,,,,,1797069035,HTTPError
+crna-gora,portalanalitika.me,https://www.portalanalitika.me/feed/,404,,,,,,,,,1797069035,HTTPError
 crna-gora,Google News,https://news.google.com/rss?hl=srp&gl=ME&ceid=ME:srp,200,rss,en-US,en,38,38,0,0,1797042540,1797042930,wrong_country
 crna-gora,Google Sport,https://news.google.com/rss?hl=srp&gl=ME&ceid=ME:srp&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042930,wrong_country
 makedonija,Kanal 5,https://kanal5.com.mk/rss,200,,,,,,,,,1797042931,ParseError
 makedonija,Kajgana,https://kajgana.com/rss.xml,200,rss,mk,mk,10,10,10,10,1797001083,1797043014,selected
+makedonija,sdk.mk,https://sdk.mk/index.php/feed/,404,,,,,,,,,1797069035,HTTPError
+makedonija,telma.com.mk,https://telma.com.mk/feed/,200,rss,mk-MK,mk,12,12,12,11,1797068661,1797069036,selected
+makedonija,slobodenpecat.mk,https://www.slobodenpecat.mk/feed/,200,rss,mk-MK,mk,10,10,10,10,1797068600,1797069036,selected
+makedonija,vecer.press,https://www.vecer.press/feed/,200,rss,mk-MK,mk,20,20,20,20,1797067148,1797069036,selected
+makedonija,meta.mk,https://meta.mk/feed/,200,rss,mk-MK,mk,20,20,20,20,1797066804,1797069036,selected
+makedonija,english.republika.mk,https://english.republika.mk/feed/,200,rss,en-US,en,10,10,10,0,1797032897,1797069036,selected
+makedonija,mkd.mk,https://www.mkd.mk/feed/,200,rss,mk-MK,mk,10,10,10,10,1797066335,1797069036,selected
+makedonija,a1on.mk,https://a1on.mk/feed/,200,rss,en-US,mk,10,10,10,10,1797067958,1797069036,selected
+makedonija,kanal5.com.mk,https://kanal5.com.mk/rss.aspx,200,rss,,mk,20,20,20,20,1797072120,1797069036,selected
+makedonija,fokus.mk,https://fokus.mk/feed/,200,rss,mk-MK,mk,10,10,10,0,1797064456,1797069036,selected
+makedonija,mia.mk,https://www.mia.mk/en/rss,0,,,,,,,,,1797069036,ProxyError
 makedonija,Google News,https://news.google.com/rss?hl=mk&gl=MK&ceid=MK:mk,200,rss,en-US,en,38,38,0,0,1797042540,1797042930,wrong_country
 makedonija,Google Sport,https://news.google.com/rss?hl=mk&gl=MK&ceid=MK:mk&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042930,wrong_country
-albanija,Tirana Times,https://www.tiranatimes.com/feed/,200,rss,en-US,en,11,11,11,0,1797014967,1797043014,language
+albanija,Tirana Times,https://www.tiranatimes.com/feed/,200,rss,en-US,en,11,11,11,0,1797014967,1797043014,selected
+albanija,balkanweb.com,https://www.balkanweb.com/feed/,200,rss,sq,sq,10,10,10,0,1797068272,1797069036,selected
+albanija,top-channel.tv,https://top-channel.tv/feed/,403,,,,,,,,,1797069036,HTTPError
+albanija,abcnews.al,https://abcnews.al/feed/,0,,,,,,,,,1797069036,ProxyError
+albanija,gazetatema.net,https://www.gazetatema.net/feed/,200,,,,,,,,,1797069036,ParseError
+albanija,shqiptarja.com,https://shqiptarja.com/rss,404,,,,,,,,,1797069036,HTTPError
+albanija,euronews.al,https://euronews.al/feed/,0,,,,,,,,,1797069036,ProxyError
+albanija,euronews.al,https://euronews.al/en/feed/,0,,,,,,,,,1797069036,ProxyError
+albanija,oranews.tv,https://www.oranews.tv/rss,404,,,,,,,,,1797069036,HTTPError
 albanija,Google News,https://news.google.com/rss?hl=sq&gl=AL&ceid=AL:sq,200,rss,en-US,en,38,38,0,0,1797042540,1797042931,wrong_country
 albanija,Google Sport,https://news.google.com/rss?hl=sq&gl=AL&ceid=AL:sq&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042931,wrong_country
 bugarska,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
@@ -108,16 +217,18 @@ poljska,Google News,https://news.google.com/rss?hl=pl&gl=PL&ceid=PL:pl,200,rss,p
 poljska,Google Sport,https://news.google.com/rss?hl=pl&gl=PL&ceid=PL:pl&topic=SPORT,200,rss,pl,pl,30,30,0,0,1797032198,1797042932,same_publisher
 njemacka,Tagesschau,https://www.tagesschau.de/xml/rss2/,200,rss,de,de,40,40,40,0,1797042241,1797042933,selected
 njemacka,Spiegel,https://www.spiegel.de/schlagzeilen/index.rss,200,rss,de,de,30,30,30,30,1797036480,1797042933,selected
-njemacka,Deutsche Welle (EN),https://rss.dw.com/rdf/rss-en-all,200,rdf,,en,144,144,144,0,1797034440,1797043016,language
+njemacka,Deutsche Welle (EN),https://rss.dw.com/rdf/rss-en-all,200,rdf,,en,144,144,144,0,1797034440,1797043016,selected
 njemacka,Der Spiegel — International,https://www.spiegel.de/international/index.rss,200,rss,de,en,20,20,20,20,1796040780,1797043016,stale_or_undated
 njemacka,Tagesschau,https://www.tagesschau.de/infoservices/alle-meldungen-100~rss2.xml,200,rss,de,de,40,40,40,0,1797042241,1797043016,same_publisher
 njemacka,Die Zeit,https://newsfeed.zeit.de/index,0,,,,,,,,,1797043016,ProxyError
 njemacka,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 njemacka,DIE WELT,https://www.welt.de/feeds/latest.rss,200,rss,de,de,30,30,30,30,1797041689,1797043016,selected
-njemacka,The Decoder,https://the-decoder.com/feed/,200,rss,en-US,en,10,10,10,10,1797021953,1797043016,language
+njemacka,The Decoder,https://the-decoder.com/feed/,200,rss,en-US,en,10,10,10,10,1797021953,1797043016,selected
 njemacka,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
 njemacka,FOCUS Online,https://rss.focus.de/fol/XML/rss_folnews.xml,404,,,,,,,,,1797043016,HTTPError
 njemacka,Aktuell - FAZ.NET,https://www.faz.net/rss/aktuell/,200,rss,de-de,de,173,173,173,173,1797042273,1797043016,selected
+njemacka,dw.com,https://www.dw.com/en/top-stories/rss,404,,,,,,,,,1797069037,HTTPError
+njemacka,thelocal.de,https://www.thelocal.de/feeds/rss.php,200,rss,en-us,en,20,20,20,20,1797066735,1797069037,selected
 njemacka,Google News,https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de,200,rss,de,de,34,34,0,0,1797030865,1797042932,selected
 njemacka,Google Sport,https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de&topic=SPORT,200,rss,de,de,34,34,0,0,1797030865,1797042932,same_publisher
 svajcarska,Tages Anzeiger,https://partner-feeds.publishing.tamedia.ch/rss/tagesanzeiger/,200,rss,de,de,63,63,63,63,1797035540,1797043016,selected
@@ -129,8 +240,8 @@ lihtenstajn,Google News,https://news.google.com/rss?hl=de&gl=LI&ceid=LI:de,200,r
 francuska,Le Monde,https://www.lemonde.fr/rss/une.xml,200,rss,fr,fr,16,16,16,16,1797041024,1797042934,selected
 francuska,Le Figaro,https://www.lefigaro.fr/rss/figaro_actualites.xml,200,rss,fr,fr,19,19,19,18,1797041463,1797042934,selected
 francuska,France24,https://www.france24.com/fr/rss,200,rss,fr,fr,24,24,24,22,1797029106,1797042934,selected
-francuska,France 24,https://www.france24.com/en/rss,200,rss,en,en,24,24,24,24,1797025824,1797043016,language
-francuska,Le Monde,https://www.lemonde.fr/en/rss/une.xml,200,rss,en,en,14,14,14,14,1797041436,1797043016,language
+francuska,France 24,https://www.france24.com/en/rss,200,rss,en,en,24,24,24,24,1797025824,1797043016,same_publisher
+francuska,Le Monde,https://www.lemonde.fr/en/rss/une.xml,200,rss,en,en,14,14,14,14,1797041436,1797043016,same_publisher
 francuska,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 francuska,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
 francuska,France 24 Arabic,https://www.france24.com/ar/rss,200,rss,ar,ar,24,24,24,23,1797026710,1797043016,language
@@ -151,7 +262,7 @@ italija,Repubblica,https://www.repubblica.it/rss/homepage/rss2.0.xml,200,rss,it-
 italija,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 italija,ANSA English,https://www.ansa.it/english/english_rss.xml,200,rss,it,en,64,64,64,0,1797009652,1797043017,same_publisher
 italija,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
-italija,The Local,https://feeds.thelocal.com/rss/it,200,rss,en-us,en,20,20,20,20,1796999622,1797043017,language
+italija,The Local,https://feeds.thelocal.com/rss/it,200,rss,en-us,en,20,20,20,20,1796999622,1797043017,selected
 italija,RSS DiariodelWeb.it,https://www.diariodelweb.it/rss/home/,200,rss,it,it,25,25,25,25,1670574660,1797043017,stale_or_undated
 italija,Fanpage,https://www.fanpage.it/feed/,200,rss,it-IT,it,40,40,40,40,1797031380,1797043017,selected
 italija,Libero Quotidiano,https://www.liberoquotidiano.it/rss.xml,404,,,,,,,,,1797043017,HTTPError
@@ -159,7 +270,7 @@ italija,Il Mattino Web,https://www.ilmattino.it/?sez=XML&args&p=search&args[box]
 italija,Milan News,https://www.milannews.it/rss/,200,rss,,it,20,20,20,20,1797034319,1797043017,selected
 italija,Internazionale,https://www.internazionale.it/sitemaps/rss.xml,200,rss,,it,96,96,96,96,1797010072,1797043017,selected
 italija,Panorama,https://www.panorama.it/feeds/feed.rss,200,rss,it-IT,it,10,10,10,0,1797024129,1797043017,selected
-italija,Italy | The Guardian,https://www.theguardian.com/world/italy/rss,200,rss,en-gb,en,20,20,20,20,1796968849,1797043017,language
+italija,Italy | The Guardian,https://www.theguardian.com/world/italy/rss,200,rss,en-gb,en,20,20,20,20,1796968849,1797043017,selected
 italija,Il Post,https://www.ilpost.it/feed/,403,,,,,,,,,1797043017,HTTPError
 italija,Google News,https://news.google.com/rss?hl=it&gl=IT&ceid=IT:it,200,rss,it,it,34,34,0,0,1797042613,1797042934,selected
 italija,Google Sport,https://news.google.com/rss?hl=it&gl=IT&ceid=IT:it&topic=SPORT,200,rss,it,it,34,34,0,0,1797042733,1797042934,same_publisher
@@ -169,13 +280,13 @@ spanjolska,ABC,https://www.abc.es/rss/feeds/abc_portada.xml,200,rss,es-es,es,20,
 spanjolska,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 spanjolska,EL PAIS,https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada,200,rss,es,es,157,157,157,156,1797026935,1797043017,selected
 spanjolska,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
-spanjolska,The Local,https://feeds.thelocal.com/rss/es,200,rss,en-us,en,20,20,20,20,1796986640,1797043017,language
+spanjolska,The Local,https://feeds.thelocal.com/rss/es,200,rss,en-us,en,20,20,20,20,1796986640,1797043017,selected
 spanjolska,España,https://rss.elconfidencial.com/espana/,200,feed,es-es,es,15,15,15,15,1797040800,1797043018,selected
 spanjolska,ElDiario.es - ElDiario.es,https://www.eldiario.es/rss/,200,rss,es,es,112,112,112,111,1797029280,1797043018,selected
 spanjolska,Portada // expansion,https://e00-expansion.uecdn.es/rss/portada.xml,200,rss,es,es,72,72,72,72,1793850707,1797043018,stale_or_undated
 spanjolska,El Periódico - portada,https://www.elperiodico.com/es/rss/rss_portada.xml,406,,,,,,,,,1797043018,HTTPError
 spanjolska,huffingtonpost.es,https://www.huffingtonpost.es/feeds/index.xml,200,rss,es-ES,es,45,45,45,0,1797030968,1797043018,selected
-spanjolska,Euro Weekly News Spain,https://www.euroweeklynews.com/feed/,200,rss,en-GB,en,30,30,30,30,1797032214,1797043018,language
+spanjolska,Euro Weekly News Spain,https://www.euroweeklynews.com/feed/,200,rss,en-GB,en,30,30,30,30,1797032214,1797043018,selected
 spanjolska,Agencia EFE | www.efe.com | English edition,https://www.efe.com/efe/english/4/rss,200,,,,,,,,,1797043018,ParseError
 spanjolska,Google News,https://news.google.com/rss?hl=es&gl=ES&ceid=ES:es,200,rss,es,es,34,34,0,0,1797037111,1797042935,selected
 spanjolska,Google Sport,https://news.google.com/rss?hl=es&gl=ES&ceid=ES:es&topic=SPORT,200,rss,es,es,34,34,0,0,1797038982,1797042935,same_publisher
@@ -243,7 +354,7 @@ irsla,Irish Mirror - Home,https://www.irishmirror.ie/?service=rss,200,rss,en-gb,
 irsla,Google News,https://news.google.com/rss?hl=en&gl=IE&ceid=IE:en,200,rss,en-IE,en,38,38,0,0,1797037200,1797042936,selected
 irsla,Google Sport,https://news.google.com/rss?hl=en&gl=IE&ceid=IE:en&topic=SPORT,200,rss,en-IE,en,38,38,0,0,1797037200,1797042936,same_publisher
 nizozemska,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
-nizozemska,Bellingcat,https://www.bellingcat.com/feed/,200,rss,en-US,en,10,10,10,0,1796486313,1797043020,language
+nizozemska,Bellingcat,https://www.bellingcat.com/feed/,200,rss,en-US,en,10,10,10,0,1796486313,1797043020,selected
 nizozemska,nu.nl,https://www.nu.nl/rss/algemeen,200,rss,nl-nl,nl,30,30,30,30,1797031622,1797043020,selected
 nizozemska,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
 nizozemska,Google News,https://news.google.com/rss?hl=nl&gl=NL&ceid=NL:nl,200,rss,nl,nl,34,34,0,0,1797042053,1797042936,selected
@@ -251,15 +362,23 @@ nizozemska,Google Sport,https://news.google.com/rss?hl=nl&gl=NL&ceid=NL:nl&topic
 belgija,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 belgija,La Libre,https://www.lalibre.be/arc/outboundfeeds/rss/?outputType=xml,200,rss,fr-be,fr,100,100,100,100,1797027814,1797043020,language
 belgija,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
+belgija,vrt.be,https://www.vrt.be/vrtnws/nl.rss.articles.xml,200,feed,nl,nl,50,50,50,0,1797067466,1797069037,selected
+belgija,brusselstimes.com,https://www.brusselstimes.com/feed,200,,,,,,,,,1797069037,ParseError
+belgija,lesoir.be,https://www.lesoir.be/rss2,404,,,,,,,,,1797069037,HTTPError
 belgija,Google News,https://news.google.com/rss?hl=nl&gl=BE&ceid=BE:nl,200,rss,nl,nl,34,34,0,0,1797042600,1797042936,selected
 belgija,Google Sport,https://news.google.com/rss?hl=nl&gl=BE&ceid=BE:nl&topic=SPORT,200,rss,nl,nl,34,34,0,0,1797042600,1797042936,same_publisher
 luksemburg,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 luksemburg,RTL,https://www.rtl.lu/rss/headlines,200,rss,lb,lb,19,19,19,16,1797025488,1797043020,language
 luksemburg,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
+luksemburg,today.rtl.lu,https://today.rtl.lu/rss/news,200,rss,en,en,28,28,28,28,1797064853,1797069037,selected
+luksemburg,lessentiel.lu,https://www.lessentiel.lu/rss,404,,,,,,,,,1797069037,HTTPError
 luksemburg,Google News,https://news.google.com/rss?hl=fr&gl=LU&ceid=LU:fr,200,rss,fr,fr,34,34,0,0,1797042582,1797042936,wrong_country
 danska,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 danska,Borsen.,https://borsen.dk/rss/,0,,,,,,,,,1797043020,ProxyError
 danska,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
+danska,dr.dk,https://www.dr.dk/nyheder/service/feeds/allenyheder,0,,,,,,,,,1797069037,ProxyError
+danska,feeds.tv2.dk,https://feeds.tv2.dk/nyhederne_seneste/rss,0,,,,,,,,,1797069037,ProxyError
+danska,cphpost.dk,https://cphpost.dk/feed/,200,rss,en-GB,en,12,12,12,10,1797060812,1797069037,selected
 danska,Google News,https://news.google.com/rss?hl=da&gl=DK&ceid=DK:da,200,rss,no,no,30,30,0,0,1797030337,1797042936,wrong_country
 danska,Google Sport,https://news.google.com/rss?hl=da&gl=DK&ceid=DK:da&topic=SPORT,200,rss,no,no,30,30,0,0,1797030337,1797042937,wrong_country
 svedska,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
@@ -279,10 +398,14 @@ finska,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200
 finska,Google News,https://news.google.com/rss?hl=fi&gl=FI&ceid=FI:fi,200,rss,fi-FI,fi,30,30,0,0,1797036446,1797042937,selected
 finska,Google Sport,https://news.google.com/rss?hl=fi&gl=FI&ceid=FI:fi&topic=SPORT,200,rss,fi-FI,fi,30,30,0,0,1797035865,1797042937,same_publisher
 island,Visir,https://www.visir.is/rss/frettir,200,rss,is-IS,is,399,399,399,0,1797031990,1797043020,selected
+island,ruv.is,https://www.ruv.is/rss/frettir,200,rss,is-is,is,39,39,39,39,1797064817,1797069037,selected
+island,icelandreview.com,https://www.icelandreview.com/feed/,200,rss,en-US,en,9,9,9,0,1797065465,1797069037,selected
 island,Google News,https://news.google.com/rss?hl=is&gl=IS&ceid=IS:is,200,rss,en-US,en,38,38,0,0,1797042540,1797042937,wrong_country
 estonija,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 estonija,Postimees,https://www.postimees.ee/rss/,404,,,,,,,,,1797043020,HTTPError
 estonija,ESA Top News,https://www.esa.int/rssfeed/Our_Activities/Space_Science,200,rss,en,en,15,15,15,15,1796895600,1797043014,regional_only
+estonija,err.ee,https://www.err.ee/rss,200,rss,en,et,50,50,50,50,1797068520,1797069037,selected
+estonija,news.err.ee,https://news.err.ee/rss,200,rss,et,en,50,50,50,50,1797067140,1797069037,selected
 estonija,Google News,https://news.google.com/rss?hl=et&gl=EE&ceid=EE:et,200,rss,et-EE,et,30,30,0,0,1797026564,1797042937,selected
 estonija,Google Sport,https://news.google.com/rss?hl=et&gl=EE&ceid=EE:et&topic=SPORT,200,rss,et-EE,et,30,30,0,0,1797026520,1797042937,same_publisher
 latvija,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
@@ -294,9 +417,9 @@ litva,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,
 litva,DELFI — Lithuania,https://feed.delfi.lt/v2/articles/7?format=rss,200,rss,,lt,50,50,50,50,1786527617,1797043021,stale_or_undated
 litva,Google News,https://news.google.com/rss?hl=lt&gl=LT&ceid=LT:lt,200,rss,lt,lt,26,26,0,0,1797026175,1797042938,selected
 litva,Google Sport,https://news.google.com/rss?hl=lt&gl=LT&ceid=LT:lt&topic=SPORT,200,rss,lt,lt,26,26,0,0,1797026175,1797042938,same_publisher
-rusija,RT News,https://rt-english.com/rss/news/,200,rss,en,en,100,100,100,100,1797036525,1797043021,language
-rusija,TASS,https://tass.com/rss/v2.xml,200,rss,en,en,100,100,100,0,1797036721,1797043021,language
-rusija,The Moscow Times,https://www.themoscowtimes.com/rss/news,200,rss,en,en,50,50,50,0,1797011584,1797043021,language
+rusija,RT News,https://rt-english.com/rss/news/,200,rss,en,en,100,100,100,100,1797036525,1797043021,selected
+rusija,TASS,https://tass.com/rss/v2.xml,200,rss,en,en,100,100,100,0,1797036721,1797043021,selected
+rusija,The Moscow Times,https://www.themoscowtimes.com/rss/news,200,rss,en,en,50,50,50,0,1797011584,1797043021,selected
 rusija,RIA Novosti,https://ria.ru/export/rss2/index.xml,200,rss,ru,ru,20,20,20,12,1797042897,1797043021,selected
 rusija,Meduza,https://meduza.io/rss/all,200,rss,ru,ru,30,30,30,30,1797020910,1797043021,selected
 rusija,Novaya Gazeta Europe,https://novayagazeta.eu/feed/rss,200,rss,ru,ru,100,100,100,22,1797011034,1797043021,selected
@@ -306,10 +429,10 @@ rusija,Газета.Ru - Первая полоса,https://www.gazeta.ru/export/
 rusija,Все материалы - Московский Комсомолец,https://www.mk.ru/rss/index.xml,200,rss,,ru,75,75,75,71,1797042600,1797043021,selected
 rusija,Российская Газета,https://rg.ru/xml/index.xml,200,rss,ru,ru,100,100,100,0,1797042661,1797043021,selected
 rusija,NEWSru.com :: Главные новости,https://rss.newsru.com/top/big/,200,rss,,ru,7,7,7,0,1622440820,1797043021,stale_or_undated
-rusija,RT - Daily news,https://www.rt.com/rss/,200,rss,en,en,100,100,100,100,1797040291,1797043021,language
+rusija,RT - Daily news,https://www.rt.com/rss/,200,rss,en,en,100,100,100,100,1797040291,1797043021,same_publisher
 rusija,Russia Insider Daily Headlines,https://russia-insider.com/en/all-content/rss,200,,,,,,,,,1797043022,ParseError
 rusija,Газета ,https://www.kommersant.ru/RSS/main.xml,200,rss,ru,ru,13,13,13,10,1797027667,1797043022,selected
-rusija,PravdaReport,https://www.pravdareport.com/export.xml,200,rss,en,en,20,20,20,20,1797041760,1797043022,language
+rusija,PravdaReport,https://www.pravdareport.com/export.xml,200,rss,en,en,20,20,20,20,1797041760,1797043022,selected
 rusija,Google News,https://news.google.com/rss?hl=ru&gl=RU&ceid=RU:ru,200,rss,ru,ru,34,34,0,0,1797019260,1797042938,selected
 rusija,Google Sport,https://news.google.com/rss?hl=ru&gl=RU&ceid=RU:ru&topic=SPORT,200,rss,ru,ru,34,34,0,0,1797019260,1797042939,same_publisher
 ukrajina,Gazeta.ua,https://gazeta.ua/ru/rss,200,rss,ru,ru,387,387,387,386,1797040982,1797043022,language
@@ -327,17 +450,27 @@ ukrajina,Gazeta.ua,https://gazeta.ua/rss,200,rss,uk,uk,387,387,387,386,179704098
 ukrajina,Вести.ua,https://vesti.ua/feeds/partners,0,,,,,,,,,1797043023,ReadTimeout
 ukrajina,Google News,https://news.google.com/rss?hl=uk&gl=UA&ceid=UA:uk,200,rss,uk,uk,30,30,0,0,1797034530,1797042939,selected
 ukrajina,Google Sport,https://news.google.com/rss?hl=uk&gl=UA&ceid=UA:uk&topic=SPORT,200,rss,uk,uk,30,30,0,0,1797034530,1797042939,same_publisher
-bjelorusija,Nasha Niva,https://nashaniva.com/?c=rss-all&lang=en,200,rss,en,en,70,70,70,0,1797032678,1797043023,language
+bjelorusija,Nasha Niva,https://nashaniva.com/?c=rss-all&lang=en,200,rss,en,en,70,70,70,0,1797032678,1797043023,selected
+bjelorusija,belsat.eu,https://belsat.eu/feed/,404,,,,,,,,,1797069037,HTTPError
+bjelorusija,nashaniva.com,https://nashaniva.com/rss,200,,,,,,,,,1797069038,ParseError
 bjelorusija,Google News,https://news.google.com/rss?hl=be&gl=BY&ceid=BY:be,200,rss,ru,ru,34,34,0,0,1797019260,1797042939,wrong_country
 bjelorusija,Google Sport,https://news.google.com/rss?hl=be&gl=BY&ceid=BY:be&topic=SPORT,200,rss,ru,ru,34,34,0,0,1797019260,1797042939,wrong_country
 moldavija,Point — Moldova,https://point.md/ru/rss/novosti/,200,rss,ru,ru,30,30,30,30,1797012000,1797043023,language
+moldavija,zdg.md,https://www.zdg.md/feed/,200,rss,ro-RO,ro,10,10,10,0,1797068520,1797069038,selected
+moldavija,newsmaker.md,https://newsmaker.md/ro/feed/,200,rss,ro-RO,ro,10,10,10,0,1797063810,1797069038,selected
 moldavija,Google News,https://news.google.com/rss?hl=ro&gl=MD&ceid=MD:ro,200,rss,ro,ro,38,38,0,0,1797026869,1797042940,wrong_country
 moldavija,Google Sport,https://news.google.com/rss?hl=ro&gl=MD&ceid=MD:ro&topic=SPORT,200,rss,ro,ro,38,38,0,0,1797026869,1797042940,wrong_country
-gruzija,Civil Georgia,https://civil.ge/feed/,200,rss,en-US,en,10,10,10,0,1796998172,1797043023,language
-gruzija,OC Media,https://oc-media.org/feed/,200,rss,en,en,16,16,16,16,1797002763,1797043023,language
+gruzija,Civil Georgia,https://civil.ge/feed/,200,rss,en-US,en,10,10,10,0,1796998172,1797043023,selected
+gruzija,OC Media,https://oc-media.org/feed/,200,rss,en,en,16,16,16,16,1797002763,1797043023,selected
+gruzija,civil.ge,https://civil.ge/ka/feed,200,rss,ka-GE,ka,10,10,10,0,1797002182,1797069038,same_publisher
+gruzija,1tv.ge,https://1tv.ge/feed/,200,,,,,,,,,1797069038,ParseError
+gruzija,agenda.ge,https://agenda.ge/en/rss,200,,,,,,,,,1797069038,ParseError
 gruzija,Google News,https://news.google.com/rss?hl=ka&gl=GE&ceid=GE:ka,200,rss,en-US,en,38,38,0,0,1797042540,1797042940,wrong_country
 gruzija,Google Sport,https://news.google.com/rss?hl=ka&gl=GE&ceid=GE:ka&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042941,wrong_country
-armenija,News.am,https://news.am/en/rss,200,rss,en,en,100,100,100,100,1796999220,1797043024,language
+armenija,News.am,https://news.am/en/rss,200,rss,en,en,100,100,100,100,1796999220,1797043024,selected
+armenija,armenpress.am,https://armenpress.am/arm/rss/,404,,,,,,,,,1797069038,HTTPError
+armenija,hetq.am,https://hetq.am/hy/rss,200,rss,hy,hy,50,50,50,50,1797064200,1797069038,selected
+armenija,news.am,https://news.am/arm/rss/,200,rss,hy,hy,100,100,100,100,1797068160,1797069038,same_publisher
 armenija,Google News,https://news.google.com/rss?hl=hy&gl=AM&ceid=AM:hy,200,rss,ru,ru,34,34,0,0,1797019260,1797042941,wrong_country
 armenija,Google Sport,https://news.google.com/rss?hl=hy&gl=AM&ceid=AM:hy&topic=SPORT,200,rss,ru,ru,34,34,0,0,1797019260,1797042941,wrong_country
 azerbajdzan,Day.az,https://news.day.az/rss/all.rss,200,rss,ru,ru,50,50,50,50,1797040800,1797043024,language
@@ -386,38 +519,38 @@ sad,VentureBeat — AI,https://venturebeat.com/category/ai/feed/,200,rss,en,en,7
 sad,OpenAI News,https://openai.com/news/rss.xml,200,rss,en-US,en,1459,1459,1459,0,1797015600,1797043025,selected
 sad,Hugging Face Blog,https://huggingface.co/blog/feed.xml,200,rss,en-US,en,937,937,937,0,1796947200,1797043025,selected
 sad,MarkTechPost,https://www.marktechpost.com/feed/,200,rss,en-US,en,10,10,10,0,1797037005,1797043025,selected
-sad,Berkeley AI Research Blog,https://bair.berkeley.edu/blog/feed.xml,200,rss,en-us,en,10,10,10,10,1796461200,1797043025,selected
+sad,Berkeley AI Research Blog,https://bair.berkeley.edu/blog/feed.xml,200,rss,en-us,en,10,10,10,10,1796461200,1797043025,stale_or_undated
 sad,Google — The Keyword: AI,https://blog.google/innovation-and-ai/technology/ai/rss/,200,rss,en-us,en,20,20,20,20,1796922000,1797043025,selected
 sad,Variety,https://variety.com/feed/,200,rss,en-US,en,10,10,10,10,1797039526,1797043025,selected
-sad,The Hollywood Reporter,https://www.hollywoodreporter.com/feed/,200,rss,en-US,en,10,10,10,0,1797032831,1797043025,cap
-sad,Deadline,https://deadline.com/feed/,200,rss,en-US,en,12,12,12,12,1797041828,1797043025,cap
-sad,IndieWire,https://www.indiewire.com/feed/,200,rss,en-US,en,12,12,12,0,1797025744,1797043025,cap
+sad,The Hollywood Reporter,https://www.hollywoodreporter.com/feed/,200,rss,en-US,en,10,10,10,0,1797032831,1797043025,selected
+sad,Deadline,https://deadline.com/feed/,200,rss,en-US,en,12,12,12,12,1797041828,1797043025,selected
+sad,IndieWire,https://www.indiewire.com/feed/,200,rss,en-US,en,12,12,12,0,1797025744,1797043025,selected
 sad,Vulture,https://www.vulture.com/feed/index.xml,404,,,,,,,,,1797043025,HTTPError
 sad,EW,https://ew.com/feed/,402,,,,,,,,,1797043025,HTTPError
-sad,The Wrap,https://www.thewrap.com/feed/,200,rss,en-US,en,10,10,10,0,1797040022,1797043025,cap
-sad,Rolling Stone,https://www.rollingstone.com/feed/,200,rss,en-US,en,10,10,10,0,1797040876,1797043025,cap
-sad,The Hill,https://thehill.com/news/feed/,200,rss,en-US,en,15,15,15,15,1797041097,1797043026,cap
+sad,The Wrap,https://www.thewrap.com/feed/,200,rss,en-US,en,10,10,10,0,1797040022,1797043025,selected
+sad,Rolling Stone,https://www.rollingstone.com/feed/,200,rss,en-US,en,10,10,10,0,1797040876,1797043025,selected
+sad,The Hill,https://thehill.com/news/feed/,200,rss,en-US,en,15,15,15,15,1797041097,1797043026,selected
 sad,NPR Politics,https://feeds.npr.org/1014/rss.xml,200,rss,en,en,10,10,10,0,1797029903,1797043026,same_publisher
-sad,RealClearPolitics,https://www.realclearpolitics.com/index.xml,200,rss,,en,35,35,35,7,1797020441,1797043026,cap
-sad,Roll Call,https://rollcall.com/feed/,200,rss,en-us,en,100,100,100,0,1797023299,1797043026,cap
-sad,STAT News,https://www.statnews.com/feed/,200,rss,en-US,en,20,20,20,20,1797041057,1797043026,cap
-sad,KFF Health News,https://kffhealthnews.org/feed/,200,rss,en-US,en,10,10,10,10,1796983200,1797043026,cap
+sad,RealClearPolitics,https://www.realclearpolitics.com/index.xml,200,rss,,en,35,35,35,7,1797020441,1797043026,selected
+sad,Roll Call,https://rollcall.com/feed/,200,rss,en-us,en,100,100,100,0,1797023299,1797043026,selected
+sad,STAT News,https://www.statnews.com/feed/,200,rss,en-US,en,20,20,20,20,1797041057,1797043026,selected
+sad,KFF Health News,https://kffhealthnews.org/feed/,200,rss,en-US,en,10,10,10,10,1796983200,1797043026,selected
 sad,NPR Health — Shots,https://feeds.npr.org/1128/rss.xml,200,rss,en,en,10,10,10,0,1796983200,1797043026,same_publisher
-sad,ScienceDaily — Health & Medicine,https://www.sciencedaily.com/rss/health_medicine.xml,200,rss,en-us,en,60,60,60,0,1796996699,1797043026,cap
+sad,ScienceDaily — Health & Medicine,https://www.sciencedaily.com/rss/health_medicine.xml,200,rss,en-us,en,60,60,60,0,1796996699,1797043026,selected
 sad,Politico,https://www.politico.com/rss/politicopicks.xml,402,,,,,,,,,1797043026,HTTPError
 sad,Vox — Politics,https://www.vox.com/rss/politics/index.xml,200,feed,en-US,en,10,10,10,0,1797027694,1797043026,same_publisher
-sad,MedPage Today,https://www.medpagetoday.com/rss/headlines.xml,200,rss,en-us,en,20,20,20,20,1797029074,1797043026,cap
+sad,MedPage Today,https://www.medpagetoday.com/rss/headlines.xml,200,rss,en-us,en,20,20,20,20,1797029074,1797043026,selected
 sad,Medical News Today,https://www.medicalnewstoday.com/newsfeeds-rss,404,,,,,,,,,1797043019,HTTPError
-sad,CDC Newsroom,https://tools.cdc.gov/api/v2/resources/media/132608.rss,200,rss,en,en,1846,1846,1846,427,1797013800,1797043026,cap
+sad,CDC Newsroom,https://tools.cdc.gov/api/v2/resources/media/132608.rss,200,rss,en,en,1846,1846,1846,427,1797013800,1797043026,selected
 sad,NIH News Releases,https://www.nih.gov/news-events/news-releases/feed.xml,404,,,,,,,,,1797043026,HTTPError
 sad,FiveThirtyEight,https://fivethirtyeight.com/feed/,200,,,,,,,,,1797043026,ParseError
 sad,The Intercept,https://theintercept.com/feed/?lang=en,0,,,,,,,,,1797043026,ProxyError
 sad,Mother Jones,https://www.motherjones.com/feed/,0,,,,,,,,,1797043026,ProxyError
-sad,MarketWatch — Top Stories,https://feeds.content.dowjones.io/public/rss/mw_topstories,200,rss,en-us,en,10,10,10,10,1797042600,1797043026,cap
+sad,MarketWatch — Top Stories,https://feeds.content.dowjones.io/public/rss/mw_topstories,200,rss,en-us,en,10,10,10,10,1797042600,1797043026,selected
 sad,WSJ Markets,https://feeds.content.dowjones.io/public/rss/wsj_markets,404,,,,,,,,,1797043026,HTTPError
 sad,Investopedia,https://www.investopedia.com/feedbuilder/feed/getfeed?feedName=rss_headline,402,,,,,,,,,1797043026,HTTPError
-sad,Inside Climate News,https://insideclimatenews.org/feed/,200,rss,en-US,en,10,10,10,1,1797027870,1797043026,cap
-sad,Grist,https://grist.org/feed/,200,rss,en-US,en,20,20,20,0,1796982300,1797043026,cap
+sad,Inside Climate News,https://insideclimatenews.org/feed/,200,rss,en-US,en,10,10,10,1,1797027870,1797043026,selected
+sad,Grist,https://grist.org/feed/,200,rss,en-US,en,20,20,20,0,1796982300,1797043026,selected
 sad,Yale Climate Connections,https://yaleclimateconnections.org/feed/,200,rss,en-US,en,10,10,10,10,1796990340,1797043026,cap
 sad,NASA Climate,https://climate.nasa.gov/feeds/,200,,,,,,,,,1797043026,ParseError
 sad,NOAA Climate.gov,https://www.climate.gov/news-features/feed,403,,,,,,,,,1797043026,HTTPError
@@ -434,7 +567,7 @@ sad,Quanta Magazine,https://www.quantamagazine.org/feed/,200,rss,en-US,en,5,5,5,
 sad,EurekAlert!,https://www.eurekalert.org/rss.xml,404,,,,,,,,,1797043027,HTTPError
 sad,Live Science,https://www.livescience.com/feeds.xml,200,rss,en,en,50,50,50,50,1797027000,1797043027,cap
 sad,PNAS,https://www.pnas.org/rss/early.xml,403,,,,,,,,,1797043027,HTTPError
-sad,Science Daily,https://www.sciencedaily.com/rss/all.xml,200,rss,en-us,en,60,60,60,0,1796996699,1797043027,cap
+sad,Science Daily,https://www.sciencedaily.com/rss/all.xml,200,rss,en-us,en,60,60,60,0,1796996699,1797043027,same_publisher
 sad,Phys.org,https://phys.org/rss-feed/,200,rss,en-us,en,30,30,30,30,1797042004,1797043027,cap
 sad,The Conversation,https://theconversation.com/us/science/feed,404,,,,,,,,,1797043027,HTTPError
 sad,Medical News Today,https://www.medicalnewstoday.com/feeds/,404,,,,,,,,,1797043027,HTTPError
@@ -477,7 +610,7 @@ kanada,Toronto Sun - RSS Feed,https://torontosun.com/category/news/feed,0,,,,,,,
 kanada,Google News,https://news.google.com/rss?hl=en&gl=CA&ceid=CA:en,200,rss,en-CA,en,38,38,0,0,1797042300,1797042942,selected
 kanada,Google Sport,https://news.google.com/rss?hl=en&gl=CA&ceid=CA:en&topic=SPORT,200,rss,en-CA,en,38,38,0,0,1797042300,1797042942,same_publisher
 meksiko,El Universal,https://www.eluniversal.com.mx/rss/seccion/noticias.xml,404,,,,,,,,,1797042942,HTTPError
-meksiko,Mexico News Daily,https://mexiconewsdaily.com/feed/,200,rss,en-US,en,10,10,10,0,1797030261,1797043027,language
+meksiko,Mexico News Daily,https://mexiconewsdaily.com/feed/,200,rss,en-US,en,10,10,10,0,1797030261,1797043027,selected
 meksiko,Reforma.com,https://www.reforma.com/rss/portada.xml,200,rss,es-mx,es,10,10,10,0,1797039762,1797043028,selected
 meksiko,Animal Político,https://animalpolitico.com/feed/,504,,,,,,,,,1797043028,HTTPError
 meksiko,Pie de Página,https://piedepagina.mx/feed,200,rss,es,es,10,10,10,0,1796674839,1797043028,selected
@@ -497,6 +630,7 @@ meksiko,,https://www.eluniversal.com.mx/seccion/1671/rss.xml,404,,,,,,,,,1797043
 meksiko,Google News,https://news.google.com/rss?hl=es&gl=MX&ceid=MX:es,200,rss,es-419,es,33,33,0,0,1797034918,1797042942,selected
 meksiko,Google Sport,https://news.google.com/rss?hl=es&gl=MX&ceid=MX:es&topic=SPORT,200,rss,es-419,es,33,33,0,0,1797034918,1797042942,same_publisher
 gvatemala,Prensa Libre,https://www.prensalibre.com/feed,200,,,,,,,,,1797043028,ParseError
+gvatemala,lahora.gt,https://lahora.gt/feed/,200,,,,,,,,,1797069038,ParseError
 gvatemala,Google News,https://news.google.com/rss?hl=es&gl=GT&ceid=GT:es,200,rss,es-419,es,34,34,0,0,1797039300,1797042942,wrong_country
 gvatemala,Google Sport,https://news.google.com/rss?hl=es&gl=GT&ceid=GT:es&topic=SPORT,200,rss,es-419,es,34,34,0,0,1797039300,1797042942,wrong_country
 honduras,Honduras.com,https://www.honduras.com/feed/,200,rss,es,es,10,10,10,0,1797028112,1797043028,selected
@@ -512,12 +646,16 @@ kosta-rika,La Nacion,https://www.nacion.com/rss/,200,rss,es,es,100,100,100,100,1
 kosta-rika,Confidencial,https://confidencial.digital/feed,200,rss,es,es,60,60,60,0,1797032143,1797043028,selected
 kosta-rika,Google News,https://news.google.com/rss?hl=es&gl=CR&ceid=CR:es,200,rss,es-419,es,34,34,0,0,1797039300,1797042943,wrong_country
 panama,Central America Data,https://www.odditysoftware.com/database_feed_Central+America+Geocode+Data.htm,200,rss,,es,13,13,13,0,1793332800,1797043029,stale_or_undated
+panama,prensa.com,https://www.prensa.com/arc/outboundfeeds/rss/,502,,,,,,,,,1797069038,HTTPError
+panama,laestrella.com.pa,https://www.laestrella.com.pa/rss.xml,404,,,,,,,,,1797069038,HTTPError
 panama,Google News,https://news.google.com/rss?hl=es&gl=PA&ceid=PA:es,200,rss,es-419,es,34,34,0,0,1797039300,1797042943,wrong_country
 kuba,OnCubaNews,https://oncubanews.com/en/feed/,200,,,,,,,,,1797043029,ParseError
 kuba,Google News,https://news.google.com/rss?hl=es&gl=CU&ceid=CU:es,200,rss,es-419,es,30,30,0,0,1797036216,1797042943,selected
 dominikanska,Almomento.net,https://almomento.net/feed/,200,rss,es,es,20,20,20,0,1797037247,1797043029,selected
 dominikanska,Google News,https://news.google.com/rss?hl=es&gl=DO&ceid=DO:es,200,rss,es-419,es,34,34,0,0,1797039300,1797042943,wrong_country
 jamajka,The Jamaica Star,https://jamaica-star.com/feed/news.xml,503,,,,,,,,,1797043029,HTTPError
+jamajka,jamaica-gleaner.com,https://jamaica-gleaner.com/feed/rss.xml,200,rss,en,en,10,10,10,0,1796969213,1797069038,selected
+jamajka,jamaicaobserver.com,https://www.jamaicaobserver.com/feed/,200,rss,en-US,en,37,37,37,32,1797042567,1797069038,selected
 jamajka,Google News,https://news.google.com/rss?hl=en&gl=JM&ceid=JM:en,200,rss,en-US,en,38,38,0,0,1797042540,1797042943,wrong_country
 venezuela,MercoPress,https://en.mercopress.com/rss,200,rss,en,en,10,10,10,9,1797040080,1797043029,regional_only
 venezuela,Efecto Cocuyo,https://efectococuyo.com/feed/,200,rss,es,es,10,10,10,10,1797019300,1797043029,selected
@@ -525,7 +663,7 @@ venezuela,Google News,https://news.google.com/rss?hl=es&gl=VE&ceid=VE:es,200,rss
 venezuela,Google Sport,https://news.google.com/rss?hl=es&gl=VE&ceid=VE:es&topic=SPORT,200,rss,es-419,es,34,34,0,0,1797032087,1797042943,same_publisher
 kolumbija,MercoPress,https://en.mercopress.com/rss,200,rss,en,en,10,10,10,9,1797040080,1797043029,regional_only
 kolumbija,El Colombiano,https://www.elcolombiano.com/rss/inicio.xml,200,rss,,es,100,100,100,100,1797041896,1797043029,selected
-kolumbija,Colombia Reports,https://colombiareports.com/feed,200,rss,en-US,en,10,10,10,0,1796998781,1797043029,language
+kolumbija,Colombia Reports,https://colombiareports.com/feed,200,rss,en-US,en,10,10,10,0,1796998781,1797043029,selected
 kolumbija,El Tiempo,https://www.eltiempo.com/rss,503,,,,,,,,,1797043358,HTTPError
 kolumbija,La Silla Vacia,https://www.lasillavacia.com/feed/,503,,,,,,,,,1797043358,HTTPError
 kolumbija,Las 2 Orillas,https://www.las2orillas.co/feed/,503,,,,,,,,,1797043358,HTTPError
@@ -541,7 +679,7 @@ ekvador,Expreso,https://www.expreso.ec/rss/home.xml,503,,,,,,,,,1797043358,HTTPE
 ekvador,Google News,https://news.google.com/rss?hl=es&gl=EC&ceid=EC:es,200,rss,es-419,es,34,34,0,0,1797039300,1797042944,wrong_country
 peru,MercoPress,https://en.mercopress.com/rss,200,rss,en,en,10,10,10,9,1797040080,1797043029,regional_only
 peru,El Comercio Perú,https://elcomercio.pe/arc/outboundfeeds/rss/?outputType=xml,200,rss,es,es,100,100,100,100,1797042720,1797043029,selected
-peru,Latin America Reports,https://latinamericareports.com/feed/,200,rss,en-US,en,15,15,15,0,1797031026,1797043029,language
+peru,Latin America Reports,https://latinamericareports.com/feed/,200,rss,en-US,en,15,15,15,0,1797031026,1797043029,selected
 peru,IDL-Reporteros,https://idl-reporteros.pe/feed,200,rss,es,es,10,10,10,0,1796422982,1797043029,stale_or_undated
 peru,Diario Correo,https://diariocorreo.pe/arcio/rss/,503,,,,,,,,,1797043358,HTTPError
 peru,Libero,https://libero.pe/rss/home.xml,200,rss,,es,250,250,250,250,1797042600,1797043358,selected
@@ -553,12 +691,12 @@ brazil,UOL,https://rss.uol.com.br/feed/noticias.xml,200,,,,,,,,,1797042944,Parse
 brazil,Folha,https://feeds.folha.uol.com.br/poder/rss091.xml,200,rss,pt-br,pt,100,100,100,0,1797040800,1797042944,selected
 brazil,Estadão,https://www.estadao.com.br/rss/,404,,,,,,,,,1797042944,HTTPError
 brazil,MercoPress,https://en.mercopress.com/rss,200,rss,en,en,10,10,10,9,1797040080,1797043029,regional_only
-brazil,The Rio Times,https://www.riotimesonline.com/feed/,200,rss,en-US,en,10,10,10,0,1797012228,1797043029,language
+brazil,The Rio Times,https://www.riotimesonline.com/feed/,200,rss,en-US,en,10,10,10,0,1797012228,1797043029,selected
 brazil,UOL Notícias,https://www.uol.com.br/vueland/api/?loadComponent=XmlFeedRss,200,rss,pt-br,pt,25,0,25,25,0,1797043029,stale_or_undated
 brazil,G1 Globo,https://g1.globo.com/dynamo/rss2.xml,200,rss,pt-BR,pt,100,100,100,89,1797042668,1797043029,same_publisher
 brazil,Folha de S.Paulo,https://feeds.folha.uol.com.br/emcimadahora/rss091.xml,200,rss,pt-br,pt,100,100,100,0,1797040800,1797043029,same_publisher
 brazil,R7 - Notícias,https://noticias.r7.com/feed.xml,404,,,,,,,,,1797043029,HTTPError
-brazil,The Rio Times,https://riotimesonline.com/feed/,200,rss,en-US,en,10,10,10,0,1797012228,1797043030,language
+brazil,The Rio Times,https://riotimesonline.com/feed/,200,rss,en-US,en,10,10,10,0,1797012228,1797043030,same_publisher
 brazil,Jornal de Brasília,https://jornaldebrasilia.com.br/feed/,200,,,,,,,,,1797043030,ParseError
 brazil,Liberdade News,https://liberdadenews.com.br/?format=feed&type=rss,503,,,,,,,,,1797043358,HTTPError
 brazil,Correio do Estado,https://correiodoestado.com.br/feed,503,,,,,,,,,1797043358,HTTPError
@@ -589,8 +727,8 @@ urugvaj,El Observador,https://www.elobservador.com.uy/rss/pages/ultimo-momento.x
 urugvaj,Google News,https://news.google.com/rss?hl=es&gl=UY&ceid=UY:es,200,rss,es-419,es,34,34,0,0,1797039300,1797042945,wrong_country
 argentina,Clarín,https://www.clarin.com/rss/lo-ultimo/,200,rss,es,es,10,10,10,10,1797039326,1797042945,selected
 argentina,MercoPress,https://en.mercopress.com/rss,200,rss,en,en,10,10,10,9,1797040080,1797043029,regional_only
-argentina,Buenos Aires Times,https://www.batimes.com.ar/feed,200,rss,en,en,100,100,100,100,1797026340,1797043030,language
-argentina,MercoPress Argentina,https://en.mercopress.com/rss/argentina,200,rss,en,en,10,10,10,10,1797040080,1797043030,language
+argentina,Buenos Aires Times,https://www.batimes.com.ar/feed,200,rss,en,en,100,100,100,100,1797026340,1797043030,selected
+argentina,MercoPress Argentina,https://en.mercopress.com/rss/argentina,200,rss,en,en,10,10,10,10,1797040080,1797043030,selected
 argentina,La Nacion,https://www.lanacion.com.ar/arc/outboundfeeds/rss/,503,,,,,,,,,1797043359,HTTPError
 argentina,Pagina/12,https://www.pagina12.com.ar/rss,503,,,,,,,,,1797043359,HTTPError
 argentina,Perfil.com,https://www.perfil.com/feed,503,,,,,,,,,1797043359,HTTPError
@@ -609,9 +747,9 @@ cile,CIPER Chile,https://www.ciperchile.cl/feed/,503,,,,,,,,,1797043359,HTTPErro
 cile,Nacion.cl,https://www.lanacion.cl/feed/,503,,,,,,,,,1797043359,HTTPError
 cile,Google News,https://news.google.com/rss?hl=es&gl=CL&ceid=CL:es,200,rss,es-419,es,34,34,0,0,1797037225,1797042945,selected
 cile,Google Sport,https://news.google.com/rss?hl=es&gl=CL&ceid=CL:es&topic=SPORT,200,rss,es-419,es,34,34,0,0,1797037225,1797042945,same_publisher
-kina,SCMP China,https://www.scmp.com/rss/91/feed,200,rss,en,en,50,50,50,50,1797040839,1797043030,language
+kina,SCMP China,https://www.scmp.com/rss/91/feed,200,rss,en,en,50,50,50,50,1797040839,1797043030,selected
 kina,China Daily,https://www.chinadaily.com.cn/rss/china_rss.xml,404,,,,,,,,,1797043030,HTTPError
-kina,South China Morning Post,https://www.scmp.com/rss/4/feed,200,rss,en,en,50,50,50,50,1797040809,1797043030,language
+kina,South China Morning Post,https://www.scmp.com/rss/4/feed,200,rss,en,en,50,50,50,50,1797040809,1797043030,same_publisher
 kina,The Initium,https://theinitium.com/rss/,200,rss,,zh,15,15,15,15,1797030000,1797043030,selected
 kina,Caixin Global,https://www.caixinglobal.com/feed/,0,,,,,,,,,1797043030,ProxyError
 kina,Xinhua English,https://english.news.cn/rss,200,,,,,,,,,1797043030,ParseError
@@ -639,11 +777,11 @@ juzna-koreja,Chosun Ilbo,https://www.chosun.com/arc/outboundfeeds/rss/?outputTyp
 juzna-koreja,KBS World,https://world.kbs.co.kr/rss/rss_podcast.htm?lang=e,404,,,,,,,,,1797043032,HTTPError
 juzna-koreja,Google News,https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko,200,rss,ko,ko,34,34,0,0,1797040800,1797042946,selected
 juzna-koreja,Google Sport,https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko&topic=SPORT,200,rss,ko,ko,34,34,0,0,1797040800,1797042946,same_publisher
-sjeverna-koreja,Daily NK,https://www.dailynk.com/english/feed/,200,rss,en-US,en,10,10,10,0,1797036120,1797043032,language
-sjeverna-koreja,NK News,https://www.nknews.org/feed/,200,rss,en-US,en,300,300,300,300,1796982075,1797043032,language
+sjeverna-koreja,Daily NK,https://www.dailynk.com/english/feed/,200,rss,en-US,en,10,10,10,0,1797036120,1797043032,selected
+sjeverna-koreja,NK News,https://www.nknews.org/feed/,200,rss,en-US,en,300,300,300,300,1796982075,1797043032,selected
 sjeverna-koreja,Google News,https://news.google.com/rss?hl=ko&gl=KP&ceid=KP:ko,200,rss,ko,ko,34,34,0,0,1797040800,1797042947,wrong_country
 tajvan,Google News,https://news.google.com/rss?hl=zh&gl=TW&ceid=TW:zh,200,rss,zh-TW,zh,34,34,0,0,1797041025,1797042947,selected
-mongolija,News.mn,https://news.mn/en/feed/,200,rss,en-US,en,10,10,10,0,1796975636,1797043032,language
+mongolija,News.mn,https://news.mn/en/feed/,200,rss,en-US,en,10,10,10,0,1796975636,1797043032,selected
 mongolija,Google News,https://news.google.com/rss?hl=mn&gl=MN&ceid=MN:mn,200,rss,ru,ru,34,34,0,0,1797019260,1797042947,wrong_country
 vijetnam,VnExpress Business,https://vnexpress.net/rss/kinh-doanh.rss,200,rss,,vi,60,60,60,60,1797026400,1797043032,selected
 vijetnam,VNExpress International,https://vnexpress.net/rss/tin-moi-nhat.rss,200,rss,,vi,45,45,45,45,1796964489,1797043032,same_publisher
@@ -653,11 +791,14 @@ tajland,news.sanook.com,https://rssfeeds.sanook.com/rss/feeds/sanook/news.crime.
 tajland,DVB English,https://english.dvb.no/feed/,200,rss,en-US,en,10,10,10,0,1797030000,1797043020,regional_only
 tajland,Myanmar Now,https://myanmar-now.org/en/feed/,200,rss,en-US,en,10,10,10,10,1796984686,1797043033,language
 tajland,The Irrawaddy,https://www.irrawaddy.com/feed,200,rss,en-US,en,10,10,10,10,1796990003,1797043033,language
-tajland,Prachatai English,https://prachataienglish.com/rss.xml,200,rss,en,en,10,10,10,2,1796961967,1797043033,language
+tajland,Prachatai English,https://prachataienglish.com/rss.xml,200,rss,en,en,10,10,10,2,1796961967,1797043033,selected
 tajland,Google News,https://news.google.com/rss?hl=th&gl=TH&ceid=TH:th,200,rss,th,th,38,38,0,0,1797041426,1797042947,selected
 tajland,Google Sport,https://news.google.com/rss?hl=th&gl=TH&ceid=TH:th&topic=SPORT,200,rss,th,th,38,38,0,0,1797041426,1797042947,same_publisher
-malezija,Malaysiakini,https://www.malaysiakini.com/en/rss/news.rss,200,rss,en-US,en,10,10,10,10,1797030000,1797043033,language
-malezija,Malay Mail,https://www.malaymail.com/feed/rss/malaysia,200,rss,en,en,50,50,50,50,1797040380,1797043033,language
+malezija,Malaysiakini,https://www.malaysiakini.com/en/rss/news.rss,200,rss,en-US,en,10,10,10,10,1797030000,1797043033,selected
+malezija,Malay Mail,https://www.malaymail.com/feed/rss/malaysia,200,rss,en,en,50,50,50,50,1797040380,1797043033,selected
+malezija,freemalaysiatoday.com,https://www.freemalaysiatoday.com/feed/,200,rss,en-US,id,50,50,50,50,1797067262,1797069038,language
+malezija,bharian.com.my,https://www.bharian.com.my/feed,200,rss,en-US,ms,50,0,50,50,0,1797069038,stale_or_undated
+malezija,thestar.com.my,https://www.thestar.com.my/rss/news/nation,404,,,,,,,,,1797069039,HTTPError
 malezija,Google News,https://news.google.com/rss?hl=ms&gl=MY&ceid=MY:ms,200,rss,ms-MY,id,30,30,0,0,1797041477,1797042947,language
 singapur,The New Paper,https://www.tnp.sg/rss.xml,200,,,,,,,,,1797043033,ParseError
 singapur,The Straits Times,https://www.straitstimes.com/news/world/rss.xml,200,rss,en,en,50,50,50,0,1797042900,1797043033,selected
@@ -693,44 +834,44 @@ filipini,Google News,https://news.google.com/rss?hl=en&gl=PH&ceid=PH:en,200,rss,
 filipini,Google Sport,https://news.google.com/rss?hl=en&gl=PH&ceid=PH:en&topic=SPORT,200,rss,en-PH,en,38,38,0,0,1797040200,1797042948,same_publisher
 kambodza,RFI Khmer,https://www.rfi.fr/km/%E1%9E%80%E1%9E%98%E1%9F%92%E1%9E%96%E1%9E%BB%E1%9E%87%E1%9E%B6/rss,200,rss,km,km,30,30,30,30,1797033404,1797043035,selected
 kambodza,Google News,https://news.google.com/rss?hl=km&gl=KH&ceid=KH:km,200,rss,en-US,en,38,38,0,0,1797042540,1797042948,wrong_country
-laos,Laotian Times,https://laotiantimes.com/feed/,200,rss,en-US,en,13,13,13,0,1796970645,1797043035,language
+laos,Laotian Times,https://laotiantimes.com/feed/,200,rss,en-US,en,13,13,13,0,1796970645,1797043035,selected
 laos,Google News,https://news.google.com/rss?hl=lo&gl=LA&ceid=LA:lo,200,rss,en-US,en,38,38,0,0,1797042540,1797042948,wrong_country
 myanmar,DVB English,https://english.dvb.no/feed/,200,rss,en-US,en,10,10,10,0,1797030000,1797043020,regional_only
 myanmar,Myanmar Now,https://myanmar-now.org/en/feed/,200,rss,en-US,en,10,10,10,10,1796984686,1797043033,language
 myanmar,The Irrawaddy,https://www.irrawaddy.com/feed,200,rss,en-US,en,10,10,10,10,1796990003,1797043033,language
 myanmar,Google News,https://news.google.com/rss?hl=my&gl=MM&ceid=MM:my,200,rss,en-US,en,38,38,0,0,1797042540,1797042948,wrong_country
-indija,Times of India,https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms,200,rss,en-gb,en,18,18,18,18,1797041220,1797042949,language
-indija,The Hindu,https://www.thehindu.com/news/national/feeder/default.rss,200,rss,en-US,en,60,60,60,54,1797042742,1797043035,language
-indija,Times of India,https://timesofindia.indiatimes.com/rssfeedstopstories.cms,200,rss,en-gb,en,46,46,46,46,1797042760,1797043035,language
+indija,Times of India,https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms,200,rss,en-gb,en,18,18,18,18,1797041220,1797042949,selected
+indija,The Hindu,https://www.thehindu.com/news/national/feeder/default.rss,200,rss,en-US,en,60,60,60,54,1797042742,1797043035,selected
+indija,Times of India,https://timesofindia.indiatimes.com/rssfeedstopstories.cms,200,rss,en-gb,en,46,46,46,46,1797042760,1797043035,same_publisher
 indija,Dainik Bhaskar,https://www.bhaskar.com/rss-feed/,403,,,,,,,,,1797043035,HTTPError
 indija,NDTV India,https://feeds.feedburner.com/ndtvindia,200,,,,,,,,,1797043035,ParseError
-indija,Scroll.in,https://feeds.feedburner.com/ScrollinArticles.rss,200,rss,en,en,100,100,100,100,1797041100,1797043035,language
+indija,Scroll.in,https://feeds.feedburner.com/ScrollinArticles.rss,200,rss,en,en,100,100,100,100,1797041100,1797043035,selected
 indija,Newslaundry,https://www.newslaundry.com/stories.rss,200,rss,en-in,,0,0,0,0,0,1797043035,empty
 indija,The News Minute,https://www.thenewsminute.com/feed,200,rss,en-us,,0,0,0,0,0,1797043035,empty
 indija,The Wire Hindi,https://thewirehindi.com/feed,200,rss,en-GB,hi,10,10,10,0,1796998284,1797043035,selected
-indija,India | The Guardian,https://www.theguardian.com/world/india/rss,200,rss,en-gb,en,20,20,20,20,1796999440,1797043035,language
+indija,India | The Guardian,https://www.theguardian.com/world/india/rss,200,rss,en-gb,en,20,20,20,20,1796999440,1797043035,selected
 indija,SEBI RSS Feed,https://www.sebi.gov.in/sebirss.xml,200,rss,,en,30,0,30,0,0,1797043036,stale_or_undated
-indija,The Hindu - Home,https://www.thehindu.com/feeder/default.rss,200,rss,en-US,en,60,60,60,48,1797042332,1797043036,language
-indija,NDTV News -   Topstories,https://feeds.feedburner.com/ndtvnews-top-stories,200,rss,en,en,20,20,20,20,1797041010,1797043036,language
-indija,India Today | Latest Stories,https://www.indiatoday.in/rss/home,200,rss,,en,133,133,133,133,1797042903,1797043036,language
+indija,The Hindu - Home,https://www.thehindu.com/feeder/default.rss,200,rss,en-US,en,60,60,60,48,1797042332,1797043036,same_publisher
+indija,NDTV News -   Topstories,https://feeds.feedburner.com/ndtvnews-top-stories,200,rss,en,en,20,20,20,20,1797041010,1797043036,same_publisher
+indija,India Today | Latest Stories,https://www.indiatoday.in/rss/home,200,rss,,en,133,133,133,133,1797042903,1797043036,selected
 indija,Top World News- News18.com,https://www.news18.com/rss/world.xml,403,,,,,,,,,1797043036,HTTPError
-indija,India News,https://www.dnaindia.com/feeds/india.xml,200,rss,en-us,en,20,20,20,20,1797008580,1797043036,language
+indija,India News,https://www.dnaindia.com/feeds/india.xml,200,rss,en-us,en,20,20,20,20,1797008580,1797043036,selected
 indija,Firstpost India Latest News,https://www.firstpost.com/rss/india.xml,403,,,,,,,,,1797043036,HTTPError
-indija,Home Page,https://www.business-standard.com/rss/home_page_top_stories.rss,200,rss,en-us,en,7,7,7,7,1797012542,1797043036,language
+indija,Home Page,https://www.business-standard.com/rss/home_page_top_stories.rss,200,rss,en-us,en,7,7,7,7,1797012542,1797043036,selected
 indija,Outlook India,https://www.outlookindia.com/rss/main/magazine,404,,,,,,,,,1797043036,HTTPError
-indija,Free Press Journal,https://www.freepressjournal.in/stories.rss,200,rss,en-us,en,15,15,15,15,1797039000,1797043036,language
+indija,Free Press Journal,https://www.freepressjournal.in/stories.rss,200,rss,en-us,en,15,15,15,15,1797039000,1797043036,selected
 indija,Deccan Chronicle - Latest India news | Breaking news | Hyderabad News | World ne,https://www.deccanchronicle.com/rss_feed/,403,,,,,,,,,1797043036,HTTPError
-indija,Economic Times,https://economictimes.indiatimes.com/rssfeedsdefault.cms,200,rss,en-gb,en,76,76,76,0,1796970996,1797043036,language
+indija,Economic Times,https://economictimes.indiatimes.com/rssfeedsdefault.cms,200,rss,en-gb,en,76,76,76,0,1796970996,1797043036,selected
 indija,"News, Latest News, Today's News Headlines, Breaking News, LIVE News - Oneindia",https://www.oneindia.com/rss/news-fb.xml,200,rss,,en,30,30,30,30,1674194916,1797043036,stale_or_undated
 indija,The Financial Express,https://www.financialexpress.com/feed/,410,,,,,,,,,1797043036,HTTPError
-indija,Business Line - Home,https://www.thehindubusinessline.com/feeder/default.rss,200,rss,en-US,en,60,60,60,58,1797006956,1797043036,language
+indija,Business Line - Home,https://www.thehindubusinessline.com/feeder/default.rss,200,rss,en-US,en,60,60,60,58,1797006956,1797043036,selected
 indija,Top Stories News - Gujarat Samachar : World's Leading Gujarati Newspaper,https://www.gujaratsamachar.com/rss/top-stories,404,,,,,,,,,1797043036,HTTPError
 indija,"Marathi News: मराठी बातम्या,  Latest News in Marathi, Breaking Marathi News, Mar",https://maharashtratimes.com/rssfeedsdefault.cms,404,,,,,,,,,1797043036,HTTPError
 indija,Loksattaदेश-विदेश &#8211; Loksatta,https://www.loksatta.com/desh-videsh/feed/,200,,,,,,,,,1797043036,ParseError
 indija,Latest News program News18 Lokmat,https://lokmat.news18.com/rss/program.xml,403,,,,,,,,,1797043036,HTTPError
-indija,OpIndia,https://feeds.feedburner.com/opindia,200,rss,en-GB,en,10,10,10,10,1796998869,1797043036,language
+indija,OpIndia,https://feeds.feedburner.com/opindia,200,rss,en-GB,en,10,10,10,10,1796998869,1797043036,same_publisher
 indija,ThePrint,https://theprint.in/feed/,200,,,,,,,,,1797043036,ParseError
-indija,Swarajya,https://prod-qt-images.s3.amazonaws.com/production/swarajya/feed.xml,200,feed,,en,20,20,20,0,1796993107,1797043036,language
+indija,Swarajya,https://prod-qt-images.s3.amazonaws.com/production/swarajya/feed.xml,200,feed,,en,20,20,20,0,1796993107,1797043036,selected
 indija,"Latest And Breaking Hindi News Headlines, News In Hindi | अमर उजाला हिंदी न्यूज़ ",https://www.amarujala.com/rss/breaking-news.xml,200,rss,hi,hi,11,10,11,0,1797040681,1797043037,selected
 indija,Navbharat Times,https://navbharattimes.indiatimes.com/rssfeedsdefault.cms,404,,,,,,,,,1797043037,HTTPError
 indija,JansattaJansatta,https://www.jansatta.com/feed/,200,,,,,,,,,1797043037,ParseError
@@ -740,8 +881,8 @@ indija,ઈન્ડિયા | દિવ્ય ભાસ્કર,https://www.di
 indija,Google News,https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi,200,rss,hi,hi,26,26,0,0,1797041035,1797042948,selected
 indija,Google Sport,https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi&topic=SPORT,200,rss,hi,hi,26,26,0,0,1797041035,1797042948,same_publisher
 pakistan,Daily Express,https://feeds.feedburner.com/daily-express-news-showbiz,404,,,,,,,,,1797043037,HTTPError
-pakistan,The Express Tribune,https://tribune.com.pk/feed/home,200,rss,en-US,en,73,73,73,0,1797020117,1797043037,language
-pakistan,The Nation - Top Stories,https://nation.com.pk/rss/top-stories,200,rss,en-US,en,100,100,100,18,1797020700,1797043037,language
+pakistan,The Express Tribune,https://tribune.com.pk/feed/home,200,rss,en-US,en,73,73,73,0,1797020117,1797043037,selected
+pakistan,The Nation - Top Stories,https://nation.com.pk/rss/top-stories,200,rss,en-US,en,100,100,100,18,1797020700,1797043037,selected
 pakistan,قومی خبریں,https://jang.com.pk/rss/1/1,200,rss,en-US,ur,50,50,50,50,1797037935,1797043037,selected
 pakistan,The News International - Pakistan,https://www.thenews.com.pk/rss/1/1,200,rss,en-US,en,50,50,50,50,1763688780,1797043037,stale_or_undated
 pakistan,News Blog,https://newsnblogs.com/feed/,200,,,,,,,,,1797043037,ParseError
@@ -751,7 +892,7 @@ pakistan,Google News,https://news.google.com/rss?hl=ur&gl=PK&ceid=PK:ur,200,rss,
 pakistan,Google Sport,https://news.google.com/rss?hl=ur&gl=PK&ceid=PK:ur&topic=SPORT,200,rss,en-PK,en,38,38,0,0,1797041100,1797042949,language
 banglades,Kalerkantho.com,https://www.kalerkantho.com/rss.xml,404,,,,,,,,,1797043037,HTTPError
 banglades,The Daily Star,https://www.thedailystar.net/frontpage/rss.xml,200,rss,en,,0,0,0,0,0,1797043037,empty
-banglades,BD24Live.com,https://www.bd24live.com/feed,200,rss,en-US,en,10,10,10,0,1797011112,1797043038,language
+banglades,BD24Live.com,https://www.bd24live.com/feed,200,rss,en-US,en,10,10,10,0,1797011112,1797043038,selected
 banglades,bdnews24.com - Home,https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true,200,,,,,,,,,1797043038,ParseError
 banglades,Bangla News,https://www.banglanews24.com/rss/rss.xml,404,,,,,,,,,1797043038,HTTPError
 banglades,JUGANTOR,https://www.jugantor.com/feed/rss.xml,200,,,,,,,,,1797043038,ParseError
@@ -761,6 +902,8 @@ banglades,Google News,https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn,200,rss
 srilanka,Lanka Hot News,https://www.lankahotnews.net/feeds/posts/default?alt=rss,200,rss,,si,25,25,25,25,1797042767,1797043038,selected
 srilanka,Google News,https://news.google.com/rss?hl=si&gl=LK&ceid=LK:si,200,rss,en-US,en,38,38,0,0,1797042540,1797042949,wrong_country
 nepal,onlinekhabar.com,https://www.onlinekhabar.com/feed/,200,rss,en-US,ne,55,55,55,0,1797042496,1797043038,selected
+nepal,english.onlinekhabar.com,https://english.onlinekhabar.com/feed/,200,rss,en-GB,en,20,20,20,0,1797066900,1797069039,selected
+nepal,english.khabarhub.com,https://english.khabarhub.com/feed/,200,rss,en-US,en,12,12,12,12,1797068200,1797069039,selected
 nepal,Google News,https://news.google.com/rss?hl=ne&gl=NP&ceid=NP:ne,200,rss,en-US,en,38,38,0,0,1797042540,1797042950,wrong_country
 afganistan,Azadi Radio Pashto,https://pa.azadiradio.com/api/epiqq,200,rss,ps,fa,20,20,20,20,1797006600,1797043038,selected
 afganistan,Google News,https://news.google.com/rss?hl=fa&gl=AF&ceid=AF:fa,200,rss,en-US,en,38,38,0,0,1797042540,1797042950,wrong_country
@@ -769,18 +912,18 @@ kazahstan,Google News,https://news.google.com/rss?hl=kk&gl=KZ&ceid=KZ:kk,200,rss
 kazahstan,Google Sport,https://news.google.com/rss?hl=kk&gl=KZ&ceid=KZ:kk&topic=SPORT,200,rss,ru,ru,34,34,0,0,1797019260,1797042950,wrong_country
 uzbekistan,Gazeta.uz,https://www.gazeta.uz/oz/rss/,200,rss,,zu,20,20,20,20,1797013980,1797043038,language
 uzbekistan,Google News,https://news.google.com/rss?hl=uz&gl=UZ&ceid=UZ:uz,200,rss,ru,ru,34,34,0,0,1797019260,1797042950,wrong_country
-turkmenistan,Times of Central Asia,https://timesca.com/feed/,200,rss,en-US,en,10,10,10,0,1797030615,1797043038,language
+turkmenistan,Times of Central Asia,https://timesca.com/feed/,200,rss,en-US,en,10,10,10,0,1797030615,1797043038,selected
 turkmenistan,Google News,https://news.google.com/rss?hl=tk&gl=TM&ceid=TM:tk,200,rss,ru,ru,34,34,0,0,1797019260,1797042950,wrong_country
 kirgistan,24.kg,https://24.kg/rss/,200,rss,ru,ru,50,50,50,50,1797042216,1797043038,language
 kirgistan,Google News,https://news.google.com/rss?hl=ky&gl=KG&ceid=KG:ky,200,rss,ru,ru,34,34,0,0,1797019260,1797042950,wrong_country
-tadzikistan,Asia-Plus,https://asiaplus.news/en/feed/,200,rss,en-GB,en,30,30,30,30,1796990599,1797043038,language
+tadzikistan,Asia-Plus,https://asiaplus.news/en/feed/,200,rss,en-GB,en,30,30,30,30,1796990599,1797043038,selected
 tadzikistan,Google News,https://news.google.com/rss?hl=tg&gl=TJ&ceid=TJ:tg,200,rss,ru,ru,34,34,0,0,1797019260,1797042950,wrong_country
-iran,Tehran Times,https://www.tehrantimes.com/rss,200,rss,en-US,en,30,30,30,30,1797021060,1797043038,language
-iran,Mehr News,https://en.mehrnews.com/rss,200,rss,en,en,30,30,30,30,1797022871,1797043038,language
+iran,Tehran Times,https://www.tehrantimes.com/rss,200,rss,en-US,en,30,30,30,30,1797021060,1797043038,selected
+iran,Mehr News,https://en.mehrnews.com/rss,200,rss,en,en,30,30,30,30,1797022871,1797043038,selected
 iran,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
-iran,The Guardian - Iran,https://www.theguardian.com/world/iran/rss,200,rss,en-gb,en,20,20,20,20,1797012011,1797043038,language
+iran,The Guardian - Iran,https://www.theguardian.com/world/iran/rss,200,rss,en-gb,en,20,20,20,20,1797012011,1797043038,selected
 iran,Tabnak,https://www.tabnak.ir/fa/rss/allnews,200,rss,fa-ir,fa,30,30,30,0,1797042616,1797043038,selected
-iran,IRNA News,https://en.irna.ir/rss,200,rss,en,en,30,30,30,30,1797011078,1797043038,language
+iran,IRNA News,https://en.irna.ir/rss,200,rss,en,en,30,30,30,30,1797011078,1797043038,selected
 iran,Radio Farda,https://www.radiofarda.com/api/zmoqpl-vomx-tpeykim,200,rss,fa,fa,20,20,20,19,1797023479,1797043038,selected
 iran,خبرگزاری باشگاه خبرنگاران | آخرین اخبار ایران و جهان | YJC,https://www.yjc.ir/fa/rss/allnews,200,rss,,fa,20,20,20,15,1797042603,1797043039,selected
 iran,خبرگزاری ایسنا | صفحه اصلی |  ISNA News Agency,https://www.isna.ir/rss,200,rss,fa-IR,fa,30,30,30,30,1797042600,1797043039,selected
@@ -793,16 +936,16 @@ irak,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.
 irak,Ahewar.org,https://www.ahewar.org/rss/default.asp?lt=7,200,rss,ar,ar,100,92,100,100,1797041047,1797043039,selected
 irak,Google News,https://news.google.com/rss?hl=ar&gl=IQ&ceid=IQ:ar,200,rss,ar,ar,33,33,0,0,1797033829,1797042950,wrong_country
 saudska,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
-saudska,Arab News,https://www.arabnews.com/rss.xml,200,rss,en,en,50,50,50,50,1797042272,1797043039,language
+saudska,Arab News,https://www.arabnews.com/rss.xml,200,rss,en,en,50,50,50,50,1797042272,1797043039,selected
 saudska,Google News,https://news.google.com/rss?hl=ar&gl=SA&ceid=SA:ar,200,rss,ar,ar,34,34,0,0,1797033829,1797042951,selected
 uae,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
 uae,Sky News Arabia,https://www.skynewsarabia.com/web/feed,404,,,,,,,,,1797043039,HTTPError
-uae,Gulf Today - Latest,https://www.gulftoday.ae/rssFeed/0/,200,rss,,en,50,50,50,50,1797017700,1797043039,language
-uae,MEED - UAE,https://www.meed.com/countries/gcc/uae/rss/feed,200,rss,,en,10,10,10,0,1796987429,1797043039,language
+uae,Gulf Today - Latest,https://www.gulftoday.ae/rssFeed/0/,200,rss,,en,50,50,50,50,1797017700,1797043039,selected
+uae,MEED - UAE,https://www.meed.com/countries/gcc/uae/rss/feed,200,rss,,en,10,10,10,0,1796987429,1797043039,selected
 uae,Google News,https://news.google.com/rss?hl=ar&gl=AE&ceid=AE:ar,200,rss,ar,ar,34,34,0,0,1797039679,1797042951,selected
 katari,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 katari,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
-katari,Al Jazeera Investigations,https://www.aljazeera.com/xml/rss/all.xml?level=3&cat_id=/programs/investigative-unit,200,rss,en,en,25,25,25,0,1797041127,1797043039,language
+katari,Al Jazeera Investigations,https://www.aljazeera.com/xml/rss/all.xml?level=3&cat_id=/programs/investigative-unit,200,rss,en,en,25,25,25,0,1797041127,1797043039,selected
 katari,Google News,https://news.google.com/rss?hl=ar&gl=QA&ceid=QA:ar,200,rss,ar,ar,33,33,0,0,1797033829,1797042951,wrong_country
 izrael,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
 izrael,Jerusalem Post,https://www.jpost.com/rss/rssfeedsheadlines.aspx,200,rss,,en,30,30,30,30,1750081167,1797043040,stale_or_undated
@@ -813,7 +956,7 @@ jordan,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rs
 jordan,Jordan Zad,https://www.jordanzad.com/rss.php?type=main,200,rss,ar,,0,0,0,0,0,1797043040,empty
 jordan,Google News,https://news.google.com/rss?hl=ar&gl=JO&ceid=JO:ar,200,rss,ar,ar,33,33,0,0,1797033829,1797042952,wrong_country
 libanon,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
-libanon,Naharnet,https://www.naharnet.com/tags/middle-east/en/feed.atom,200,feed,en-US,en,10,10,10,9,1796995343,1797043040,language
+libanon,Naharnet,https://www.naharnet.com/tags/middle-east/en/feed.atom,200,feed,en-US,en,10,10,10,9,1796995343,1797043040,selected
 libanon,Google News,https://news.google.com/rss?hl=ar&gl=LB&ceid=LB:ar,200,rss,ar,ar,34,34,0,0,1797033897,1797042952,selected
 sirija,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
 sirija,SANA,https://sana.sy/tr/feed/,200,,,,,,,,,1797043040,ParseError
@@ -822,7 +965,7 @@ egipat,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,
 egipat,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
 egipat,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
 egipat,Shorouk,https://www.shorouknews.com/columns/rss/,200,rss,ar-eg,ar,9,9,9,0,1797007500,1797043040,selected
-egipat,Daily News Egypt,https://www.dailynewsegypt.com/feed,200,rss,en-US,en,10,10,10,10,1796904987,1797043040,language
+egipat,Daily News Egypt,https://www.dailynewsegypt.com/feed,200,rss,en-US,en,10,10,10,10,1796904987,1797043040,selected
 egipat,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 egipat,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 egipat,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
@@ -852,7 +995,7 @@ tunis,Google News,https://news.google.com/rss?hl=ar&gl=TN&ceid=TN:ar,200,rss,ar,
 libija,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 libija,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
 libija,Africanews,https://www.africanews.com/feed/rss,200,rss,,en,50,50,50,50,1797036454,1797043041,regional_only
-libija,Libya Herald,https://www.libyaherald.com/feed/,200,rss,en,en,50,50,50,0,1797016560,1797043041,language
+libija,Libya Herald,https://www.libyaherald.com/feed/,200,rss,en,en,50,50,50,0,1797016560,1797043041,selected
 libija,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 libija,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 libija,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
@@ -860,10 +1003,11 @@ libija,Google News,https://news.google.com/rss?hl=ar&gl=LY&ceid=LY:ar,200,rss,ar
 sudan,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 sudan,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
 sudan,Africanews,https://www.africanews.com/feed/rss,200,rss,,en,50,50,50,50,1797036454,1797043041,regional_only
-sudan,Dabanga Sudan,https://www.dabangasudan.org/en/feed,200,rss,en-GB,en,12,12,12,12,1796988914,1797043041,language
+sudan,Dabanga Sudan,https://www.dabangasudan.org/en/feed,200,rss,en-GB,en,12,12,12,12,1796988914,1797043041,selected
 sudan,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 sudan,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 sudan,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
+sudan,sudantribune.com,https://sudantribune.com/feed/,200,rss,en-US,en,10,10,10,10,1797031646,1797069039,selected
 sudan,Google News,https://news.google.com/rss?hl=ar&gl=SD&ceid=SD:ar,200,rss,ar,ar,33,33,0,0,1797033829,1797042953,wrong_country
 nigerija,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 nigerija,Vanguard News,https://www.vanguardngr.com/category/national-news/feed/,200,rss,en-GB,en,20,20,20,0,1797035554,1797043041,selected
@@ -886,6 +1030,9 @@ gvana,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss
 gvana,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 gvana,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
 gvana,Citi Newsroom,https://citinewsroom.com/feed/,200,,,,,,,,,1797043041,ParseError
+gvana,myjoyonline.com,https://www.myjoyonline.com/feed/,200,rss,en-US,en,50,50,50,48,1797067736,1797069039,selected
+gvana,ghanabusinessnews.com,https://www.ghanabusinessnews.com/feed/,200,rss,en-US,en,10,10,10,10,1797067758,1797069039,selected
+gvana,ghanaweb.com,https://www.ghanaweb.com/GhanaHomePage/rss/news.xml,404,,,,,,,,,1797069039,HTTPError
 gvana,Google News,https://news.google.com/rss?hl=en&gl=GH&ceid=GH:en,200,rss,en-GH,en,38,38,0,0,1797041794,1797042954,selected
 senegal,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 senegal,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
@@ -908,6 +1055,8 @@ etipija,VOA,https://amharic.voanews.com/podcast/,200,rss,am,am,250,250,250,0,174
 etipija,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 etipija,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 etipija,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
+etipija,addisstandard.com,https://addisstandard.com/feed/,403,,,,,,,,,1797069039,HTTPError
+etipija,fanabc.com,https://www.fanabc.com/feed/,200,rss,en-US,am,10,10,10,10,1797020865,1797069039,selected
 etipija,Google News,https://news.google.com/rss?hl=am&gl=ET&ceid=ET:am,200,rss,en-ET,en,38,38,0,0,1797041794,1797042954,language
 tanzanija,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 tanzanija,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
@@ -915,6 +1064,8 @@ tanzanija,Daily News,https://dailynews.co.tz/category/tanzania/feed,0,,,,,,,,,17
 tanzanija,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 tanzanija,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 tanzanija,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
+tanzanija,dailynews.co.tz,https://dailynews.co.tz/feed/,200,rss,en-US,en,10,10,10,0,1797068260,1797069039,selected
+tanzanija,mwananchi.co.tz,https://www.mwananchi.co.tz/rss,404,,,,,,,,,1797069039,HTTPError
 tanzanija,Google News,https://news.google.com/rss?hl=sw&gl=TZ&ceid=TZ:sw,200,rss,en-TZ,en,38,38,0,0,1797042225,1797042954,language
 juzna-afrika,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 juzna-afrika,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
@@ -971,29 +1122,40 @@ novi-zeland,Google News,https://news.google.com/rss?hl=en&gl=NZ&ceid=NZ:en,200,r
 novi-zeland,Google Sport,https://news.google.com/rss?hl=en&gl=NZ&ceid=NZ:en&topic=SPORT,200,rss,en-NZ,en,38,38,0,0,1797038747,1797042956,same_publisher
 papua-novagvineja,RNZ Pacific,https://www.rnz.co.nz/rss/pacific.xml,200,rss,,en,16,16,16,0,1797010142,1797043044,regional_only
 papua-novagvineja,Post Courier,https://postcourier.com.pg/feed/,403,,,,,,,,,1797043044,HTTPError
+papua-novagvineja,thenational.com.pg,https://www.thenational.com.pg/feed/,403,,,,,,,,,1797069039,HTTPError
+papua-novagvineja,postcourier.com.pg,https://www.postcourier.com.pg/feed/,403,,,,,,,,,1797069039,HTTPError
 papua-novagvineja,Google News,https://news.google.com/rss?hl=en&gl=PG&ceid=PG:en,200,rss,en-US,en,38,38,0,0,1797042540,1797042956,wrong_country
 andora,El Periòdic d'Andorra,https://elperiodic.ad/feed/,200,rss,ca,ca,50,50,50,0,1797025680,1797043044,selected
 andora,Google News,https://news.google.com/rss?hl=ca&gl=AD&ceid=AD:ca,200,rss,ca-ES,ca,30,30,0,0,1797041071,1797042956,wrong_country
 andora,Google Sport,https://news.google.com/rss?hl=ca&gl=AD&ceid=AD:ca&topic=SPORT,200,rss,ca-ES,ca,30,30,0,0,1797041071,1797042956,wrong_country
-monako,Monaco Life,https://monacolife.net/feed/,200,rss,en-GB,en,10,10,10,0,1797003172,1797043044,language
+monako,Monaco Life,https://monacolife.net/feed/,200,rss,en-GB,en,10,10,10,0,1797003172,1797043044,selected
 monako,Google News,https://news.google.com/rss?hl=fr&gl=MC&ceid=MC:fr,200,rss,fr,fr,34,34,0,0,1797042582,1797042956,wrong_country
 monako,Google Sport,https://news.google.com/rss?hl=fr&gl=MC&ceid=MC:fr&topic=SPORT,200,rss,fr,fr,34,34,0,0,1797042582,1797042957,wrong_country
 san-marino,Giornale.sm,https://giornalesm.com/feed/,200,rss,it-IT,it,20,20,20,0,1797018851,1797043044,selected
 san-marino,Google News,https://news.google.com/rss?hl=it&gl=SM&ceid=SM:it,200,rss,it,it,34,34,0,0,1797042733,1797042957,wrong_country
 san-marino,Google Sport,https://news.google.com/rss?hl=it&gl=SM&ceid=SM:it&topic=SPORT,200,rss,it,it,34,34,0,0,1797042733,1797042957,wrong_country
-vatikan,Vatican News,https://www.vaticannews.va/en.rss.xml,200,rss,en,en,50,50,50,50,1797007980,1797043045,language
+vatikan,Vatican News,https://www.vaticannews.va/en.rss.xml,200,rss,en,en,50,50,50,50,1797007980,1797043045,selected
 vatikan,Google News,https://news.google.com/rss?hl=it&gl=VA&ceid=VA:it,200,rss,it,it,34,34,0,0,1797042733,1797042958,wrong_country
 vatikan,Google Sport,https://news.google.com/rss?hl=it&gl=VA&ceid=VA:it&topic=SPORT,200,rss,it,it,34,34,0,0,1797042733,1797042958,wrong_country
 malta,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
-malta,The Shift News,https://theshiftnews.com/feed/,200,rss,en-GB,en,10,10,10,0,1797009575,1797043045,language
-malta,Newsbook Malta,https://newsbook.com.mt/en/feed/,200,rss,en-US,en,10,10,10,0,1797016742,1797043045,language
+malta,The Shift News,https://theshiftnews.com/feed/,200,rss,en-GB,en,10,10,10,0,1797009575,1797043045,selected
+malta,Newsbook Malta,https://newsbook.com.mt/en/feed/,200,rss,en-US,en,10,10,10,0,1797016742,1797043045,selected
+malta,timesofmalta.com,https://timesofmalta.com/rss,200,rss,en-gb,en,20,20,20,20,1797068700,1797069039,selected
+malta,newsbook.com.mt,https://newsbook.com.mt/feed/,200,rss,en-GB,mt,10,10,10,0,1797068618,1797069039,same_publisher
+malta,maltatoday.com.mt,https://www.maltatoday.com.mt/rss,404,,,,,,,,,1797069039,HTTPError
 malta,Google News,https://news.google.com/rss?hl=mt&gl=MT&ceid=MT:mt,200,rss,en-US,en,38,38,0,0,1797042540,1797042958,wrong_country
 malta,Google Sport,https://news.google.com/rss?hl=mt&gl=MT&ceid=MT:mt&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042958,wrong_country
 cipar,Euronews,https://www.euronews.com/rss?format=xml,200,rss,en,en,50,50,50,0,1797036446,1797043013,regional_only
 cipar,Sigma Live,https://www.sigmalive.com/rss,200,rss,en-gb,el,25,25,25,25,1797022248,1797043045,selected
+cipar,cyprus-mail.com,https://cyprus-mail.com/feed/,200,rss,el,en,20,20,20,20,1797066748,1797069039,selected
 cipar,Google News,https://news.google.com/rss?hl=el&gl=CY&ceid=CY:el,200,rss,el,el,30,30,0,0,1797031260,1797042958,wrong_country
 cipar,Google Sport,https://news.google.com/rss?hl=el&gl=CY&ceid=CY:el&topic=SPORT,200,rss,el,el,30,30,0,0,1797031260,1797042959,wrong_country
 kosovo,ZERI.info,https://zeri.info/rss/zerat,200,rss,sq,sq,50,50,50,1,1796669921,1797043045,selected
+kosovo,telegrafi.com,https://telegrafi.com/feed/,200,rss,en-us,sq,30,30,30,30,1797068596,1797069039,selected
+kosovo,kallxo.com,https://kallxo.com/feed/,200,rss,en,sq,11,11,11,0,1797066995,1797069039,selected
+kosovo,gazetaexpress.com,https://gazetaexpress.com/feed/,403,,,,,,,,,1797069040,HTTPError
+kosovo,kosovotwopointzero.com,https://kosovotwopointzero.com/en/feed/,200,html,,,,,,,,1797069040,ValueError
+kosovo,prishtinainsight.com,https://prishtinainsight.com/feed/,200,rss,en-US,en,5,5,5,0,1797002624,1797069040,selected
 kosovo,Google News,https://news.google.com/rss?hl=sq&gl=XK&ceid=XK:sq,200,rss,en-US,en,38,38,0,0,1797042540,1797042959,wrong_country
 kosovo,Google Sport,https://news.google.com/rss?hl=sq&gl=XK&ceid=XK:sq&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042959,wrong_country
 grenland,Google News,https://news.google.com/rss?hl=kl&gl=GL&ceid=GL:kl,200,rss,en-US,en,38,38,0,0,1797042540,1797042960,wrong_country
@@ -1112,6 +1274,9 @@ gana,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,
 gana,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 gana,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
 gana,Citi Newsroom,https://citinewsroom.com/feed/,200,,,,,,,,,1797043041,ParseError
+gana,myjoyonline.com,https://www.myjoyonline.com/feed/,200,rss,en-US,en,50,50,50,48,1797067736,1797069039,selected
+gana,ghanabusinessnews.com,https://www.ghanabusinessnews.com/feed/,200,rss,en-US,en,10,10,10,10,1797067758,1797069039,selected
+gana,ghanaweb.com,https://www.ghanaweb.com/GhanaHomePage/rss/news.xml,404,,,,,,,,,1797069039,HTTPError
 gana,Google News,https://news.google.com/rss?hl=en&gl=GH&ceid=GH:en,200,rss,en-GH,en,38,38,0,0,1797041794,1797042954,selected
 gana,Google Sport,https://news.google.com/rss?hl=en&gl=GH&ceid=GH:en&topic=SPORT,429,,,,,,,,,1797042963,HTTPError
 niger,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
@@ -1204,10 +1369,12 @@ eritreja,Google News,https://news.google.com/rss?hl=ti&gl=ER&ceid=ER:ti,200,rss,
 eritreja,Google Sport,https://news.google.com/rss?hl=ti&gl=ER&ceid=ER:ti&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042964,wrong_country
 somalija,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
 somalija,AllAfrica,https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf,200,rss,en-us,en,33,33,33,0,1797028117,1797043040,regional_only
-somalija,Jowhar.com,https://jowhar.com/feed/,200,rss,en-US,en,10,10,10,0,1797036804,1797043047,language
+somalija,Jowhar.com,https://jowhar.com/feed/,200,rss,en-US,en,10,10,10,0,1797036804,1797043047,selected
 somalija,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 somalija,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 somalija,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
+somalija,garoweonline.com,https://www.garoweonline.com/en/rss,200,rss,en,en,30,30,30,30,1797066961,1797069040,selected
+somalija,shabellemedia.com,https://shabellemedia.com/feed/,200,rss,en-US,sw,10,10,10,0,1797068307,1797069040,language
 somalija,Google News,https://news.google.com/rss?hl=so&gl=SO&ceid=SO:so,200,rss,en-US,en,38,38,0,0,1797042540,1797042964,wrong_country
 somalija,Google Sport,https://news.google.com/rss?hl=so&gl=SO&ceid=SO:so&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042964,wrong_country
 juza-sudan,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
@@ -1234,7 +1401,7 @@ ruanda,Africanews,https://www.africanews.com/feed/rss,200,rss,,en,50,50,50,50,17
 ruanda,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rss,en-gb,en,43,43,43,43,1797017530,1797043040,regional_only
 ruanda,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 ruanda,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
-ruanda,Taarifa Rwanda,https://taarifa.rw/feed/,200,rss,en-US,en,10,10,10,10,1797021845,1797043047,language
+ruanda,Taarifa Rwanda,https://taarifa.rw/feed/,200,rss,en-US,en,10,10,10,10,1797021845,1797043047,selected
 ruanda,Google News,https://news.google.com/rss?hl=rw&gl=RW&ceid=RW:rw,200,rss,en-US,en,38,38,0,0,1797042540,1797042965,wrong_country
 ruanda,Google Sport,https://news.google.com/rss?hl=rw&gl=RW&ceid=RW:rw&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042965,wrong_country
 burundi,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
@@ -1293,6 +1460,7 @@ lesoto,BBC News Africa,https://feeds.bbci.co.uk/news/world/africa/rss.xml,200,rs
 lesoto,France 24 Afrique,https://www.france24.com/fr/afrique/rss,200,rss,fr,fr,30,30,30,30,1797024879,1797043040,regional_only
 lesoto,Deutsche Welle (DW) Africa,https://rss.dw.com/rdf/rss-en-africa,200,rdf,,en,6,6,6,0,1796988240,1797043040,regional_only
 lesoto,Lesotho Times,https://lestimes.com/?feed=rss2,200,rss,en-US,en,10,10,10,0,1796304439,1797043048,stale_or_undated
+lesoto,lestimes.com,https://lestimes.com/feed/,404,,,,,,,,,1797069040,HTTPError
 lesoto,Google News,https://news.google.com/rss?hl=en&gl=LS&ceid=LS:en,429,,,,,,,,,1797042967,HTTPError
 lesoto,Google Sport,https://news.google.com/rss?hl=en&gl=LS&ceid=LS:en&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042967,wrong_country
 svazilend,Al Jazeera,https://www.aljazeera.com/xml/rss/all.xml,200,rss,en,en,25,25,25,0,1797041127,1797043039,regional_only
@@ -1365,17 +1533,19 @@ bahrein,Bahrain Mirror,https://bahrainmirror.com/rss.xml,200,rss,,ar,12,12,12,0,
 bahrein,Google News,https://news.google.com/rss?hl=ar&gl=BH&ceid=BH:ar,200,rss,ar,ar,33,33,0,0,1797033829,1797042970,wrong_country
 bahrein,Google Sport,https://news.google.com/rss?hl=ar&gl=BH&ceid=BH:ar&topic=SPORT,200,rss,ar,ar,33,33,0,0,1797033829,1797042970,wrong_country
 kuwait,BBC News - Middle East,https://feeds.bbci.co.uk/news/world/middle_east/rss.xml,200,rss,en-gb,en,27,27,27,27,1796995133,1797043038,regional_only
-kuwait,Kuwait Times - Latest,https://kuwaittimes.com/rssfeed/0/,200,rss,,en,50,50,50,49,1796980800,1797043049,language
-kuwait,MEED - Kuwait,https://www.meed.com/countries/gcc/kuwait/rss/feed,200,rss,,en,10,10,10,0,1796923260,1797043049,language
+kuwait,Kuwait Times - Latest,https://kuwaittimes.com/rssfeed/0/,200,rss,,en,50,50,50,49,1796980800,1797043049,selected
+kuwait,MEED - Kuwait,https://www.meed.com/countries/gcc/kuwait/rss/feed,200,rss,,en,10,10,10,0,1796923260,1797043049,selected
 kuwait,Google News,https://news.google.com/rss?hl=ar&gl=KW&ceid=KW:ar,200,rss,ar,ar,33,33,0,0,1797025200,1797042970,wrong_country
 kuwait,Google Sport,https://news.google.com/rss?hl=ar&gl=KW&ceid=KW:ar&topic=SPORT,200,rss,ar,ar,33,33,0,0,1797033829,1797042970,wrong_country
 butan,Kuensel,https://kuenselonline.com/feed/,404,,,,,,,,,1797043049,HTTPError
 butan,Google News,https://news.google.com/rss?hl=dz&gl=BT&ceid=BT:dz,200,rss,en-US,en,38,38,0,0,1797042540,1797042971,wrong_country
 butan,Google Sport,https://news.google.com/rss?hl=dz&gl=BT&ceid=BT:dz&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042971,wrong_country
 maldivi,Sun.mv,https://sun.mv/feed/,403,,,,,,,,,1797043049,HTTPError
+maldivi,maldivesindependent.com,https://maldivesindependent.com/feed/,404,,,,,,,,,1797069040,HTTPError
 maldivi,Google News,https://news.google.com/rss?hl=dv&gl=MV&ceid=MV:dv,200,rss,en-US,en,38,38,0,0,1797042540,1797042971,wrong_country
 maldivi,Google Sport,https://news.google.com/rss?hl=dv&gl=MV&ceid=MV:dv&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042971,wrong_country
 brunej,The Scoop,https://thescoop.co/feed/,200,rss,en-GB,en,10,10,10,0,1796025169,1797043049,stale_or_undated
+brunej,borneobulletin.com.bn,https://borneobulletin.com.bn/feed/,403,,,,,,,,,1797069040,HTTPError
 brunej,Google News,https://news.google.com/rss?hl=ms&gl=BN&ceid=BN:ms,200,rss,ms-MY,id,30,30,0,0,1797041477,1797042971,wrong_country
 brunej,Google Sport,https://news.google.com/rss?hl=ms&gl=BN&ceid=BN:ms&topic=SPORT,429,,,,,,,,,1797042971,HTTPError
 istocni-timor,Tatoli,https://www.tatoli.tl/en/feed/,404,,,,,,,,,1797043049,HTTPError
@@ -1385,12 +1555,15 @@ bahami,Bahamas Press,https://www.bahamaspress.com/feed/,200,rss,en-US,en,10,10,1
 bahami,Google News,https://news.google.com/rss?hl=en&gl=BS&ceid=BS:en,429,,,,,,,,,1797042971,HTTPError
 bahami,Google Sport,https://news.google.com/rss?hl=en&gl=BS&ceid=BS:en&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042971,wrong_country
 barbados,Nation News,https://www.nationnews.com/feed/rss,200,rss,en-US,en,10,10,10,10,1797027201,1797043049,selected
+barbados,barbadostoday.bb,https://barbadostoday.bb/feed/,200,rss,en-US,en,10,10,10,10,1797034231,1797069040,selected
+barbados,nationnews.com,https://nationnews.com/feed/,200,rss,en-US,en,10,10,10,10,1797027201,1797069040,same_publisher
 barbados,Google News,https://news.google.com/rss?hl=en&gl=BB&ceid=BB:en,200,rss,en-US,en,38,38,0,0,1797042540,1797042971,wrong_country
 barbados,Google Sport,https://news.google.com/rss?hl=en&gl=BB&ceid=BB:en&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042972,wrong_country
 trinidad,CNC3,https://www.cnc3.co.tt/feed/,200,rss,en-US,en,10,10,10,10,1797039002,1797043049,selected
+trinidad,newsday.co.tt,https://newsday.co.tt/feed/,0,,,,,,,,,1797069040,ProxyError
 trinidad,Google News,https://news.google.com/rss?hl=en&gl=TT&ceid=TT:en,200,rss,en-US,en,38,38,0,0,1797042540,1797042972,wrong_country
 trinidad,Google Sport,https://news.google.com/rss?hl=en&gl=TT&ceid=TT:en&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042972,wrong_country
-haiti,Haiti Libre,https://www.haitilibre.com/rss-flash-en.xml,200,rss,en,en,15,15,15,15,1797005585,1797043049,language
+haiti,Haiti Libre,https://www.haitilibre.com/rss-flash-en.xml,200,rss,en,en,15,15,15,15,1797005585,1797043049,selected
 haiti,Google News,https://news.google.com/rss?hl=fr&gl=HT&ceid=HT:fr,200,rss,fr,fr,34,34,0,0,1797042582,1797042972,wrong_country
 haiti,Google Sport,https://news.google.com/rss?hl=fr&gl=HT&ceid=HT:fr&topic=SPORT,429,,,,,,,,,1797042972,HTTPError
 belize,Breaking Belize News,https://www.breakingbelizenews.com/feed/,200,rss,en-US,en,10,10,10,0,1797038614,1797043049,selected
@@ -1423,6 +1596,8 @@ fidzi,Google News,https://news.google.com/rss?hl=en&gl=FJ&ceid=FJ:en,200,rss,en-
 fidzi,Google Sport,https://news.google.com/rss?hl=en&gl=FJ&ceid=FJ:en&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042973,wrong_country
 salomonski-otoci,RNZ Pacific,https://www.rnz.co.nz/rss/pacific.xml,200,rss,,en,16,16,16,0,1797010142,1797043044,regional_only
 salomonski-otoci,Solomon Times,https://www.solomontimes.com/rss/latest-news.xml,200,rss,en-us,en,20,20,20,0,1796978189,1797043050,selected
+salomonski-otoci,solomontimes.com,https://www.solomontimes.com/rss.aspx,404,,,,,,,,,1797069040,HTTPError
+salomonski-otoci,solomonstarnews.com,https://www.solomonstarnews.com/feed/,404,,,,,,,,,1797069040,HTTPError
 salomonski-otoci,Google News,https://news.google.com/rss?hl=en&gl=SB&ceid=SB:en,200,rss,en-US,en,38,38,0,0,1797042540,1797042973,wrong_country
 salomonski-otoci,Google Sport,https://news.google.com/rss?hl=en&gl=SB&ceid=SB:en&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042973,wrong_country
 vanuatu,RNZ Pacific,https://www.rnz.co.nz/rss/pacific.xml,200,rss,,en,16,16,16,0,1797010142,1797043044,regional_only
@@ -1430,11 +1605,12 @@ vanuatu,VBTC,https://vbtc.vu/feed/,200,rss,bi-BI,en,10,10,10,0,1796964442,179704
 vanuatu,Google News,https://news.google.com/rss?hl=bi&gl=VU&ceid=VU:bi,200,rss,en-US,en,38,38,0,0,1797042540,1797042974,wrong_country
 vanuatu,Google Sport,https://news.google.com/rss?hl=bi&gl=VU&ceid=VU:bi&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042974,wrong_country
 samoa,RNZ Pacific,https://www.rnz.co.nz/rss/pacific.xml,200,rss,,en,16,16,16,0,1797010142,1797043044,regional_only
-samoa,Samoa Global News,https://samoaglobalnews.com/feed/,200,rss,en-US,en,10,10,10,0,1796993503,1797043050,language
+samoa,Samoa Global News,https://samoaglobalnews.com/feed/,200,rss,en-US,en,10,10,10,0,1796993503,1797043050,selected
 samoa,Google News,https://news.google.com/rss?hl=sm&gl=WS&ceid=WS:sm,200,rss,en-US,en,38,38,0,0,1797042540,1797042974,wrong_country
 samoa,Google Sport,https://news.google.com/rss?hl=sm&gl=WS&ceid=WS:sm&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042974,wrong_country
 tonga,RNZ Pacific,https://www.rnz.co.nz/rss/pacific.xml,200,rss,,en,16,16,16,0,1797010142,1797043044,regional_only
 tonga,Matangi Tonga,https://matangitonga.to/rss.xml,403,,,,,,,,,1797043050,HTTPError
+tonga,kanivatonga.co.nz,https://www.kanivatonga.co.nz/feed/,200,rss,en-NZ,en,4,4,4,0,1797066981,1797069040,selected
 tonga,Google News,https://news.google.com/rss?hl=to&gl=TO&ceid=TO:to,429,,,,,,,,,1797042974,HTTPError
 tonga,Google Sport,https://news.google.com/rss?hl=to&gl=TO&ceid=TO:to&topic=SPORT,200,rss,en-US,en,38,38,0,0,1797042540,1797042974,wrong_country
 kiribati,RNZ Pacific,https://www.rnz.co.nz/rss/pacific.xml,200,rss,,en,16,16,16,0,1797010142,1797043044,regional_only

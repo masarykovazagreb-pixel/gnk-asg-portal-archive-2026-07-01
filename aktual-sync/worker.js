@@ -9,10 +9,10 @@ for(const slug of keys){
  const config=catalog[slug]
  const search=(language,name,region)=>{
    const url=new URL("https://news.google.com/rss/search")
-   url.search=new URLSearchParams({q:'"'+name+'" when:5d',hl:language,gl:region,ceid:region+':'+language})
+   url.search=new URLSearchParams({q:'"'+name+'" when:5d',hl:language==='en'?'en-US':language,gl:region,ceid:region+':'+language})
    config.push({url:url.href,name:"Google News · "+name,language,category:"news",match:name})
  }
- if(e.lang!=="en"||config.length<3)search("en",e.en,"US")
+ if(!config.some(f=>f.language==='en')||config.length<3)search("en",e.en,"US")
  if(e.lang!=="en"&&config.length<5)search(e.lang,e.name,e.code)
 }
 export class Edition extends DurableObject{
@@ -32,7 +32,7 @@ export class Edition extends DurableObject{
   if(prior?.slot>=slot)return
   const config=catalog[country]
   const last=new Map((prior?.feeds||[]).map(f=>[f.url,f]))
-  const limit=Math.min(60,Math.floor(240/Math.max(1,config.length)))
+  const limit=Math.min(60,Math.floor(300/Math.max(1,config.length)))
   const feeds=await pool(config,3,c=>refresh(c,last.get(c.url),Date.now(),limit))
   const sourcesOk=feeds.filter(f=>f.ok).length
   const lastRun=Date.now()
@@ -46,8 +46,8 @@ export class Edition extends DurableObject{
   const etag='"'+country+'-'+state.lastRun+'"'
   if(tag===etag)return new Response(null,{status:304,headers:{etag}})
   const items=merged(state).map(x=>({...x,topics:tags(x)})),{feeds,history,...summary}=state
-  const info={...summary,sourcesConfigured:catalog[country].length,sourcesFetched:feeds.filter(f=>!f.skipped).length,cached:true,news:items.length}
-  const data=kind==='news'?{...info,items}:{...info,history,feeds:feeds.map(({items,etag,modified,...rest})=>({...rest,entries:items?.length||0,hasETag:!!etag,hasLastModified:!!modified}))}
+  const info={...summary,localLanguage:editions[country].lang,sourcesConfigured:catalog[country].length,sourcesFetched:feeds.filter(f=>!f.skipped).length,cached:true,news:items.length}
+  const data=kind==='news'?{...info,items,stats:feeds.map(({language,ok,skipped,lastSuccess})=>({language,ok,skipped,lastSuccess}))}:{...info,history,feeds:feeds.map(({items,etag,modified,...rest})=>({...rest,entries:items?.length||0,hasETag:!!etag,hasLastModified:!!modified}))}
   return Response.json(data,{headers:{etag,'cache-control':'public,max-age=15,must-revalidate','x-aktual-sync':'v1'}})
  }
 }

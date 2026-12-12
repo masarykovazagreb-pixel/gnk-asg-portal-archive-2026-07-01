@@ -12,4 +12,4 @@ export const topics={
  putovanja:/travel|touris|flight|airport|urlaub|viagg|viaje|voyage|putovan|turiz|turist|zračn|туриз|سياحة|旅游|旅行|यात्रा/i,
  obrazovanje:/education|school|universit|student|schul|obrazov|škol|sveučili|escuela|école|школ|تعليم|教育|शिक्षा/i
 }
-export function tags(item){return Object.keys(topics).filter(k=>topics[k].test(item.title+' '+item.category))}
+export function tags(item){return Object.keys(topics).filter(k=>item.category===k||topics[k].test(item.title+' '+item.category))}
