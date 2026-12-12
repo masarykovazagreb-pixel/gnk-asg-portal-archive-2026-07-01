@@ -33,7 +33,32 @@ jobs:
           const zone=zones.find(z=>z.name==='gnk-asg.hr'&&z.account.id===ACCOUNT&&z.status==='active')
           if(!zone)throw Error('Zone not active in configured account')
           const routes=await check('zones/'+zone.id+'/workers/routes','Worker routes')
-          for(const r of routes) if(r.pattern.includes('aktual')||r.pattern.endsWith('/*'))console.log(r.pattern,r.script||'bypass')
+          for(const r of routes) if(r.pattern.includes('gnk-asg.hr/aktual')||r.pattern==='gnk-asg.hr/*')console.log(r.pattern,r.script||'bypass')
           const scripts=await check('accounts/'+ACCOUNT+'/workers/scripts','Workers scripts')
           console.log('Matching scripts',scripts.filter(s=>/aktual/i.test(s.id)).map(s=>s.id))
           JS
+  publish:
+    needs: inspect
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: aktual-v10-edge
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /aktual-v10-edge/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit --ignore-scripts
+      - run: node_modules/.bin/wrangler deploy --dry-run
+      - name: Deploy exact SHA and verify isolated routes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: node deploy.mjs
