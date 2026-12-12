@@ -1,3 +1,6 @@
+import {authorize,sections} from './press.js'
+export {Press} from './press.js'
+import {article,links,block,expand} from './display.js'
 import archiveStories from './editorial.json'
 import indexNow from './indexnow.json'
 import {cards,render,syndicate,editionLinks} from './opinion.js'
@@ -28,14 +31,32 @@ async function sampledSyncHealth(env){
 async function serve(request,env){
   const u=new URL(request.url),path=u.pathname
   if(u.hostname!=='gnk-asg.hr'||!(path=== '/aktual'||path.startsWith(root)))return new Response(null,{status:404})
+  const press=()=>env.PRESS.getByName('desk')
+  if(path==='/aktual/api/objavi'&&request.method==='POST'){
+    try{
+      const auth=await authorize(request)
+      if(!auth)return json({error:'Uređaj nije ovlašten.'},403)
+      return json(await press().submit(auth))
+    }catch(err){return json({error:/^(Duplikat|Potvrdite|Provjerite|Neispravn|Potrebna|WebP)/.test(err.message)?err.message:'Provjerite ovlasti, sadržaj i format slike.'},400)}
+  }
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(p==='izdanja.json')return asset('/izdanja.json','application/json')
+  const im=p.match(/^slike\/([a-f0-9]{64})-([0-5])\.webp$/)
+  if(im){
+    const chunks=await press().image(im[1],Number(im[2]))
+    return chunks.length?new Response(new Blob(chunks),{headers:{'content-type':'image/webp','cache-control':'public,max-age=60'}}):new Response(null,{status:404})
+  }
+  if(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/$/.test(p)&&!archiveStories.some(a=>a.url===path)){
+    const row=await press().read(path)
+    return row?article(JSON.parse(row),await press().list()):new Response(null,{status:404})
+  }
   if(p==='objavi/') {
     const form=await asset('/objavi.html','text/html;charset=utf-8','no-store')
     const h=new Headers(form.headers)
     h.set('x-robots-tag','noindex, nofollow')
-    h.set('content-security-policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+    h.set('content-security-policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
     return new Response(form.body,{status:form.status,headers:h})
   }
   if(/^objave-slike\/[a-z0-9-]+\.webp$/.test(p))return asset('/'+p,'image/webp')
@@ -77,7 +98,7 @@ async function serve(request,env){
   if(p==='arhiva/'){
     const page=await asset('/arhiva.html','text/html;charset=utf-8')
     const escape=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-    const links=[...archiveStories].sort((a,b)=>b.date.localeCompare(a.date)).map(a=>'<li><a href="'+escape(a.url)+'">'+escape(a.title)+'</a></li>').join('')
+    const links=[...await press().list(),...archiveStories].sort((a,b)=>b.date.localeCompare(a.date)).map(a=>'<li><a href="'+escape(a.url)+'">'+escape(a.title)+'</a></li>').join('')
     return new Response((await page.text()).replace('<!--NEW-->',()=>'<details open><summary>Urednički tekstovi · '+archiveStories.length+'</summary><ul>'+links+'</ul></details>'),{headers:{...headers,'content-type':'text/html;charset=utf-8'}})
   }
   if(p==='api/health')return sampledSyncHealth(env)
@@ -91,7 +112,12 @@ async function serve(request,env){
   if(/^editorial-media\/[a-f0-9]{64}\.webp$/.test(p))return asset('/'+p,'image/webp','public,max-age=31536000,immutable')
   if(p==='api/komentari')return json(cards(slug))
   if(p.startsWith('komentari/'))return render(path,headers)
-  if(['sitemap.xml','news-sitemap.xml','api/rss/central'].includes(p))return syndicate(asset,p,headers)
+  if(['sitemap.xml','news-sitemap.xml','api/rss/central','image-sitemap.xml'].includes(p))return expand(p==='image-sitemap.xml'?await asset('/'+p,'application/xml; charset=utf-8'):await syndicate(asset,p,headers),p,await press().list())
+  const category=Object.values(sections).includes(p)
+  if(['drustvo','ostalo'].includes(p)){
+    const rows=(await press().list()).filter(a=>a.route===p)
+    return new Response('<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(p==='drustvo'?'Društvo':'Ostalo')+' | Aktual Media</title><body style="background:#131722;color:white"><a style="color:white" href="/aktual/">Aktual Media</a>'+block(rows),{headers:{'content-type':'text/html;charset=utf-8'}})
+  }
   if(['api/news','api/breaking','api/rotate'].includes(p)&&Object.hasOwn(pages,root+'?country='+slug)){
     const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
     const mode=q.get('lang')==='en'?'en':'local'
@@ -138,7 +164,11 @@ async function serve(request,env){
   if(Object.hasOwn(pages,key)){
     const response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
+    const edition=key.startsWith(root+'?country=')
+    const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'
+    const rows=show?(await press().list()).filter(a=>edition?a.country===slug&&(q.get('lang')!=='en'||a.lang==='en'):category?a.route===p:a.home===p&&a.front).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||Number(b.featured)-Number(a.featured)):[]
     return new HTMLRewriter().on('body',{element(el){
+      if(rows.length)el.append(block(rows),{html:true})
       if((key===root||key.startsWith(root+'?country='))&&q.get('lang')!=='en')el.append(editionLinks(key===root?'hrvatska':slug),{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
     }}).on('a[href]',{element(el){

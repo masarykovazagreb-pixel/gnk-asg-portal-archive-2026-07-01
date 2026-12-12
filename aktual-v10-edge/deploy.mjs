@@ -22,6 +22,7 @@ assert(patterns.every(p=>prior.some(r=>r.pattern===p&&r.script===name)),'Unexpec
 const currentVersion=async()=>soleVersion((await cf(scripts+'/'+name+'/deployments')).deployments[0].versions)
 const versionMetadata=id=>cf(scripts+'/'+name+'/versions/'+id)
 const current=process.env.GITHUB_SHA
+fs.writeFileSync('release.js',"export const release='"+current+"'")
 const git=(...args)=>{
  const run=spawnSync('git',args,{encoding:'utf8',timeout:15000})
  assert.equal(run.status,0,'Unable to verify checked-out release')

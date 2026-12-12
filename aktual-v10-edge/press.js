@@ -1,0 +1,92 @@
+import {DurableObject} from 'cloudflare:workers'
+import devices from './devices.json'
+import editions from './assets/izdanja.json'
+import old from './editorial.json'
+import indexNow from './indexnow.json'
+import {release} from './release.js'
+export const host='https://gnk-asg.hr', root='/aktual/'
+const types={Vijest:'vijesti',Komentar:'komentari',Analiza:'analize',Intervju:'intervjui',Kolumna:'kolumne',Priopćenje:'priopcenja'}
+export const sections={Politika:'politika',Gospodarstvo:'biznis',Financije:'biznis',Sport:'sport',Tehnologija:'tehnologija',Kultura:'kultura',Društvo:'drustvo',Zdravlje:'medicina',Znanost:'nauka',Ostalo:'ostalo'}
+const portals={'Aktual Media':'','Aktual Radio':'radioaktual','GNK Aktual':'gnk-aktual'}
+export const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const encode=s=>new TextEncoder().encode(s)
+const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encode(s))),n=>n.toString(16).padStart(2,'0')).join('')
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+function check(b,message='Neispravan zapis'){if(!b)throw Error(message)}
+function string(s,n){check(typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s));return s.trim()}
+function photo(data){
+ check(data.startsWith('data:image/webp;base64,')&&data.length<=4200000,'WebP do 3 MB')
+ const b=bytes(data.slice(23)),v=new DataView(b.buffer),str=new TextDecoder().decode(b.slice(0,16))
+ check(str.startsWith('RIFF')&&str.slice(8,16)==='WEBPVP8 '&&v.getUint32(4,true)+8===b.length&&v.getUint32(16,true)+20+(v.getUint32(16,true)%2)===b.length&&b[23]===157&&b[24]===1&&b[25]===42,'Potrebna je optimizirana WebP slika')
+ for(const i of [26,28])check(v.getUint16(i,true)>0&&v.getUint16(i,true)<=1600)
+ return b
+}
+export async function authorize(req){
+ const key=req.headers.get('x-device'),t=req.headers.get('x-time')
+ const user=devices.find(d=>d.key===key&&d.until>Date.now())
+ if(!user||!(Math.abs(Date.now()-Number(t))<120000))return null
+ const body=await req.text()
+ if(body.length>16000000)return null
+ const pub=await crypto.subtle.importKey('spki',bytes(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
+ if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,bytes(req.headers.get('x-signature')),encode('aktual-v2\n'+t+'\n'+body)))return null
+ return {data:JSON.parse(body),agent:!!user.agent,device:await hash(key)}
+}
+export class Press extends DurableObject{
+ constructor(ctx,env){
+  super(ctx,env);this.db=ctx.storage.sql
+  this.db.exec('CREATE TABLE IF NOT EXISTS posts(id TEXT PRIMARY KEY,url TEXT UNIQUE,headline TEXT UNIQUE,digest TEXT UNIQUE,at INTEGER,meta TEXT,body TEXT,device TEXT,idx INTEGER DEFAULT 0,hidden INTEGER DEFAULT 0)')
+  this.db.exec('CREATE TABLE IF NOT EXISTS photos(id TEXT,n INTEGER,data BLOB,PRIMARY KEY(id,n))')
+ }
+ list(){return this.db.exec('SELECT meta,idx FROM posts WHERE at<=? AND hidden=0 ORDER BY at DESC',Date.now()).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx}))}
+ read(url){return this.db.exec('SELECT body FROM posts WHERE url=? AND at<=? AND hidden=0',url,Date.now()).toArray()[0]?.body}
+ image(id,n){return this.db.exec('SELECT data FROM photos JOIN posts USING(id) WHERE id=? AND n BETWEEN ? AND ? AND at<=? AND hidden=0 ORDER BY n',id,n*10,n*10+9,Date.now()).toArray().map(r=>r.data)}
+ async submit({data:d,agent,device}){
+  if(d.action==='status')return this.db.exec('SELECT meta,idx,hidden FROM posts WHERE device=? ORDER BY at DESC LIMIT 500',device).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx,hidden:r.hidden}))
+  if(d.action==='withdraw'){
+   this.db.exec('UPDATE posts SET hidden=1 WHERE url=? AND device=?',d.url,device)
+   return {withdrawn:this.db.exec('SELECT changes() n').one().n}
+  }
+  const title=string(d.title,180),body=string(d.body,40000),country=d.country||'hrvatska',type=d.type||'Komentar',section=d.section||'Ostalo',portal=d.portal||'Aktual Media'
+  check(Object.hasOwn(editions,country)&&Object.hasOwn(types,type)&&Object.hasOwn(sections,section)&&Object.hasOwn(portals,portal))
+  const lang=d.lang||editions[country].lang
+  check([editions[country].lang,'en'].includes(lang)&&norm(title)&&norm(body))
+  const ai=agent||d.ai===true
+  check(d.reviewed===true||ai&&d.rights===true,'Potvrdite prava')
+  const sources=[...new Set(d.sources||[])].map(s=>{const u=new URL(string(s,1500));check(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password);return u.href})
+  check(sources.length<=15&&(!ai||sources.length),'Provjerite izvore')
+  const id=await hash(title+'\n'+body),digest=await hash(norm(body))
+  const slug=title.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,72).replace(/^-+|-+$/g,'')||'objava'
+  const url=root+types[type]+'/'+slug+'-'+id.slice(0,12)+'/'
+  const at=d.schedule?Date.parse(d.schedule):Date.now()
+  check(Number.isSafeInteger(at)&&at>=Date.now()-120000&&at<Date.now()+366*86400000,'Neispravno vrijeme')
+  const files=[{photo:d.photo,caption:d.caption,credit:d.credit},...(d.more||[])]
+  check(files.length<=6)
+  const images=files.map((f,n)=>({path:root+'slike/'+id+'-'+n+'.webp',alt:string(f.caption||title,200),credit:f.credit?string(f.credit,200):''}))
+  const blobs=files.map(f=>photo(f.photo))
+  const subtitle=d.subtitle?string(d.subtitle,500):''
+  const tags=[...new Set(['#NerminSefic','#GNKASG','#AktualMedia','#'+section,...string(d.tags||'#AktualMedia',500).split(/[ ,]+/).filter(Boolean).map(t=>'#'+t.replace(/[^\p{L}\p{N}_]/gu,''))])]
+  const author=ai?'Aktual Media':string(d.author||'Aktual Media',120)
+  const meta={url,title,lang,country,portal,type,section,route:sections[section],home:portals[portal],date:new Date(at).toISOString(),images,featured:!!d.featured,urgent:!!d.urgent,front:d.front!==false,release,ai}
+  const detail={...meta,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180),description:string(d.description||(subtitle||body).slice(0,160),320)}
+  check(!old.some(a=>norm(a.title)===norm(title)||a.url===url||norm(a.paragraphs.join(' '))===norm(body)),'Duplikat')
+  check(!this.db.exec('SELECT id FROM posts WHERE headline=? OR digest=?',norm(title),digest).toArray().length,'Duplikat naslova ili teksta')
+  await this.ctx.storage.setAlarm(Math.min(await this.ctx.storage.getAlarm()||Infinity,Math.max(Date.now()+2000,at)))
+  this.ctx.storage.transactionSync(()=>{
+   this.db.exec('INSERT INTO posts(id,url,headline,digest,at,meta,body,device) VALUES(?,?,?,?,?,?,?,?)',id,url,norm(title),digest,at,JSON.stringify(meta),JSON.stringify(detail),device)
+   blobs.forEach((b,n)=>{for(let j=0;j<b.length;j+=900000)this.db.exec('INSERT INTO photos VALUES(?,?,?)',id,n*10+j/900000,b.slice(j,j+900000).buffer)})
+  })
+  return meta
+ }
+ async alarm(){
+  if(release==='local')return
+  const rows=this.db.exec('SELECT url FROM posts WHERE idx=0 AND at<=? AND hidden=0 LIMIT 100',Date.now()).toArray()
+  if(rows.length){
+   const key=indexNow.key
+   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:'gnk-asg.hr',key,keyLocation:host+root+key+'.txt',urlList:rows.map(x=>host+x.url)}),signal:AbortSignal.timeout(10000)})
+   for(const row of rows)this.db.exec('UPDATE posts SET idx=? WHERE url=?',r.status,row.url)
+  }
+  const next=this.db.exec('SELECT min(at) t FROM posts WHERE idx=0 AND hidden=0').one().t
+  if(next)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,next))
+ }
+}

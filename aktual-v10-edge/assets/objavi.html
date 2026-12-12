@@ -1,36 +1,123 @@
-<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Priprema objave | Aktual Media</title>
-<style>body{margin:auto;max-width:680px;background:#11141b;color:#f8f8fb;padding:5vw;font:17px/1.5 system-ui}a{color:#ff979d}label{display:block;margin:20px 0}textarea,input,button{box-sizing:border-box;width:100%;display:block;padding:13px;font:inherit;background:#202632;color:white;border:1px solid #525b6a;border-radius:9px}button{background:#bc1428;cursor:pointer;font-weight:bold}img{max-width:100%;max-height:300px}small{display:block;color:#bbc6cf}output{overflow-wrap:anywhere}input[type=checkbox]{display:inline;width:auto}</style></head>
-<body><a href="/aktual/">← AKTUAL MEDIA</a><h1>Nova objava</h1>
-<p>Pripremite članak na uređaju. Tek kad ga ovlašteni urednik spremi na GitHub, počinje javna objava.</p>
-<form id="editor"><label>Naslov<input name="headline" required maxlength="180"></label><label>Tekst<textarea name="body" required rows="10" maxlength="40000"></textarea></label>
-<label>Slika<input name="picture" type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="preview" alt=""><label>Opis slike za čitače zaslona (neobavezno)<input name="caption" maxlength="200"></label>
-<label><input required type="checkbox"> Pregledao sam tekst, odgovaram za sadržaj i imam pravo objaviti sliku.</label>
-<button>Pripremi datoteku za objavu</button></form>
-<p><output id="result"></output></p><p><a id="upload" hidden target="_blank" rel="noopener noreferrer" href="https://github.com/masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01/upload/isolated/aktual-v10-edge/aktual-v10-edge/objave">Učitaj datoteku na GitHub →</a></p>
-<small>Učitajte preuzetu datoteku i odaberite Commit changes na grani isolated/aktual-v10-edge. Spremanjem datoteka postaje javna. <a href="https://github.com/masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01/actions/workflows/aktual-v10.yml">Pratite status objave</a>.</small>
+<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Brze objave V2 · Aktual Media</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;background:#0d111a;color:#f3f5fa;padding:4vw;font:16px/1.5 system-ui;overflow-wrap:anywhere}header{border-top:5px solid #ff495d;padding-top:18px;color:#ff8792;font-weight:800;letter-spacing:.13em}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;line-height:1;margin:24px 0}small,summary{color:#b4c6df}section,details{padding:clamp(14px,3vw,26px);border:1px solid #30394b;background:#141b28;border-radius:16px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}label{display:block;color:#cad3e2;margin:9px 0;min-width:0}input,select,textarea,button{display:block;font:inherit;color:white;background:#0e1420;border:1px solid #485368;border-radius:8px;width:100%;padding:11px;margin:6px 0}button,summary{cursor:pointer}button{background:#26334a;font-weight:700}button:hover{border-color:white}button:disabled{opacity:.55}button.primary{background:#ca263d}input[type=checkbox]{display:inline;width:20px;vertical-align:middle;height:20px}a{color:#ffabb2}img{max-width:100%;max-height:270px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}output{color:#9ff4d7}h2{font-size:20px;margin-top:0}#records>div{border-top:1px solid #44536d;padding:15px 0}
+</style>
+<header>AKTUAL MEDIA　/　REDAKCIJA</header><h1>Brze objave <small>V2</small></h1>
+<small>Urednički identitet · Nermin Sefić　/　Autor se navodi zasebno</small>
+<details><summary>Ovlasti uređaja i upute</summary><p>Za izravnu objavu jednom registrirajte ovaj preglednik. Pošaljite administratoru samo javnu oznaku prikazanu ispod. Nemojte brisati podatke ove stranice. Za pripremu JSON-a registracija nije potrebna.</p><button id="enrol">Prikaži javnu oznaku uređaja</button><output id="identity"></output></details>
+<form id="editor">
+<section><h2>01　Odredište</h2><div class="grid">
+<label>Portal<select name="portal"><option>Aktual Media</option><option>Aktual Radio</option><option>GNK Aktual</option></select></label>
+<label>Vrsta objave<select name="type"><option>Vijest</option><option>Komentar</option><option>Analiza</option><option>Intervju</option><option>Kolumna</option><option>Priopćenje</option></select></label>
+<label>Rubrika<select name="section"></select></label><label>Država<select name="country" required></select></label><label>Jezik<select name="lang"></select></label><label>Autor ili redakcija<input name="author" maxlength="120" value="Aktual Media" required></label></div></section>
+<section><h2>02　Članak</h2><label>Naslov<input name="headline" required maxlength="180"></label><label>Podnaslov<textarea name="subtitle" maxlength="500"></textarea></label><label>Tekst<textarea name="body" required rows="12" maxlength="40000"></textarea></label><label>Provjereni izvori · jedna poveznica po retku<textarea name="sources" rows="3" placeholder="https://…"></textarea></label></section>
+<section><h2>03　Fotografije</h2><label>Naslovna slika<input name="picture" type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="preview" alt=""><div class="grid"><label>ALT opis<input name="caption" maxlength="200"></label><label>Autor / prava na sliku<input name="credit" maxlength="200"></label></div>
+<label>Još do pet fotografija<input name="extras" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="extraFields"></div></section>
+<details><summary>SEO, META i hashtagovi · automatski ili ručno</summary><label>SEO naslov<input name="seo" maxlength="180" placeholder="Iz naslova"></label><label>META opis<textarea name="description" maxlength="320" placeholder="Iz podnaslova ili teksta"></textarea></label><label>Ključne riječi<input name="keywords" maxlength="500" placeholder="Iz naslova"></label><label>Dodatni hashtagovi<input name="tags" maxlength="500"></label><small>#NerminSefic #GNKASG #AktualMedia + rubrika</small></details>
+<section><h2>04　Objavljivanje</h2><label>Vrijeme na uređaju · prazno za odmah<input type="datetime-local" name="schedule"></label><div class="grid"><label><input type="checkbox" name="front" checked> Naslovnica</label><label><input type="checkbox" name="featured"> Istaknuta vijest</label><label><input type="checkbox" name="urgent"> Hitna vijest</label></div>
+<label><input type="checkbox" name="ai"> Tekst je generirao AI</label>
+<label><input type="checkbox" name="reviewed" required> Pregledao sam tekst i izvore te imam pravo objaviti slike.</label>
+<button class="primary">Pripremi za pregled</button><button type="submit" id="backup">Preuzmi rezervni JSON</button></section></form>
+<details><summary>Paketni uvoz · JSON</summary><p>Odaberite datoteke ili paket u obliku JSON niza. Za stare zapise zadana je vrsta Komentar. Za V2 uvezite rezervni JSON ovdje, bez prijenosa na GitHub.</p><input id="batch" type="file" accept=".json" multiple><button id="load">Pripremi paket</button></details>
+<output id="result" aria-live="polite"></output><section id="queue" hidden><h2>Pregled prije objave</h2><div id="review"></div><label><input type="checkbox" id="confirm"> Potvrđujem sadržaj, izvore i prava cijelog odabranog paketa.</label><button class="primary" id="send">Objavi odabrano</button></section>
+<section><h2>Nadzor objava</h2><small>Trajno spremanje na poslužitelju. Google indeksiranje provjerite zasebno u Search Consoleu.</small><button id="status">Provjeri moje objave</button><div id="records"></div></section>
 <script>
-const form=document.querySelector('form'),out=document.querySelector('output'),image=document.querySelector('img')
-let link
-form.elements.picture.onchange=()=>{if(link)URL.revokeObjectURL(link);const f=form.elements.picture.files[0];if(f)image.src=link=URL.createObjectURL(f)}
-form.oninput=()=>{out.textContent='';document.querySelector('#upload').hidden=true}
-form.onsubmit=async e=>{
- e.preventDefault()
- try{
- const v=new FormData(form),title=v.get('headline').trim(),body=v.get('body').trim()
- if(!title||!body)throw Error('Unesite naslov i tekst.')
- await image.decode()
- const c=document.createElement('canvas'),s=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight))
- c.width=Math.max(1,Math.round(image.naturalWidth*s));c.height=Math.max(1,Math.round(image.naturalHeight*s))
- c.getContext('2d').drawImage(image,0,0,c.width,c.height)
- const photo=c.toDataURL('image/webp',0.84)
- if(!photo.startsWith('data:image/webp;')||photo.length>4200000)throw Error('Pokušajte s manjom slikom u Chromeu.')
- const sha=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(title+'\n'+body))
- const suffix=Array.from(new Uint8Array(sha).slice(0,6),n=>n.toString(16).padStart(2,'0')).join('')
- const slug=(title.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,72).replace(/^-+|-+$/g,'')||'objava')+'-'+suffix
- const data={title,body,photo,caption:v.get('caption').trim(),date:new Date().toISOString(),reviewed:true}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=slug+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- out.textContent='Nakon uspješne objave otvorite https://gnk-asg.hr/aktual/komentari/'+slug+'/'
- document.querySelector('#upload').hidden=false
- }catch(err){out.textContent=err.message}
+const $=id=>document.getElementById(id),form=$('editor'),f=form.elements,out=$('result'),enc=s=>new TextEncoder().encode(s)
+const show=e=>out.textContent=e.message||String(e)
+const add=(el,tag,text)=>{let n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+let editions,drafts=[],device,busy=false
+for(const s of 'Politika Gospodarstvo Financije Sport Tehnologija Kultura Društvo Zdravlje Znanost Ostalo'.split(' '))f.section.add(new Option(s,s))
+f.section.value='Ostalo'
+fetch('/aktual/izdanja.json').then(r=>r.json()).then(data=>{
+ editions=data
+ for(const [k,v] of Object.entries(data).sort((a,b)=>a[1].name.localeCompare(b[1].name,'hr')))f.country.add(new Option(v.name+' · '+k,k))
+ f.country.value='hrvatska'
+ f.country.onchange=()=>{f.lang.replaceChildren();for(const lang of new Set([editions[f.country.value].lang,'en']))f.lang.add(new Option(lang,lang))}
+ f.country.onchange()
+}).catch(show)
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)))
+async function keys(){
+ if(device)return device
+ const db=await new Promise((ok,no)=>{const r=indexedDB.open('aktual-desk',1);r.onupgradeneeded=()=>r.result.createObjectStore('keys');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+ let key=await new Promise((ok,no)=>{let r=db.transaction('keys').objectStore('keys').get('device');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+ if(!key){key=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);await new Promise((ok,no)=>{let t=db.transaction('keys','readwrite');t.objectStore('keys').add(key,'device');t.oncomplete=ok;t.onabort=no})}
+ return device={key:key.privateKey,id:b64(await crypto.subtle.exportKey('spki',key.publicKey))}
 }
-</script></body></html>
+$('enrol').onclick=async()=>{try{$('identity').textContent=(await keys()).id}catch(e){show(e)}}
+async function api(data){
+ const d=await keys(),body=JSON.stringify(data),t=String(Date.now()),sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},d.key,enc('aktual-v2\n'+t+'\n'+body))
+ const r=await fetch('/aktual/api/objavi',{method:'POST',headers:{'x-time':t,'x-device':d.id,'x-signature':b64(sig),'content-type':'application/json'},body})
+ const res=await r.json();if(!r.ok)throw Error(res.error);return res
+}
+async function optimize(file){
+ const img=await createImageBitmap(file),c=document.createElement('canvas'),s=Math.min(1,1600/Math.max(img.width,img.height))
+ c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s))
+ const ctx=c.getContext('2d',{alpha:false});ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()
+ return c.toDataURL('image/webp',.84)
+}
+f.picture.onchange=()=>{if(f.picture.files[0])$('preview').src=URL.createObjectURL(f.picture.files[0])}
+f.extras.onchange=()=>{$('extraFields').replaceChildren();Array.from(f.extras.files).slice(0,5).forEach((file,n)=>{for(const k of ['ALT','Prava']){let i=add(add($('extraFields'),'label',file.name+' · '+k),'input','');i.name=k+n;i.maxLength=200}})}
+function clearQueue(){drafts=[];$('review').replaceChildren();$('confirm').checked=false;$('queue').hidden=true}
+form.oninput=clearQueue
+async function review(rows){
+ clearQueue()
+ const seen=new Set()
+ for(const d of rows){
+ if(!d.title?.trim()||!d.body?.trim()||!d.photo?.startsWith('data:image/webp;base64,')||seen.has(d.title.trim().toLowerCase()))throw Error('Nepotpun ili ponovljen članak')
+ seen.add(d.title.trim().toLowerCase())
+ const hash=await crypto.subtle.digest('SHA-256',enc(d.title.trim()+'\n'+d.body.trim()))
+ const slug=(d.title.trim().toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,72).replace(/^-+|-+$/g,'')||'objava')+'-'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('').slice(0,12)
+ const path=['vijesti','komentari','analize','intervjui','kolumne','priopcenja'][['Vijest','Komentar','Analiza','Intervju','Kolumna','Priopćenje'].indexOf(d.type||'Komentar')]
+ const el=add($('review'),'details','');el.open=rows.length===1
+ add(el,'summary',(d.type||'Komentar')+' · '+d.title)
+ add(el,'small','https://gnk-asg.hr/aktual/'+path+'/'+slug+'/')
+ add(el,'pre',[d.portal,d.country,d.lang,d.section,d.author,d.schedule||'Odmah',d.subtitle,d.body,...(d.sources||[])].join('\n'))
+ for(const i of [d,...(d.more||[])]){if(!i.photo.startsWith('data:image/webp;base64,'))throw Error('Slika');const pic=add(el,'img','');pic.loading='lazy';pic.src=i.photo;add(el,'small',i.caption||d.title)}
+ drafts.push({d,slug,el})
+ }
+ $('queue').hidden=false;show('Pripremljeno za pregled · '+drafts.length);$('queue').scrollIntoView()
+}
+form.onsubmit=async ev=>{
+ ev.preventDefault()
+ try{
+ if(f.extras.files.length>5)throw Error('Najviše pet dodatnih slika')
+ const v=new FormData(form),d={version:2,title:f.headline.value.trim(),date:new Date().toISOString(),photo:await optimize(f.picture.files[0]),more:[],sources:f.sources.value.split(/\s+/).filter(Boolean)}
+ for(const k of ['body','subtitle','country','lang','section','portal','type','author','caption','credit','seo','description','keywords','tags'])d[k]=v.get(k).trim()
+ for(const k of ['front','featured','urgent','reviewed','ai'])d[k]=f[k].checked
+ if(f.schedule.value)d.schedule=new Date(f.schedule.value).toISOString()
+ for(let n=0;n<f.extras.files.length;n++)d.more.push({photo:await optimize(f.extras.files[n]),caption:v.get('ALT'+n),credit:v.get('Prava'+n)})
+ await review([d])
+ if(ev.submitter===$('backup')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=drafts[0].slug+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ }catch(e){show(e)}
+}
+$('load').onclick=async()=>{try{let rows=[];for(const file of $('batch').files)rows.push(...[JSON.parse(await file.text())].flat());await review(rows)}catch(e){show(e)}}
+async function monitor(){
+ const rows=await api({action:'status'}),box=$('records');box.replaceChildren()
+ const xml=await (await fetch('/aktual/sitemap.xml',{cache:'no-store'})).text()
+ for(const a of rows){
+ const el=add(box,'div',a.title+' · '+a.date+' · '+(a.hidden?'Povučeno':Date.parse(a.date)>Date.now()?'Zakazano':'Validirano'))
+ add(el,'small',' · Deploy '+a.release+' · IndexNow '+(a.idx||'čeka'))
+ if(a.hidden)continue
+ if(Date.parse(a.date)<=Date.now()){
+ const link=add(el,'a',' Otvori članak');link.href=a.url
+ const r=await fetch(a.url,{cache:'no-store'})
+ add(el,'p',(r.ok&&(await r.text()).includes('href="'+location.origin+a.url+'"')?'Javno dostupno':'Provjera nije prošla')+' · Sitemap '+(xml.includes('<loc>'+location.origin+a.url+'</loc>')?'da':'ne'))
+ }
+ const undo=add(el,'button','Povuci iz javnosti');undo.onclick=async()=>{if(window.confirm('Povući '+a.title+'?')){await api({action:'withdraw',url:a.url});await monitor()}}
+ }
+}
+$('status').onclick=()=>monitor().catch(show)
+$('send').onclick=async()=>{
+ if(busy||!$('confirm').checked)return show('Potvrdite pregled prije objave.')
+ busy=true;$('send').disabled=true
+ const rows=drafts.slice();let count=0
+ try{
+ for(const row of rows){
+ if(row.sent)continue
+ show('U redu za objavu · '+(++count)+' / '+rows.length)
+ try{const a=await api({...row.d,reviewed:true,action:'publish'});row.sent=true;add(row.el,'p','Spremljeno · '+a.url)}catch(e){row.el.open=true;add(row.el,'p',e.message);if(e.message.includes('ovlašten'))throw e}
+ }
+ show('Spremljeno '+rows.filter(r=>r.sent).length+' / '+rows.length);await monitor()
+ }catch(e){show(e)}finally{busy=false;$('send').disabled=false}
+}
+</script></html>

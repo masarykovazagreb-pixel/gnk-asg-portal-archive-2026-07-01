@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 export function parsePost(slug,data){
  const {title,body,date,photo,caption,reviewed}=data
+ assert(!data.version||data.version===1,'V2 JSON must use authenticated batch import to preserve metadata')
  assert(reviewed===true&&typeof title==='string'&&title.trim()&&title.length<=180&&typeof body==='string'&&body.trim()&&body.length<=40000)
  assert(typeof caption==='string'&&caption.length<=200&&typeof date==='string'&&new Date(date).toISOString()===date&&Date.parse(date)<=Date.now()+300000)
  assert(/^[a-z0-9-]{1,72}-[a-f0-9]{12}$/.test(slug)&&slug.endsWith('-'+createHash('sha256').update(title+'\n'+body).digest('hex').slice(0,12)))

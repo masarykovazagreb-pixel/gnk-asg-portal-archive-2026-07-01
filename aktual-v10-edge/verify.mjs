@@ -94,11 +94,13 @@ try{
   console.log('CHECK V10 network roster real browser hydrated/filter changed; activity unverified')
  }finally{await rosterContext.close()}
  await page.goto(base+'objavi/',{waitUntil:'load'})
+ await page.waitForFunction(()=>document.querySelector('[name=country]').options.length===201)
+ assert.equal(await page.locator('[name=type] option').count(),6)
  await page.locator('[name=headline]').fill('Provjera pripreme')
  await page.locator('[name=body]').fill('Urednički test na uređaju.')
  await page.locator('[name=picture]').setInputFiles('assets/nermin-photos/politika-800.webp')
- await page.locator('input[type=checkbox]').check()
- const [download]=await Promise.all([page.waitForEvent('download',{timeout:9000}),page.locator('form button').click()])
+ await page.locator('[name=reviewed]').check()
+ const [download]=await Promise.all([page.waitForEvent('download',{timeout:9000}),page.locator('#backup').click()])
  const draft=JSON.parse(await readFile(await download.path(),'utf8'))
  assert(draft.photo.startsWith('data:image/webp;base64,')&&draft.title==='Provjera pripreme')
  assert(download.suggestedFilename().endsWith('.json'))
@@ -169,7 +171,7 @@ function imageGroups(content){
   }
   return [...pages.entries()].sort()
 }
-assert.deepEqual(imageGroups(photoMap),imageGroups(listedPhotoMap))
+assert.deepEqual(imageGroups(photoMap).filter(([,imgs])=>!imgs.every(i=>i.includes('gnk-asg.hr/aktual/slike/'))),imageGroups(listedPhotoMap))
 console.log('CHECK V10 image sitemap unique pages and unchanged declared image groups')
 for(const slug of ['adria-bank-project-update','gnk-asg-504-milijuna-eura-prihoda']){
   const url=base+slug+'/'
