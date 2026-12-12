@@ -135,7 +135,7 @@ async function serve(request,env){
   const category=Object.values(sections).includes(p)
   if(['drustvo','ostalo'].includes(p)){
     const rows=(await press().list()).filter(a=>a.route===p)
-    return new Response('<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(p==='drustvo'?'Društvo':'Ostalo')+' | Aktual Media</title><body style="background:#131722;color:white"><a style="color:white" href="/aktual/">Aktual Media</a>'+block(rows),{headers:{'content-type':'text/html;charset=utf-8'}})
+    return new Response('<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(p==='drustvo'?'Društvo':'Ostalo')+' | Aktual Media</title><link rel="canonical" href="https://gnk-asg.hr/aktual/'+p+'"><body style="background:#131722;color:white"><a style="color:white" href="/aktual/">Aktual Media</a><h1>'+(p==='drustvo'?'Društvo':'Ostalo')+'</h1>'+(rows.length?'':'<p>Trenutačno nema priloga u rubrici. Najnovije iz drugih rubrika</p>')+block(rows.length?rows:(await press().list()).filter(a=>a.country==='hrvatska').slice(0,6)),{headers:{'content-type':'text/html;charset=utf-8'}})
   }
   if(p==='api/breaking'){
     const referer=new URL(request.headers.get('referer')||u.href,u.href)

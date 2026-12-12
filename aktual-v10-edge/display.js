@@ -41,6 +41,10 @@ export async function expand(response,p,list){
  return (images?'<url><loc>'+url+'</loc>'+pic+'</url>':'')+'<url><loc>'+url+'slika-1/</loc>'+(images?pic:'')+'</url>'
  }).join('')
  let xml=await response.text()
+ if(p==='sitemap.xml'){
+  const categories=['drustvo','ostalo'].map(route=>host+root+route).filter(url=>!xml.includes('<loc>'+url+'</loc>'))
+  xml=xml.replace('</urlset>',()=>categories.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>')
+ }
  xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+legacy+'</urlset>')
  const h=new Headers(response.headers);h.delete('content-length');h.delete('etag');h.delete('content-encoding');h.set('cache-control','no-store');return new Response(xml,{headers:h})
 }
