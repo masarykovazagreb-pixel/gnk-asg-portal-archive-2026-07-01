@@ -32,6 +32,7 @@ const SECTIONS = [
   { dir: 'objave', collection: 'Objave', route: '/objave/', type: 'objava', language: 'hr' },
   { dir: 'komentari', collection: 'Komentari', route: '/komentari/', type: 'komentar', language: 'hr' },
   { dir: 'analize', collection: 'Analize', route: '/analize/', type: 'analiza', language: 'hr' },
+  { dir: 'en/objave', collection: 'Publications', route: '/en/objave/', type: 'objava', language: 'en', only: new Set(['ai-agents-accountability-implementation-framework', 'ai-model-hallucinations-risk', 'alternative-assets-illiquidity-premium']) },
   { dir: 'en/publications', collection: 'Publications', route: '/en/publications/', type: 'objava', language: 'en' },
   { dir: 'en/commentary', collection: 'Commentary', route: '/en/commentary/', type: 'komentar', language: 'en' },
   { dir: 'en/analyses', collection: 'Analyses', route: '/en/analyses/', type: 'analiza', language: 'en' },
@@ -166,7 +167,7 @@ for (const section of SECTIONS) {
   const base = join(PORTAL, section.dir);
   if (!existsSync(base)) continue;
   for (const entry of readdirSync(base, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
+    if (!entry.isDirectory() || (section.only && !section.only.has(entry.name))) continue;
     const file = join(base, entry.name, 'index.html');
     if (!existsSync(file)) continue;
     const html = readFileSync(file, 'utf8');
