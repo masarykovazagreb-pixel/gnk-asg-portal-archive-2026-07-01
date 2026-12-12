@@ -4,23 +4,17 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-11T21:51:00.452Z",
+  "updatedAt": "2026-12-12T03:23:53.504Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 50,
       "corrupt": 0,
-      "errors": [
-        "https://telex.hu/rss: HTTP 403",
-        "https://telex.hu/rss/belfold: HTTP 403",
-        "https://telex.hu/rss/kulfold: HTTP 403",
-        "https://telex.hu/rss/gazdasag: HTTP 403",
-        "https://telex.hu/rss/sport: HTTP 403"
-      ],
-      "checkedAt": "2026-12-11T21:50:56.314Z"
+      "errors": [],
+      "checkedAt": "2026-12-12T03:23:49.044Z"
     },
     {
       "id": "444",
@@ -30,7 +24,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T21:50:56.434Z"
+      "checkedAt": "2026-12-12T03:23:50.003Z"
     },
     {
       "id": "hvg",
@@ -40,7 +34,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T21:50:57.069Z"
+      "checkedAt": "2026-12-12T03:23:50.378Z"
     },
     {
       "id": "portfolio",
@@ -50,7 +44,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T21:50:57.815Z"
+      "checkedAt": "2026-12-12T03:23:51.195Z"
     },
     {
       "id": "index",
@@ -62,7 +56,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-11T21:50:59.705Z"
+      "checkedAt": "2026-12-12T03:23:53.134Z"
     },
     {
       "id": "24hu",
@@ -72,7 +66,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-11T21:50:59.781Z"
+      "checkedAt": "2026-12-12T03:23:53.188Z"
     },
     {
       "id": "mandiner",
@@ -84,10 +78,87 @@
       "errors": [
         "https://mandiner.hu/rss: prazan feed"
       ],
-      "checkedAt": "2026-12-11T21:51:00.451Z"
+      "checkedAt": "2026-12-12T03:23:53.503Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-12-24hu-eletfogytiglani-borton-fenyegeti-az-f8c076",
+      "title": "Életfogytiglani börtön fenyegeti az olimpiai bajnok NBA-sztár fiát",
+      "summary": "Zaire Wade-et gyilkossági kísérlettel és állatkínzással vádolják. The post Életfogytiglani börtön fenyegeti az olimpiai bajnok NBA-sztár fiát first appeared on 24.hu .",
+      "date": "2026-12-12T02:59:39.000Z",
+      "url": "https://24.hu/sport/2026/12/12/kosarlabda-bunugy-eletfogytiglan-nba-zaire-wade/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Sport",
+        "bűnügy",
+        "dwayne wade",
+        "kosárlabda"
+      ],
+      "author": "24.hu",
+      "theme": "sport",
+      "image": "https://s.24.hu/app/uploads/2026/12/wade-1024x576.jpg",
+      "imageAlt": "Életfogytiglani börtön fenyegeti az olimpiai bajnok NBA-sztár fiát",
+      "addedAt": "2026-12-12T03:23:53.188Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-joshua-legyozte-furyt-a-bokszmeccsen-amit-dc7034",
+      "title": "Joshua legyőzte Furyt a bokszmeccsen, amit egy évtizede várt mindenki",
+      "summary": "Nem éppen a csúcson, de végre találkozott egymással a két brit nehézsúlyú ökölvívó. The post Joshua legyőzte Furyt a bokszmeccsen, amit egy évtizede várt mindenki first appeared on 24.hu .",
+      "date": "2026-12-12T02:53:04.000Z",
+      "url": "https://24.hu/sport/2026/12/12/okolvivas-cardiff-anthony-joshua-tyson-fury/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Sport",
+        "ökölvívás",
+        "boksz",
+        "anthony joshua"
+      ],
+      "author": "Futó Csaba",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/joshua-fury-afp__20261212__e2az2yg-1024x576.jpg",
+      "imageAlt": "Joshua legyőzte Furyt a bokszmeccsen, amit egy évtizede várt mindenki",
+      "addedAt": "2026-12-12T03:23:53.188Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-a-gyenge-jellemuek-elmenekulnek-es-7ca241",
+      "title": "„A gyenge jelleműek elmenekülnek és elrejtőznek” – beszólt a győri kézilabdaedző Pálingernek",
+      "summary": "Per Johansson nem kertelt, az MKSZ-alelnök meglepődött az állításán. The post „A gyenge jelleműek elmenekülnek és elrejtőznek” – beszólt a győri kézilabdaedző Pálingernek first appeared on 24.hu .",
+      "date": "2026-12-12T02:33:31.000Z",
+      "url": "https://24.hu/sport/2026/12/12/gyori-audi-eto-kc-penzugyi-problema-palinger-katalin-per-johansson/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Sport",
+        "győri audi eto kc",
+        "kézilabda",
+        "per johansson"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/per-johansson-1024x576.jpg",
+      "imageAlt": "„A gyenge jelleműek elmenekülnek és elrejtőznek” – beszólt a győri kézilabdaedző Pálingernek",
+      "addedAt": "2026-12-12T03:23:53.188Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-11-telex-egy-mecsetnel-tortent-lovoldozeshez-736d62",
+      "title": "Egy mecsetnél történt lövöldözéshez vonultak ki a rendőrök Milwaukee-ban",
+      "summary": "Legalább egy ember meghalt a támadásban.",
+      "date": "2026-12-11T22:17:32.000Z",
+      "url": "https://telex.hu/kulfold/2026/12/11/egyesult-allamok-milwaukee-muszlim-imahely-lovoldozes",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Külföld"
+      ],
+      "author": "Világi Máté",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261211/1797027405-temp-thlfpfai6h2venjgemo_cimlap-normal.jpg",
+      "imageAlt": "Egy mecsetnél történt lövöldözéshez vonultak ki a rendőrök Milwaukee-ban",
+      "addedAt": "2026-12-12T03:23:49.044Z"
+    },
     {
       "slug": "budimpesta-2026-12-11-portfolio-uj-ellenseget-talalt-trump-az-oraatallitast-13fba3",
       "title": "Új ellenséget talált Trump, az óraátállítást",
@@ -104,6 +175,23 @@
       "image": "https://pcdn.hu/articles/images-xl/d/o/n/donald-trump-davosban-801302-vilaggazdasagi-forum-world-economic-forum-davos-konferencia-beszed-801840.jpg",
       "imageAlt": "Új ellenséget talált Trump, az óraátállítást",
       "addedAt": "2026-12-11T21:50:57.815Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-11-telex-a-netflix-megszerezhette-a-2030-as-es-a-1c7c5c",
+      "title": "A Netflix megszerezhette a 2030-as és a 2034-es foci-vb közvetítési jogait az Egyesült Államokban",
+      "summary": "A két torna közvetítési jogaiért közel négymilliárd dollárt fizethetnek, igaz, a hírt még sem a streamingplatform, sem a FIFA nem erősítette meg.",
+      "date": "2026-12-11T21:35:01.000Z",
+      "url": "https://telex.hu/after/2026/12/11/netflix-megszerezhette-2030-2034-foci-vb-kozvetitesi-jog-amerika",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "After"
+      ],
+      "author": "Dévai László",
+      "theme": "sport",
+      "image": "https://assets.telex.hu/images/20261211/1797023699-temp-03vgss3ntcof1gmjede_cimlap-normal.jpg",
+      "imageAlt": "A Netflix megszerezhette a 2030-as és a 2034-es foci-vb közvetítési jogait az Egyesült Államokban",
+      "addedAt": "2026-12-12T03:23:49.044Z"
     },
     {
       "slug": "budimpesta-2026-12-11-24hu-atgazolt-a-hollandokon-a-francia-noi-e59fa8",
@@ -143,6 +231,23 @@
       "addedAt": "2026-12-11T21:50:57.815Z"
     },
     {
+      "slug": "budimpesta-2026-12-11-telex-nem-kepviselhetik-orszagukat-az-orosz-ca63ae",
+      "title": "Nem képviselhetik országukat az orosz sportolók az unióban a legújabb EU-s szankció szerint",
+      "summary": "Ha a külügyminiszterek is megszavazzák, akkor az orosz katonák beutazását is korlátozza az unió.",
+      "date": "2026-12-11T21:24:22.000Z",
+      "url": "https://telex.hu/kulfold/2026/12/11/europai-unio-oroszorszag-orosz-ukran-haboru-szankcio-sportolo",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Külföld"
+      ],
+      "author": "Világi Máté",
+      "theme": "sport",
+      "image": "https://assets.telex.hu/images/20261211/1797024212-temp-prfjjiq3pdii3ieflbp_cimlap-normal.jpg",
+      "imageAlt": "Nem képviselhetik országukat az orosz sportolók az unióban a legújabb EU-s szankció szerint",
+      "addedAt": "2026-12-12T03:23:49.045Z"
+    },
+    {
       "slug": "budimpesta-2026-12-11-portfolio-megszolalt-zelenszkij-tamogatja-trump-9bffba",
       "title": "Megszólalt Zelenszkij: támogatja Trump javasolt tűzszünetetét!",
       "summary": "Volodimir Zelenszkij ukrán elnök péntek este közölte: Ukrajna támogatja az amerikai elnök által az ünnepekre javasolt tűzszünetet, amely szerinte lehetőség a tartós béke eléréséhez.",
@@ -158,6 +263,23 @@
       "image": "https://pcdn.hu/articles/images-xl/z/e/l/zelenszkij-877198.jpg",
       "imageAlt": "Megszólalt Zelenszkij: támogatja Trump javasolt tűzszünetetét!",
       "addedAt": "2026-12-11T21:50:57.815Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-11-telex-strategiai-valtas-nem-de-fontos-valtozasok-2a2498",
+      "title": "Stratégiai váltás nem, de fontos változások jöhetnek a Netanjahu után új fejezetet ígérő izraeli kormánytól",
+      "summary": "A megbukott Netanjahu ellentétének tartott új kormányfő kevéssé karizmatikus, de a koalíciós tárgyalások során ügyesen vette az akadályokat. Trump szerint javíthat Izrael külföldi megítélésén, és már meg is hívta a Fehér Házba. A világ óvatos optimizmussal várja a belső feszültségekkel teli kabinet első lépéseit.",
+      "date": "2026-12-11T21:16:22.000Z",
+      "url": "https://telex.hu/kulfold/2026/12/11/izrael-gadi-ejzenkot-miniszterelnok-kormanykoalicio-varakozasok-benjamin-netanjahu-megbukott",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Külföld"
+      ],
+      "author": "Ignácz Péter",
+      "theme": "rat",
+      "image": "https://assets.telex.hu/images/20261211/1797008474-temp-cdv070u74gl9elnigij_cimlap-normal.jpg",
+      "imageAlt": "Stratégiai váltás nem, de fontos változások jöhetnek a Netanjahu után új fejezetet ígérő izraeli kormánytól",
+      "addedAt": "2026-12-12T03:23:49.045Z"
     },
     {
       "slug": "budimpesta-2026-12-11-portfolio-rossz-napja-volt-a-magyar-tozsdenek-amerika-a4ca5b",
@@ -212,6 +334,40 @@
       "image": "https://assets.4cdn.hu/kraken/8OUeZA2fjDndrEZUs.jpeg",
       "imageAlt": "Ötvenkettővel elnézte a brit kormányfő korábbi hivatala, hányszor találkozott Burnham a Manchester City vezetőivel",
       "addedAt": "2026-12-11T21:50:56.434Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-11-telex-tobb-millio-euroert-kelt-el-napoleon-egyik-92ab31",
+      "title": "Több millió euróért kelt el Napóleon egyik kardja",
+      "summary": "A kard történelmi műkincsnek számít, ezért jár vele néhány kikötés.",
+      "date": "2026-12-11T20:53:04.000Z",
+      "url": "https://telex.hu/kulfold/2026/12/11/napoleon-kard-arveres-franciaorszag",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Külföld"
+      ],
+      "author": "Világi Máté",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261211/1797020766-temp-cs13t5rhrrrg9jocelo_cimlap-normal.jpg",
+      "imageAlt": "Több millió euróért kelt el Napóleon egyik kardja",
+      "addedAt": "2026-12-12T03:23:49.045Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-11-telex-a-legjobb-baratom-az-orok-tanacsnokom-3f20c0",
+      "title": "„A legjobb barátom, az örök tanácsnokom hagyott itt” – politikusok búcsúznak Gyürk Andrástól",
+      "summary": "Magyar Péter részvétét fejezte ki a politikus családjának, párttársai Gyürk közösségépítő munkájáról és a Fidesz kampányaiban betöltött szerepéről emlékeztek meg.",
+      "date": "2026-12-11T20:29:17.000Z",
+      "url": "https://telex.hu/belfold/2026/12/11/legjobb-baratom-orok-tanacsnokom-hagyott-itt-politikusok-bucsuznak-gyurk-andras-meghalt",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Belföld"
+      ],
+      "author": "Dévai László",
+      "theme": "politika",
+      "image": "https://assets.telex.hu/images/20261211/1797020882-temp-qkvljevkf5r9ennkcii_cimlap-normal.jpg",
+      "imageAlt": "„A legjobb barátom, az örök tanácsnokom hagyott itt” – politikusok búcsúznak Gyürk Andrástól",
+      "addedAt": "2026-12-12T03:23:49.045Z"
     },
     {
       "slug": "budimpesta-2026-12-11-444-lanczi-tamas-az-ah-jelenteserol-sajtpapir-f72db4",
