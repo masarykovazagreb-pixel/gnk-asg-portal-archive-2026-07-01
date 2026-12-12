@@ -19,7 +19,7 @@ export function clean(path,text,seed){
 export default {async fetch(req,env){
  const path=new URL(req.url).pathname.slice(1)
  if(!routes.includes(path)||!['GET','HEAD'].includes(req.method))return new Response(null,{status:404})
- const src=await env.PORTAL.fetch(host+path)
+ const src=await env[SOURCE[path]].fetch(host+path)
  if(!src.ok)return src
  const headers={'content-type':path==='robots.txt'?'text/plain;charset=utf-8':'application/xml;charset=utf-8','cache-control':'public,max-age=120','x-gnk-discovery':SHA}
  if(req.method==='HEAD')return new Response(null,{headers})
