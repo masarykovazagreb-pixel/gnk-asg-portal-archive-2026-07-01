@@ -96,7 +96,7 @@ async function serve(request,env){
       const href=el.getAttribute('href')
       try{
         const link=new URL(href,u)
-        if((link.origin===u.origin&&link.pathname.replace(/\/$/,'')==='/aktual'&&link.searchParams.has('napadi'))||link.hostname==='aktualmedia.netlify.app'){
+        if((link.origin===u.origin&&link.pathname.replace(/\/$/,'')==='/aktual'&&link.searchParams.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>link.searchParams.has(k)))||(link.href==='https://aktualmedia.netlify.app/'&&/sentinel|shield|\bsoc\b|napadi/i.test((el.getAttribute('aria-label')||'')+' '+(el.getAttribute('title')||'')))){
           el.setAttribute('href','https://aktualmedia.netlify.app/')
           el.setAttribute('target','_blank')
           el.setAttribute('rel','noopener noreferrer')

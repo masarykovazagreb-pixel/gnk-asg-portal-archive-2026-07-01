@@ -17,7 +17,7 @@ assert(zone,'Account and zone mismatch')
 const routes='zones/'+zone.id+'/workers/routes',scripts='accounts/'+account+'/workers/scripts'
 const prior=await cf(routes)
 assert(patterns.every(p=>prior.some(r=>r.pattern===p&&r.script===name)),'Unexpected routing')
-const expected='af4cacd7-ba5c-427f-850f-62b77c70ddc2'
+const expected='23f5869e-026b-4f53-b17e-19b959df91e8'
 const currentVersion=async()=> (await cf(scripts+'/'+name+'/deployments')).deployments[0].versions.find(v=>v.percentage===100)?.version_id
 assert.equal(await currentVersion(),expected,'Unexpected Worker version')
 const portal=await fetch('https://gnk-asg.hr/',{redirect:'manual'})
@@ -25,6 +25,7 @@ assert.equal(portal.status,200)
 const title=(await portal.text()).match(/<title[^>]*>[^<]+/i)?.[0]
 assert(title)
 {
+assert.equal(await currentVersion(),expected,'Live Worker changed immediately before deploy')
 const result=spawnSync('node_modules/.bin/wrangler',['deploy','--config','wrangler.json','--message','Aktual V10 '+process.env.GITHUB_SHA],{encoding:'utf8',timeout:240000})
 const output=(result.stdout+'\n'+result.stderr).replaceAll(account,'[redacted]').replaceAll(token,'[redacted]')
 if(result.status!==0){

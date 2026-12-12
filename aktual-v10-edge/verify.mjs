@@ -98,6 +98,17 @@ for(const path of ['not-a-known-section/','api/news/']){
   assert.equal((await fetch(new URL(path,base),{redirect:'manual'})).status,404)
 }
 console.log('CHECK known page aliases, preserved query and scoped 404s')
+const socTarget='https://aktualmedia.netlify.app/'
+const soc=await fetch(new URL('?napadi=1',base),{redirect:'manual',signal:AbortSignal.timeout(12000)})
+assert.equal(soc.status,302)
+assert.equal(soc.headers.get('location'),socTarget)
+assert.equal(soc.headers.get('cache-control'),'no-store')
+assert.equal((await fetch(new URL('?napadi=1&admin=1',base),{redirect:'manual'})).status,403)
+const panel=await fetch(socTarget,{redirect:'error',signal:AbortSignal.timeout(15000)})
+assert.equal(panel.status,200)
+assert.match(await panel.text(),/<title[^>]*>[^<]*SENTINEL SHIELD SOC/i)
+assert.match(html,/<a\b[^>]*\bhref="https:\/\/aktualmedia\.netlify\.app\/"[^>]*>/i)
+console.log('CHECK authorized SOC departure and unchanged production homepage')
 const indexKey=(await import('./indexnow.json',{with:{type:'json'}})).default.key
 const ownership=await fetch(base+indexKey+'.txt')
 assert.equal(await ownership.text(),indexKey)
