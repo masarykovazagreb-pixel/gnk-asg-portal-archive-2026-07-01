@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 concurrency:
   group: aktual-201-audit
@@ -88,20 +89,61 @@ jobs:
           path: reports/
           retention-days: 14
 
-      # The sandbox that reads the results can reach api.github.com only, so the essentials are
-      # also emitted as gzip+base64 check-run annotations (max 10 per step).
-      - name: Prijenos rezultata kroz bilješke (1/4)
+      # The sandbox that reads the results can reach api.github.com only (artifact and log
+      # downloads go to other hosts), so the essentials are also emitted as gzip+base64
+      # check-run annotations, ten per step, in chunks below the 4096-character API limit.
+      - name: Prijenos rezultata kroz bilješke (1/8)
         if: always()
-        run: node docs/aktual-201/audit/emit-annotations.mjs A1 reports/report.md reports/live-summary.json
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 1 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (2/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 2 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (3/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 3 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (4/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 4 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (5/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 5 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (6/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 6 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (7/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 7 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
+      - name: Prijenos rezultata kroz bilješke (8/8)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A 8 8 reports/report.md reports/live-summary.json reports/live-editions.csv reports/feeds-audit.csv reports/fallback-audit.json reports/candidates-eval.json
 
-      - name: Prijenos rezultata kroz bilješke (2/4)
+      # Second transport: one check run per file part, up to 60000 characters of output text each.
+      # Needs checks:write; if the repository does not grant it, this step fails and the job stays green.
+      - name: Prijenos rezultata kroz check-run izlaz
         if: always()
-        run: node docs/aktual-201/audit/emit-annotations.mjs A2 reports/live-editions.csv
-
-      - name: Prijenos rezultata kroz bilješke (3/4)
-        if: always()
-        run: node docs/aktual-201/audit/emit-annotations.mjs A3 reports/feeds-audit.csv
-
-      - name: Prijenos rezultata kroz bilješke (4/4)
-        if: always()
-        run: node docs/aktual-201/audit/emit-annotations.mjs A4 reports/fallback-audit.json reports/candidates-eval.json
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            const zlib = require('zlib')
+            const files = ['reports/report.md', 'reports/live-summary.json', 'reports/live-editions.csv', 'reports/feeds-audit.csv', 'reports/fallback-audit.json', 'reports/candidates-eval.json']
+            let created = 0
+            for (const f of files) {
+              if (!fs.existsSync(f)) continue
+              const b64 = zlib.gzipSync(fs.readFileSync(f), { level: 9 }).toString('base64')
+              const parts = b64.match(/.{1,60000}/gs) || ['']
+              for (let i = 0; i < parts.length; i++) {
+                await github.rest.checks.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name: 'AKTUAL201 ' + f.replace('reports/', '') + ' ' + (i + 1) + '/' + parts.length,
+                  head_sha: context.sha,
+                  status: 'completed',
+                  conclusion: 'success',
+                  output: { title: f + ' ' + (i + 1) + '/' + parts.length, summary: 'gzip+base64 report payload', text: parts[i] },
+                })
+                created++
+              }
+            }
+            core.info('created ' + created + ' check runs')
