@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 const base='https://gnk-asg.hr/aktual/'
 async function get(url,mime){
@@ -109,6 +110,23 @@ assert.equal(panel.status,200)
 assert.match(await panel.text(),/<title[^>]*>[^<]*SENTINEL SHIELD SOC/i)
 assert.match(html,/<a\b[^>]*\bhref="https:\/\/aktualmedia\.netlify\.app\/"[^>]*>/i)
 console.log('CHECK authorized SOC departure and unchanged production homepage')
+const photoMap=await(await get('image-sitemap.xml','xml')).text()
+const listedPhotoMap=await readFile(new URL('./assets/image-sitemap.xml',import.meta.url),'utf8')
+function imageGroups(content){
+  assert.match(content,/<urlset\b[^>]*xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/)
+  const rows=[...content.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+  assert(rows.length>0)
+  const pages=new Map()
+  for(const [,body] of rows){
+    const [[,loc],...rest]=[...body.matchAll(/<loc>(.*?)<\/loc>/g)]
+    const images=[...body.matchAll(/<image:image>([\s\S]*?)<\/image:image>/g)]
+    assert(rest.length===0&&loc.startsWith(base)&&!pages.has(loc)&&images.length>0&&images.length<=1000)
+    pages.set(loc,images.map(([,info])=>info.trim()).sort())
+  }
+  return [...pages.entries()].sort()
+}
+assert.deepEqual(imageGroups(photoMap),imageGroups(listedPhotoMap))
+console.log('CHECK V10 image sitemap unique pages and unchanged declared image groups')
 const indexKey=(await import('./indexnow.json',{with:{type:'json'}})).default.key
 const ownership=await fetch(base+indexKey+'.txt')
 assert.equal(await ownership.text(),indexKey)
