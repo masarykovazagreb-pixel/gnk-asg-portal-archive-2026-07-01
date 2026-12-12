@@ -41,3 +41,11 @@ assert(linkOnly.ok&&linkOnly.items.length===1&&linkOnly.items[0].image===null)
 const staleCache=merged({country:'gvatemala',feeds:[{...radio,items:[radioStory,{...radioStory,title:'Wrong host',link:'https://else.invalid/a'}]}]})
 assert(staleCache.length===1&&staleCache[0].link===radioStory.link&&staleCache[0].image===null&&!('description' in staleCache[0]))
 console.log('PASS Radio TGW: only attributed links, no images or article text')
+
+const bank=catalog.uzbekistan[0]
+assert(bank.linkOnly&&bank.language==='uz'&&bank.url==='https://cbu.uz/uz/press_center/releases/rss/')
+const bankXml='<rss xmlns="http://backend.userland.com/rss2"><channel><item><title>Press release</title><link>https://cbu.uz/uz/press_center/releases/1/</link><pubDate>'+date+'</pubDate><description><![CDATA[<img src="https://cbu.uz/illustration.jpg">]]></description></item></channel></rss>'
+const bankResult=await refresh(bank,{},now,2,()=>new Response(bankXml))
+assert(bankResult.ok&&bankResult.items.length===1&&bankResult.items[0].image===null)
+assert(catalog.gvatemala.some(f=>f.name==='Radio TGW Guatemala'&&f.linkOnly))
+console.log('PASS Central Bank: namespaced RSS and old TGW configuration preserved')

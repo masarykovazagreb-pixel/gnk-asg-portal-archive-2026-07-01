@@ -15,7 +15,7 @@ assert(zone)
 const routes='zones/'+zone.id+'/workers/routes',scripts='accounts/'+account+'/workers/scripts'
 const prior=(await cf(routes)).find(r=>r.pattern===pattern)
 assert(prior?.script===name,'Expected existing V10 sync route; refusing to create or change a route')
-const expected='efc1c4e1-5c70-49a7-8b6a-ee37bd217830'
+const expected='5f358fd9-1c26-4fe1-b64d-5b7405d91a6c'
 const activeVersion=async()=>{
  const v=(await cf(scripts+'/'+name+'/deployments')).deployments[0].versions
  assert(v.length===1&&v[0].percentage===100,'Expected one active sync version')
@@ -46,18 +46,21 @@ try{
  }
  const hr=await get('api/news?country=hrvatska&limit=1')
  assert(hr.items?.length>0,'Croatian edition interrupted')
+ const priorTgw=await get('api/news?country=gvatemala')
+ assert(priorTgw.items?.some(x=>x.sourceName==='Radio TGW Guatemala'),'Previously verified TGW links interrupted')
+
  let found=false
  for(let i=0;i<15;i++){
-   const country=await get('api/sync/news/gvatemala')
-   const group=country.items?.filter(x=>x.sourceName==='Radio TGW Guatemala')??[]
+   const country=await get('api/sync/news/uzbekistan')
+   const group=country.items?.filter(x=>x.sourceUrl==='https://cbu.uz')??[]
    if(group.length>0){
-     assert(group.every(x=>x.image===null&&!('description' in x)&&new URL(x.link).origin==='https://radiotgw.gob.gt'))
-     console.log('CHECK Guatemala attributed publisher links',group.length)
+     assert(group.every(x=>x.image===null&&!('description' in x)&&new URL(x.link).origin==='https://cbu.uz'))
+     console.log('CHECK Uzbekistan attributed Central Bank links',group.length)
      found=true;break
    }
    await delay(24000)
  }
- assert(found,'TGW did not appear during one complete rotation')
+ assert(found,'CBU did not appear during one complete rotation')
  console.log('CHECK previous sync route and cron unchanged')
 }catch(err){
  if(await activeVersion()===version){
