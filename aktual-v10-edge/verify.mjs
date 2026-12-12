@@ -58,3 +58,10 @@ console.log('CHECK conditional',recheck.status)
 const me=await(await get('api/news?country=crna-gora','json')).json()
 assert(me.items.length>0&&me.items.every(i=>i.language==='sr'))
 console.log('CHECK Montenegro',me.items.length)
+for(const slug of ['bih','slovenija','srbija','crna-gora','makedonija','kosovo']){
+ const [card]=await(await get('api/komentari?country='+slug,'json')).json()
+ assert(xml.includes(base.slice(0,-1)+card.url))
+ assert((await(await get(card.url,'text/html')).text()).includes('OpinionNewsArticle'))
+}
+const portrait=await get('nermin-photos/github/nermin-sefic.webp','image/webp')
+assert(Buffer.from(await portrait.arrayBuffer()).toString('ascii',0,4)==='RIFF')
