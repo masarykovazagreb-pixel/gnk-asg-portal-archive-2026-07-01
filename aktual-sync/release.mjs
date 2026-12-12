@@ -18,7 +18,7 @@ const previous=(await cf(scripts)).some(s=>s.id===name)
 if(previous){
  const old=(await cf(scripts+'/'+name+'/deployments')).deployments[0].versions[0].version_id
  console.log('CHECK prior',old)
- assert.equal(old,'a64c9e15-1c7e-437d-8f6e-2a41ca7ee9db')
+ assert.equal(old,'44b4094a-ea59-4183-94be-c864b3698b85')
 }
 const result=spawnSync('node_modules/.bin/wrangler',['deploy','--config','wrangler.json','--message','Aktual V10 sync '+process.env.GITHUB_SHA],{encoding:'utf8',timeout:160000})
 const output=(result.stdout+'\n'+result.stderr).replaceAll(account,'[redacted]').replaceAll(token,'[redacted]')

@@ -26,3 +26,8 @@ assert.equal(max,2)
 console.log('PASS RSS Atom validators backoff deduplication last-good concurrency')
 import {tags} from './topics.js'
 for(const [title,topic]of [['Tjedan glazbe','glazba'],['Kućni ljubimci','ljubimci'],['Fútbol','sport'],['Election','politika'],['音楽','glazba']])assert(tags({title}).includes(topic))
+for(const slug of ['tunis','nauru','svazilend','tuvalu','sirija','istocni-timor','kazahstan','gvineja','sejceli','butan','eritreja','jordan','kongo-k']){
+ assert(catalog[slug].some(f=>new URL(f.url).protocol==='https:'&&!f.url.includes('news.google.com')))
+}
+assert(catalog.hrvatska.some(s=>s.category==='ljubimci'))
+assert(catalog.hrvatska.length<=48)

@@ -1,0 +1,74 @@
+name: Aktual Media V10 scheduled feeds
+on:
+  push:
+    branches: [isolated/aktual-v10-edge]
+    paths: ['aktual-sync/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: aktual-media-v10-production
+jobs:
+  inspect:
+    if: github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.ref == 'refs/heads/isolated/aktual-v10-edge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify scoped authorization and inspect relevant routes
+        env:
+          TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          const {TOKEN,ACCOUNT}=process.env
+          if(!TOKEN) throw Error('AKTUAL_V10_CLOUDFLARE_API_TOKEN unavailable')
+          if(!ACCOUNT) throw Error('CLOUDFLARE_ACCOUNT_ID unavailable')
+          async function check(path,label){
+            const r=await fetch('https://api.cloudflare.com/client/v4/'+path,{headers:{Authorization:'Bearer '+TOKEN},redirect:'error'})
+            const data=await r.json()
+            if(!r.ok||!data.success)throw Error(label+' HTTP '+r.status+' codes '+data.errors.map(e=>e.code))
+            console.log(label,'OK')
+            return data.result
+          }
+          const zones=await check('zones?name=gnk-asg.hr','Zone read')
+          const zone=zones.find(z=>z.name==='gnk-asg.hr'&&z.account.id===ACCOUNT&&z.status==='active')
+          if(!zone)throw Error('Zone not active in configured account')
+          const routes=await check('zones/'+zone.id+'/workers/routes','Worker routes')
+          for(const r of routes) if(r.pattern.includes('gnk-asg.hr/aktual')||r.pattern==='gnk-asg.hr/*')console.log(r.pattern,r.script||'bypass')
+          const scripts=await check('accounts/'+ACCOUNT+'/workers/scripts','Workers scripts')
+          console.log('Matching scripts',scripts.filter(s=>/aktual/i.test(s.id)).map(s=>s.id))
+          const base='accounts/'+ACCOUNT+'/'
+          const worker='workers/scripts/gnk-asg-aktual-v10-isolated/'
+          for(const [path,key] of [[worker+'deployments','version'],[worker+'schedules','cron'],['storage/kv/namespaces','KV'],['d1/database','D1'],['workers/account-settings','plan'],['workers/durable_objects/namespaces','DO']]){
+            try{
+              const result=await check(base+path,key)
+              if(key==='version')console.log('VERSION',result.deployments[0].versions)
+              if(key==='cron')console.log('CHECK cron',result.schedules?.map(s=>s.cron))
+              if(key==='plan')console.log('CHECK plan',result.usage_model,result.default_usage_model)
+            }catch(e){console.log('CHECK',key,e.message)}
+          }
+          JS
+  sync:
+    needs: inspect
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: aktual-sync
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /aktual-sync/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit --ignore-scripts
+      - run: node test.mjs && node_modules/.bin/wrangler deploy --dry-run
+      - name: Release scheduled sync in its own namespace
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: node release.mjs

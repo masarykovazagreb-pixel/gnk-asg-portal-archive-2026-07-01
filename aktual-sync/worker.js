@@ -43,10 +43,10 @@ export class Edition extends DurableObject{
  async read(country,kind,tag){
   if(!this.state())await this.run(country,Math.floor(Date.now()/60000))
   const state=this.state()||{country,feeds:[],sourcesOk:0,lastSuccess:null,lastRun:null}
-  const etag='"'+country+'-'+state.lastRun+'"'
+  const etag='"'+encodeURIComponent(country)+'-'+state.lastRun+'"'
   if(tag===etag)return new Response(null,{status:304,headers:{etag}})
   const items=merged(state).map(x=>({...x,topics:tags(x)})),{feeds,history,...summary}=state
-  const info={...summary,localLanguage:editions[country].lang,sourcesConfigured:catalog[country].length,sourcesFetched:feeds.filter(f=>!f.skipped).length,cached:true,news:items.length}
+  const info={...summary,localLanguage:editions[country].lang,sourcesConfigured:feeds.length,sourcesFetched:feeds.filter(f=>!f.skipped).length,cached:true,news:items.length}
   const data=kind==='news'?{...info,items,stats:feeds.map(({language,ok,skipped,lastSuccess})=>({language,ok,skipped,lastSuccess}))}:{...info,history,feeds:feeds.map(({items,etag,modified,...rest})=>({...rest,entries:items?.length||0,hasETag:!!etag,hasLastModified:!!modified}))}
   return Response.json(data,{headers:{etag,'cache-control':'public,max-age=15,must-revalidate','x-aktual-sync':'v1'}})
  }
