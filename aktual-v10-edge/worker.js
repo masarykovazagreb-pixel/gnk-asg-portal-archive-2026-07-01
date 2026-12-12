@@ -20,6 +20,10 @@ async function serve(request,env){
     if(type)h.set('content-type',type)
     return new Response(a.body,{headers:h})
   }
+  const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  const html=(title,body)=>new Response('<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{font:18px system-ui;background:#111;color:#eee;max-width:1000px;margin:40px auto;padding:20px}a{color:#8ab4ff}li{margin:8px 0}</style><nav><a href="/aktual/">Aktual Media</a> · <a href="/aktual/izdanja">Sva izdanja</a></nav>'+body+'</html>',{headers:{...headers,'content-type':'text/html; charset=utf-8','cache-control':'public,max-age=60'}})
+  if(p==='izdanja')return html('Aktual Media — sva izdanja','<h1>Sva izdanja i rubrike</h1><ul>'+Object.keys(pages).filter(k=>k.startsWith(root)).sort().map(k=>'<li><a href="'+escapeHtml(k)+'">'+escapeHtml(k.slice(root.length)||'Naslovnica')+'</a></li>').join('')+'</ul>')
+  if(!p&&q.has('napadi'))return html('Sentinel Shield SOC — GNK ASG','<h1>Sentinel Shield SOC — GNK ASG</h1><p>Sigurnosni panel otvara se izravno zbog ograničenja ugrađivanja vanjskog izvora.</p><p><a href="https://aktualmedia.netlify.app/" target="_blank" rel="noopener noreferrer">Otvori sigurnosni panel</a></p>')
   if(p==='api/health')return json({status:'degraded',mode:'edge-read-only',db:'unavailable',source})
   if(p==='api/geoip'){
     const code=(q.get('cc')||request.cf?.country||'').toUpperCase()
@@ -53,7 +57,16 @@ async function serve(request,env){
       if(q.has(k)){key=root+'?'+k+'='+encodeURIComponent(q.get(k)||'1');break}
     }
   }
-  if(Object.hasOwn(pages,key))return asset(pages[key],'text/html; charset=utf-8')
+  if(Object.hasOwn(pages,key)){
+    const response=await asset(pages[key],'text/html; charset=utf-8')
+    if(response.status!==200)return response
+    return new HTMLRewriter().on('img',{element(el){
+      const src=el.getAttribute('src')
+      if(src?.startsWith('/nermin-photos/'))el.setAttribute('src','/aktual'+src)
+      const alt=el.getAttribute('alt')
+      if(alt)el.setAttribute('alt',alt.replace(/\s*#[\p{L}\p{N}_]+/gu,'').trim())
+    }}).on('body',{element(el){el.append('<nav aria-label="Izdanja"><a href="/aktual/izdanja">Sva izdanja i rubrike</a></nav>',{html:true})}}).transform(response)
+  }
   return new Response(null,{status:404})
 }
 export default {async fetch(req,env){const response=await serve(req,env);return req.method==='HEAD'?new Response(null,response):response}}
