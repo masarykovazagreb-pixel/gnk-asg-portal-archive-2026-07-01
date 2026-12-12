@@ -1,5 +1,6 @@
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
+import {setTimeout as delay} from 'node:timers/promises'
 const account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN
 const name='gnk-asg-aktual-v10-sync',domain='gnk-asg.hr',pattern=domain+'/aktual/api/sync/*'
 assert(token&&account)
@@ -13,22 +14,55 @@ const zone=(await cf('zones?name='+domain)).find(z=>z.account.id===account&&z.na
 assert(zone)
 const routes='zones/'+zone.id+'/workers/routes',scripts='accounts/'+account+'/workers/scripts'
 const prior=(await cf(routes)).find(r=>r.pattern===pattern)
-assert(!prior||prior.script===name)
-const previous=(await cf(scripts)).some(s=>s.id===name)
-if(previous){
- const old=(await cf(scripts+'/'+name+'/deployments')).deployments[0].versions[0].version_id
- console.log('CHECK prior',old)
- assert.equal(old,'44b4094a-ea59-4183-94be-c864b3698b85')
+assert(prior?.script===name,'Expected existing V10 sync route; refusing to create or change a route')
+const expected='efc1c4e1-5c70-49a7-8b6a-ee37bd217830'
+const activeVersion=async()=>{
+ const v=(await cf(scripts+'/'+name+'/deployments')).deployments[0].versions
+ assert(v.length===1&&v[0].percentage===100,'Expected one active sync version')
+ return v[0].version_id
 }
+const expectedSha=process.env.GITHUB_SHA
+assert.match(expectedSha??'',/^[a-f0-9]{40}$/)
+assert.equal(await activeVersion(),expected,'Sync baseline changed before upload')
 const result=spawnSync('node_modules/.bin/wrangler',['deploy','--config','wrangler.json','--message','Aktual V10 sync '+process.env.GITHUB_SHA],{encoding:'utf8',timeout:160000})
 const output=(result.stdout+'\n'+result.stderr).replaceAll(account,'[redacted]').replaceAll(token,'[redacted]')
 if(result.status!==0){
  console.log(output.split('\n').filter(l=>/ERROR|error|code:|permission|failed|denied|not allowed|invalid|requires|migration|Durable Object/i.test(l)).slice(-14).join('\n'))
  throw Error('Isolated script upload failed')
 }
-const version=(await cf(scripts+'/'+name+'/deployments')).deployments[0].versions[0].version_id
+const version=await activeVersion()
+assert.notEqual(version,expected,'Sync upload did not advance')
+const versionData=await cf(scripts+'/'+name+'/versions/'+version)
+assert.equal(versionData.annotations?.['workers/message'],'Aktual V10 sync '+expectedSha,'Another sync release is active; refusing rollback')
 console.log('VERSION',version)
-const schedules=await cf(scripts+'/'+name+'/schedules')
-assert(schedules.schedules.some(s=>s.cron==='* * * * *'))
-if(!prior)await cf(routes,'POST',{pattern,script:name})
-console.log('CHECK cron registered')
+try{
+ const schedules=await cf(scripts+'/'+name+'/schedules')
+ assert(schedules.schedules.some(s=>s.cron==='* * * * *'))
+ assert.equal((await cf(routes)).find(r=>r.pattern===pattern)?.script,name,'Dedicated route changed')
+ const get=async path=>{
+   const r=await fetch('https://gnk-asg.hr/aktual/'+path,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{accept:'application/json','cache-control':'no-cache'}})
+   assert.equal(r.status,200)
+   return await r.json()
+ }
+ const hr=await get('api/news?country=hrvatska&limit=1')
+ assert(hr.items?.length>0,'Croatian edition interrupted')
+ let found=false
+ for(let i=0;i<15;i++){
+   const country=await get('api/sync/news/gvatemala')
+   const group=country.items?.filter(x=>x.sourceName==='Radio TGW Guatemala')??[]
+   if(group.length>0){
+     assert(group.every(x=>x.image===null&&!('description' in x)&&new URL(x.link).origin==='https://radiotgw.gob.gt'))
+     console.log('CHECK Guatemala attributed publisher links',group.length)
+     found=true;break
+   }
+   await delay(24000)
+ }
+ assert(found,'TGW did not appear during one complete rotation')
+ console.log('CHECK previous sync route and cron unchanged')
+}catch(err){
+ if(await activeVersion()===version){
+   await cf(scripts+'/'+name+'/deployments','POST',{strategy:'percentage',versions:[{version_id:expected,percentage:100}]})
+   console.log('CHECK rollback',await activeVersion())
+ }
+ throw err
+}

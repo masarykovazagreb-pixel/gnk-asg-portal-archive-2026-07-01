@@ -31,3 +31,13 @@ for(const slug of ['tunis','nauru','svazilend','tuvalu','sirija','istocni-timor'
 }
 assert(catalog.hrvatska.some(s=>s.category==='ljubimci'))
 assert(catalog.hrvatska.length<=48)
+
+const radio=catalog.gvatemala.find(s=>s.name==='Radio TGW Guatemala')
+assert(radio.linkOnly&&radio.language==='es')
+const radioStory={title:'Local bulletin',link:'https://radiotgw.gob.gt/bulletin/',date,image:'https://radiotgw.gob.gt/photo.jpg',description:'Do not copy this'}
+const feed='<rss><channel><item><title>Local bulletin</title><link>'+radioStory.link+'</link><pubDate>'+date+'</pubDate><enclosure url="'+radioStory.image+'" type="image/jpeg"/></item></channel></rss>'
+const linkOnly=await refresh(radio,{},now,2,()=>new Response(feed))
+assert(linkOnly.ok&&linkOnly.items.length===1&&linkOnly.items[0].image===null)
+const staleCache=merged({country:'gvatemala',feeds:[{...radio,items:[radioStory,{...radioStory,title:'Wrong host',link:'https://else.invalid/a'}]}]})
+assert(staleCache.length===1&&staleCache[0].link===radioStory.link&&staleCache[0].image===null&&!('description' in staleCache[0]))
+console.log('PASS Radio TGW: only attributed links, no images or article text')

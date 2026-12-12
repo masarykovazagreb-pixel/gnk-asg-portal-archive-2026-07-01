@@ -32,10 +32,12 @@ export function parse(text,now){
 export function merged(state){
  const links=new Set(),titles=new Set(),items=[]
  for(const f of state.feeds)for(const item of f.items||[]){
+  if(f.linkOnly && !samePublisher(item.link,f.url))continue
   const k=item.title.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,'')
   if(!k||titles.has(k)||links.has(item.link))continue
   links.add(item.link);titles.add(k)
-  items.push({...item,id:item.link,sourceId:f.url,sourceName:f.name,sourceUrl:new URL(f.url).origin,language:f.language,category:f.category,country:state.country})
+  const publicItem=f.linkOnly?{title:item.title,link:item.link,date:item.date,image:null}:item
+  items.push({...publicItem,id:item.link,sourceId:f.url,sourceName:f.name,sourceUrl:new URL(f.url).origin,language:f.language,category:f.category,country:state.country})
  }
  return items.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,300)
 }
@@ -46,6 +48,9 @@ async function limited(response){
  if((n+=value.length)>2500000){await reader.cancel();throw Error('size')}
  s+=decoder.decode(value,{stream:true})}
  return s+decoder.decode()
+}
+function samePublisher(link,feed){
+ try{const a=new URL(link),b=new URL(feed);return a.protocol==='https:'&&a.hostname===b.hostname&&!a.username&&!a.password&&a.port===b.port}catch{return false}
 }
 export async function refresh(config,prior={},now=Date.now(),limit=15,request=fetch){
  if(prior.next>now)return {...prior,ok:false,skipped:true}
@@ -66,6 +71,10 @@ export async function refresh(config,prior={},now=Date.now(),limit=15,request=fe
    if(!res.ok){await res.body?.cancel();throw Error('http')}
    const body=await limited(res)
    let fresh=parse(body,now)
+   if(config.linkOnly){
+    fresh=fresh.filter(t=>samePublisher(t.link,config.url)).map(({title,link,date})=>({title,link,date,image:null}))
+    if(!fresh.length)throw Error('no_fresh_entries')
+   }
    if(config.match){
     const hits=fresh.filter(t=>t.title.toLowerCase().includes(config.match.toLowerCase()))
     if(!hits.length)throw Error('no_fresh_entries')
