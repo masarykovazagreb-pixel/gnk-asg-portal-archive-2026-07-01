@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature flagovi: kako odlučiti kada proširiti novu značajku | Aktual Media</title>
+<meta name="description" content="Kako postupno uključivanje softverske značajke pomaže timu odlučiti treba li je proširiti ili povući.">
+<meta name="author" content="Redakcija Aktual Media">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gnk-asg.hr/objave/feature-flagging-tehnologija-poslovno-odlucivanje/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="Aktual Media">
+<meta property="og:url" content="https://gnk-asg.hr/objave/feature-flagging-tehnologija-poslovno-odlucivanje/">
+<meta property="og:title" content="Feature flagovi: kako odlučiti kada proširiti novu značajku">
+<meta property="og:description" content="Kako postupno uključivanje softverske značajke pomaže timu odlučiti treba li je proširiti ili povući.">
+<meta property="og:image" content="https://gnk-asg.hr/assets/editorial/cyber-resilience.svg">
+<meta property="og:image:alt" content="Urednička ilustracija teme članka">
+<meta property="article:modified_time" content="2026-12-12T17:56:03Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Feature flagovi: kako odlučiti kada proširiti novu značajku">
+<meta name="twitter:description" content="Kako postupno uključivanje softverske značajke pomaže timu odlučiti treba li je proširiti ili povući.">
+<meta name="twitter:image" content="https://gnk-asg.hr/assets/editorial/cyber-resilience.svg">
+<meta name="twitter:image:alt" content="Urednička ilustracija teme članka">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Feature flagovi: kako odlučiti kada proširiti novu značajku","description":"Kako postupno uključivanje softverske značajke pomaže timu odlučiti treba li je proširiti ili povući.","mainEntityOfPage":"https://gnk-asg.hr/objave/feature-flagging-tehnologija-poslovno-odlucivanje/","url":"https://gnk-asg.hr/objave/feature-flagging-tehnologija-poslovno-odlucivanje/","inLanguage":"hr","image":["https://gnk-asg.hr/assets/editorial/cyber-resilience.svg"],"author":{"@type":"Organization","name":"Redakcija Aktual Media"},"publisher":{"@type":"Organization","name":"Aktual Media"},"dateModified":"2026-12-12T17:56:03Z","citation":["https://openfeature.dev/specification/sections/evaluation-context/"]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b1720;background:#fff;font:1rem/1.65 system-ui,sans-serif}main,nav{max-width:48rem;margin:auto;padding:1rem}header{border-top:5px solid #981d29;border-bottom:1px solid #ddd}h1{line-height:1.13;font-size:clamp(2rem,7vw,3rem)}a{color:#851825;text-underline-offset:.2em}p{max-width:68ch}figure{margin:1rem 0}img{display:block;max-width:100%;height:auto}figcaption,.note{font-size:.875rem;color:#514651}footer{border-top:1px solid #ddd;margin-top:2rem}
+</style>
+</head>
+<body>
+<header><nav aria-label="Navigacija"><a href="/aktual/">Aktual Media</a> · <a href="/objave/">Objave</a></nav></header>
+<main><article>
+<h1>Feature flagovi: kako odlučiti kada proširiti novu značajku</h1>
+<p>Kako postupno uključivanje softverske značajke pomaže timu odlučiti treba li je proširiti ili povući.</p>
+<p>Redakcija Aktual Media</p>
+<p class="note">Urednički prerađeno izdanje na izvornoj adresi. Datum prvotne objave nije potvrđen.</p>
+<figure><img src="https://gnk-asg.hr/assets/editorial/cyber-resilience.svg" alt="Urednička ilustracija teme članka"><figcaption>Urednička ilustracija · Aktual Media</figcaption></figure>
+<p>Značajka može biti isporučena u softver, a da još nije uključena za sve korisnike. Zastavica značajke odvaja te dvije odluke. Tim može pustiti novu mogućnost maloj skupini, promatrati učinak i isključiti je za tu skupinu ako se pokaže da ne radi kako treba. To ne zamjenjuje testiranje i nije dovoljno za siguran povrat ako je promjena već nepovratno izmijenila podatke.</p>
+<p>OpenFeatureova specifikacija opisuje podatke koje aplikacija može staviti na raspolaganje pri evaluaciji zastavice. Među njima je opcionalan ključ ciljanog subjekta, primjerice za dosljedan odabir skupine. Specifikacija time objašnjava zajedničko sučelje, ali ne jamči da svaki pružatelj ima sustav za eksperimente, praćenje rezultata ili povrat. Koje je podatke opravdano koristiti i koliko ih treba čuvati zasebna je odluka.</p>
+<p>Zamislimo novu navigaciju u trgovini. Prije uključivanja odlučite što želite saznati: primjerice mogu li kupci brže pronaći postojeću kategoriju bez rasta broja nedovršenih narudžbi. Odaberite pouzdanu mjeru, trajanje probe i znak da treba stati. Ako poraste broj grešaka pri kupnji, isključite opciju i istražite uzrok prije širenja. U maloj skupini spor rezultat može biti posljedica premalo podataka; ne pretvarajte ga u dokaz da promjena djeluje.</p>
+<p>Za korisnika je važno da mu se iskustvo ne mijenja nasumično pri svakoj posjeti. Za tim je važno da zna koja je inačica bila dostupna kad se javi problem. Dogovorite kako ćete dosljedno dodjeljivati skupinu bez prikupljanja identifikatora koji nisu potrebni, kako će podrška provjeriti koju inačicu korisnik vidi i tko je ovlašten isključiti značajku.</p>
+<p>Na kraju odlučite što slijedi: proširiti dostupnost, zadržati probu ili je prekinuti. Odluku zapišite s razlogom i osobom odgovornom za sljedeći korak. Ako se značajka trajno uključi, uklonite zastavicu i stari put kad više nisu potrebni. Inače se privremena zaštita s vremenom pretvara u još jednu inačicu koju je teško testirati i održavati.</p>
+<h2>Razlikujte mogućnost povratka od rezultata probe</h2>
+<p>Prije puštanja provjerite što se točno dogodi kad se zastavica isključi. Ako se samo vrati stari izbornik, povrat može biti jednostavan. Ako novi zaslon u međuvremenu zapisuje podatke u drugom obliku, staro sučelje ih možda ne može pročitati. Provjerite obje inačice na reprezentativnim podacima, uključujući narudžbu koja je započeta prije isključivanja. Imajte spreman postupak za tu narudžbu; pristup „prebacit ćemo zastavicu pa vidjeti” ne rješava što će korisnik tada dobiti.</p>
+<p>Odvojite i tehnički znak za zaustavljanje od poslovnog cilja. Primjerice, trgovina može prekinuti probu ako se pojave pogreške potvrde narudžbe, čak i kad posjetitelji brže pronalaze kategoriju. Obratno, stabilan zaslon ne znači da je promjena poboljšala kupnju. Tim može pričekati dovoljno podataka ili prihvatiti da probom nije dobio uvjerljiv odgovor. Nakon odluke zabilježite zbog čega je odabrana, kako sljedeći tim ne bi ponovio istu usporedbu bez boljih podataka.</p>
+<h2>Odredite tko upravlja zastavicom</h2>
+<p>Za svaku zastavicu imenujte vlasnika, zapišite trenutačno stanje i dogovorite kad će se ponovno pregledati. Osoba koja danas dodaje novu inačicu ne mora biti ona koja će je kasnije održavati. U zapisu uz zastavicu zato navedite kome je namijenjena, na kojim mjestima utječe na ponašanje i što se događa kad sustav ne može dohvatiti postavku. Tako se može razlikovati namjerno isključena značajka od nedostupne postavke.</p>
+<p>Ako rezultat želite pripisati baš novoj navigaciji, nemojte istodobno mijenjati cijene, način dostave i izgled košarice u istoj skupini. Ponekad to nije moguće razdvojiti, primjerice za vrijeme akcije. U tom slučaju zapišite ograničenje i opisujte ono što ste primijetili, bez tvrdnje da znate uzrok. Zastavica može olakšati kontrolirano uvođenje; do konačne odluke i dalje se dolazi dobrim pitanjem, jasnim mjerenjem i spremnošću da se ne uvodi ono što nije pokazalo korist.</p>
+<footer><h2>Izvori</h2><ul><li><a href="https://openfeature.dev/specification/sections/evaluation-context/">OpenFeature: kontekst evaluacije zastavice</a></li></ul><h2>Povezano</h2><ul><li><a href="https://gnk-asg.hr/objave/zapisi-arhitektonskih-odluka-adr/">Zapis arhitektonske odluke: kako sačuvati razlog, a ne samo rezultat</a></li><li><a href="https://gnk-asg.hr/objave/blameless-postmortems-ucenje/">Poslije prekida rada: kako napisati analizu bez traženja krivca</a></li><li><a href="https://gnk-asg.hr/objave/documentation-debt-organizacijski-trosak/">Dokumentacijski dug: kako prepoznati upute koje više ne vrijede</a></li><li><a href="https://gnk-asg.hr/objave/role-clarity-documents/">Tko donosi odluku, a tko sudjeluje? Kratki opis uloga u timu</a></li><li><a href="https://gnk-asg.hr/objave/pre-mortem-analiza-rizik/">Projekt nije uspio. Što bismo danas mogli učiniti drukčije?</a></li></ul></footer>
+</article></main>
+</body></html>
