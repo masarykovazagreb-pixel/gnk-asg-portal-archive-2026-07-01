@@ -44,10 +44,17 @@ def main(baseline,approved,reviewed,manifest_sha,expected,home,xmlhdr,live_xml,i
     req(changes.pop()=='' and len(changes)%2==0,'bad diff')
     rows=dict(zip(changes[1::2],changes[::2]))
     files=manifest['files']
-    req(set(rows)-controls==set(files)|{manifest_path} and rows[manifest_path] in {'A','M'},'unexpected trackable diff')
+    # The master index date may already equal the actual new edition day.
+    # An unchanged index is still manifest-bound, fetched, and checked live.
+    unchanged_index = archive.INDEX in files and archive.INDEX not in rows
+    tracked_payload = set(files) - ({archive.INDEX} if unchanged_index else set())
+    req(set(rows)-controls==tracked_payload|{manifest_path} and rows.get(manifest_path) in {'A','M'},'unexpected trackable diff')
     current={}
     for f in files:
-        req(rows[f]==('M' if f in {archive.REGISTRY,archive.SITEMAP,archive.INDEX} else 'A'),'destructive change: '+f)
+        if unchanged_index and f==archive.INDEX:
+            req(at(baseline,f)==at(approved,f),'unchanged index mismatch')
+        else:
+            req(rows[f]==('M' if f in {archive.REGISTRY,archive.SITEMAP,archive.INDEX} else 'A'),'destructive change: '+f)
         req(git('ls-tree',approved,'--',f).startswith(b'100644 blob '),'non-regular tracked file: '+f)
         current[f]=at(approved,f)
         req(current[f]==Path(f).read_bytes(),'checkout byte mismatch')
