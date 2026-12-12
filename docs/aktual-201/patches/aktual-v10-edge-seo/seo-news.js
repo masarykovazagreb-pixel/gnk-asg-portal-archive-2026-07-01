@@ -49,16 +49,13 @@ export function newsMarkup(items, { lang = 'local', name = '', updated = 0, json
     '@type': 'ItemList',
     name: t.heading(name),
     numberOfItems: items.length,
+    // Plain ListItem entries (name + url). The articles live on the publishers' sites, so they are
+    // not marked up as NewsArticle: that type belongs on the page that carries the article itself.
     itemListElement: items.slice(0, jsonLdLimit).map((x, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: {
-        '@type': 'NewsArticle',
-        headline: x.title,
-        url: x.link,
-        datePublished: x.date,
-        publisher: { '@type': 'Organization', name: sourceOf(x) || name },
-      },
+      name: x.title,
+      url: x.link,
     })),
   }
   // "</script>" and "<!--" must never appear inside the JSON-LD block.

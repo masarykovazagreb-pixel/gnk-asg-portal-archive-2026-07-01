@@ -14,8 +14,8 @@ Zato se 201 stranica izdanja ne može rangirati na vijesti iz tih zemalja, a ni 
 
 Na početnoj stranici `/aktual/` i na svakoj stranici izdanja dodaje, **na kraj `<body>`**, odjeljak
 `#aktual-izvori` s do 150 naslova iz sinkronizacije: datum, naslov, izravna poveznica na članak izvora
-(`rel="nofollow noopener"`) i ime izvora. U isti odjeljak dodaje `ItemList` JSON-LD s `NewsArticle`
-stavkama (prvih 50). Sadržaj se uzima iz istog javnog servisa koji koristi i aplikacija
+(`rel="nofollow noopener"`) i ime izvora. U isti odjeljak dodaje `ItemList` JSON-LD s `ListItem` stavkama (prvih 50); članci nisu označeni kao
+`NewsArticle` jer se nalaze na stranicama izvora, a ne na ovoj stranici. Sadržaj se uzima iz istog javnog servisa koji koristi i aplikacija
 (`SYNC` → `/aktual/api/sync/news/<oznaka>`), s vremenskim ograničenjem od 2,5 s; ako servis ne odgovori,
 stranica se prikazuje bez odjeljka. Aplikacija u pregledniku nastavlja raditi kao prije.
 
