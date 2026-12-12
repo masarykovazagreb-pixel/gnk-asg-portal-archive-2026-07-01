@@ -1,4 +1,4 @@
-import stories from './editorial.json'
+import stories from './editorial.json' with {type:'json'}
 const locale={
  hrvatska:['Hrvatska','Komentar','Izvori','Ostali komentari','Tekst je izradila umjetna inteligencija na temelju dolje navedenih izvora. Nije prošao ljudsku uredničku provjeru.'],
  bih:['Bosna i Hercegovina','Komentar','Izvori','Ostali komentari','Tekst je generisala umjetna inteligencija bez ljudske uredničke provjere.'],
@@ -53,4 +53,13 @@ export async function syndicate(asset,p,headers){
   return `<url><loc>${loc}</loc><lastmod>${a.date}</lastmod>${news?`<news:news><news:publication><news:name>Aktual Media</news:name><news:language>${a.lang}</news:language></news:publication><news:publication_date>${a.date}</news:publication_date><news:title>${title}</news:title></news:news>`:''}</url>`
  }).join('')
  return new Response(rss?xml.replace('<item>',()=>extra+'<item>'):xml.replace('</urlset>',()=>extra+'</urlset>'),{headers:{...headers,'content-type':rss?'application/rss+xml;charset=utf-8':'application/xml;charset=utf-8'}})
+}
+
+// Render internal links from the same publication snapshot as the article routes.
+export function editionLinks(country){
+ const articles=stories.filter(a=>a.country===country).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,5)
+ if(!articles.length)return ''
+ const [name,label]=locale[country]
+ const links=articles.map(a=>`<li style="border-top:1px solid #41434b;padding:12px 0"><a style="color:#fafafa;text-decoration:underline;text-underline-offset:4px" href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')
+ return `<section data-edition-links="${esc(country)}" lang="${esc(articles[0].lang)}" style="background:#101217;padding:24px 5%;font:17px/1.5 system-ui"><div style="max-width:920px;margin:auto"><h2 style="color:#ff9ba4;font:bold 20px system-ui;margin-bottom:14px">${esc(name)} · ${esc(label)}</h2><ul style="list-style:none;padding:0;margin:0">${links}</ul></div></section>`
 }

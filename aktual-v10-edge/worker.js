@@ -1,6 +1,6 @@
 import archiveStories from './editorial.json'
 import indexNow from './indexnow.json'
-import {cards,render,syndicate} from './opinion.js'
+import {cards,render,syndicate,editionLinks} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
@@ -139,6 +139,7 @@ async function serve(request,env){
     const response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
     return new HTMLRewriter().on('body',{element(el){
+      if((key===root||key.startsWith(root+'?country='))&&q.get('lang')!=='en')el.append(editionLinks(key===root?'hrvatska':slug),{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
     }}).on('a[href]',{element(el){
       const href=el.getAttribute('href')
