@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchText, hash6, parseDate, slugify, themeFor, truncate, stripTags, decode } from './lib.mjs';
 import { looksLikeFeed, parseFeed } from './feed.mjs';
 import { buildChannel, CHANNELS } from './build.mjs';
+import { isWithdrawnItem } from './withdrawals.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, '..');
@@ -242,9 +243,9 @@ async function runChannel(channel, report) {
   const records = [];
 
   for (const item of existing?.items || []) {
-    if (!item?.url || !item?.title) continue;
+    if (isWithdrawnItem(item)) continue;
+    if (!item?.url || !item?.title || !item?.slug) throw Error('Invalid existing archive record; refusing destructive rewrite');
     const key = normUrl(item.url);
-    if (seen.has(key)) continue;
     seen.set(key, item);
     records.push(item);
   }
@@ -266,7 +267,7 @@ async function runChannel(channel, report) {
 
     for (const item of items) {
       const key = normUrl(item.url);
-      if (!key || seen.has(key)) continue;
+      if (!key || seen.has(key) || isWithdrawnItem(item)) continue;
       if (!isFresh(item.date)) continue;
       const date = parseDate(item.date) ? new Date(item.date).toISOString() : new Date().toISOString();
       const day = date.slice(0, 10);
@@ -285,6 +286,7 @@ async function runChannel(channel, report) {
         addedAt: new Date().toISOString(),
         backfilled: true
       };
+      if (isWithdrawnItem(record)) continue;
       seen.set(key, record);
       records.push(record);
       fresh += 1;
@@ -298,9 +300,9 @@ async function runChannel(channel, report) {
     });
   }
 
-  const items = records
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, STORE);
+  const items = records.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const retained = new Set(items.map(item => item.slug));
+  if ((existing?.items || []).some(item => !isWithdrawnItem(item) && !retained.has(item.slug))) throw Error('Backfill archive retention violation');
 
   const next = {
     version: 1,

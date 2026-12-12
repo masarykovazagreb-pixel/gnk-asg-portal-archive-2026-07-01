@@ -40,7 +40,9 @@ const ONLY = arg('--channel', '');
 // to keep each bounded source/build cycle within the Actions minute budget.
 const BATCH = arg('--batch', '');
 const MAX_AGE_DAYS = Number(arg('--days', '21'));
-const MAX_ITEMS = Number(arg('--max-items', '5000'));
+// Published archive is permanent. A limit may bound NEW admissions, never evict old URLs.
+const MAX_NEW_ITEMS = Number(arg('--max-items', '5000'));
+if (!Number.isSafeInteger(MAX_NEW_ITEMS) || MAX_NEW_ITEMS < 1) throw Error('Invalid new-item budget');
 
 const readJSON = (path, fallback) => {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
@@ -115,7 +117,7 @@ export async function runChannel(channel, { dry = false, report = {} } = {}) {
 
     for (const item of fresh) {
       const key = itemKey(item);
-      if (seen.has(key)) continue;
+      if (seen.has(key) || added.length >= MAX_NEW_ITEMS) continue;
       const day = item.date ? item.date.slice(0, 10) : ISO_DAY();
       const slug = `${channel.id}-${day}-${source.id}-${slugify(item.title, 44)}-${hash6(item.url)}`;
       const theme = themeFor(`${item.title} ${item.summary}`).id;
@@ -146,8 +148,9 @@ export async function runChannel(channel, { dry = false, report = {} } = {}) {
      na 420 ostavljalo stranice bez zapisa (region-audit) i sitemap bez njih.
      Vidi scripts/region/recover-items-from-pages-v1.mjs. */
   const merged = [...added, ...data.items]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, MAX_ITEMS);
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const retained = new Set(merged.map(item => item.slug));
+  if (data.items.some(item => !retained.has(item.slug))) throw Error('Archive retention violation');
 
   const next = {
     version: 1,
