@@ -173,6 +173,7 @@ function imageGroups(content){
 }
 assert.deepEqual(imageGroups(photoMap).filter(([,imgs])=>!imgs.every(i=>i.includes('gnk-asg.hr/aktual/slike/'))),imageGroups(listedPhotoMap))
 console.log('CHECK V10 image sitemap unique pages and unchanged declared image groups')
+await import("./branding.test.mjs")
 const dynamicPhotos=imageGroups(photoMap).filter(([url])=>/\/slika-[1-6]\/$/.test(url))
 for(const [url] of dynamicPhotos.slice(0,3)){
  assert(xml.includes('<loc>'+url+'</loc>'))
