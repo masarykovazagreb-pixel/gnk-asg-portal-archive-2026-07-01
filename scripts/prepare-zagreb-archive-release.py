@@ -37,7 +37,9 @@ def verify(repo, baseline, candidate, root_header, map_header, live_xml, expecte
     metadata = {'.github/workflows/deploy-admin-auth-v6.yml',
                 'scripts/prepare-zagreb-archive-release.py',
                 'scripts/verify-public-only-archive.py','scripts/deploy-zagreb-archive-guarded.mjs',
-                'scripts/region/recover-items-from-pages-v1.mjs'}
+                'scripts/region/recover-items-from-pages-v1.mjs',
+                'apps/region/engine/archive-additive-v1.mjs',
+                'apps/region/engine/build.mjs'}
     manifest='scripts/zagreb-archive-approved-sha256.json'
     inventory='apps/region/data/archive/zagreb.json'
     if reviewed_guard is not None:
