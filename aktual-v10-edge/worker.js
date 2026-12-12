@@ -2,7 +2,7 @@ import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
-const source='850b34f5b665e76d95b2d418e8d15dc006cdd024'
+const source='925eb93be2ba4296c2ff55fa77640fe0aa1f8972'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
 const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'cache-control':'no-store'}})
 async function serve(request,env){
@@ -11,6 +11,10 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(['nerin-sefic','nerin-sefic/','nermin-sefic/','radioaktual/','gnk-asg/','gnk-dinamo/'].includes(p)){
+    u.pathname=root+p.replace(/\/$/,'').replace(/^nerin-sefic$/,'nermin-sefic')
+    return Response.redirect(u.href,308)
+  }
   async function asset(key,type,cache='public,max-age=60'){
     const url=new URL(request.url);url.pathname=key;url.search=''
     const a=await env.ASSETS.fetch(new Request(url.href))

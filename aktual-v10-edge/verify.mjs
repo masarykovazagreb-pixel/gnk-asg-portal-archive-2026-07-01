@@ -5,7 +5,7 @@ async function get(url,mime){
  const r=await fetch(new URL(url,base),{redirect:'manual',signal:AbortSignal.timeout(30000)})
  console.log('CHECK',url,r.status,r.headers.get('content-type'))
  assert.equal(r.status,200)
- assert.equal(r.headers.get('x-aktual-source'),'850b34f5b665e76d95b2d418e8d15dc006cdd024')
+ assert.equal(r.headers.get('x-aktual-source'),'925eb93be2ba4296c2ff55fa77640fe0aa1f8972')
  assert(r.headers.get('content-type')?.includes(mime))
  return r
 }
@@ -52,6 +52,10 @@ try{
   console.log('CHECK decoded',path,dimensions.length,dimensions.every(Boolean))
   assert(dimensions.length>0&&dimensions.every(Boolean))
  }
+ await page.goto(base+'radioaktual',{waitUntil:'load'})
+ await page.getByRole('button',{name:'Otvori radio',exact:true}).click({timeout:9000})
+ await page.locator('[aria-label="Pokreni radio"]').waitFor({timeout:9000})
+ console.log('CHECK radio page opens player')
 }finally{await browser.close()}
 const stories=await(await get('api/komentari?country=hrvatska','json')).json()
 assert(stories.length>=5)
@@ -69,3 +73,14 @@ for(const slug of ['bih','slovenija','srbija','crna-gora','makedonija','kosovo']
 }
 const portrait=await get('nermin-photos/github/nermin-sefic.webp','image/webp')
 assert(Buffer.from(await portrait.arrayBuffer()).toString('ascii',0,4)==='RIFF')
+for(const slug of ['','nermin-sefic','gnk-asg','gnk-dinamo','radioaktual']){
+ const html=await(await get(slug,'text/html')).text()
+ assert(html.includes('rel="canonical" href="'+base+slug+'"'))
+ assert(xml.includes('<loc>'+base+slug+'</loc>'))
+ assert(html.includes('href="/aktual/radioaktual"')&&html.includes('#GNKDinamoLtd')&&html.includes('#NerminSefić'))
+ assert.equal(html.split('name="keywords"').length,2)
+ assert(!html.includes('content="noindex'))
+}
+const typo=await fetch(base+'nerin-sefic',{redirect:'manual'})
+assert(typo.status===308&&typo.headers.get('location')===base+'nermin-sefic')
+console.log('CHECK metadata, sitemap, linked tags and spelling redirect')
