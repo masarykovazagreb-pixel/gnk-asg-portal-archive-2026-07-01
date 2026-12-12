@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
+import { checkV10Sitemap, V10_SITEMAP } from './v10-sitemap-public-v1.mjs';
 
 const results = [];
 const now = Date.now();
@@ -109,7 +110,7 @@ const KEY_PAGES = [
   'https://gnk-asg.hr/puls-trzista/',
   'https://gnk-asg.hr/kontakt/',
   'https://gnk-asg.hr/aktual/',
-  'https://gnk-asg.hr/aktual/sitemap.xml',
+  V10_SITEMAP,
   'https://gnk-asg.hr/robots.txt',
   'https://gnk-asg.hr/sitemap-index.xml',
 ];
@@ -117,8 +118,13 @@ const KEY_PAGES = [
 async function checkPages() {
   for (const url of KEY_PAGES) {
     try {
-      const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'cache-control': 'no-cache' } });
+      const res = await fetch(url, { redirect: url === V10_SITEMAP ? 'error' : 'follow', signal: AbortSignal.timeout(15000), headers: { 'cache-control': 'no-cache' } });
       const text = await res.text();
+      if (url === V10_SITEMAP) {
+        const pages = checkV10Sitemap({url:res.url,status:res.status,contentType:res.headers.get('content-type'),xml:text});
+        ok(`Live sitemap: ${url}`, `HTTP 200; ${pages} unique V10 URLs`);
+        continue;
+      }
       if (!res.ok) fail(`Live page: ${url}`, `HTTP ${res.status}`);
       else if (url.endsWith('.xml') && !/<(?:urlset|sitemapindex)\b/i.test(text)) fail(`Live sitemap: ${url}`, 'missing sitemap root');
       else if (url.endsWith('/robots.txt') && !/^user-agent:/im.test(text)) fail(`Live robots: ${url}`, 'missing User-agent');
