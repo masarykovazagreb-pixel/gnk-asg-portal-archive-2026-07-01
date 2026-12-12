@@ -98,6 +98,20 @@ jobs:
           git fetch origin main --no-tags
           require_eq "$(git rev-parse origin/main)" "$APPROVED_SHA" 'origin/main SHA'
           [ -z "$(git status --porcelain)" ] || fail 'Authorized checkout is not clean'
+          # A new reviewed Zagreb archive must go through its archive-only job,
+          # even if another automation requests the default full/mail deployment.
+          archive_manifest='scripts/zagreb-archive-approved-sha256.json'
+          if [ -f "$archive_manifest" ]; then
+            live_headers="$(curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D - -o /dev/null https://gnk-asg.hr/)"
+            live_sha="$(printf '%s\n' "$live_headers" | tr -d '\r' | awk 'tolower($1)=="x-gnk-deploy-revision:" {print $2}')"
+            [[ "$live_sha" =~ ^[0-9a-f]{40}$ ]] || fail 'Cannot prove live revision before checking archive-only dispatch'
+            git fetch --depth=1 --no-tags origin "$live_sha"
+            candidate_manifest="$(git rev-parse "$APPROVED_SHA:$archive_manifest")"
+            live_manifest="$(git ls-tree "$live_sha" -- "$archive_manifest" | awk '{print $3}')"
+            if [ "$candidate_manifest" != "$live_manifest" ]; then
+              fail 'Pending Zagreb archive must use the exact archive-only deployment. No full deployment started.'
+            fi
+          fi
           echo "Exact production source authorized: $APPROVED_SHA."
 
       - uses: actions/setup-node@v4
