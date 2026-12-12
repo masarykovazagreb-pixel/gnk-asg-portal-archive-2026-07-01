@@ -1,0 +1,23 @@
+name: GNK public sitemap repair
+on:
+  push:
+    branches: [isolated/gnk-discovery]
+    paths: ['discovery/**', '.github/workflows/gnk-discovery.yml']
+permissions:
+  contents: read
+concurrency: gnk-asg-main-mutation
+jobs:
+  publish:
+    if: github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && vars.GNK_ASG_RELEASE_FENCE != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: discovery
+          persist-credentials: false
+      - run: node discovery/check.mjs
+      - run: node discovery/publish.mjs
+        env:
+          TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
