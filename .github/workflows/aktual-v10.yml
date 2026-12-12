@@ -1,0 +1,39 @@
+name: Aktual Media V10 isolated
+on:
+  push:
+    branches: [isolated/aktual-v10-edge]
+    paths: ['.github/workflows/aktual-v10.yml', 'aktual-v10-edge/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: aktual-media-v10-production
+jobs:
+  inspect:
+    if: github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.ref == 'refs/heads/isolated/aktual-v10-edge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify scoped authorization and inspect relevant routes
+        env:
+          TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          const {TOKEN,ACCOUNT}=process.env
+          if(!TOKEN) throw Error('AKTUAL_V10_CLOUDFLARE_API_TOKEN unavailable')
+          if(!ACCOUNT) throw Error('CLOUDFLARE_ACCOUNT_ID unavailable')
+          async function check(path,label){
+            const r=await fetch('https://api.cloudflare.com/client/v4/'+path,{headers:{Authorization:'Bearer '+TOKEN},redirect:'error'})
+            const data=await r.json()
+            if(!r.ok||!data.success)throw Error(label+' HTTP '+r.status+' codes '+data.errors.map(e=>e.code))
+            console.log(label,'OK')
+            return data.result
+          }
+          const zones=await check('zones?name=gnk-asg.hr','Zone read')
+          const zone=zones.find(z=>z.name==='gnk-asg.hr'&&z.account.id===ACCOUNT&&z.status==='active')
+          if(!zone)throw Error('Zone not active in configured account')
+          const routes=await check('zones/'+zone.id+'/workers/routes','Worker routes')
+          for(const r of routes) if(r.pattern.includes('aktual')||r.pattern.endsWith('/*'))console.log(r.pattern,r.script||'bypass')
+          const scripts=await check('accounts/'+ACCOUNT+'/workers/scripts','Workers scripts')
+          console.log('Matching scripts',scripts.filter(s=>/aktual/i.test(s.id)).map(s=>s.id))
+          JS
