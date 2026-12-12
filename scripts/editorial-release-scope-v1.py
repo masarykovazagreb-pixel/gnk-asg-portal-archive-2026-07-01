@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Classify a proposed editorial patch. Read-only; unknown or mixed patches stay on full CI."""
 import argparse, hashlib, json, re, subprocess
+from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from pathlib import PurePosixPath
@@ -10,6 +11,7 @@ SHA = re.compile(r"[0-9a-f]{40}\Z")
 ARTICLES = re.compile(r"apps/portal/(objave|komentari|analize|gnk-aktual/kolumne|en/publications|en/commentary|en/analyses|en/gnk-aktual/columns)/([a-z0-9]+(?:-[a-z0-9]+){0,45})/index\.html\Z")
 ASSETS = re.compile(r"apps/portal/assets/editorial/desk/[a-f0-9]{64}\.webp\Z")
 SITEMAP = "apps/portal/editorial-sitemap.xml"
+SITEMAP_INDEX = "apps/portal/sitemap-index.xml"
 REGISTRY = "apps/portal/data/editorial-registry.json"
 PREFIX = "https://gnk-asg.hr"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -27,15 +29,20 @@ def changed(before, after):
         raise ValueError("Unexpected diff record format.")
     return [(v[i].decode("ascii"), v[i+1].decode("utf-8")) for i in range(0, len(v), 2)]
 
-def rows(xml_bytes):
+def rows(xml_bytes, kind="urlset", element="url", strip_editorial_lastmod=False):
     node = ET.fromstring(xml_bytes)
-    if node.tag != NS+"urlset":
+    if node.tag != NS+kind:
         raise ValueError("Expected a sitemap URL set.")
     d = {}
     for e in node:
         u=e.findtext(NS+"loc")
-        if e.tag != NS+"url" or not u or u in d:
+        if e.tag != NS+element or not u or u in d:
             raise ValueError("Invalid or duplicate sitemap row.")
+        if strip_editorial_lastmod and u==PREFIX+"/editorial-sitemap.xml":
+            dates=e.findall(NS+"lastmod")
+            if len(dates)!=1:
+                raise ValueError("Editorial sitemap-index lastmod must be singular.")
+            e.remove(dates[0])
         e.tail = None  # indentation between records is not a sitemap field
         d[u] = ET.tostring(e)
     return d
@@ -122,7 +129,7 @@ def check_exact(event, base, head, merged):
         return "full","Base or head does not match the reviewed merge."
     patch=changed(base,merged)
     paths={p for s,p in patch if s=="M"}; added={p for s,p in patch if s=="A"}
-    if paths!={SITEMAP,REGISTRY} or len(patch)!=len(paths)+len(added):
+    if paths not in ({SITEMAP,REGISTRY},{SITEMAP,REGISTRY,SITEMAP_INDEX}) or len(patch)!=len(paths)+len(added):
         return "full","Unexpected modifications or removals; no scope exception."
     if git("diff","--raw","--no-renames",base,merged).splitlines() and any(
         not re.fullmatch(rb":(?:000000|100644) 100644 [a-f0-9]+ [a-f0-9]+ [AM]\t[^\t]+",row)
@@ -149,7 +156,33 @@ def check_exact(event, base, head, merged):
         reg1[p].get("url")!=PREFIX+p or reg1[p].get("status")!="published" or reg1[p].get("seoComplete") is not True
         for p in expected):
         return "full","New rows are not exact canonical publication records."
-    return "scoped-candidate","Only safe-shaped additive editorial routes and their two records changed. Existing policy and release checks still apply."
+    editorial_index=PREFIX+"/editorial-sitemap.xml"
+    idx_old=file_at(base,SITEMAP_INDEX)
+    idx_new=file_at(merged,SITEMAP_INDEX)
+    if rows(idx_new,"sitemapindex","sitemap",True)!=rows(idx_old,"sitemapindex","sitemap",True):
+        return "full","Unexpected sitemap-index change outside the editorial lastmod."
+    def date_only(value):
+        if not value:
+            raise ValueError("Missing canonical editorial date.")
+        return datetime.fromisoformat(value.replace("Z","+00:00")).date().isoformat()
+    def lastmod(e):
+        v=e.findall(NS+"lastmod")
+        if len(v)!=1 or not v[0].text:
+            raise ValueError("Editorial lastmod is missing or not singular.")
+        return date_only(v[0].text)
+    and_new={e.findtext(NS+"loc"):e for e in ET.fromstring(file_at(merged,SITEMAP))}
+    latest_base_index=[e for e in ET.fromstring(idx_old) if e.findtext(NS+"loc")==editorial_index]
+    next_index=[e for e in ET.fromstring(idx_new) if e.findtext(NS+"loc")==editorial_index]
+    if len(latest_base_index)!=1 or len(next_index)!=1:
+        return "full","The sitemap index must uniquely reference the editorial XML."
+    for p in expected:
+        e=reg1[p]; date=e.get("modifiedAt") or e.get("dateModified") or e.get("publishedAt") or e.get("datePublished")
+        if date and lastmod(and_new[PREFIX+p])<date_only(date):
+            return "full","An article's map date is inconsistent with its known update."
+    corpus_date=max(lastmod(latest_base_index[0]),*[lastmod(and_new[PREFIX+p]) for p in expected])
+    if lastmod(next_index[0])!=corpus_date:
+        return "full","The editorial sitemap-index lastmod does not match the added records."
+    return "scoped-candidate","Only safe-shaped additive editorial routes and their canonical records changed. Existing release checks still apply."
 
 def main():
     a=argparse.ArgumentParser()
