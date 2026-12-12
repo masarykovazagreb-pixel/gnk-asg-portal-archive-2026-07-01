@@ -38,6 +38,7 @@ console.log('CHECK V10 bounded live health sample (one edition, network unverifi
 const xml=await (await get('sitemap.xml','xml')).text()
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
 assert(urls.length>=292&&urls.every(m=>m[1].startsWith(base)))
+assert(urls.every(m=>new URL(m[1]).href===m[1]),"Sitemap must contain encoded URLs")
 const data=await(await get('api/news?country=hrvatska&limit=300','application/json')).json()
 console.log('CHECK news',data.items?.length)
 assert(data.items?.length>0)
