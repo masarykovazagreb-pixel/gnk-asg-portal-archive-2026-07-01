@@ -10,6 +10,7 @@
  *
  * Dopušteno je:
  *   • /api/…  — runtime krajnja točka, ne datoteka;
+ *   • točan odredišni URL neovisnog Workera, samo s navedenih stranica;
  *   • vanjske adrese (http, https, //) i mailto: — njih ne provjeravamo ovdje.
  *
  * Test ne piše ništa i ne pristupa mreži.
@@ -22,6 +23,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const PORTAL = join(ROOT, 'apps', 'portal');
 const ALLOWED_PREFIXES = ['/api/'];
+const CROSS_WORKER_LINKS = JSON.parse(readFileSync(join(HERE, 'fixtures', 'cross-worker-public-links-v1.json'), 'utf8'));
+const isCrossWorkerLink = (source, rawHref) => Object.hasOwn(CROSS_WORKER_LINKS, rawHref) &&
+  CROSS_WORKER_LINKS[rawHref].includes(source);
 
 const failures = [];
 const notes = [];
@@ -56,6 +60,7 @@ const resolveTarget = (href) => {
 let links = 0;
 for (const page of pages) {
   const rel = relative(PORTAL, page);
+  const source = '/' + rel.replaceAll('\\', '/').replace(/index\.html$/, '');
   let html = readFileSync(page, 'utf8');
   html = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
   for (const match of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
@@ -63,7 +68,10 @@ for (const page of pages) {
     if (href.startsWith('//')) continue;
     if (ALLOWED_PREFIXES.some((prefix) => href.startsWith(prefix))) continue;
     links += 1;
-    if (!existsSync(resolveTarget(href))) failures.push(`${rel}: veza ${href} ne postoji`);
+    const rawHref = match[0].slice(6, -1);
+    if (!existsSync(resolveTarget(href)) && !isCrossWorkerLink(source, rawHref)) {
+      failures.push(`${rel}: veza ${rawHref} ne postoji`);
+    }
   }
 }
 
