@@ -1,3 +1,4 @@
+import covers from './covers.json'
 import capitals from './capitals.json'
 import editions from './assets/izdanja.json'
 import archive from './editorial.json'
@@ -27,7 +28,8 @@ export function enPage(a){
  <style>body{background:#10141c;color:#faf8f1;font:17px/1.6 system-ui;max-width:740px;padding:4vw;margin:auto;border-top:6px solid #ff4556;overflow-wrap:anywhere}a,b{color:#ffa5a9}img{margin-top:24px;width:100%;border-radius:12px}p{font:21px/1.55 Georgia,serif}h1{font-size:clamp(30px,5vw,50px);line-height:1.05}</style><nav><a href="/aktual/?lang=en">AKTUAL MEDIA</a> · ${section} · <a href="${a.url}">Hrvatski</a></nav><h1>${esc(title)}</h1><b>${kinds[a.type]} · English brief</b> · ${a.date.slice(0,10)}<br><small>AI-generated from the Croatian article, without human editorial review.</small><a href="${a.url}slika-1/"><img src="${photo}" alt="${esc(title)}"></a>${body.map(t=>'<p>'+esc(t)+'</p>').join('')}Sources · ${a.sources.map(s=>'<a href="'+esc(s)+'">'+esc(new URL(s).hostname)+'</a>').join(' · ')}<hr><small>${esc(meta.tags.join(' '))}</small></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
 const icons=['biznis','moda','politika','svijet','putovanja','tehnologija','ljubimci','sigurnost','biznis','politika','svijet']
-const previous=archive.map((a,i)=>({...a,type:'Komentar',front:true,route:['obrazovanje','glazba','biznis','kultura','putovanja','okolis','biznis','putovanja','biznis','obrazovanje','biznis'][i],images:a.images||[{path:'/aktual/nermin-photos/'+icons[i%icons.length]+'-800.webp'}]}))
+const previous=archive.map((a,i)=>({...a,type:'Komentar',front:true,route:['obrazovanje','glazba','biznis','kultura','putovanja','okolis','biznis','putovanja','biznis','obrazovanje','biznis'][i],images:a.images||(covers[a.slug]?[covers[a.slug]]:[{path:'/aktual/nermin-photos/'+icons[i%icons.length]+'-800.webp'}])}))
+export const oldPhotos=previous.filter(a=>Object.hasOwn(covers,a.slug)).map(a=>({...a,portal:'Aktual Media',ai:true,body:a.paragraphs.join(' '),keywords:a.section,description:a.paragraphs[0].slice(0,160),tags:['#'+a.section.replaceAll(' ','')]}))
 export function selectDesk(list,country,en=false){
  const global=en||!regional.has(country)
  const local=[...list,...previous].filter(a=>a.front&&a.country===country&&(!en||a.lang==='en'))
@@ -74,7 +76,10 @@ export async function answer(request,press){
  if(Number(request.headers.get('content-length'))>6000)return Response.json({ok:false},{status:413})
  const d=await request.json().catch(()=>null)
  if(typeof d?.message!=='string'||d.message.length>1000)return Response.json({ok:false},{status:400})
- const q=clean(d.message),ref=new URL(request.headers.get('referer')||host,host)
+ const q=clean(d.message)
+ let ref=new URL(host)
+ try{ref=new URL(request.headers.get('referer')||host,host)}catch{}
+ const en=ref.searchParams.get('lang')==='en'||/\b(weather|how|where|what|news|latest|search)\b/.test(q)
  const found=Object.keys(editions).find(k=>[k,editions[k].name,editions[k].en,capitals[k][0]].some(n=>q.includes(clean(n))))
  const key=found||ref.searchParams.get('country'),country=Object.hasOwn(capitals,key)?key:'hrvatska'
  const send=response=>Response.json({ok:true,response,mode:'portal-search'},{headers:{'cache-control':'no-store'}})
@@ -84,16 +89,25 @@ export async function answer(request,press){
   const w=await(await forecast(country)).json(),fmt=t=>new Date(t).toLocaleTimeString('hr',{timeZone:w.tz,hour:'2-digit',minute:'2-digit'})
   return send(w.city+' · '+fmt(Date.now())+'\n'+(w.points?.map(p=>fmt(p.time)+' · '+p.temp+' °C').join('\n')+'\nMET Norway').replace('undefined\nMET Norway','Prognoza trenutačno nije dostupna.'))
  }
+ if(en&&/radio|stream/.test(q))return send('Open Aktual Radio and press play. If the station is offline, choose another station.\n'+host+'/aktual/radioaktual')
  if(/radio|stream/.test(q))return send('Otvori Aktual Radio i pritisni Pokreni radio. Ako stanica ne odgovara, odaberi drugu stanicu.\n'+host+'/aktual/radioaktual')
  if(/dinamo/.test(q))return send('GNK Dinamo Ltd · Boulder, Colorado, USA. Profil i podaci na '+host+'/aktual/gnk-dinamo')
  if(/gnk asg/.test(q))return send('GNK ASG d.o.o. ima sjedište u Zagrebu. Profil društva je na '+host+'/aktual/gnk-asg')
  if(/nermin|sefic|tko stoji/.test(q))return send('Nermin Sefić je glavni urednik Aktual Medije. Njegov profil i galerija dostupni su na '+host+'/aktual/nermin-sefic')
  if(/zemal|drzav|agent|rss|sinkron|mreza|kako funkcionira/.test(q))return send('Portal obuhvaća '+Object.keys(editions).length+' izdanja. Poslužitelj provjerava RSS u petominutnim ciklusima, a otvorena stranica traži promjene svakih 30 sekundi. Broj uspješnih izvora vidiš uz odabrano izdanje. Broj aktivnih agenata nije potvrđen.')
- const list=await press().list()
+ const list=await press.list()
  if(/koliko clanaka|arhiv/.test(q))return send('U sustavu Brze objave V2 trenutno je javno '+list.length+' članaka. Starije naslove pretraži na '+host+'/aktual/arhiva/')
+ if(en&&/how many countries|network|editions/.test(q))return send('201 editions are configured. RSS refreshes run in five-minute cycles. The source count reports successful checks separately from saved articles.')
  const terms=q.split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>3)
- const all=[...list,...archive]
+ const all=en?list.filter(a=>english(a)).map(a=>({...a,title:english(a)[0],section:english(a)[1],url:a.url+'en/'})):[...list,...archive]
  const rank=all.map(a=>({a,n:terms.filter(t=>clean(a.title+' '+a.section).includes(t)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n)
- const selection=rank.length?rank.map(x=>x.a):all.filter(x=>x.country===country)
+ const selection=rank.length?rank.map(x=>x.a):en?all:all.filter(x=>x.country===country)
+ if(en)return send((rank.length?'Matching articles':'I can search this portal and help with radio or weather. Recent English briefs')+'\n'+selection.slice(0,3).map(a=>a.title+'\n'+host+a.url).join('\n\n'))
+ if(rank.length&&/sazmi|sazetak|objasni|o cemu/.test(q)){
+  const a=selection[0]
+  const summary=a.paragraphs?.[0]||JSON.parse(await press.read(a.url)||'{}').description
+  if(summary)return send(a.title+'\n'+summary+'\n'+host+a.url)
+ }
+ if(!selection.length)return send('Za ovo izdanje nemam lokalni tekst na tu temu. Engleski sažeci dostupni su na '+host+'/aktual/?country='+encodeURIComponent(country)+'&lang=en')
  return send((rank.length?'Pronađeno u arhivi':"Pomažem pretraživati portal, radio i prognozu. Pokušaj s nazivom grada ili temom. Izdvojeno iz redakcije")+'\n'+selection.slice(0,3).map(a=>a.title+'\n'+host+a.url).join('\n\n'))
 }

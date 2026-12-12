@@ -1,4 +1,4 @@
-import {selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
+import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
 import {authorize,sections} from './press.js'
 export {Press} from './press.js'
@@ -53,6 +53,10 @@ async function serve(request,env){
     return new Response(null,{status:404})
   }
   if(p==='izdanja.json')return asset('/izdanja.json','application/json')
+  if(p.startsWith('komentari/')&&p.endsWith('/slika-1/')){
+    const prior=oldPhotos.find(a=>a.url===path.slice(0,-8))
+    if(prior)return photoPage(prior,0)
+  }
   const slide=p.match(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/slika-([1-6])\/$/)
   if(slide){
     const row=await press().read(path.slice(0,-8))
@@ -133,7 +137,13 @@ async function serve(request,env){
     const rows=(await press().list()).filter(a=>a.route===p)
     return new Response('<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(p==='drustvo'?'Društvo':'Ostalo')+' | Aktual Media</title><body style="background:#131722;color:white"><a style="color:white" href="/aktual/">Aktual Media</a>'+block(rows),{headers:{'content-type':'text/html;charset=utf-8'}})
   }
-  if(['api/news','api/breaking','api/rotate'].includes(p)&&Object.hasOwn(pages,root+'?country='+slug)){
+  if(p==='api/breaking'){
+    const referer=new URL(request.headers.get('referer')||u.href,u.href)
+    const country=q.get('country')||referer.searchParams.get('country')||'hrvatska'
+    const items=selectDesk(await press().list(),country,referer.searchParams.get('lang')==='en').filter(a=>a.urgent&&Date.now()-Date.parse(a.date)<7200000)
+    return json({country,items:items.slice(0,10)})
+  }
+  if(['api/news','api/rotate'].includes(p)&&Object.hasOwn(pages,root+'?country='+slug)){
     const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
     const mode=q.get('lang')==='en'?'en':'local'
     const tick=Math.floor(Date.now()/900000)

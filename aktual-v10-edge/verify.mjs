@@ -54,6 +54,8 @@ try{
  assert.equal(await page.locator('.am-strip').count(),1)
  const help=await fetch(base+'api/ai-agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:'Radio'})})
  assert(help.ok&&(await help.json()).response.includes('/aktual/radioaktual'))
+ const searchHelp=await fetch(base+'api/ai-agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:'Koliko članaka ima?'})})
+ assert(searchHelp.ok&&(await searchHelp.json()).response.includes('/aktual/arhiva/'))
  const scope=await page.evaluate(async()=>Promise.race([navigator.serviceWorker.ready.then(r=>r.scope),new Promise(resolve=>setTimeout(()=>resolve('timeout'),12000))]))
  assert.equal(scope,base)
  await page.locator('[aria-label="AKTUAL MEDIA RADIO"]').click({timeout:10000})
@@ -176,7 +178,7 @@ function imageGroups(content){
   }
   return [...pages.entries()].sort()
 }
-assert.deepEqual(imageGroups(photoMap).filter(([,imgs])=>!imgs.every(i=>i.includes('gnk-asg.hr/aktual/slike/'))),imageGroups(listedPhotoMap))
+assert.deepEqual(imageGroups(photoMap).filter(([,imgs])=>!imgs.every(i=>i.includes('gnk-asg.hr/aktual/slike/')||i.includes('gnk-asg.hr/aktual/nermin-photos/komentar-'))),imageGroups(listedPhotoMap))
 console.log('CHECK V10 image sitemap unique pages and unchanged declared image groups')
 await import("./branding.test.mjs")
 const dynamicPhotos=imageGroups(photoMap).filter(([url])=>/\/slika-[1-6]\/$/.test(url))
@@ -186,6 +188,11 @@ for(const [url] of dynamicPhotos.slice(0,3)){
  assert.equal(r.status,200)
  const html=await r.text()
  assert(html.includes('rel="canonical" href="'+url+'"')&&html.includes('"@type":"ImageObject"')&&html.includes('name="geo.region"'))
+}
+const archiveCovers=JSON.parse(await readFile('covers.json','utf8'))
+for(const [slug,cover] of Object.entries(archiveCovers)){
+ const page=base+'komentari/'+slug+'/'
+ assert(xml.includes('<loc>'+page+'slika-1/</loc>')&&photoMap.includes('<loc>'+page+'slika-1/</loc>')&&photoMap.includes('https://gnk-asg.hr'+cover.path))
 }
 console.log('CHECK V2 photo pages listed',dynamicPhotos.length)
 for(const slug of ['adria-bank-project-update','gnk-asg-504-milijuna-eura-prihoda']){

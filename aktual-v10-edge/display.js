@@ -1,4 +1,4 @@
-import {english} from './world.js'
+import {english,oldPhotos} from './world.js'
 import {branding} from './branding.js'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
@@ -27,7 +27,7 @@ ${a.sources.length?'<h3>Izvori</h3>'+a.sources.map(s=>'<a rel="noopener noreferr
 <footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">Arhiva</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
 export async function expand(response,p,list){
- if(!response.ok||!list.length)return response
+ if(!response.ok)return response
  const rss=p==='api/rss/central',news=p==='news-sitemap.xml',images=p==='image-sitemap.xml'
  const entries=list.filter(a=>!news||(a.type==='Vijest'&&Date.parse(a.date)>Date.now()-172800000)).slice(0,news?950:rss?100:49000).map(a=>{
  const url=host+a.url
@@ -35,8 +35,13 @@ export async function expand(response,p,list){
  const photos=news?'':a.images.map((img,n)=>`<url><loc>${url}slika-${n+1}/</loc><lastmod>${a.date}</lastmod>${images?'<image:image><image:loc>'+host+img.path+'</image:loc></image:image>':''}</url>`).join('')
  return `<url><loc>${url}</loc><lastmod>${a.date}</lastmod>${images?a.images.map(i=>'<image:image><image:loc>'+host+i.path+'</image:loc></image:image>').join(''):news?`<news:news><news:publication><news:name>Aktual Media</news:name><news:language>${e(a.lang)}</news:language></news:publication><news:publication_date>${a.date}</news:publication_date><news:title>${e(a.title)}</news:title></news:news>`:''}</url>`+photos+(!images&&!news&&english(a)?'<url><loc>'+url+'en/</loc><lastmod>'+a.date+'</lastmod></url>':'')
  }).join('')
+ const legacy=rss||news?'':oldPhotos.map(a=>{
+ const url=host+a.url
+ const pic='<image:image><image:loc>'+host+a.images[0].path+'</image:loc></image:image>'
+ return (images?'<url><loc>'+url+'</loc>'+pic+'</url>':'')+'<url><loc>'+url+'slika-1/</loc>'+(images?pic:'')+'</url>'
+ }).join('')
  let xml=await response.text()
- xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+'</urlset>')
+ xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+legacy+'</urlset>')
  const h=new Headers(response.headers);h.delete('content-length');h.delete('etag');h.delete('content-encoding');h.set('cache-control','no-store');return new Response(xml,{headers:h})
 }
 
