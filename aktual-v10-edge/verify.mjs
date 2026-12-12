@@ -127,6 +127,22 @@ function imageGroups(content){
 }
 assert.deepEqual(imageGroups(photoMap),imageGroups(listedPhotoMap))
 console.log('CHECK V10 image sitemap unique pages and unchanged declared image groups')
+for(const slug of ['adria-bank-project-update','gnk-asg-504-milijuna-eura-prihoda']){
+  const url=base+slug+'/'
+  const archived=await(await get(slug+'/','text/html')).text()
+  assert(archived.includes('rel="canonical" href="'+url+'"')&&archived.includes('article:published_time'))
+  assert(xml.includes('<loc>'+url+'</loc>'))
+  assert(!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(archived))
+  const alias=await fetch(base+slug,{redirect:'manual'})
+  assert.equal(alias.status,308); assert.equal(alias.headers.get('location'),url)
+  if(slug.startsWith('adria'))assert(archived.includes('nije dostupno u ovoj arhivskoj kopiji'))
+  else{
+    const images=[...new Set([...archived.matchAll(/src="(img\/[\w-]+\.webp)"/g)].map(m=>m[1]))]
+    assert.equal(images.length,10)
+    for(const photo of images)assert.equal(Buffer.from(await(await get(slug+'/'+photo,'image/webp')).arrayBuffer()).toString('ascii',0,4),'RIFF')
+  }
+}
+console.log('CHECK two original archive routes, both canonical, original publication metadata and ten WebP')
 const indexKey=(await import('./indexnow.json',{with:{type:'json'}})).default.key
 const ownership=await fetch(base+indexKey+'.txt')
 assert.equal(await ownership.text(),indexKey)

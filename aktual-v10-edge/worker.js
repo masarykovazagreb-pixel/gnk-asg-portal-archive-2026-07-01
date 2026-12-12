@@ -14,6 +14,13 @@ async function serve(request,env){
   const p=path.slice(root.length), q=u.searchParams
   // Open the external SOC as a top-level document, never a blocked iframe.
   if(!p&&q.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>q.has(k)))return new Response(null,{status:302,headers:{location:'https://aktualmedia.netlify.app/','cache-control':'no-store'}})
+  // Two identified historical pages plus their original, exact image names.
+  if(p==='adria-bank-project-update'||p==='gnk-asg-504-milijuna-eura-prihoda'){
+    u.pathname=path+'/'
+    return Response.redirect(u.href,308)
+  }
+  const archiveImage=p.match(/^gnk-asg-504-milijuna-eura-prihoda\/img\/(hero|pocetna-infografika|ilustracija-1-hero|ilustracija-2-bilanca|ilustracija-3-novcanik|ilustracija-4-nadzor|ilustracija-5-izvoz|ilustracija-6-save-publish|ilustracija-7-pozitivni|ilustracija-8-model)\.webp$/)
+  if(archiveImage)return asset('/archive-504-images/'+archiveImage[1]+'.webp','image/webp')
   if(p===indexNow.key+'.txt')return new Response(indexNow.key,{headers:{...headers,'content-type':'text/plain;charset=utf-8'}})
   if(p==='nerin-sefic'||p==='nerin-sefic/'){
     u.pathname=root+'nermin-sefic'
