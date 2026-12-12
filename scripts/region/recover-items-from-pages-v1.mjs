@@ -19,7 +19,7 @@
  *   node scripts/region/recover-items-from-pages-v1.mjs          (piše)
  *   node scripts/region/recover-items-from-pages-v1.mjs --check  (samo broji; exit 1 ako ima sirotinja)
  */
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, lstatSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decode, isCorrupt, stripTags, themeFor } from '../../apps/region/engine/lib.mjs';
@@ -86,6 +86,41 @@ export function parsePage(html, channel, slug) {
   };
 }
 
+// Zagreb's historic archive remains disjoint from the active publication stream.
+function registerZagrebArchive(channel, directory, have) {
+  if (channel.id !== 'zagreb') return;
+  const file = join(DATA, 'archive', 'zagreb.json');
+  if (!existsSync(file)) return;
+  if (!lstatSync(file).isFile()) throw Error('Neispravna datoteka zagrebačke arhive.');
+  const registry = JSON.parse(readFileSync(file, 'utf8'));
+  if (registry?.version !== 1 || registry.channel !== 'zagreb' ||
+      !Array.isArray(registry.items) || !registry.items.length) {
+    throw Error('Neispravna evidencija zagrebačke arhive.');
+  }
+  const fields = ['slug','title','date','url','source','sourceName'];
+  for (const row of registry.items) {
+    const slug = row?.slug;
+    if (typeof slug !== 'string' || !/^zagreb-[a-z0-9-]+$/.test(slug) ||
+        Object.keys(row).length !== fields.length || have.has(slug)) {
+      throw Error('Neispravan ili dvostruk zapis zagrebačke arhive.');
+    }
+    const folder = join(directory, slug);
+    const page = join(folder, 'index.html');
+    if (!existsSync(page) || !lstatSync(folder).isDirectory() || !lstatSync(page).isFile()) {
+      throw Error(`Nedostaje izvorna stranica arhive: ${slug}`);
+    }
+    const html = readFileSync(page, 'utf8');
+    const {item} = parsePage(html, channel, slug);
+    if (!item || !Number.isFinite(Date.parse(item.date)) ||
+        !/^https?:\/\//i.test(item.url) ||
+        !html.includes(`<link rel="canonical" href="https://gnk-asg.hr/kanal/zagreb/clanak/${slug}/">`) ||
+        fields.some(key => typeof row[key] !== 'string' || row[key] !== item[key])) {
+      throw Error(`Evidencija ne odgovara izvornoj stranici arhive: ${slug}`);
+    }
+    have.add(slug);
+  }
+}
+
 function run() {
   const report = [];
   let totalOrphans = 0;
@@ -97,6 +132,7 @@ function run() {
     const dataFile = join(DATA, `${channel.id}.json`);
     const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : { version: 1, channel: channel.id, lang: channel.lang, city: channel.city, country: channel.country, items: [] };
     const have = new Set((data.items || []).map((i) => i.slug));
+    registerZagrebArchive(channel, clanci, have);
     const orphans = readdirSync(clanci).filter((d) => existsSync(join(clanci, d, 'index.html')) && !have.has(d));
     totalOrphans += orphans.length;
     const added = [];
@@ -118,4 +154,12 @@ function run() {
   return totalFailed ? 1 : 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = run();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes('--check-zagreb-archive')) {
+    const channel = CHANNELS.find(x => x.id === 'zagreb');
+    if (!channel || !existsSync(join(DATA, 'archive', 'zagreb.json'))) throw Error('Nedostaje evidencija zagrebačke arhive.');
+    const data = JSON.parse(readFileSync(join(DATA, 'zagreb.json'), 'utf8'));
+    if (!Array.isArray(data.items)) throw Error('Neispravni aktivni zapisi izdanja.');
+    registerZagrebArchive(channel, join(SITE, 'zagreb', 'clanak'), new Set(data.items.map(x => x.slug)));
+  } else process.exitCode = run();
+}
