@@ -36,8 +36,10 @@ def verify(repo, baseline, candidate, root_header, map_header, live_xml, expecte
     changes = read_changes(repo, baseline, candidate)
     metadata = {'.github/workflows/deploy-admin-auth-v6.yml',
                 'scripts/prepare-zagreb-archive-release.py',
-                'scripts/verify-public-only-archive.py','scripts/deploy-zagreb-archive-guarded.mjs'}
+                'scripts/verify-public-only-archive.py','scripts/deploy-zagreb-archive-guarded.mjs',
+                'scripts/region/recover-items-from-pages-v1.mjs'}
     manifest='scripts/zagreb-archive-approved-sha256.json'
+    inventory='apps/region/data/archive/zagreb.json'
     if reviewed_guard is not None:
         require(bool(SHA.fullmatch(reviewed_guard)), 'require exact independently reviewed guard revision')
         require(git(repo,'merge-base',reviewed_guard,candidate).decode().strip()==reviewed_guard, 'reviewed guard revision is not on approved main history')
@@ -45,12 +47,15 @@ def verify(repo, baseline, candidate, root_header, map_header, live_xml, expecte
             expected_guard=git(repo,'show',f'{reviewed_guard}:{path}')
             require((repo/path).read_bytes()==expected_guard, 'trusted guard blob changed: '+path)
         metadata.add(manifest)
+        require(changes.count(('A',inventory)) == 1, 'expected one additive Zagreb archive inventory')
+        metadata.add(inventory)
     require(all(status in ('A','M') for status,path in changes if path in metadata), 'deploy guard files may not be removed')
     changes = [(status,path) for status,path in changes if path not in metadata]
     require(git(repo, 'show', f'{baseline}:{guard.SITEMAP}') == live_xml, 'committed baseline does not match the live XML')
     files = guard.classify(changes)
     require(len(files) == expected, 'candidate has unexpected article count')
-    for f in files + [guard.SITEMAP]:
+    required = files + [guard.SITEMAP] + ([inventory] if reviewed_guard is not None else [])
+    for f in required:
         tree = git(repo, 'ls-tree', '-z', candidate, '--', f)
         require(tree.startswith(b'100644 blob ') and tree.count(b'\0') == 1, 'expected a regular file, got ' + f)
         require(git(repo, 'show', f'{candidate}:{f}') == (repo/f).read_bytes(), 'tracked bytes differ on disk: ' + f)
@@ -58,7 +63,15 @@ def verify(repo, baseline, candidate, root_header, map_header, live_xml, expecte
         raw=(repo/manifest).read_bytes()
         require(hashlib.sha256(raw).hexdigest()==manifest_digest, 'approved manifest checksum differs')
         approved=json.loads(raw)
-        require(approved=={f:hashlib.sha256((repo/f).read_bytes()).hexdigest() for f in files+[guard.SITEMAP]},'approved per-path checksums differ')
+        require(approved=={f:hashlib.sha256((repo/f).read_bytes()).hexdigest() for f in required},'approved per-path checksums differ')
+        archive=json.loads((repo/inventory).read_bytes())
+        expected_slugs={Path(f).parent.name for f in files}
+        require(archive.get('version') == 1 and archive.get('channel') == 'zagreb' and
+                len(archive['items']) == len(expected_slugs) and
+                {row['slug'] for row in archive['items']} == expected_slugs,
+                'archive inventory does not match the reviewed URLs')
+        subprocess.run(['node', 'scripts/region/recover-items-from-pages-v1.mjs', '--check-zagreb-archive'],
+                       cwd=repo, check=True, stdout=subprocess.DEVNULL)
     proof = guard.verify(changes, live_xml, (repo/guard.SITEMAP).read_bytes(), repo)
     return dict(proof, baseline=baseline, candidate=candidate)
 def main():
