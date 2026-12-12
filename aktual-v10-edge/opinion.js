@@ -53,10 +53,10 @@ export async function syndicate(asset,p,headers){
  if(news)xml=xml.replace(/<url>[\s\S]*?<\/url>/g,entry=>Date.parse(entry.match(/<news:publication_date>(.*?)</)?.[1])>Date.now()-172800000?entry:'')
  const extra=stories.filter(a=>!news||(a.type==='Vijest'&&Date.parse(a.date)>Date.now()-172800000)).map(a=>{
   const loc=host+a.url,title=locale[a.country][1]+' · '+esc(a.title)
-  if(rss)return `<item><title>${title}</title><link>${loc}</link><guid>${loc}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate></item>`
+  if(rss)return `<item><title>${title}</title><media:thumbnail url="${host}${esc(covers[a.slug].path)}"/><link>${loc}</link><guid>${loc}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate></item>`
   return `<url><loc>${loc}</loc><lastmod>${a.date}</lastmod>${news?`<news:news><news:publication><news:name>Aktual Media</news:name><news:language>${a.lang}</news:language></news:publication><news:publication_date>${a.date}</news:publication_date><news:title>${title}</news:title></news:news>`:''}</url>`
  }).join('')
- return new Response(rss?xml.replace('<item>',()=>extra+'<item>'):xml.replace('</urlset>',()=>extra+'</urlset>'),{headers:{...headers,'content-type':rss?'application/rss+xml;charset=utf-8':'application/xml;charset=utf-8'}})
+ return new Response(rss?xml.replace('</channel>',()=>extra+'</channel>'):xml.replace('</urlset>',()=>extra+'</urlset>'),{headers:{...headers,'content-type':rss?'application/rss+xml;charset=utf-8':'application/xml;charset=utf-8'}})
 }
 
 // Render internal links from the same publication snapshot as the article routes.

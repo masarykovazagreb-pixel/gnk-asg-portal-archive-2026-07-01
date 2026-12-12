@@ -66,3 +66,7 @@ Izvještaj je snimka javnih odgovora 12. prosinca 2026. oko 18.06 UTC. Broj kart
 **Primjer poruke za ChatGPT**
 
 > OBJAVI odmah na Aktual Media, Hrvatska, rubrika Znanost, vrsta Analiza. Provjeri priložene izvore. Pripremi izvornu analizu od oko 600 riječi i provjeren engleski sažetak. Priloženu fotografiju smijemo objaviti, autor je naveden uz fotografiju. Uključi naslovnicu, bez hitnog upozorenja. Vrati javni URL članka i slike te rezultate provjera.
+
+## Provjera nakon objave
+
+Otvorite članak i zasebnu stranicu fotografije u privatnom prozoru. Provjerite naslov, potpis, izvor, fotografiju i poveznice. Ako postoje drugi članci istog jezika i izdanja, ispod novog članka prikazuju se do tri kartice, s prednošću za istu rubriku. Provjerite naslov i sličicu u [središnjem RSS-u](https://gnk-asg.hr/aktual/api/rss/central) među posljednjih 100 novih objava. Za međunarodnu distribuciju uključite provjeren engleski sažetak i prikaz na naslovnici. Zapis u karti weba omogućuje otkrivanje URL-a, a Google sam odlučuje o indeksiranju.
