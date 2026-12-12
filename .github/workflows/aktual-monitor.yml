@@ -24,7 +24,7 @@ jobs:
             try{const r=await get(p);console.log('CHECK',p,r.status,r.headers.get('x-aktual-source'),r.headers.get('content-type'))}catch(e){console.log('CHECK',e.message)}
           }
           const xml=await(await get('sitemap.xml')).text()
-          const editions=[...new Set(Array.from(xml.matchAll(/[?]country=([a-z0-9-]+)</g),m=>m[1]))]
+          const editions=[...new Set(Array.from(xml.matchAll(/[?]country=([a-z0-9š-]+)</g),m=>m[1]))]
           if(editions.length!==201)throw Error('Missing editions '+editions.length)
           let i=0
           await Promise.all(Array.from({length:5},async()=>{while(i<editions.length){
