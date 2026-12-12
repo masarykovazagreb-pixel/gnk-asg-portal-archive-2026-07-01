@@ -41,7 +41,7 @@ export async function authorize(req){
  const pub=await crypto.subtle.importKey('spki',bytes(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,bytes(req.headers.get('x-signature')),encode('aktual-v2\n'+t+'\n'+body)))return null
  const parsed=JSON.parse(body)
- if(user.session&&!user.agent&&parsed.action!=='status'&&!user.approved?.includes(await hash(body)))return null
+ if(user.session&&(!user.agent||user.batchOnly)&&parsed.action!=='status'&&!user.approved?.includes(await hash(body)))return null
  return {data:parsed,agent:!!user.agent,admin:user.admin===true,device:await hash(key)}
 }
 export class Press extends DurableObject{

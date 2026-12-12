@@ -1,4 +1,10 @@
 # Aktual Media · Brze objave V2
+## BRZE OBJAVE
+
+U ovlaštenom razgovoru naredba **BRZE OBJAVE** pokreće provjeru. **NACRT** ostaje privatan. **OBJAVI** ili **ZAKAŽI** pokreće automatsku autorizaciju samo za pripremljeni paket preko postojećeg GitHub pristupa. Urednik ne registrira uređaj i ne prenosi JSON. Ovlast vrijedi do 30 minuta. Nova sesija mora imati isti ovlašteni pristup repozitoriju. Provjera pristupa ne jamči uspjeh objave. Prekinutu objavu prvo provjerite u javnoj arhivi.
+
+Za agenta je primarni postupak na čistoj aktualnoj grani pokrenuti `node brze-objave.mjs check`, a zatim nakon zahtjeva za objavu i provjera sadržaja `node brze-objave.mjs publish /privatna/putanja/paket.json`. Odvojite ljudske i AI pakete. Slijedite PRESS.md za format i provjere. Alat sam generira ključ, objavljuje isključivo javni zapis s otiscima paketa na izoliranoj grani, čeka uspješan workflow za točan SHA, potpisuje zahtjev i uklanja privremene datoteke. Ne pokrećite dodatnu ručnu registraciju.
+
 
 ## Što poslati u ChatGPT
 

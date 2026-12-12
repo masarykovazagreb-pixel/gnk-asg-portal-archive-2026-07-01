@@ -1,4 +1,10 @@
 # Brze objave V2
+## BRZE OBJAVE
+
+U ovlaštenom razgovoru naredba **BRZE OBJAVE** pokreće provjeru. **NACRT** ostaje privatan. **OBJAVI** ili **ZAKAŽI** pokreće automatsku autorizaciju samo za pripremljeni paket preko postojećeg GitHub pristupa. Urednik ne registrira uređaj i ne prenosi JSON. Ovlast vrijedi do 30 minuta. Nova sesija mora imati isti ovlašteni pristup repozitoriju. Provjera pristupa ne jamči uspjeh objave. Prekinutu objavu prvo provjerite u javnoj arhivi.
+
+Za agenta je primarni postupak na čistoj aktualnoj grani pokrenuti `node brze-objave.mjs check`, a zatim nakon zahtjeva za objavu i provjera sadržaja `node brze-objave.mjs publish /privatna/putanja/paket.json`. Odvojite ljudske i AI pakete. Slijedite PRESS.md za format i provjere. Alat sam generira ključ, objavljuje isključivo javni zapis s otiscima paketa na izoliranoj grani, čeka uspješan workflow za točan SHA, potpisuje zahtjev i uklanja privremene datoteke. Ne pokrećite dodatnu ručnu registraciju.
+
 Otvorite /aktual/objavi/ u Chromeu. U Ovlastima prikažite javnu oznaku. Administrator nakon provjere identiteta preko dogovorenog kanala dodaje samo javni SPKI u devices.json kao {"key":"…","until":<Unix ms>,"agent":false}. Promjena prolazi postojeći izolirani deploy. Uklanjanje zapisa opoziva ovlast. Privatni potpisni ključ preglednika nije izvoziv. Za agenta držite privatni ključ u poslužiteljskom spremištu i postavite agent na true. Ne dijelite profil preglednika. Ovlast vrijedi za sva izdanja.
 
 POST /aktual/api/objavi uz Content-Type application/json, X-Device (javni P-256 SPKI base64), X-Time (Unix ms), X-Signature (ECDSA SHA256, 64 bajta IEEE P1363 base64) nad UTF-8 nizom "aktual-v2\n"+vrijeme+"\n"+točno tijelo zahtjeva. Potpis vrijedi dvije minute. Jedan zapis po zahtjevu, redom. Duplikati naslova ili tijela se odbijaju. Format primjera daje Preuzmi rezervni JSON. Za agente obavezni su sources i rights=true, AI oznaka je prisilna. Slike moraju biti neprozirni WebP VP8 do 1600 px, 3 MB po slici, 16 MB ukupni JSON. JSON niz uvozi se u obrazac. Stari V1 prijenos preko objave/ ostaje samo za V1.
