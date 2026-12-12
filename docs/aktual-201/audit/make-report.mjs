@@ -96,7 +96,11 @@ add(`- Izdanja s 0 prikazanih vijesti: **${S.emptyDisplayed.length}**${S.emptyDi
 add(`- Izdanja s 0 vijesti u bilo kojem jeziku: **${S.emptyAnyLanguage.length}**${S.emptyAnyLanguage.length ? ' — ' + S.emptyAnyLanguage.join(', ') : ''}`)
 add(`- Zastarjeli prikaz (stale=true): ${S.staleDisplayed.length}`)
 add(`- Konfigurirani izvori (produkcija): **${S.sourcesConfiguredTotal}**; uspješni: **${S.sourcesOkTotal}** (${pct(S.sourcesOkTotal, S.sourcesConfiguredTotal)})`)
-add(`- Google News fallback izvori: ${S.googleFallbacksTotal}; uspješni: ${S.googleFallbacksOk}`)
+add(`- Google News fallback izvori: ${S.googleFallbacksTotal}; uspješni: ${S.googleFallbacksOk}; u produkciji po HTTP statusu: ${JSON.stringify(S.googleFallbackHttp || {})}`)
+add(`- Izdanja kojima je lokalni jezik ≠ EN, u lokalnom prikazu imaju 0, a na engleskom > 0 vijesti: ${(S.editionsOnlyEnglish || []).length}`)
+add(`- Zastarjeli prikaz (stale) u kojem ipak ima lokalnih vijesti: ${S.staleWithLocalItems ?? '–'}`)
+add(`- Stranice izdanja navedene u /aktual/sitemap.xml: ${S.editionsInAktualSitemap ?? '–'}/${S.editions} (URL-ova s ?country= u karti: ${S.aktualSitemapCountryUrls ?? '–'})`)
+add(`- Centralni RSS (/aktual/api/rss/central): HTTP ${S.centralRss?.http ?? '–'}, stavki ${S.centralRss?.items ?? '–'}, demo stavki s #item-N: ${S.centralRss?.demoItems ?? '–'}; oglašava ga ${S.editionsDeclaringCentralRss ?? '–'} stranica izdanja`)
 add(`- Sinkronizacija: zadnji run (min) min/medijan/max = ${S.lastRunAgeMin.min}/${S.lastRunAgeMin.median}/${S.lastRunAgeMin.max}; stariji od 6 min: ${S.lastRunOlderThan6Min.length}; stariji od 15 min: ${S.lastRunOlderThan15Min.length}`)
 add(`- Kadencija (medijan između runova): ${S.cadenceMedianMin} min; runova u zadnjem satu: min ${S.runsLastHourMin}, medijan ${S.runsLastHourMedian}`)
 add(`- Stranice izdanja: HTTP != 200: ${S.pageNot200.length}; bez canonicala: ${S.pageCanonicalMissing.length}; canonical na drugom hostu: ${S.pageCanonicalWrongHost.length}; noindex: ${S.pageNoindex.length}; sa server-side vijestima u HTML-u: ${S.pageServerNews}/${S.editions}`)
@@ -180,6 +184,17 @@ if (prCatalog) {
     if (v === 'zapreka') add(`  - zapreka u #588: ${slug} — ${url} (${p ? p.error || p.http : '?'}${pr ? '; produkcija: ' + (pr.error || pr.http) : ''})`)
   }
   add(`- Ocjena novih feedova iz #588: ${JSON.stringify(prEval)}`)
+}
+if (S.novosti) {
+  const N = S.novosti
+  add('## 7. Novosti paket (zasebni Worker, /gnk-aktual/novosti/)')
+  add()
+  add(`- Imenik: HTTP ${N.directory.http}; profila u imeniku: ${N.directory.profiles} (stranica tvrdi ${N.directory.claimedProfiles ?? '–'}); s vlastitim RSS-om: ${N.directory.withOwnFeed} (stranica tvrdi ${N.directory.claimedWithFeed ?? '–'}); stanje: ${N.directory.state}`)
+  add(`- XML nacionalnih izdanja: HTTP ${N.sitemap.http}; URL-ova ${N.sitemap.urls}; jedinstvenih izdanja ${N.sitemap.uniqueEditions}; neprepoznatih ${N.sitemap.unparsed}`)
+  add(`- Skup imenika (vlastiti RSS) = skup XML-a: ${N.setsEqual ? 'da' : 'NE'}${N.onlyInDirectory.length ? '; samo u imeniku: ' + N.onlyInDirectory.join(', ') : ''}${N.onlyInSitemap.length ? '; samo u XML-u: ' + N.onlyInSitemap.join(', ') : ''}`)
+  add(`- Profila bez vlastitog RSS-a: ${N.profilesWithoutFeed}; RSS-ova bez profila u imeniku: ${N.feedsWithoutProfile.length ? N.feedsWithoutProfile.join(', ') : 'nema'}`)
+  add(`- Gvatemala: izdanje HTTP ${N.gvatemala.http}; feed HTTP ${N.gvatemala.feedHttp}; urednički profil HTTP ${N.gvatemala.profileHttp}; u imeniku: ${N.gvatemala.inDirectory ? 'da' : 'ne'}; u XML-u: ${N.gvatemala.inSitemap ? 'da' : 'ne'}`)
+  add()
 }
 fs.writeFileSync(path.join(outDir, 'report.md'), lines.join('\n') + '\n')
 console.log('report.md:', lines.length, 'redaka; candidates-eval.json:', evalRows.length, 'izdanja')

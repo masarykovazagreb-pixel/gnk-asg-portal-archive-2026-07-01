@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanje sinkronizacije | Aktual Media</title>
+<meta name="description" content="Javno izvješće o radu portala Aktual Media: 201 izdanje, stanje izvora, sinkronizacija svakih 5 minuta i jučerašnje vijesti po izdanju.">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Aktual Media">
+<link rel="canonical" href="https://gnk-asg.hr/aktual/status">
+<style>
+:root{color-scheme:dark;--bg:#131722;--panel:#1b2030;--line:#2b3247;--text:#e8e8e8;--muted:#aab2c2;--accent:#ff9ba4;--ok:#63d297;--warn:#f2c14e;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:28px 0 10px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.strip{position:sticky;top:0;z-index:2;background:#0d1018;border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px}
+.strip b{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card .n{font-size:24px;font-weight:700}
+.card .l{font-size:13px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,select,input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--accent);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px;background:var(--panel)}
+caption{text-align:left;padding:10px 12px;color:var(--muted);font-size:14px}
+th,td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+th{background:#171b29;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+.b-P0{color:var(--bad);border-color:var(--bad)}
+.b-1{color:var(--warn);border-color:var(--warn)}
+.b-100{color:#9ad1ff;border-color:#9ad1ff}
+.b-400{color:var(--ok);border-color:var(--ok)}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--muted);font-size:13px}
+.fail{color:var(--bad)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+ul.news{margin:8px 0 0;padding-left:20px}
+ul.news li{margin:4px 0}
+.soc{border-color:#5a3a40}
+.soc .btn{display:inline-block;margin-top:6px;padding:9px 14px;border:1px solid var(--accent);border-radius:8px;text-decoration:none}
+code{background:#0d1018;padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="strip" role="status" aria-live="polite" id="traka">Učitavam stanje sinkronizacije…</div>
+<main>
+<h1>Stanje sinkronizacije i izvješće o radu</h1>
+<p class="muted">Javni podaci portala Aktual Media (GNK ASG). Sinkronizacija izvora odvija se na poslužitelju svakih 5 minuta, neovisno o posjetiteljima; prikaz se osvježava svakih 30 sekundi. Ova stranica čita iste javne podatke koje koristi i aplikacija.</p>
+
+<section aria-labelledby="sazetak-naslov">
+<h2 id="sazetak-naslov">Sažetak</h2>
+<div class="cards" id="kartice"></div>
+</section>
+
+<section aria-labelledby="izdanja-naslov">
+<h2 id="izdanja-naslov">Izdanja</h2>
+<div class="controls" id="filtri" role="group" aria-label="Filtriraj izdanja po broju vijesti"></div>
+<div class="controls"><label for="pretraga">Pretraži državu ili oznaku:</label> <input id="pretraga" type="search" placeholder="npr. antigva, hrvatska, AG" autocomplete="off"></div>
+<div class="tablewrap">
+<table>
+<caption id="opis-tablice">Stanje po izdanju. „Vijesti” je broj naslova u sinkronizaciji (svi jezici), „Dostupnost 24 h” udio uspješnih ciklusa u zadnja 24 sata.</caption>
+<thead><tr>
+<th scope="col">Država</th><th scope="col">Jezik</th><th scope="col" class="num">Izvori (rade / konfigurirani)</th><th scope="col" class="num">Vijesti</th><th scope="col" class="num">Zadnji ciklus (min)</th><th scope="col" class="num">Dostupnost 24 h</th><th scope="col">Raspon</th><th scope="col">Jučer</th>
+</tr></thead>
+<tbody id="tablica"><tr><td colspan="8">Učitavam…</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="jucer-naslov">
+<h2 id="jucer-naslov">Dan poslije — što je objavljeno jučer</h2>
+<p class="muted">Prikaz svih naslova iz sinkronizacije čiji je datum objave jučerašnji dan (UTC). Poveznice vode izravno na članke izvora.</p>
+<div class="controls"><label for="odabir">Izdanje:</label> <select id="odabir"></select> <button id="prikazi" type="button">Prikaži jučerašnje vijesti</button></div>
+<div class="panel" id="jucer-izlaz">Odaberite izdanje i pritisnite „Prikaži”.</div>
+</section>
+
+<section aria-labelledby="soc-naslov">
+<h2 id="soc-naslov">Sigurnosni prikaz (vanjski)</h2>
+<div class="panel soc">
+<p><b>SENTINEL SHIELD SOC</b> na adresi <code>aktualmedia.netlify.app</code> je <b>simulirani demonstracijski prikaz</b>. Ne prikazuje stvarne sigurnosne događaje i ne smije se citirati kao izvješće o stvarnim napadima.</p>
+<p>Stvarni podaci o radu portala nalaze se na ovoj stranici: broj izdanja, stanje izvora, vrijeme zadnje sinkronizacije i dostupnost u zadnja 24 sata.</p>
+<a class="btn" href="https://aktualmedia.netlify.app/" target="_blank" rel="noopener noreferrer">Otvori simulirani SOC prikaz u novom prozoru ↗</a>
+</div>
+</section>
+
+<section aria-labelledby="api-naslov">
+<h2 id="api-naslov">Strojno čitljivi podaci</h2>
+<ul>
+<li><a href="/aktual/izdanja.json">Popis izdanja (JSON)</a></li>
+<li><a href="/aktual/api/health">Uzorak zdravlja sinkronizacije (JSON)</a></li>
+<li>Stanje po izdanju: <code>/aktual/api/sync/status/&lt;oznaka&gt;</code> (npr. <a href="/aktual/api/sync/status/antigva">antigva</a>, <a href="/aktual/api/sync/status/hrvatska">hrvatska</a>)</li>
+<li>Vijesti po izdanju: <code>/aktual/api/news?country=&lt;oznaka&gt;&amp;limit=300</code></li>
+</ul>
+</section>
+</main>
+<script>
+/*PURE-BEGIN*/
+const BANDS = ['P0', '1–99', '100–399', '400+'];
+function band(n) { n = Number(n) || 0; return n === 0 ? 'P0' : n < 100 ? '1–99' : n < 400 ? '100–399' : '400+'; }
+function availability(history, now) {
+  const runs = (Array.isArray(history) ? history : []).filter(function (h) { return Array.isArray(h) && Number.isFinite(h[0]) && now - h[0] <= 86400000 && h[0] <= now + 60000; });
+  if (!runs.length) return { runs: 0, any: null, all: null };
+  const ok = runs.filter(function (h) { return h[1] > 0; }).length;
+  const full = runs.filter(function (h) { return h[2] > 0 && h[1] >= h[2]; }).length;
+  return { runs: runs.length, any: ok / runs.length, all: full / runs.length };
+}
+function summarize(rows) {
+  const out = { editions: rows.length, errors: 0, configured: 0, ok: 0, bands: { 'P0': 0, '1–99': 0, '100–399': 0, '400+': 0 }, stale: 0, maxAgeMin: null, availabilityMean: null };
+  let av = 0, avN = 0, maxAge = -1;
+  for (const r of rows) {
+    if (r.error) { out.errors++; continue; }
+    out.configured += r.sourcesConfigured || 0;
+    out.ok += r.sourcesOk || 0;
+    out.bands[band(r.news)]++;
+    if (!Number.isFinite(r.ageMin) || r.ageMin > 10) out.stale++;
+    if (Number.isFinite(r.ageMin)) maxAge = Math.max(maxAge, r.ageMin);
+    if (r.avail && Number.isFinite(r.avail.any)) { av += r.avail.any; avN++; }
+  }
+  out.maxAgeMin = maxAge >= 0 ? maxAge : null;
+  out.availabilityMean = avN ? av / avN : null;
+  return out;
+}
+function yesterday(items, now) {
+  const d = new Date(now);
+  const y = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - 1));
+  const from = y.getTime(), to = from + 86400000;
+  const list = (Array.isArray(items) ? items : []).filter(function (x) { const t = Date.parse(x && x.date); return Number.isFinite(t) && t >= from && t < to; });
+  const by = {};
+  for (const x of list) { const s = String(x.sourceName || '(nepoznat izvor)'); by[s] = (by[s] || 0) + 1; }
+  return { date: y.toISOString().slice(0, 10), items: list, bySource: Object.keys(by).map(function (k) { return [k, by[k]]; }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); }) };
+}
+function rowFrom(slug, meta, status, now) {
+  const base = { slug: slug, name: meta.name, en: meta.en, lang: meta.lang, code: meta.code };
+  if (!status || typeof status !== 'object' || status.country !== slug) return Object.assign(base, { error: true });
+  const feeds = Array.isArray(status.feeds) ? status.feeds : [];
+  return Object.assign(base, {
+    error: false,
+    sourcesConfigured: status.sourcesConfigured, sourcesOk: status.sourcesOk, news: status.news,
+    ageMin: Number.isFinite(status.lastRun) ? Math.round((now - status.lastRun) / 60000) : null,
+    successAgeMin: Number.isFinite(status.lastSuccess) ? Math.round((now - status.lastSuccess) / 60000) : null,
+    avail: availability(status.history, now),
+    failed: feeds.filter(function (f) { return !f.ok && !f.skipped; }).map(function (f) { return { name: f.name || f.url, http: f.http, error: f.error || '' }; }),
+  });
+}
+/*PURE-END*/
+(function () {
+  var B = '/aktual/';
+  var state = { rows: [], filter: 'sve', query: '', loading: false };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var pct = function (x) { return x == null ? '–' : Math.round(x * 100) + ' %'; };
+  var bandClass = function (b) { return b === 'P0' ? 'b-P0' : b === '1–99' ? 'b-1' : b === '100–399' ? 'b-100' : 'b-400'; };
+  function pool(values, count, fn) {
+    var i = 0, out = [];
+    return Promise.all(Array.from({ length: Math.min(count, values.length) }, function () {
+      return (function loop() { if (i >= values.length) return; var j = i++; return Promise.resolve(fn(values[j])).then(function (v) { out[j] = v; return loop(); }); })();
+    })).then(function () { return out; });
+  }
+  function getJson(url) {
+    return fetch(url, { headers: { accept: 'application/json' }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function load() {
+    if (state.loading || document.hidden) return;
+    state.loading = true;
+    var now = Date.now();
+    getJson(B + 'izdanja.json').then(function (izdanja) {
+      var slugs = Object.keys(izdanja).sort(function (a, b) { return (izdanja[a].en || a).localeCompare(izdanja[b].en || b); });
+      if (!$('odabir').options.length) slugs.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = (izdanja[s].en || s) + ' — ' + (izdanja[s].name || s); if (s === 'hrvatska') o.selected = true; $('odabir').appendChild(o); });
+      return pool(slugs, 6, function (slug) {
+        return getJson(B + 'api/sync/status/' + encodeURIComponent(slug)).then(function (st) { return rowFrom(slug, izdanja[slug], st, Date.now()); }, function () { return rowFrom(slug, izdanja[slug], null, Date.now()); });
+      });
+    }).then(function (rows) {
+      state.rows = rows;
+      render(Date.now());
+    }).catch(function (e) {
+      $('traka').textContent = 'Podaci nisu dostupni (' + e.message + '). Pokušat ću ponovno za dvije minute.';
+    }).then(function () { state.loading = false; });
+  }
+  function render(now) {
+    var s = summarize(state.rows);
+    var t = new Date(now).toLocaleTimeString('hr-HR');
+    $('traka').innerHTML = '<b>Aktual Media</b> · ' + s.editions + ' izdanja · izvori ' + s.ok + '/' + s.configured + (s.configured ? ' (' + Math.round(100 * s.ok / s.configured) + ' %)' : '') + ' · bez vijesti: ' + s.bands['P0'] + (s.errors ? ' · nedostupno: ' + s.errors : '') + ' · zadnji ciklus prije ' + (s.maxAgeMin == null ? '–' : s.maxAgeMin) + ' min · osvježeno ' + esc(t);
+    var cards = [
+      [s.editions, 'izdanja'], [s.ok + ' / ' + s.configured, 'izvora radi'], [s.bands['P0'], 'izdanja bez vijesti (P0)'], [s.bands['1–99'], 'izdanja s 1–99 vijesti'],
+      [s.bands['100–399'], 'izdanja sa 100–399 vijesti'], [s.bands['400+'], 'izdanja s 400+ vijesti'], [pct(s.availabilityMean), 'prosječna dostupnost 24 h'], [s.stale, 'izdanja bez ciklusa u 10 min'], [s.errors, 'izdanja bez podataka'],
+    ];
+    $('kartice').innerHTML = cards.map(function (c) { return '<div class="card"><div class="n">' + esc(c[0]) + '</div><div class="l">' + esc(c[1]) + '</div></div>'; }).join('');
+    var f = $('filtri');
+    if (!f.children.length) {
+      ['sve'].concat(BANDS).forEach(function (b) {
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.dataset.band = b;
+        btn.addEventListener('click', function () { state.filter = b; render(Date.now()); });
+        f.appendChild(btn);
+      });
+    }
+    Array.prototype.forEach.call(f.children, function (btn) {
+      var b = btn.dataset.band;
+      btn.textContent = (b === 'sve' ? 'Sve' : b) + ' (' + (b === 'sve' ? s.editions : s.bands[b]) + ')';
+      btn.setAttribute('aria-pressed', String(state.filter === b));
+    });
+    var q = state.query.trim().toLowerCase();
+    var rows = state.rows.filter(function (r) {
+      if (state.filter !== 'sve' && (r.error || band(r.news) !== state.filter)) return false;
+      if (!q) return true;
+      return r.slug.indexOf(q) >= 0 || String(r.name).toLowerCase().indexOf(q) >= 0 || String(r.en).toLowerCase().indexOf(q) >= 0 || String(r.code).toLowerCase().indexOf(q) >= 0;
+    });
+    $('opis-tablice').textContent = 'Prikazano ' + rows.length + ' od ' + s.editions + ' izdanja. „Vijesti” je broj naslova u sinkronizaciji (svi jezici), „Dostupnost 24 h” udio uspješnih ciklusa u zadnja 24 sata.';
+    $('tablica').innerHTML = rows.length ? rows.map(function (r) {
+      if (r.error) return '<tr><td>' + esc(r.en || r.slug) + '</td><td colspan="7" class="fail">Podaci o stanju nisu dostupni.</td></tr>';
+      var b = band(r.news);
+      var fails = r.failed.length ? '<details><summary>' + r.failed.length + ' izvora ne radi</summary><ul>' + r.failed.slice(0, 12).map(function (x) { return '<li>' + esc(x.name) + ' <span class="fail">(' + esc(x.error || ('HTTP ' + x.http)) + ')</span></li>'; }).join('') + '</ul></details>' : '';
+      return '<tr><td><b>' + esc(r.en || r.slug) + '</b><br><span class="muted">' + esc(r.name) + ' · ' + esc(r.slug) + '</span></td>' +
+        '<td>' + esc(r.lang) + '</td><td class="num">' + esc(r.sourcesOk) + ' / ' + esc(r.sourcesConfigured) + fails + '</td><td class="num">' + esc(r.news) + '</td>' +
+        '<td class="num">' + (r.ageMin == null ? '–' : esc(r.ageMin)) + '</td><td class="num">' + pct(r.avail.any) + '</td>' +
+        '<td><span class="badge ' + bandClass(b) + '">' + b + '</span></td>' +
+        '<td><button type="button" data-slug="' + esc(r.slug) + '">Jučer</button></td></tr>';
+    }).join('') : '<tr><td colspan="8">Nema izdanja za odabrani filtar.</td></tr>';
+  }
+  function showYesterday(slug) {
+    var out = $('jucer-izlaz');
+    out.textContent = 'Učitavam vijesti za ' + slug + '…';
+    getJson(B + 'api/news?country=' + encodeURIComponent(slug) + '&limit=300').then(function (d) {
+      var y = yesterday(d.items, Date.now());
+      if (!y.items.length) { out.innerHTML = '<p>Za izdanje <b>' + esc(slug) + '</b> nema naslova s datumom ' + esc(y.date) + ' u sinkronizaciji.</p>'; return; }
+      var head = '<p><b>' + esc(slug) + '</b> · ' + y.items.length + ' naslova objavljenih ' + esc(y.date) + ' · ' + esc(y.bySource.length) + ' izvora</p>';
+      var sources = '<p class="muted">' + y.bySource.slice(0, 12).map(function (s) { return esc(s[0]) + ' (' + s[1] + ')'; }).join(' · ') + '</p>';
+      var list = '<ul class="news">' + y.items.slice(0, 60).map(function (x) {
+        var href = /^https:\/\//.test(x.link || '') ? esc(x.link) : '#';
+        return '<li><a href="' + href + '" rel="nofollow noopener">' + esc(x.title) + '</a> <span class="muted">· ' + esc(x.sourceName || '') + ' · ' + esc(String(x.date).slice(11, 16)) + ' UTC</span></li>';
+      }).join('') + '</ul>';
+      out.innerHTML = head + sources + list + (y.items.length > 60 ? '<p class="muted">Prikazano prvih 60 od ' + y.items.length + ' naslova.</p>' : '');
+    }).catch(function (e) { out.textContent = 'Vijesti nisu dostupne (' + e.message + ').'; });
+  }
+  $('pretraga').addEventListener('input', function (e) { state.query = e.target.value || ''; render(Date.now()); });
+  $('prikazi').addEventListener('click', function () { showYesterday($('odabir').value); });
+  $('tablica').addEventListener('click', function (e) { var s = e.target && e.target.dataset && e.target.dataset.slug; if (s) { $('odabir').value = s; showYesterday(s); $('jucer-naslov').scrollIntoView({ behavior: 'smooth' }); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  load();
+  setInterval(load, 120000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+--- a/aktual-v10-edge/worker.js	2026-12-12 15:44:17.710490328 +0000
++++ b/aktual-v10-edge/worker.js	2026-12-12 15:44:17.722490443 +0000
+@@ -6,6 +6,7 @@
+ import {cards,render,syndicate,editionLinks} from './opinion.js'
+ import pages from './pages.json'
+ import geo from './geo.json'
++import {selectItems,newsMarkup,editionName} from './seo-news.js'
+ const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
+ const source='d055b2b7fe15b4e390c185122217e8814073edc0'
+ const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
+@@ -28,6 +29,17 @@
+     return json({status:fresh?'ok':'degraded',scope:'single-edition-sample',country,networkStatus:'unverified',sourcesOk:d.sourcesOk,sourcesConfigured:d.sourcesConfigured,fresh,lastSuccess:d.lastSuccess===null?null:new Date(d.lastSuccess).toISOString()});
+   }catch{return empty()}finally{clearTimeout(deadline)}
+ }
++// Server-rendered source list for the home page and edition pages (crawlers, Google News, no-JS readers).
++const geoNames=Object.fromEntries(Object.values(geo).map(g=>[g.country,g.countryName]))
++async function editionSeo(env,slug,lang,title){
++ try{
++  const read=async()=>{const r=await env.SYNC.fetch('https://gnk-asg.hr/aktual/api/sync/news/'+encodeURIComponent(slug),{headers:{accept:'application/json'}});return r.ok?await r.json():null}
++  const data=await Promise.race([read(),new Promise(resolve=>setTimeout(()=>resolve(null),2500))])
++  const items=selectItems(data,lang,150)
++  if(!items.length)return null
++  return newsMarkup(items,{lang:lang==='en'?'en':'local',name:geoNames[slug]||editionName(slug,null,title),updated:data.lastSuccess||data.lastRun})
++ }catch{return null}
++}
+ async function serve(request,env){
+   const u=new URL(request.url),path=u.pathname
+   if(u.hostname!=='gnk-asg.hr'||!(path=== '/aktual'||path.startsWith(root)))return new Response(null,{status:404})
+@@ -172,8 +184,10 @@
+     const edition=key.startsWith(root+'?country=')
+     const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'
+     const rows=show?(await press().list()).filter(a=>edition?a.country===slug&&(q.get('lang')!=='en'||a.lang==='en'):category?a.route===p:a.home===p&&a.front).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||Number(b.featured)-Number(a.featured)):[]
++    const seo=(edition||key===root)?await editionSeo(env,slug,q.get('lang'),await response.clone().text()):null
+     return new HTMLRewriter().on('body',{element(el){
+       if(rows.length)el.append(block(rows),{html:true})
++      if(seo)el.onEndTag(end=>end.before(seo,{html:true}))
+       if((key===root||key.startsWith(root+'?country='))&&q.get('lang')!=='en')el.append(editionLinks(key===root?'hrvatska':slug),{html:true})
+       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
+     }}).on('a[href]',{element(el){

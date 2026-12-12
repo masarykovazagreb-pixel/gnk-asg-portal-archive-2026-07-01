@@ -75,6 +75,10 @@ function pageSeo(html, headers) {
   const internal = anchors.filter((h) => h.startsWith('/') || h.startsWith(BASE)).length
   const external = anchors.length - internal
   const toAktual = anchors.filter((h) => h.startsWith('/aktual') || h.includes('/aktual/')).length
+  // Server-rendered news = <article> elements, the patch marker, or at least three outbound links to
+  // publishers (the static shell has none). Infrastructure and own-domain links do not count.
+  const serverArticles = (html.match(/<article[\s>]/gi) || []).length
+  const externalNewsAnchors = anchors.filter((h) => /^https?:\/\//i.test(h) && !/^https?:\/\/([^/]*\.)?(gnk-asg\.hr|zai-ai\.site|googleapis\.com|gstatic\.com|googletagmanager\.com|google-analytics\.com|googlesyndication\.com|cloudflare|unpkg\.com|jsdelivr\.net|schema\.org|w3\.org)([/:]|$)/i.test(h)).length
   return {
     title,
     description: meta('description'),
@@ -98,7 +102,9 @@ function pageSeo(html, headers) {
     xRobotsTag: headers['x-robots-tag'] || '',
     cacheControl: headers['cache-control'] || '',
     xAktualSource: headers['x-aktual-source'] || '',
-    serverNews: /api\/news/.test(html),
+    serverArticles,
+    externalNewsAnchors,
+    serverNews: /id="aktual-izvori"/.test(html) || serverArticles > 0 || externalNewsAnchors >= 3,
     rssLinks: links.filter((l) => l.rel === 'alternate' && /rss|atom/i.test(l.type || '') || /feed|rss/i.test(l.href)).map((l) => l.href).slice(0, 5),
   }
 }
@@ -185,7 +191,7 @@ async function main() {
           sourceCountry: f.sourceCountry || '', regionalFallback: !!f.regionalFallback,
         })),
         feedsWorking: feeds.filter((f) => f.ok).map((f) => ({ name: f.name, url: f.url, entries: f.entries || 0, language: f.language, linkOnly: !!f.linkOnly, sourceCountry: f.sourceCountry || '' })),
-        googleFallbacks: feeds.filter((f) => /news\.google\.com/.test(f.url || '')).map((f) => ({ url: f.url, ok: !!f.ok, error: f.error || '', entries: f.entries || 0, match: f.match || '' })),
+        googleFallbacks: feeds.filter((f) => /news\.google\.com/.test(f.url || '')).map((f) => ({ url: f.url, ok: !!f.ok, skipped: !!f.skipped, http: f.http || 0, error: f.error || '', failures: f.failures ?? null, entries: f.entries || 0, match: f.match || '', lastSuccessAgeMin: ageMin(f.lastSuccess) })),
       }
     } else row.sync = { http: st.http, error: st.error || 'http' }
     row.local = newsSummary(nl)
@@ -200,11 +206,19 @@ async function main() {
   const files = [
     '/robots.txt', '/sitemap-index.xml', '/sitemap.xml', '/aktual/robots.txt', '/aktual/sitemap.xml',
     '/aktual/news-sitemap.xml', '/aktual/image-sitemap.xml', '/aktual/api/health', '/aktual/api/stats',
-    '/gnk-aktual/novosti/sitemap-world-editions.xml',
+    '/aktual/api/rss/central', '/gnk-aktual/novosti/sitemap-world-editions.xml',
   ]
+  const rawRoot = {}
   for (const f of files) {
     const r = await get(BASE + f, { accept: f.endsWith('.xml') ? 'application/xml' : '*/*' })
     const item = { path: f, http: r.status, bytes: r.text.length, contentType: r.headers['content-type'] || '', cacheControl: r.headers['cache-control'] || '', location: r.location, error: r.error || '' }
+    rawRoot[f] = r.text
+    if (f === '/aktual/api/rss/central') {
+      // Demo items of the Z.AI build carry links such as https://www.24ur.com#item-0.
+      item.items = (r.text.match(/<item>/g) || []).length
+      item.demoItems = (r.text.match(/#item-\d+/g) || []).length
+      item.demoTitles = [...new Set(all(/<item>\s*<title>([^<]*)<\/title>/g, r.text).filter((t) => /#item-|fallback/i.test(t) || /: /.test(t)))].slice(0, 8)
+    }
     if (f === '/robots.txt' || f === '/aktual/robots.txt') {
       item.sitemaps = all(/^Sitemap:\s*(\S+)/gim, r.text)
       item.disallow = all(/^Disallow:\s*(\S+)/gim, r.text)
@@ -241,27 +255,48 @@ async function main() {
 
   // 4b. Novosti package (separate Worker): public directory, sitemap and the Guatemala pilot precondition.
   {
+    const dec = (k) => { try { return decodeURIComponent(k) } catch { return k } }
     const dir = await get(BASE + '/gnk-aktual/novosti/world-live/povezana-izdanja/', { accept: 'text/html' })
-    const profiles = [...new Set(all(/\/gnk-aktual\/novosti\/world-live\/urednistvo\/([a-z0-9-]+)\//g, dir.text))].sort()
-    const feedKeys = [...new Set(all(/\/gnk-aktual\/novosti\/([a-z0-9-]*)\/feed\.xml/g, dir.text).map((k) => k || 'hrvatska'))].sort()
+    // Profile slugs may be percent-encoded (for example mar%C5%A1alovi); the root feed has no slug.
+    const profiles = [...new Set(all(/\/gnk-aktual\/novosti\/world-live\/urednistvo\/([A-Za-z0-9%._-]+)\/?/g, dir.text).map(dec))].sort()
+    const feedKeys = [...new Set(all(/\/gnk-aktual\/novosti\/(?:([A-Za-z0-9%._-]+)\/)?feed\.xml/g, dir.text).map((k) => (k ? dec(k) : 'hrvatska')))].sort()
     const sitemap = report.root['/gnk-aktual/novosti/sitemap-world-editions.xml'] || {}
-    const sitemapKeys = [...new Set((sitemap.sitemaps || []).map((u) => { const m = u.match(/\/gnk-aktual\/novosti\/?(?:([a-z0-9-]+)\/?)?$/); return m ? (m[1] || 'hrvatska') : null }).filter(Boolean))].sort()
-    const gt = await get(BASE + '/gnk-aktual/novosti/gvatemala/', { accept: 'text/html' })
+    const parsedLocs = (sitemap.sitemaps || []).map((u) => { const m = u.match(/\/gnk-aktual\/novosti\/?(?:([A-Za-z0-9%._-]+)\/?)?$/); return m ? dec(m[1] || 'hrvatska') : null })
+    const sitemapKeys = [...new Set(parsedLocs.filter(Boolean))].sort()
+    const [gt, gtFeed, gtProfile] = await Promise.all([
+      get(BASE + '/gnk-aktual/novosti/gvatemala/', { accept: 'text/html' }),
+      get(BASE + '/gnk-aktual/novosti/gvatemala/feed.xml', { accept: 'application/xml' }),
+      get(BASE + '/gnk-aktual/novosti/world-live/urednistvo/gvatemala/', { accept: 'text/html' }),
+    ])
+    const onlyInDirectory = feedKeys.filter((k) => !sitemapKeys.includes(k))
+    const onlyInSitemap = sitemapKeys.filter((k) => !feedKeys.includes(k))
     report.novosti = {
-      directory: { http: dir.status, bytes: dir.text.length, profiles: profiles.length, withOwnFeed: feedKeys.length, state: one(/Stanje:[\s\S]{0,80}?(\d{1,2}\.\d{1,2}\.\d{4}\.[^<\n]*)/, dir.text).trim() },
-      sitemap: { http: sitemap.http, urls: sitemap.urls || 0, uniqueEditions: sitemapKeys.length },
+      directory: {
+        http: dir.status, bytes: dir.text.length, profiles: profiles.length, withOwnFeed: feedKeys.length,
+        claimedProfiles: Number(one(/(\d+)\s*javni profil/i, dir.text)) || null,
+        claimedWithFeed: Number(one(/(\d+)\s*izdanja s vlastitim objavama/i, dir.text)) || null,
+        state: one(/Stanje:[\s\S]{0,80}?(\d{1,2}\.\d{1,2}\.\d{4}\.[^<\n]*)/, dir.text).trim(),
+      },
+      sitemap: { http: sitemap.http, urls: sitemap.urls || 0, uniqueEditions: sitemapKeys.length, unparsed: parsedLocs.filter((k) => k === null).length },
       activeKeys: feedKeys,
       sitemapKeys,
       profilesWithoutFeed: profiles.filter((k) => !feedKeys.includes(k)),
-      gvatemala: { http: gt.status, inDirectory: profiles.includes('gvatemala'), inSitemap: sitemapKeys.includes('gvatemala') },
-      setsEqual: feedKeys.length === sitemapKeys.length && feedKeys.every((k) => sitemapKeys.includes(k)),
+      feedsWithoutProfile: feedKeys.filter((k) => !profiles.includes(k)),
+      onlyInDirectory,
+      onlyInSitemap,
+      gvatemala: { http: gt.status, feedHttp: gtFeed.status, profileHttp: gtProfile.status, inDirectory: profiles.includes('gvatemala'), inSitemap: sitemapKeys.includes('gvatemala') },
+      setsEqual: onlyInDirectory.length === 0 && onlyInSitemap.length === 0,
     }
+    fs.writeFileSync(path.join(OUT, 'novosti-directory.html'), dir.text)
+    fs.writeFileSync(path.join(OUT, 'novosti-sitemap.xml'), rawRoot['/gnk-aktual/novosti/sitemap-world-editions.xml'] || '')
   }
 
   // 5. Derived summary.
   const ed = report.editions
   const band = (n) => (n === 0 ? '0' : n < 100 ? '1-99' : n < 400 ? '100-399' : '400+')
   const localItems = (r) => (r.local && Number.isFinite(r.local.items) ? r.local.items : -1)
+  const aktualSitemap = new Set(report.root['/aktual/sitemap.xml']?.sitemaps || [])
+  const centralRss = report.root['/aktual/api/rss/central'] || null
   const summary = {
     finishedAt: new Date().toISOString(),
     editions: ed.length,
@@ -286,15 +321,26 @@ async function main() {
     sourcesOkTotal: ed.reduce((a, r) => a + (r.sync?.sourcesOk || 0), 0),
     googleFallbacksTotal: ed.reduce((a, r) => a + (r.sync?.googleFallbacks?.length || 0), 0),
     googleFallbacksOk: ed.reduce((a, r) => a + (r.sync?.googleFallbacks?.filter((g) => g.ok).length || 0), 0),
+    googleFallbackHttp: ed.flatMap((r) => r.sync?.googleFallbacks || []).reduce((a, g) => { const k = g.ok ? 'ok' : String(g.http || g.error || '?'); a[k] = (a[k] || 0) + 1; return a }, {}),
+    editionsOnlyEnglish: ed.filter((r) => r.lang !== 'en' && localItems(r) === 0 && Number.isFinite(r.english?.items) && r.english.items > 0).map((r) => r.slug),
+    staleWithLocalItems: ed.filter((r) => r.local?.stale && localItems(r) > 0).length,
+    editionsInAktualSitemap: ed.filter((r) => r.page?.canonical && aktualSitemap.has(r.page.canonical)).length,
+    aktualSitemapCountryUrls: report.root['/aktual/sitemap.xml']?.countryUrls ?? null,
+    editionsDeclaringCentralRss: ed.filter((r) => (r.page?.rssLinks || []).some((l) => l.includes('api/rss/central'))).length,
+    centralRss: centralRss && { http: centralRss.http, items: centralRss.items ?? null, demoItems: centralRss.demoItems ?? null },
     rootSitemapIndexHasAktual: (report.root['/sitemap-index.xml']?.sitemaps || []).some((s) => s.includes('/aktual/')),
     rootRobotsHasAktualSitemap: (report.root['/robots.txt']?.sitemaps || []).some((s) => s.includes('/aktual/')),
-    novosti: report.novosti && { directory: report.novosti.directory, sitemap: report.novosti.sitemap, setsEqual: report.novosti.setsEqual, gvatemala: report.novosti.gvatemala, profilesWithoutFeed: report.novosti.profilesWithoutFeed.length },
+    novosti: report.novosti && {
+      directory: report.novosti.directory, sitemap: report.novosti.sitemap, setsEqual: report.novosti.setsEqual, gvatemala: report.novosti.gvatemala,
+      profilesWithoutFeed: report.novosti.profilesWithoutFeed.length, feedsWithoutProfile: report.novosti.feedsWithoutProfile,
+      onlyInDirectory: report.novosti.onlyInDirectory, onlyInSitemap: report.novosti.onlyInSitemap,
+    },
   }
   for (const r of ed) { const b = band(Math.max(0, localItems(r))); summary.bandsByDisplayedItems[b] = (summary.bandsByDisplayedItems[b] || 0) + 1 }
   report.summary = summary
 
   fs.writeFileSync(path.join(OUT, 'live-editions.json'), JSON.stringify(report, null, 1))
-  const cols = ['slug', 'name', 'en', 'lang', 'code', 'sourcesConfigured', 'sourcesOk', 'newsAllLanguages', 'displayedLocal', 'displayedEnglish', 'stale', 'lastRun', 'lastRunAgeMin', 'lastSuccess', 'lastSuccessAgeMin', 'cadenceMedianMin', 'runsLastHour', 'feedsFailed', 'pageHttp', 'canonical', 'pageRobots', 'pageTitle']
+  const cols = ['slug', 'name', 'en', 'lang', 'code', 'sourcesConfigured', 'sourcesOk', 'newsAllLanguages', 'displayedLocal', 'displayedEnglish', 'stale', 'lastRun', 'lastRunAgeMin', 'lastSuccess', 'lastSuccessAgeMin', 'cadenceMedianMin', 'runsLastHour', 'feedsFailed', 'feedsOk', 'feedsSkipped', 'googleFallbacks', 'googleOk', 'googleHttp', 'pageHttp', 'canonical', 'pageRobots', 'pageTitle', 'serverNews', 'externalNewsAnchors', 'centralRssLink']
   const esc = (v) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s }
   const lines = [cols.join(',')]
   for (const r of ed) {
@@ -302,7 +348,10 @@ async function main() {
       r.slug, r.name, r.en, r.lang, r.code, r.sync?.sourcesConfigured, r.sync?.sourcesOk, r.sync?.newsAllLanguages,
       r.local?.items, r.english?.items, r.local?.stale, iso(r.sync?.lastRun), r.sync?.lastRunAgeMin, iso(r.sync?.lastSuccess), r.sync?.lastSuccessAgeMin,
       r.sync?.cadenceMedianMin, r.sync?.runsLastHour, (r.sync?.feedsFailed || []).map((f) => f.name + ' [' + (f.error || f.http) + ']').join('; '),
-      r.page?.http, r.page?.canonical, r.page?.robots, r.page?.title,
+      r.sync?.feedsOk, r.sync?.feedsSkipped, r.sync?.googleFallbacks?.length, r.sync?.googleFallbacks?.filter((g) => g.ok).length,
+      (r.sync?.googleFallbacks || []).filter((g) => !g.ok).map((g) => g.http || g.error || '?').join(';'),
+      r.page?.http, r.page?.canonical, r.page?.robots, r.page?.title, r.page?.serverNews, r.page?.externalNewsAnchors,
+      (r.page?.rssLinks || []).some((l) => l.includes('api/rss/central')),
     ].map(esc).join(','))
   }
   fs.writeFileSync(path.join(OUT, 'live-editions.csv'), lines.join('\n') + '\n')
