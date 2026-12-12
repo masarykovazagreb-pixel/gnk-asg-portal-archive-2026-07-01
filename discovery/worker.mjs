@@ -24,13 +24,24 @@ export default {async fetch(req,env){
  const headers={'content-type':path==='robots.txt'?'text/plain;charset=utf-8':'application/xml;charset=utf-8','cache-control':'public,max-age=120','x-gnk-discovery':SHA}
  if(req.method==='HEAD')return new Response(null,{headers})
  if(path.startsWith('image-sitemap-')){
+  let rules=SEED
+  if(path==='image-sitemap-03.xml'){
+   const city=await env.PORTAL.fetch(host+'kanal/zagreb/sitemap.xml')
+   if(city.ok){
+    const xml=await city.text()
+    if(xml.includes('</urlset>')){
+     const restored=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]))
+     rules={exclude:SEED.exclude.concat(SEED.missingZagreb.filter(u=>!restored.has(u)))}
+    }
+   }
+  }
   const decoder=new TextDecoder(),encoder=new TextEncoder()
   let rest=''
   return new Response(src.body.pipeThrough(new TransformStream({
    transform(bytes,out){
     rest+=decoder.decode(bytes,{stream:true})
     const end=rest.lastIndexOf('</url>')
-    if(end>=0){out.enqueue(encoder.encode(clean(path,rest.slice(0,end+6),SEED)));rest=rest.slice(end+6)}
+    if(end>=0){out.enqueue(encoder.encode(clean(path,rest.slice(0,end+6),rules)));rest=rest.slice(end+6)}
    },flush(out){out.enqueue(encoder.encode(rest+decoder.decode()))}
   })),{headers})
  }
