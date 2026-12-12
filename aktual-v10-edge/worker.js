@@ -12,6 +12,8 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  // Open the external SOC as a top-level document, never a blocked iframe.
+  if(!p&&q.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>q.has(k)))return new Response(null,{status:302,headers:{location:'https://aktualmedia.netlify.app/','cache-control':'no-store'}})
   if(p===indexNow.key+'.txt')return new Response(indexNow.key,{headers:{...headers,'content-type':'text/plain;charset=utf-8'}})
   if(p==='nerin-sefic'||p==='nerin-sefic/'){
     u.pathname=root+'nermin-sefic'
