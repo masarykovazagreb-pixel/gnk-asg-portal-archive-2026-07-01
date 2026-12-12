@@ -4,11 +4,12 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
 
-const {CLOUDFLARE_API_TOKEN: token,CLOUDFLARE_ACCOUNT_ID: account,APPROVED,BASELINE,BASELINE_VERSION,XML_SHA}=process.env;
+const {CLOUDFLARE_API_TOKEN: token,CLOUDFLARE_ACCOUNT_ID: account,APPROVED,BASELINE,BASELINE_VERSION:requestedBaselineVersion,XML_SHA}=process.env;
+let baselineVersion;
 const worker='gnk-asg-direct-operator', root='https://gnk-asg.hr', scope='/editorial-sitemap.xml';
 const id=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const sha=/^[0-9a-f]{40}$/;
-assert(token && /^[0-9a-f]{32}$/i.test(account) && sha.test(APPROVED) && sha.test(BASELINE) && id.test(BASELINE_VERSION) && /^[0-9a-f]{64}$/.test(XML_SHA));
+assert(token && /^[0-9a-f]{32}$/i.test(account) && sha.test(APPROVED) && sha.test(BASELINE) && (!requestedBaselineVersion || id.test(requestedBaselineVersion)) && /^[0-9a-f]{64}$/.test(XML_SHA));
 const config='wrangler.workforce-production-no-routes.toml';
 const cfg=readFileSync(config,'utf8');
 assert(cfg.includes('main = "src/index-digital-workforce-v1.js"') && !/^\s*(?:route|routes|triggers)\s*=/m.test(cfg));
@@ -51,7 +52,7 @@ async function get(path,revision){
  return Buffer.from(await r.arrayBuffer());
 }
 async function verifyBaseline(){
- assert.equal(await active(),BASELINE_VERSION,'Root Worker advanced or has split traffic');
+ assert.equal(await active(),baselineVersion,'Root Worker advanced or has split traffic');
  await get('/',BASELINE);
  assert.equal(digest(await get(scope,BASELINE)),digest(Buffer.from(exec('git',['show',BASELINE+':apps/portal/editorial-sitemap.xml']))),'Live baseline editorial sitemap changed');
  assert.equal(digest(await get('/sitemap-index.xml',BASELINE)),digest(Buffer.from(exec('git',['show',BASELINE+':apps/portal/sitemap-index.xml']))),'Live baseline sitemap index changed');
@@ -62,14 +63,19 @@ const hash=digest(operator);
 console.log('::add-mask::'+hash);
 const env={...process.env}; delete env.TOKEN; delete env.TOKEN_FALLBACK;
 exactGit();
+// Bind to the single active version under production concurrency. If an
+// operator supplied a version, it must match. In either case exact public
+// revision and both sitemaps must match before upload and again before promote.
+baselineVersion=await active();
+if(requestedBaselineVersion) assert.equal(baselineVersion,requestedBaselineVersion,'Supplied rollback version is not active');
 await verifyBaseline();
 exec('python3',['../../scripts/partition-image-sitemap-v1.py','../../apps/portal']);
 const stdout=exec('node_modules/.bin/wrangler',['versions','upload','--config',config,'--name',worker,'--var','OPERATOR_TOKEN_SHA256:'+hash,'--var','DEPLOY_REVISION:'+APPROVED,'--message','Editorial archive '+APPROVED],{timeout:480000,env});
 const version=stdout.match(/Worker Version ID:\s*([0-9a-f-]{36})/i)?.[1];
-assert(id.test(version) && version!==BASELINE_VERSION,'New non-active Worker version was not identified; not promoting.');
+assert(id.test(version) && version!==baselineVersion,'New non-active Worker version was not identified; not promoting.');
 await verifyBaseline();
 exactGit(true);
-assert.equal(await active(),BASELINE_VERSION,'Other release changed traffic immediately before promotion');
+assert.equal(await active(),baselineVersion,'Other release changed traffic immediately before promotion');
 try{
  await publish(version);
  for(let i=0;i<5;i++){
@@ -86,8 +92,8 @@ try{
    break;
   }catch(e){if(i===4)throw e;await delay(7000);}
  }
- console.log('Approved public sitemap and article sample confirmed');
+ console.log('Approved public sitemap and article checks confirmed; active Worker Version ID: '+version);
 }catch(e){
- if(await active()===version) await publish(BASELINE_VERSION);
+ if(await active()===version) await publish(baselineVersion);
  throw e;
 }
