@@ -1,0 +1,10 @@
+{
+ "name":"gnk-asg-aktual-v10-sync",
+ "main":"worker.js",
+ "compatibility_date":"2026-07-01",
+ "workers_dev":false,
+ "preview_urls":false,
+ "durable_objects":{"bindings":[{"name":"EDITIONS","class_name":"Edition"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["Edition"]}],
+ "triggers":{"crons":["* * * * *"]}
+}
