@@ -39,6 +39,15 @@ try{
  await page.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.currentTime>1),null,{timeout:25000}).catch(()=>{})
  console.log('CHECK audio',await page.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>[a.currentTime,a.paused,a.error?.code,a.src])))
  console.log('CHECK Chrome hydrated' ,await page.locator('.pl-article-title').count(),'scope',scope)
+ for(const path of ['politika','sport','biznis','tehnologija','turizam','lifestyle','kanal/zagreb']){
+  await page.goto(base+path,{waitUntil:'load',timeout:18000})
+  const dimensions=await page.locator('img').evaluateAll(async images=>Promise.all(images.map(async img=>{
+   await img.decode()
+   return img.currentSrc.startsWith(location.origin+'/aktual/')&&img.naturalWidth>0&&img.getBoundingClientRect().height>0
+  })))
+  console.log('CHECK decoded',path,dimensions.length,dimensions.every(Boolean))
+  assert(dimensions.length>0&&dimensions.every(Boolean))
+ }
 }finally{await browser.close()}
 const stories=await(await get('api/komentari?country=hrvatska','json')).json()
 assert(stories.length>=5)

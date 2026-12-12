@@ -1,3 +1,4 @@
+import './normalize-images.mjs'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {setTimeout as delay} from 'node:timers/promises'
@@ -16,7 +17,7 @@ assert(zone,'Account and zone mismatch')
 const routes='zones/'+zone.id+'/workers/routes',scripts='accounts/'+account+'/workers/scripts'
 const prior=await cf(routes)
 assert(patterns.every(p=>prior.some(r=>r.pattern===p&&r.script===name)),'Unexpected routing')
-const expected='82e62e40-7164-4ce5-abc5-0964fb75cf96'
+const expected='fed744eb-02d2-40ba-a851-f6b5899db1a9'
 const currentVersion=async()=> (await cf(scripts+'/'+name+'/deployments')).deployments[0].versions.find(v=>v.percentage===100)?.version_id
 assert.equal(await currentVersion(),expected,'Unexpected Worker version')
 const portal=await fetch('https://gnk-asg.hr/',{redirect:'manual'})
