@@ -211,3 +211,6 @@ for(const post of published.filter(p=>p.images?.[0]?.path?.startsWith('/aktual/o
  assert(archivePage.includes(post.url))
  assert(Buffer.from(await(await get(path,'image/webp')).arrayBuffer()).toString('ascii',0,4)==='RIFF')
 }
+// Browser and HTTP handles can linger after all awaited assertions complete.
+assert.equal(process.exitCode ?? 0,0)
+process.stdout.write('CHECK completed all public assertions\n',()=>process.exit(0))
