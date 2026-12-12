@@ -42,10 +42,14 @@ const sitemapFiles = [
 for (const f of sitemapFiles) {
   try {
     const xml = fs.readFileSync(f, 'utf8');
-    const openTags = (xml.match(/<url>/g) || []).length;
-    const closeTags = (xml.match(/<\/url>/g) || []).length;
-    if (openTags !== closeTags) throw new Error(`unbalanced <url> tags: ${openTags} vs ${closeTags}`);
-    ok(`Sitemap: ${f}`, `${openTags} URLs`);
+    const tag = f.endsWith('/sitemap-index.xml') ? 'sitemap' : 'url';
+    const openTags = (xml.match(new RegExp('<' + tag + '>', 'g')) || []).length;
+    const closeTags = (xml.match(new RegExp('</' + tag + '>', 'g')) || []).length;
+    const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/gs), m => m[1].trim());
+    if (!openTags || openTags !== closeTags || locs.length !== openTags) throw new Error(`empty or malformed ${tag} entries: ${openTags}/${closeTags}/${locs.length}`);
+    if (new Set(locs).size !== locs.length) throw new Error('duplicate loc entries');
+    if (locs.some(loc => !loc.startsWith('https://gnk-asg.hr/'))) throw new Error('unexpected sitemap host');
+    ok(`Sitemap: ${f}`, `${openTags} ${tag} entries`);
   } catch (err) { fail(`Sitemap: ${f}`, String(err.message || err)); }
 }
 
@@ -103,14 +107,20 @@ const KEY_PAGES = [
   'https://gnk-asg.hr/gnk-aktual/',
   'https://gnk-asg.hr/puls-trzista/',
   'https://gnk-asg.hr/kontakt/',
+  'https://gnk-asg.hr/aktual/',
+  'https://gnk-asg.hr/aktual/sitemap.xml',
+  'https://gnk-asg.hr/robots.txt',
+  'https://gnk-asg.hr/sitemap-index.xml',
 ];
 
 async function checkPages() {
   for (const url of KEY_PAGES) {
     try {
-      const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
+      const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'cache-control': 'no-cache' } });
       const text = await res.text();
       if (!res.ok) fail(`Live page: ${url}`, `HTTP ${res.status}`);
+      else if (url.endsWith('.xml') && !/<(?:urlset|sitemapindex)\b/i.test(text)) fail(`Live sitemap: ${url}`, 'missing sitemap root');
+      else if (url.endsWith('/robots.txt') && !/^user-agent:/im.test(text)) fail(`Live robots: ${url}`, 'missing User-agent');
       else if (/<title>\s*404|stranica nije pronađena|page not found/i.test(text)) fail(`Live page: ${url}`, 'soft 404 detected');
       else ok(`Live page: ${url}`, `HTTP ${res.status}`);
       if (url.includes('/gnk-aktual/') && /ažurirano prije\s+(1|2|3|4|5|6|7|8|9|\d{2,})\s+dan/i.test(text)) {
