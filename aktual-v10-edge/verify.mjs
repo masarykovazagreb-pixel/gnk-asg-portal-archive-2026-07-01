@@ -20,6 +20,21 @@ assert.equal(manifest.scope,'/aktual/')
 assert.equal(manifest.start_url,manifest.scope)
 for(const i of manifest.icons)await get(i.src,'image/png')
 await get('sw.js','javascript')
+
+const sample=await(await get('api/health','json')).json()
+assert.equal(sample.scope,'single-edition-sample')
+assert.equal(sample.country,'hrvatska')
+assert.equal(sample.networkStatus,'unverified')
+assert(['ok','degraded','unknown'].includes(sample.status))
+assert(!('db' in sample)&&!('legacyOrigin' in sample))
+if(sample.status!=='unknown'){
+ assert(Number.isSafeInteger(sample.sourcesOk)&&Number.isSafeInteger(sample.sourcesConfigured)&&sample.sourcesOk<=sample.sourcesConfigured)
+ assert.equal(sample.fresh,sample.status==='ok')
+}
+const sampleHead=await fetch(base+'api/health',{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(6000)})
+assert.equal(sampleHead.status,200);assert.equal(await sampleHead.text(),'')
+console.log('CHECK V10 bounded live health sample (one edition, network unverified)',sample.status)
+
 const xml=await (await get('sitemap.xml','xml')).text()
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
 assert(urls.length>=292&&urls.every(m=>m[1].startsWith(base)))

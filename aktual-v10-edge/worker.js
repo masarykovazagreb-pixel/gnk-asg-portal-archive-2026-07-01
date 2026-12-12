@@ -6,6 +6,24 @@ const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
 const source='d055b2b7fe15b4e390c185122217e8814073edc0'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
 const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'cache-control':'no-store'}})
+async function sampledSyncHealth(env){
+  const country='hrvatska', windowMs=10*60*1000;
+  const empty=()=>json({status:'unknown',scope:'single-edition-sample',country,reason:'sample-unavailable',networkStatus:'unverified'});
+  const ctl=new AbortController();let deadline;
+  try{
+    const read=async()=>{
+      const r=await env.SYNC.fetch('https://gnk-asg.hr/aktual/api/sync/status/'+country,{headers:{accept:'application/json'},signal:ctl.signal});
+      return r.ok?await r.json():null;
+    };
+    const timeout=new Promise((_,reject)=>{deadline=setTimeout(()=>{ctl.abort();reject(Error('sample-timeout'))},2500)});
+    const d=await Promise.race([read(),timeout]), now=Date.now();
+    const count=x=>Number.isSafeInteger(x)&&x>=0;
+    const time=x=>Number.isSafeInteger(x)&&x>0&&x<=now+60000;
+    if(d?.country!==country||!count(d.sourcesOk)||!count(d.sourcesConfigured)||d.sourcesOk>d.sourcesConfigured||!time(d.lastRun)||!(d.lastSuccess===null||time(d.lastSuccess)&&d.lastSuccess<=d.lastRun))return empty();
+    const fresh=d.sourcesOk>0&&d.lastSuccess!==null&&now-d.lastSuccess<=windowMs&&now-d.lastRun<=windowMs;
+    return json({status:fresh?'ok':'degraded',scope:'single-edition-sample',country,networkStatus:'unverified',sourcesOk:d.sourcesOk,sourcesConfigured:d.sourcesConfigured,fresh,lastSuccess:d.lastSuccess===null?null:new Date(d.lastSuccess).toISOString()});
+  }catch{return empty()}finally{clearTimeout(deadline)}
+}
 async function serve(request,env){
   const u=new URL(request.url),path=u.pathname
   if(u.hostname!=='gnk-asg.hr'||!(path=== '/aktual'||path.startsWith(root)))return new Response(null,{status:404})
@@ -42,7 +60,7 @@ async function serve(request,env){
     if(type)h.set('content-type',type)
     return new Response(a.body,{headers:h})
   }
-  if(p==='api/health')return json({status:'degraded',mode:'edge-sync',db:'edition-sqlite',legacyOrigin:'unverified',source})
+  if(p==='api/health')return sampledSyncHealth(env)
   if(p==='api/geoip'){
     const code=(q.get('cc')||request.cf?.country||'').toUpperCase()
     const c=Object.hasOwn(geo,code)?geo[code]:null
