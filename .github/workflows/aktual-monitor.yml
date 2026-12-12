@@ -1,0 +1,38 @@
+name: Aktual public sync evidence
+on:
+  push:
+    branches: [isolated/aktual-v10-edge]
+    paths: ['.github/workflows/aktual-monitor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check public sitemap, sync and radio
+        run: |
+          node --input-type=module <<'JS'
+          const base='https://gnk-asg.hr/aktual/'
+          const get=async path=>{
+            const r=await fetch(new URL(path,base),{redirect:'manual',signal:AbortSignal.timeout(25000)})
+            if(!r.ok)throw Error(path+' '+r.status)
+            return r
+          }
+          for(const p of ['/','', 'manifest.webmanifest','sw.js','sitemap.xml','api/health','api/sync/status/hrvatska']){
+            try{const r=await get(p);console.log('CHECK',p,r.status,r.headers.get('x-aktual-source'),r.headers.get('content-type'))}catch(e){console.log('CHECK',e.message)}
+          }
+          const xml=await(await get('sitemap.xml')).text()
+          const editions=[...new Set(Array.from(xml.matchAll(/[?]country=([a-z0-9-]+)</g),m=>m[1]))]
+          if(editions.length!==201)throw Error('Missing editions '+editions.length)
+          let i=0
+          await Promise.all(Array.from({length:5},async()=>{while(i<editions.length){
+            const slug=editions[i++]
+            try{
+              const s=await(await get('api/sync/status/'+slug)).json()
+              const h=s.history||[]
+              console.log('EVIDENCE '+JSON.stringify([slug,s.sourcesConfigured,s.sourcesOk,s.news,s.lastSuccess,s.lastRun,h.length,h.length>=2?h.at(-1)[0]-h.at(-2)[0]:null,s.feeds.map(x=>[x.name,x.http,x.error,x.lastSuccess])]))
+            }catch(e){console.log('FAIL',slug,e.message)}
+          }}))
+          JS
