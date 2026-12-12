@@ -274,7 +274,9 @@ async function main() {
       directory: {
         http: dir.status, bytes: dir.text.length, profiles: profiles.length, withOwnFeed: feedKeys.length,
         claimedProfiles: Number(one(/(\d+)\s*javni profil/i, dir.text)) || null,
-        claimedWithFeed: Number(one(/(\d+)\s*izdanja s vlastitim objavama/i, dir.text)) || null,
+        claimedWithFeed: Number(one(/(\d+)(?:\s*<[^>]+>)*\s*izdanja s vlastitim objavama/i, dir.text)) || null,
+        rows: (dir.text.match(/<li data-wb-row/g) || []).length,
+        activeRows: (dir.text.match(/data-wb-active="true"/g) || []).length,
         state: one(/Stanje:[\s\S]{0,80}?(\d{1,2}\.\d{1,2}\.\d{4}\.[^<\n]*)/, dir.text).trim(),
       },
       sitemap: { http: sitemap.http, urls: sitemap.urls || 0, uniqueEditions: sitemapKeys.length, unparsed: parsedLocs.filter((k) => k === null).length },

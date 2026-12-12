@@ -189,7 +189,7 @@ if (S.novosti) {
   const N = S.novosti
   add('## 7. Novosti paket (zasebni Worker, /gnk-aktual/novosti/)')
   add()
-  add(`- Imenik: HTTP ${N.directory.http}; profila u imeniku: ${N.directory.profiles} (stranica tvrdi ${N.directory.claimedProfiles ?? '–'}); s vlastitim RSS-om: ${N.directory.withOwnFeed} (stranica tvrdi ${N.directory.claimedWithFeed ?? '–'}); stanje: ${N.directory.state}`)
+  add(`- Imenik: HTTP ${N.directory.http}; redaka ${N.directory.rows ?? '–'}, označenih aktivnim ${N.directory.activeRows ?? '–'}; profila u imeniku: ${N.directory.profiles} (stranica tvrdi ${N.directory.claimedProfiles ?? '–'}); s vlastitim RSS-om: ${N.directory.withOwnFeed} (stranica tvrdi ${N.directory.claimedWithFeed ?? '–'}); stanje: ${N.directory.state}`)
   add(`- XML nacionalnih izdanja: HTTP ${N.sitemap.http}; URL-ova ${N.sitemap.urls}; jedinstvenih izdanja ${N.sitemap.uniqueEditions}; neprepoznatih ${N.sitemap.unparsed}`)
   add(`- Skup imenika (vlastiti RSS) = skup XML-a: ${N.setsEqual ? 'da' : 'NE'}${N.onlyInDirectory.length ? '; samo u imeniku: ' + N.onlyInDirectory.join(', ') : ''}${N.onlyInSitemap.length ? '; samo u XML-u: ' + N.onlyInSitemap.join(', ') : ''}`)
   add(`- Profila bez vlastitog RSS-a: ${N.profilesWithoutFeed}; RSS-ova bez profila u imeniku: ${N.feedsWithoutProfile.length ? N.feedsWithoutProfile.join(', ') : 'nema'}`)
