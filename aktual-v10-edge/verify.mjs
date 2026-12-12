@@ -5,7 +5,7 @@ async function get(url,mime){
  const r=await fetch(new URL(url,base),{redirect:'manual',signal:AbortSignal.timeout(30000)})
  console.log('CHECK',url,r.status,r.headers.get('content-type'))
  assert.equal(r.status,200)
- assert.equal(r.headers.get('x-aktual-source'),'925eb93be2ba4296c2ff55fa77640fe0aa1f8972')
+ assert.equal(r.headers.get('x-aktual-source'),'d055b2b7fe15b4e390c185122217e8814073edc0')
  assert(r.headers.get('content-type')?.includes(mime))
  return r
 }
@@ -45,12 +45,14 @@ try{
  console.log('CHECK fallback image',await cover.getAttribute('src'))
  for(const path of ['politika','sport','biznis','tehnologija','turizam','lifestyle','kanal/zagreb']){
   await page.goto(base+path,{waitUntil:'load',timeout:18000})
-  const dimensions=await page.locator('img').evaluateAll(async images=>Promise.all(images.map(async img=>{
+  const covers=page.locator('img[src^="/aktual/nermin-photos/"]')
+  const expected={politika:4,sport:4,biznis:2,tehnologija:1,turizam:3,lifestyle:1,'kanal/zagreb':4}
+  const dimensions=await covers.evaluateAll(async images=>Promise.all(images.map(async img=>{
    await img.decode()
    return img.currentSrc.startsWith(location.origin+'/aktual/')&&img.naturalWidth>0&&img.getBoundingClientRect().height>0
   })))
   console.log('CHECK decoded',path,dimensions.length,dimensions.every(Boolean))
-  assert(dimensions.length>0&&dimensions.every(Boolean))
+  assert(dimensions.length>=expected[path]&&dimensions.every(Boolean))
  }
  await page.goto(base+'radioaktual',{waitUntil:'load'})
  await page.getByRole('button',{name:'Otvori radio',exact:true}).click({timeout:9000})
