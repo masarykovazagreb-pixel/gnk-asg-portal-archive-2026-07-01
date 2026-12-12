@@ -2,7 +2,7 @@ import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
-const source='989945d4329978c7a76545695c3e93877b8d4e01'
+const source='850b34f5b665e76d95b2d418e8d15dc006cdd024'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
 const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'cache-control':'no-store'}})
 async function serve(request,env){

@@ -5,7 +5,7 @@ async function get(url,mime){
  const r=await fetch(new URL(url,base),{redirect:'manual',signal:AbortSignal.timeout(30000)})
  console.log('CHECK',url,r.status,r.headers.get('content-type'))
  assert.equal(r.status,200)
- assert.equal(r.headers.get('x-aktual-source'),'989945d4329978c7a76545695c3e93877b8d4e01')
+ assert.equal(r.headers.get('x-aktual-source'),'850b34f5b665e76d95b2d418e8d15dc006cdd024')
  assert(r.headers.get('content-type')?.includes(mime))
  return r
 }
@@ -39,6 +39,10 @@ try{
  await page.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.currentTime>1),null,{timeout:25000}).catch(()=>{})
  console.log('CHECK audio',await page.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>[a.currentTime,a.paused,a.error?.code,a.src])))
  console.log('CHECK Chrome hydrated' ,await page.locator('.pl-article-title').count(),'scope',scope)
+ const cover=page.locator('.pl-article-img').first()
+ await cover.evaluate(img=>img.dispatchEvent(new Event('error')))
+ await page.waitForFunction(()=>{const img=document.querySelector('.pl-article-img');return img?.dataset.illustration==='yes'&&img.complete&&img.naturalWidth>0},null,{timeout:10000})
+ console.log('CHECK fallback image',await cover.getAttribute('src'))
  for(const path of ['politika','sport','biznis','tehnologija','turizam','lifestyle','kanal/zagreb']){
   await page.goto(base+path,{waitUntil:'load',timeout:18000})
   const dimensions=await page.locator('img').evaluateAll(async images=>Promise.all(images.map(async img=>{
@@ -60,7 +64,7 @@ assert(me.items.length>0&&me.items.every(i=>i.language==='sr'))
 console.log('CHECK Montenegro',me.items.length)
 for(const slug of ['bih','slovenija','srbija','crna-gora','makedonija','kosovo']){
  const [card]=await(await get('api/komentari?country='+slug,'json')).json()
- assert(xml.includes(base.slice(0,-1)+card.url))
+ assert(xml.includes(new URL(card.url,base).href))
  assert((await(await get(card.url,'text/html')).text()).includes('OpinionNewsArticle'))
 }
 const portrait=await get('nermin-photos/github/nermin-sefic.webp','image/webp')
