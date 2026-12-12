@@ -70,12 +70,17 @@ const dueIds=new Set(preflight.checked.map(x=>x.id));
 const due=queue.items.filter(x=>dueIds.has(x.id));
 console.log(`Zagreb now: ${date} ${time} | due & unpublished: ${due.length} | skipped: ${skipped.size}`);
 if(!due.length){
-  const archive=refreshColumnArchive();
+  const archive=process.env.ASG_COLUMN_MAINTENANCE==='1' ? refreshColumnArchive() : {changed:false,changedFiles:[]};
   console.log(JSON.stringify({changed:archive.changed,archive,preflight:preflight.version},null,2));
   process.exit(0);
 }
 
 const registryPath='apps/portal/data/editorial-registry.json';
+const smPath='apps/portal/editorial-sitemap.xml';
+const baselineSitemap=readFileSync(smPath,'utf8');
+if (!/<urlset\b/.test(baselineSitemap) || (baselineSitemap.match(/<\/urlset>/g)||[]).length!==1)
+  throw new Error('Missing or invalid editorial sitemap. No publication has been written.');
+
 const registry=read(registryPath);
 const map=new Map((registry.items||[]).filter(x=>x&&x.path).map(x=>[x.path,x]));
 const published=[];
@@ -115,7 +120,7 @@ for(const it of due){
   // A missing template marker is a release blocker, never a silent skip.
   const visibilityArticle={route:path,type,title,description,image};
   const visibilityDestinations = [
-    ...(it.category === 'kolumne' ? [] : [['apps/portal/komentari/index.html', addCommentListing]]),
+    ...(it.category === 'komentari' ? [['apps/portal/komentari/index.html', addCommentListing]] : []),
     ['apps/portal/gnk-aktual/index.html', addAktualLink],
   ];
   for (const [target, updater] of visibilityDestinations) {
@@ -142,9 +147,8 @@ registry.byType=registry.items.reduce((a,x)=>(a[x.type||'other']=(a[x.type||'oth
 write(registryPath,JSON.stringify(registry,null,2)+'\n');
 write(statePath,JSON.stringify(state,null,2)+'\n');
 
-const smPath='apps/portal/editorial-sitemap.xml';
-if(existsSync(smPath)&&published.length){
-  let xml=readFileSync(smPath,'utf8');
+if(published.length){
+  let xml=baselineSitemap;
   for(const p of published){
     if(xml.includes(`<loc>${p.url}</loc>`))continue;
     xml=xml.replace('</urlset>',`  <url><loc>${p.url}</loc><lastmod>${date}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n</urlset>`);
@@ -156,5 +160,6 @@ if(newColumnRoutes.length){
   materializeColumnCovers(newColumnRoutes,registry);
   write(registryPath,JSON.stringify(registry,null,2)+'\n');
 }
-const archive=refreshColumnArchive();
+const archive=newColumnRoutes.length || process.env.ASG_COLUMN_MAINTENANCE==='1'
+  ? refreshColumnArchive() : {changed:false,changedFiles:[]};
 console.log(JSON.stringify({changed:published.length>0||archive.changed,published,columnArchive:archive},null,2));
