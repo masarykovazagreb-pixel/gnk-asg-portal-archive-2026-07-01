@@ -1,3 +1,4 @@
+import indexNow from './indexnow.json'
 import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
@@ -11,6 +12,7 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(p===indexNow.key+'.txt')return new Response(indexNow.key,{headers:{...headers,'content-type':'text/plain;charset=utf-8'}})
   if(['nerin-sefic','nerin-sefic/','nermin-sefic/','radioaktual/','gnk-asg/','gnk-dinamo/'].includes(p)){
     u.pathname=root+p.replace(/\/$/,'').replace(/^nerin-sefic$/,'nermin-sefic')
     return Response.redirect(u.href,308)

@@ -84,3 +84,7 @@ for(const slug of ['','nermin-sefic','gnk-asg','gnk-dinamo','radioaktual']){
 const typo=await fetch(base+'nerin-sefic',{redirect:'manual'})
 assert(typo.status===308&&typo.headers.get('location')===base+'nermin-sefic')
 console.log('CHECK metadata, sitemap, linked tags and spelling redirect')
+const indexKey=(await import('./indexnow.json',{with:{type:'json'}})).default.key
+const ownership=await fetch(base+indexKey+'.txt')
+assert.equal(await ownership.text(),indexKey)
+console.log('CHECK scoped IndexNow file')
