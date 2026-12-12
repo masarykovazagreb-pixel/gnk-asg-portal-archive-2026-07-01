@@ -24,3 +24,5 @@ let n=0,max=0
 await pool([1,2,3,4],2,async()=>{max=Math.max(max,++n);await new Promise(r=>setTimeout(r,5));--n})
 assert.equal(max,2)
 console.log('PASS RSS Atom validators backoff deduplication last-good concurrency')
+import {tags} from './topics.js'
+for(const [title,topic]of [['Tjedan glazbe','glazba'],['Kućni ljubimci','ljubimci'],['Fútbol','sport'],['Election','politika'],['音楽','glazba']])assert(tags({title}).includes(topic))

@@ -65,7 +65,13 @@ export async function refresh(config,prior={},now=Date.now(),limit=15,request=fe
    }
    if(!res.ok){await res.body?.cancel();throw Error('http')}
    const body=await limited(res)
-   row.items=parse(body,now).slice(0,limit)
+   let fresh=parse(body,now)
+   if(config.match){
+    const hits=fresh.filter(t=>t.title.toLowerCase().includes(config.match.toLowerCase()))
+    if(!hits.length)throw Error('no_fresh_entries')
+    fresh=hits
+   }
+   row.items=fresh.slice(0,limit)
    row.etag=res.headers.get('etag');row.modified=res.headers.get('last-modified')
   }
   return {...row,ok:true,failures:0,lastSuccess:now,next:0,retry:0,error:null}
