@@ -7,3 +7,5 @@ assert(x.tags.includes('#Volkswagen')&&x.tags.includes('#Čipovi')&&x.tags.inclu
 assert(!x.tags.includes('#Sport'))
 assert(x.keywords.includes('GNK Dinamo Ltd')&&x.keywords.includes('čipovi'))
 assert(!x.subject.includes('#USA'))
+const hr=branding({...a,lang:'hr',title:'Jaslice je izradilo 17 žena',body:'Izradilo ih je više žena u knjižnici.',subtitle:''})
+assert(hr.tags.includes('#Božić')&&hr.tags.includes('#Knjižnice')&&!hr.tags.includes('#Izradilo'))
