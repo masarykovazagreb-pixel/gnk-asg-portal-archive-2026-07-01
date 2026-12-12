@@ -1,6 +1,7 @@
 {
  "name":"gnk-asg-aktual-v10-isolated",
  "main":"worker.js",
+ "services":[{"binding":"SYNC","service":"gnk-asg-aktual-v10-sync"}],
  "compatibility_date":"2026-07-01",
  "workers_dev":false,
  "preview_urls":false,

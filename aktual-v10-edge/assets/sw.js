@@ -1,6 +1,6 @@
 // Isolated Aktual Media service worker. Never touches other apps' caches.
 const PREFIX = "gnk-aktual-";
-const CACHE = PREFIX + "v10-integration-1";
+const CACHE = PREFIX + "v10-integration-2";
 const ROOT = "/aktual/";
 self.addEventListener("install", e => e.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", e => e.waitUntil((async () => {
@@ -16,7 +16,7 @@ self.addEventListener("fetch", e => {
     const cache = await caches.open(CACHE);
     try {
       const res = await fetch(e.request);
-      if (e.request.mode !== "navigate" && res.ok && res.type === "basic" && !/private|no-store/i.test(res.headers.get("cache-control") || "")) await cache.put(e.request,res.clone()).catch(() => {});
+      if ((e.request.mode !== "navigate" || (u.pathname === ROOT && !u.search)) && res.ok && res.type === "basic" && !/private|no-store/i.test(res.headers.get("cache-control") || "")) await cache.put(e.request,res.clone()).catch(() => {});
       return res;
     } catch { return (await cache.match(e.request)) || new Response("Aktual Media — trenutačno bez veze", {status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}}); }
   })());

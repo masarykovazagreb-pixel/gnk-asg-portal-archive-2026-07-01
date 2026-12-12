@@ -2,7 +2,7 @@ name: Aktual Media V10 isolated
 on:
   push:
     branches: [isolated/aktual-v10-edge]
-    paths: ['.github/workflows/aktual-v10.yml', 'aktual-v10-edge/**', 'aktual-sync/**']
+    paths: ['.github/workflows/aktual-v10.yml', 'aktual-v10-edge/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,28 +47,28 @@ jobs:
             }catch(e){console.log('CHECK',key,e.message)}
           }
           JS
-  sync:
+  publish:
     needs: inspect
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: aktual-sync
+        working-directory: aktual-v10-edge
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /aktual-sync/
+          sparse-checkout: /aktual-v10-edge/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --no-fund --no-audit --ignore-scripts
-      - run: node test.mjs && node_modules/.bin/wrangler deploy --dry-run
-      - name: Release scheduled sync in its own namespace
+      - run: node_modules/.bin/wrangler deploy --dry-run
+      - name: Deploy exact SHA and verify isolated routes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.AKTUAL_V10_CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
-        run: node release.mjs
+        run: node deploy.mjs

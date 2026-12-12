@@ -1,7 +1,8 @@
+import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
-const source='e3194dadd04cb1e88b512d5ede44eb1561f63aae'
+const source='989945d4329978c7a76545695c3e93877b8d4e01'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
 const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'cache-control':'no-store'}})
 async function serve(request,env){
@@ -20,14 +21,33 @@ async function serve(request,env){
     if(type)h.set('content-type',type)
     return new Response(a.body,{headers:h})
   }
-  if(p==='api/health')return json({status:'degraded',mode:'edge-read-only',db:'unavailable',source})
+  if(p==='api/health')return json({status:'degraded',mode:'edge-sync',db:'edition-sqlite',legacyOrigin:'unverified',source})
   if(p==='api/geoip'){
     const code=(q.get('cc')||request.cf?.country||'').toUpperCase()
     const c=Object.hasOwn(geo,code)?geo[code]:null
     return json({...c||geo.HR,detected:!!c,fallback:!c})
   }
   if(p==='api/stats'||p==='api/network-agents')return asset('/'+p.replace('/','-'),'application/json')
-  if(p==='api/rss/central')return asset('/api-rss-central','application/rss+xml; charset=utf-8')
+  const slug=q.get('country')||'hrvatska'
+  if(p==='api/komentari')return json(cards(slug))
+  if(p.startsWith('komentari/'))return render(path,headers)
+  if(['sitemap.xml','news-sitemap.xml','api/rss/central'].includes(p))return syndicate(asset,p,headers)
+  if(['api/news','api/breaking','api/rotate'].includes(p)&&Object.hasOwn(pages,root+'?country='+slug)){
+    const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
+    const mode=q.get('lang')==='en'?'en':'local'
+    const prefix='"'+encodeURIComponent(slug)+'-'+mode+'-'+limit+'-'
+    const prior=request.headers.get('if-none-match')||''
+    const tag=prior.startsWith(prefix)?'"'+slug+'-'+prior.slice(prefix.length):''
+    const r=await env.SYNC.fetch('https://gnk-asg.hr/aktual/api/sync/news/'+encodeURIComponent(slug),{headers:{'if-none-match':tag}})
+    if(r.status===304)return new Response(null,{status:304,headers:{...headers,etag:prior}})
+    if(!r.ok)return json({error:'Sync unavailable'},503)
+    const d=await r.json(),lang=mode==='en'?'en':d.localLanguage
+    const stats=d.stats.filter(x=>x.language===lang)
+    const items=d.items.filter(x=>x.language===lang).slice(0,limit)
+    const sourcesOk=stats.filter(x=>x.ok&&!x.skipped).length
+    const lastSuccess=Math.max(0,...stats.map(x=>x.lastSuccess||0))||null
+    return Response.json({country:slug,lang,items,lastRun:d.lastRun,lastSuccess,sourcesConfigured:stats.length,sourcesOk,cached:true,stale:!sourcesOk||Date.now()-lastSuccess>600000},{headers:{...headers,etag:prefix+d.lastRun+'"','cache-control':'private,no-cache'}})
+  }
   if(['api/news','api/breaking','api/rotate'].includes(p)){
     const target=new URL('/'+p,origin)
     for(const k of ['country','limit','mode']){
@@ -50,7 +70,7 @@ async function serve(request,env){
   if(!p){
     for(const k of ['automatizacija','api-docs','admin'])if(q.has(k))return new Response(null,{status:403})
     for(const k of ['napadi','country','city','tema','autor','stats','mapa','gnk-asg','foto-galerija']){
-      if(q.has(k)){key=root+'?'+k+'='+encodeURIComponent(q.get(k)||'1');break}
+      if(q.has(k)){key=root+'?'+k+'='+(q.get(k)||'1');break}
     }
   }
   if(Object.hasOwn(pages,key))return asset(pages[key],'text/html; charset=utf-8')

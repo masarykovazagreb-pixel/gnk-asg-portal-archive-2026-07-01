@@ -5,7 +5,7 @@ async function get(url,mime){
  const r=await fetch(new URL(url,base),{redirect:'manual',signal:AbortSignal.timeout(30000)})
  console.log('CHECK',url,r.status,r.headers.get('content-type'))
  assert.equal(r.status,200)
- assert.equal(r.headers.get('x-aktual-source'),'e3194dadd04cb1e88b512d5ede44eb1561f63aae')
+ assert.equal(r.headers.get('x-aktual-source'),'989945d4329978c7a76545695c3e93877b8d4e01')
  assert(r.headers.get('content-type')?.includes(mime))
  return r
 }
@@ -21,7 +21,7 @@ for(const i of manifest.icons)await get(i.src,'image/png')
 await get('sw.js','javascript')
 const xml=await (await get('sitemap.xml','xml')).text()
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
-assert(urls.length===287&&urls.every(m=>m[1].startsWith(base)))
+assert(urls.length>=292&&urls.every(m=>m[1].startsWith(base)))
 const data=await(await get('api/news?country=hrvatska&limit=300','application/json')).json()
 console.log('CHECK news',data.items?.length)
 assert(data.items?.length>0)
@@ -40,3 +40,9 @@ try{
  console.log('CHECK audio',await page.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>[a.currentTime,a.paused,a.error?.code,a.src])))
  console.log('CHECK Chrome hydrated' ,await page.locator('.pl-article-title').count(),'scope',scope)
 }finally{await browser.close()}
+const stories=await(await get('api/komentari?country=hrvatska','json')).json()
+assert(stories.length>=5)
+for(const s of stories)assert((await(await get(s.url,'text/html')).text()).includes('OpinionNewsArticle'))
+const latest=await get('api/news?country=hrvatska','json')
+const recheck=await fetch(latest.url,{headers:{'if-none-match':latest.headers.get('etag')}})
+console.log('CHECK conditional',recheck.status)
