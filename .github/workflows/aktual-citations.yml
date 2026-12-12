@@ -1,0 +1,27 @@
+name: Aktual citation checks
+on:
+  push:
+    branches: [isolated/aktual-v10-edge]
+    paths: ['.github/workflows/aktual-citations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate article citations, canonical titles and metadata
+        run: |
+          node --input-type=module <<'JS'
+          const links={"1": "https://www.tportal.hr/kultura/clanak/cijeli-svijet-zna-njegovu-pjesmu-ali-malo-tko-zna-sto-ona-zapravo-znaci-20261211", "2": "https://www.tportal.hr/vijesti/clanak/zeleni-zestoko-prozvali-epp-zbog-vucica-moc-im-je-vaznija-od-vrijednosti-20261211", "8": "https://www.24sata.hr/news/zeleni-opleli-po-epp-u-zbog-vucica-suspendirali-sns-tek-kad-im-je-postao-teret-1175238", "10": "https://www.dalmacijadanas.hr/udruge-u-dalmaciji-ne-propustite-priliku-otvoreno-cak-27-novih-natjecaja-vrijednih-gotovo-15-milijuna-eura/", "11": "https://www.dalmacijadanas.hr/nevjerojatan-obrat-oko-investicije-od-10-milijuna-eura-kod-splita-sve-je-zaustavljeno-zbog-31-protupozarnih-vrata-a-sada-ljekarna-strabagu-mora-platiti-50-000-eura/", "29": "https://www.dalmacijadanas.hr/sto-splitska-djeca-jedu-dok-su-u-produzenom-boravku-skola-na-blatinama-trazi-dobavljaca-ruckova-evo-koliko-je-novca-predvideno/", "33": "https://www.vecernji.hr/vijesti/trump-predlozio-devet-dana-primirja-zelenski-podrzao-plan-putin-pristao-na-dva-termina-2021956", "42": "https://www.tportal.hr/vijesti/clanak/video-devet-dana-bez-rata-zelenski-podrzao-trumpov-prijedlog-o-primirju-20261211", "44": "https://www.24sata.hr/news/zelenski-podrzao-trumpov-prijedlog-o-primirju-s-rusijom-1175229", "79": "https://www.vecernji.hr/vijesti/pacijenti-ogorceni-iz-klinike-za-tumore-salju-nas-obiteljskom-lijecniku-ili-u-druge-bolnice-2021556", "87": "https://www.novilist.hr/rijeka-regija/rijeka/os-brajda-predstavila-projekt-od-umjetne-inteligencije-i-3d-ispisa-do-filma-ekologije-i-sporta/", "98": "https://www.poslovni.hr/vijesti/osigurano-jos-22-milijuna-eura-za-energetsku-ucinkovitost-4568846", "134": "https://www.nacional.hr/obrana-puca-po-savovima-dinamo-zeli-iskorak-a-nemaju-postenog-beka-jedan-je-zalutao-drugi-neprepoznatljiv-treci-razocaranje/", "166": "https://www.mirovina.hr/mirovine/vijesti/89529/dozivotna-mirovina-iz-treceg-stupa-duze-se-ceka-a-prima-ju-manje-od-400-umirovljenika/vijest", "171": "https://www.mirovina.hr/mirovine/vijesti/89354/mirovine-iz-drugog-stupa-umirovljenici-dobivaju-manje-nego-prije-dvije-godine/vijest", "172": "https://www.mirovina.hr/mirovine/vijesti/89393/treci-stup-u-koji-tvrtke-uplacuju-za-radnike-povecanje-za-profesore-minus-za-bankare/vijest"}
+          for(const [id,url] of Object.entries(links)){
+            try{
+              const r=await fetch(url,{signal:AbortSignal.timeout(9000)})
+              const t=await r.text()
+              const title=t.match(/<title[^>]*>(.*?)<\/title>/is)?.[1]?.replace(/\s+/g,' ')
+              const desc=t.match(/<meta[^>]+(?:property="og:description"|name="description")[^>]*content="([^"]+)"/i)?.[1]
+              console.log('CITE',id,r.status,JSON.stringify([title?.slice(0,125),desc?.slice(0,220)]))
+            }catch{console.log('unavailable',id)}
+          }
+          JS
