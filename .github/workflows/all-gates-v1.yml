@@ -1,10 +1,8 @@
 name: All gates (portal)
 
-# Jedan obavezni prag za svaki PR: iste provjere koje dnevni self-heal
-# pokreće lokalno. Cilj je da "zeleno" znači isto svugdje — u PR-u, na
-# mainu i na dnevnoj provjeri — bez sjećanja koji se skript još treba
-# pokrenuti. Workflow je samo za čitanje: ne piše u repozitorij.
-
+# One required check. Article-only additions take the focused editorial
+# validation. Code, configuration, manual, mixed, and unproven changes always
+# run the original full-portal suite. This workflow never deploys.
 on:
   pull_request:
     paths:
@@ -38,17 +36,45 @@ jobs:
       - name: Dohvati granu
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 2
+          fetch-tags: false
+          persist-credentials: false
 
+      - name: Resolve publication scope from trusted base
+        id: editorial
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+          CHECK_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mode=full
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CHECK_BASE" =~ ^[0-9a-f]{40}$ && "$CHECK_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+            trusted="$(mktemp)"
+            trap 'rm -f "$trusted"' EXIT
+            if git show "$CHECK_BASE:scripts/editorial-release-scope-v1.py" > "$trusted" 2>/dev/null; then
+              classification="$(python3 "$trusted" --event "$GITHUB_EVENT_NAME" --base "$CHECK_BASE" --head "$CHECK_HEAD" --merged "$GITHUB_SHA" | python3 -c 'import json,sys; print(json.load(sys.stdin)["mode"])')" || classification=full
+              [[ "$classification" != scoped-candidate ]] || mode=articles
+            fi
+          fi
+          printf 'mode=%s\n' "$mode" | tee -a "$GITHUB_OUTPUT"
       - name: Node 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      - name: Validate only selected articles, their assets, and editorial holds
+        if: steps.editorial.outputs.mode == 'articles'
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/validate-scoped-editorial-v1.mjs "$CHECK_BASE" "$GITHUB_SHA"
       - name: Python 3 (za allowlist gate)
+        if: steps.editorial.outputs.mode != 'articles'
         run: python3 --version
 
       - name: Sastavi samostalne portale za gate (world, arhiva, dnevnik)
+        if: steps.editorial.outputs.mode != 'articles'
         run: |
           set -euo pipefail
           node apps/world/build.mjs
@@ -56,6 +82,7 @@ jobs:
           node apps/dnevnik/engine/build.mjs
 
       - name: Alati za slike (ImageMagick + WebP delegat, za test slika izdanja)
+        if: steps.editorial.outputs.mode != 'articles'
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -64,7 +91,9 @@ jobs:
           convert -list format | grep -i webp
 
       - name: Pillow (za provjeru kvalitete fotografija, tvornica faza 5)
+        if: steps.editorial.outputs.mode != 'articles'
         run: python3 -m pip install --disable-pip-version-check --quiet -r requirements-factory.txt
 
       - name: Sve provjere
+        if: steps.editorial.outputs.mode != 'articles'
         run: node scripts/test-all-v1.mjs

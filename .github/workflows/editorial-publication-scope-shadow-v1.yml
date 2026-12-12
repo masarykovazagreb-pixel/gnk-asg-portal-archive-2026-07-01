@@ -1,0 +1,31 @@
+name: Editorial publication scope (shadow)
+# Reports an exact additive candidate. This never approves, deploys or changes All Gates.
+on:
+  pull_request:
+    paths:
+      - 'apps/portal/**'
+      - 'content/factory-queue/**'
+      - 'scripts/editorial-release-scope-v1.py'
+      - 'scripts/test-editorial-release-scope-v1.py'
+      - '.github/workflows/editorial-publication-scope-shadow-v1.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          fetch-tags: false
+          persist-credentials: false
+      - name: Test fail-closed classification
+        run: python3 scripts/test-editorial-release-scope-v1.py
+      - name: Observe scope without changing the release decision
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+          CHECK_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/editorial-release-scope-v1.py --event "${GITHUB_EVENT_NAME}" --base "${CHECK_BASE}" --head "${CHECK_HEAD}" --merged "${GITHUB_SHA}" | tee -a "${GITHUB_STEP_SUMMARY}"
