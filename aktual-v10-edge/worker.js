@@ -1,6 +1,6 @@
 import {authorize,sections} from './press.js'
 export {Press} from './press.js'
-import {article,links,block,expand} from './display.js'
+import {article,photoPage,block,expand} from './display.js'
 import archiveStories from './editorial.json'
 import indexNow from './indexnow.json'
 import {cards,render,syndicate,editionLinks} from './opinion.js'
@@ -43,6 +43,11 @@ async function serve(request,env){
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
   if(p==='izdanja.json')return asset('/izdanja.json','application/json')
+  const slide=p.match(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/slika-([1-6])\/$/)
+  if(slide){
+    const row=await press().read(path.slice(0,-8))
+    return row?photoPage(JSON.parse(row),Number(slide[2])-1):new Response(null,{status:404})
+  }
   const im=p.match(/^slike\/([a-f0-9]{64})-([0-5])\.webp$/)
   if(im){
     const chunks=await press().image(im[1],Number(im[2]))

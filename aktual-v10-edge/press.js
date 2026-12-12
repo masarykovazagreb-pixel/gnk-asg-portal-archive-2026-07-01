@@ -40,7 +40,9 @@ export async function authorize(req){
  if(body.length>16000000)return null
  const pub=await crypto.subtle.importKey('spki',bytes(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,bytes(req.headers.get('x-signature')),encode('aktual-v2\n'+t+'\n'+body)))return null
- return {data:JSON.parse(body),agent:!!user.agent,admin:user.admin===true,device:await hash(key)}
+ const parsed=JSON.parse(body)
+ if(user.session&&!user.agent&&parsed.action!=='status'&&!user.approved?.includes(await hash(body)))return null
+ return {data:parsed,agent:!!user.agent,admin:user.admin===true,device:await hash(key)}
 }
 export class Press extends DurableObject{
  constructor(ctx,env){
@@ -94,7 +96,7 @@ export class Press extends DurableObject{
   check(!old.some(a=>norm(a.title)===norm(title)||a.url===url||norm(a.paragraphs.join(' '))===norm(body)),'Duplikat')
   check(!this.db.exec('SELECT id FROM posts WHERE headline=? OR digest=?',norm(title),digest).toArray().length,'Duplikat naslova ili teksta')
   const next=await this.ctx.storage.getAlarm()
-  await this.ctx.storage.setAlarm(Math.min(next||Infinity,Math.max(Date.now()+2000,at)))
+  await this.ctx.storage.setAlarm(Math.min(next||Infinity,Math.max(Date.now()+15000,at)))
   this.ctx.storage.transactionSync(()=>{
    this.db.exec('INSERT INTO posts(id,url,headline,digest,at,meta,body,device) VALUES(?,?,?,?,?,?,?,?)',id,url,norm(title),digest,at,JSON.stringify(meta),JSON.stringify(detail),device)
    blobs.forEach((b,n)=>{for(let j=0;j<b.length;j+=900000)this.db.exec('INSERT INTO photos VALUES(?,?,?)',id,n*10+j/900000,b.slice(j,j+900000).buffer)})
@@ -103,10 +105,10 @@ export class Press extends DurableObject{
  }
  async alarm(){
   if(release==='local')return
-  const rows=this.db.exec('SELECT posts.url,coalesce(attempt,0) attempt FROM posts LEFT JOIN retries USING(url) WHERE hidden=0 AND at<=? AND (idx=0 OR due<=?) LIMIT 100',Date.now(),Date.now()).toArray()
+  const rows=this.db.exec('SELECT posts.url,posts.meta,coalesce(attempt,0) attempt FROM posts LEFT JOIN retries USING(url) WHERE hidden=0 AND at<=? AND (idx=0 OR due<=?) LIMIT 100',Date.now(),Date.now()).toArray()
   if(rows.length){
    const key=indexNow.key
-   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:'gnk-asg.hr',key,keyLocation:host+root+key+'.txt',urlList:rows.map(x=>host+x.url)}),signal:AbortSignal.timeout(10000)}).catch(()=>null)
+   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:'gnk-asg.hr',key,keyLocation:host+root+key+'.txt',urlList:rows.flatMap(x=>[host+x.url,...JSON.parse(x.meta).images.map((_,n)=>host+x.url+'slika-'+(n+1)+'/')])}),signal:AbortSignal.timeout(10000)}).catch(()=>null)
    const status=r?.status||503
    const wait=r?.headers.get('retry-after')
    const after=wait?(Number(wait)*1000||Date.parse(wait)-Date.now()||0):0
@@ -114,13 +116,13 @@ export class Press extends DurableObject{
     for(const row of rows){
      this.db.exec('UPDATE posts SET idx=? WHERE url=?',status,row.url)
      if((status===429||status>=500)&&row.attempt<5){
-      const due=Date.now()+Math.max(after,300000*2**row.attempt)
+      const due=Math.ceil((Date.now()+Math.max(after,300000*2**row.attempt))/60000)*60000
       this.db.exec('INSERT OR REPLACE INTO retries VALUES(?,?,?)',row.url,due,row.attempt+1)
      }else this.db.exec('DELETE FROM retries WHERE url=?',row.url)
     }
    })
   }
   const next=this.db.exec('SELECT min(t) t FROM (SELECT min(at) t FROM posts WHERE idx=0 AND hidden=0 UNION ALL SELECT min(due) FROM retries)').one().t
-  if(next)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,next))
+  if(next)await this.ctx.storage.setAlarm(Math.max(Date.now()+15000,next))
  }
 }

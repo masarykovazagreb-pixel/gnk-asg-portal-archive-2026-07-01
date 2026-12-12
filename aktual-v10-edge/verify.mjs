@@ -173,6 +173,15 @@ function imageGroups(content){
 }
 assert.deepEqual(imageGroups(photoMap).filter(([,imgs])=>!imgs.every(i=>i.includes('gnk-asg.hr/aktual/slike/'))),imageGroups(listedPhotoMap))
 console.log('CHECK V10 image sitemap unique pages and unchanged declared image groups')
+const dynamicPhotos=imageGroups(photoMap).filter(([url])=>/\/slika-[1-6]\/$/.test(url))
+for(const [url] of dynamicPhotos.slice(0,3)){
+ assert(xml.includes('<loc>'+url+'</loc>'))
+ const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000)})
+ assert.equal(r.status,200)
+ const html=await r.text()
+ assert(html.includes('rel="canonical" href="'+url+'"')&&html.includes('"@type":"ImageObject"')&&html.includes('name="geo.region"'))
+}
+console.log('CHECK V2 photo pages listed',dynamicPhotos.length)
 for(const slug of ['adria-bank-project-update','gnk-asg-504-milijuna-eura-prihoda']){
   const url=base+slug+'/'
   const archived=await(await get(slug+'/','text/html')).text()

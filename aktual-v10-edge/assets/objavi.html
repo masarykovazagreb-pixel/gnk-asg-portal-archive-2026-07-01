@@ -101,6 +101,7 @@ async function monitor(){
  if(a.hidden)continue
  if(Date.parse(a.date)<=Date.now()){
  const link=add(el,'a',' Otvori članak');link.href=a.url
+ for(let j=1;j<=a.images.length;j++){const slide=a.url+'slika-'+j+'/';const imageLink=add(el,'a',' · Slika '+j+(xml.includes('<loc>'+location.origin+slide+'</loc>')?' ✓':''));imageLink.href=slide}
  const r=await fetch(a.url,{cache:'no-store'})
  add(el,'p',(r.ok&&(await r.text()).includes('href="'+location.origin+a.url+'"')?'Javno dostupno':'Provjera nije prošla')+' · Sitemap '+(xml.includes('<loc>'+location.origin+a.url+'</loc>')?'da':'ne'))
  }
