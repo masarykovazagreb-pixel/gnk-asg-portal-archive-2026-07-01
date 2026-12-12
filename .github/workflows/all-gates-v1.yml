@@ -1,13 +1,13 @@
 name: All gates (portal)
 
-# Jedan obavezni prag za svaki PR: iste provjere koje dnevni self-heal
-# pokreće lokalno. Cilj je da "zeleno" znači isto svugdje — u PR-u, na
-# mainu i na dnevnoj provjeri — bez sjećanja koji se skript još treba
-# pokrenuti. Workflow je samo za čitanje: ne piše u repozitorij.
+# Isti obvezni status za oba toka. Samo aditivni urednički red prolazi
+# ciljanu provjeru sadržaja; kod, predlošci, konfiguracija i ručni
+# zahtjevi uvijek zadržavaju sve postojeće provjere portala. Workflow ne piše.
 
 on:
   pull_request:
     paths:
+      - 'content/factory-queue/**'
       - 'apps/portal/**'
       - 'apps/region/**'
       - 'apps/kanal/**'
@@ -38,17 +38,48 @@ jobs:
       - name: Dohvati granu
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 2
+          fetch-tags: false
+          persist-credentials: false
+
+      - name: Identify the release scope on the exact candidate
+        id: scope
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          scope=portal
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CHECK_BASE" =~ ^[a-f0-9]{40}$ ]] &&
+             [[ "$(git rev-parse --verify HEAD^1 2>/dev/null || true)" == "$CHECK_BASE" ]]; then
+            git diff --name-only --no-renames -z "$CHECK_BASE" HEAD > "$RUNNER_TEMP/gates-changed-paths"
+            mapfile -d '' -t changed < "$RUNNER_TEMP/gates-changed-paths"
+            if (( ${#changed[@]} > 0 )); then
+              scope=editorial
+              for file in "${changed[@]}"; do
+                if [[ "$file" != content/factory-queue/* ]]; then scope=portal; break; fi
+              done
+            fi
+          fi
+          printf 'scope=%s\n' "$scope" >> "$GITHUB_OUTPUT"
 
       - name: Node 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      - name: Editorial intake without rechecking the portal
+        if: steps.scope.outputs.scope == 'editorial'
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-editorial-intake-v1.mjs "$CHECK_BASE"
+
       - name: Python 3 (za allowlist gate)
+        if: steps.scope.outputs.scope != 'editorial'
         run: python3 --version
 
       - name: Sastavi samostalne portale za gate (world, arhiva, dnevnik)
+        if: steps.scope.outputs.scope != 'editorial'
         run: |
           set -euo pipefail
           node apps/world/build.mjs
@@ -56,6 +87,7 @@ jobs:
           node apps/dnevnik/engine/build.mjs
 
       - name: Alati za slike (ImageMagick + WebP delegat, za test slika izdanja)
+        if: steps.scope.outputs.scope != 'editorial'
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -64,7 +96,9 @@ jobs:
           convert -list format | grep -i webp
 
       - name: Pillow (za provjeru kvalitete fotografija, tvornica faza 5)
+        if: steps.scope.outputs.scope != 'editorial'
         run: python3 -m pip install --disable-pip-version-check --quiet -r requirements-factory.txt
 
       - name: Sve provjere
+        if: steps.scope.outputs.scope != 'editorial'
         run: node scripts/test-all-v1.mjs

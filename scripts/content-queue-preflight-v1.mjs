@@ -46,6 +46,7 @@ export function readDeskCover(root,html){
   const intake='content/factory-queue/assets/desk/'+digest+'.webp';
   const candidate=fs.existsSync(file(root,intake))?intake:target;
   if(!fs.existsSync(file(root,candidate)))throw new Error('missing desk cover: '+digest);
+  if(!fs.lstatSync(file(root,candidate)).isFile())throw new Error('desk cover must be a regular file');
   const bytes=fs.readFileSync(file(root,candidate));
   if(bytes.length<16||bytes.length>5*1024*1024||bytes.toString('ascii',0,4)!=='RIFF'
     ||bytes.toString('ascii',8,12)!=='WEBP'||bytes.readUInt32LE(4)!==bytes.length-8
@@ -78,7 +79,7 @@ function heldSlugs(root){
   return slugs;
 }
 
-export function preflightContentQueue({root=process.cwd(),now=new Date(process.env.ASG_EDITORIAL_NOW||Date.now())}={}){
+export function preflightContentQueue({root=process.cwd(),now=new Date(process.env.ASG_EDITORIAL_NOW||Date.now()),intakeIds=null}={}){
   const queue=readJson(root,'content/factory-queue/queue.json');
   const state=readJson(root,'apps/portal/data/content-queue-state.json');
   const registry=readJson(root,'apps/portal/data/editorial-registry.json');
@@ -100,7 +101,7 @@ export function preflightContentQueue({root=process.cwd(),now=new Date(process.e
 
   const skipped=new Set(queue.skipped);
   const due=queue.items.filter(item=>item&&!skipped.has(item.id)&&!Object.hasOwn(state.published,item.id)
-    &&(item.date<date||(item.date===date&&item.time<=time)));
+    &&(intakeIds instanceof Set?intakeIds.has(item.id):(item.date<date||(item.date===date&&item.time<=time))));
   const held=heldSlugs(root);
   const registryRoutes=new Set(registry.items.flatMap(item=>[item?.path,item?.url].filter(Boolean)));
   const dueRoutes=new Set();
