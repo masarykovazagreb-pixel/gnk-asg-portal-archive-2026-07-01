@@ -3,7 +3,8 @@
  * AKTUAL MEDIA REGIONAL — generator stranica.
  *
  * Ulaz:  apps/region/data/<kanal>.json  (zapisuje engine/daily.mjs)
- * Izlaz: apps/region/site/<kanal>/**    (statične stranice za Cloudflare Pages)
+ * Izlaz: apps/portal/kanal/<kanal>/** (kanonska statika za Workers ASSETS)
+ *        apps/region/site/<kanal>/** (odvojeni Pages preusmjerivači)
  *
  * Svaka stranica dobiva: title, description, canonical, robots, hreflang,
  * Open Graph, Twitter card, JSON-LD, vidljive hashtagove i poveznicu na
@@ -16,6 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWithdrawnItem } from './withdrawals.mjs';
+import { assertCityArchivePublishable, cityArchiveSlug, readCitySitemap, withCityArchiveLock, writeAbsentCityArtifact, writeMergedCitySitemap } from './archive-additive-v1.mjs';
 import { esc, longDate, shortDate, stampLocal, slugify, isoWeek, themeFor, scoreFromTitle, truncate, safeJson } from './lib.mjs';
 import { t, ANALYSIS } from '../src/strings.mjs';
 import { logoFor, logoAlternate, channelLogoSlug, LOGO_W, LOGO_H } from './brand.mjs';
@@ -1182,7 +1184,7 @@ ${i.tags.map((tg) => `<category>${esc(tg)}</category>`).join('\n')}
   writeFileSync(join(dir, 'llms.txt'), `# ${channel.title}\n\n> ${strings.aboutText}\n\nIzdavač: AKTUAL MEDIA d.o.o. · Urednik: Nermin Sefić · Direktor: Nermin Sefić · Kontakt: ${CONTACT}\nJezik: ${channel.lang} · Zemlja: ${channel.country} · Grad: ${channel.city}\nStatus: automatski sastavljeni osvrti na način izvještavanja; izvornici su povezani.\n\n## Izvori\n${channel.sources.map((s) => `- ${s.name}`).join('\n')}\n\n## Stranice\n- ${channel.base}\n- ${url(channel, 'mravinjak/')}\n- ${url(channel, 'izvori/')}\n- ${url(channel, 'metodologija/')}\n- ${url(channel, 'en/')} (English overview)\n- ${url(channel, 'feed.json')}\n- ${url(channel, 'exchange.json')} (razmjena naslova s drugih webova mreže)\n- ${url(channel, 'sitemap.xml')}\n- ${HUB}\n`);
 }
 
-function writeSitemap(channel, data) {
+function writeSitemap(channel, data, dir, previous) {
   const urls = [
     { loc: channel.base, priority: '1.0' },
     { loc: url(channel, 'mravinjak/'), priority: '0.7' },
@@ -1200,7 +1202,7 @@ function writeSitemap(channel, data) {
 ${urls.map((u) => `<url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod.slice(0, 10)}</lastmod>` : ''}<changefreq>${u.loc === channel.base ? 'hourly' : 'weekly'}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `;
-  writeFileSync(join(SITE, channel.id, 'sitemap.xml'), xml);
+  writeMergedCitySitemap(dir, channel.base, previous, xml);
 }
 
 /* ---------- javni poziv ---------- */
@@ -1341,6 +1343,10 @@ ${footer(channel, strings)}`;
 }
 
 export function buildChannel(channel) {
+  return withCityArchiveLock(APP, channel.id, () => buildLockedChannel(channel));
+}
+
+function buildLockedChannel(channel) {
   buildShellCache = new Map();
   buildFrameCache = new WeakMap();
   const strings = t(channel.lang).ui;
@@ -1356,7 +1362,9 @@ export function buildChannel(channel) {
   };
 
   const dir = join(SITE, channel.id);
-  if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+  assertCityArchivePublishable(dir, isWithdrawnItem);
+  const previousSitemap = readCitySitemap(dir, channel.base);
+  const articlePaths = new Map(data.items.map((item) => [item, `clanak/${cityArchiveSlug(item.slug)}/index.html`]));
   mkdirSync(join(dir, 'assets'), { recursive: true });
 
   const write = (path, html) => {
@@ -1366,7 +1374,9 @@ export function buildChannel(channel) {
   };
 
   write('index.html', homePage(channel, strings, data));
-  for (const item of data.items) write(`clanak/${item.slug}/index.html`, articlePage(channel, strings, item, data.items));
+  for (const [item, path] of articlePaths) {
+    writeAbsentCityArtifact(join(dir, path), () => articlePage(channel, strings, item, data.items));
+  }
 
   const byTheme = new Map();
   for (const item of data.items) {
@@ -1468,14 +1478,14 @@ ${footer(channel, strings)}`;
   }));
 
   ensureAuthorPortrait(AUTHOR_PORTRAIT, dir);
-  writeFileSync(join(dir, 'assets', 'region.css'), `${CSS}\n${MESH_CSS}\n${SPIDER_CSS}\n${HOUSE_CSS}\n${EXCHANGE_CSS}\n${EDITORIAL_INDEX_CSS}\n${IMPRESSUM_CSS}\n${AUTHOR_BAND_CSS}\n${KANAL_DESIGN_V2_CSS}`);
-  writeFileSync(join(dir, 'assets', 'spiderweb-v1.js'), SPIDER_JS);
+  writeAbsentCityArtifact(join(dir, 'assets', 'region.css'), () => `${CSS}\n${MESH_CSS}\n${SPIDER_CSS}\n${HOUSE_CSS}\n${EXCHANGE_CSS}\n${EDITORIAL_INDEX_CSS}\n${IMPRESSUM_CSS}\n${AUTHOR_BAND_CSS}\n${KANAL_DESIGN_V2_CSS}`);
+  writeAbsentCityArtifact(join(dir, 'assets', 'spiderweb-v1.js'), () => SPIDER_JS);
 
   writeLegacyRedirect(channel);
-  writeFileSync(join(dir, 'assets', 'favicon.svg'), favicon());
+  writeAbsentCityArtifact(join(dir, 'assets', 'favicon.svg'), favicon);
   /* Manifest po izdanju: instalirana ikona vodi na to izdanje, na njegovu
      adresu i u njegovu boju — isto pravilo kao na devet svjetskih portala. */
-  writeFileSync(join(dir, 'manifest.webmanifest'), safeJson({
+  writeAbsentCityArtifact(join(dir, 'manifest.webmanifest'), () => safeJson({
     id: `/kanal/${channel.id}/`,
     name: `${channel.title} — AKTUAL MEDIA`,
     short_name: channel.city,
@@ -1493,7 +1503,7 @@ ${footer(channel, strings)}`;
     ]
   }));
   writeFeed(channel, strings, data);
-  writeSitemap(channel, data);
+  writeSitemap(channel, data, dir, previousSitemap);
   /* Razmjena je i strojno čitljiva: svaki kanal uz stranicu nosi isti popis
      tuđih naslova koji prikazuje, pa ga drugi webovi mogu čitati i onda kad
      HTML nije dostupan. */
