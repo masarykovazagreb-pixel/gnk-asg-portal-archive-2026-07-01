@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapis arhitektonske odluke: kako sačuvati razlog, a ne samo rezultat | Aktual Media</title>
+<meta name="description" content="Kratki zapis arhitektonske odluke čuva kontekst, odabrano rješenje i njegove posljedice. Evo što treba uključiti da ostane koristan.">
+<meta name="author" content="Redakcija Aktual Media">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gnk-asg.hr/objave/zapisi-arhitektonskih-odluka-adr/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="Aktual Media">
+<meta property="og:url" content="https://gnk-asg.hr/objave/zapisi-arhitektonskih-odluka-adr/">
+<meta property="og:title" content="Zapis arhitektonske odluke: kako sačuvati razlog, a ne samo rezultat">
+<meta property="og:description" content="Kratki zapis arhitektonske odluke čuva kontekst, odabrano rješenje i njegove posljedice. Evo što treba uključiti da ostane koristan.">
+<meta property="og:image" content="https://gnk-asg.hr/assets/editorial/transparent-governance.svg">
+<meta property="og:image:alt" content="Urednička ilustracija za zapis odluka">
+<meta property="article:modified_time" content="2026-12-12T17:21:22Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zapis arhitektonske odluke: kako sačuvati razlog, a ne samo rezultat">
+<meta name="twitter:description" content="Kratki zapis arhitektonske odluke čuva kontekst, odabrano rješenje i njegove posljedice. Evo što treba uključiti da ostane koristan.">
+<meta name="twitter:image" content="https://gnk-asg.hr/assets/editorial/transparent-governance.svg">
+<meta name="twitter:image:alt" content="Urednička ilustracija za zapis odluka">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zapis arhitektonske odluke: kako sačuvati razlog, a ne samo rezultat","description":"Kratki zapis arhitektonske odluke čuva kontekst, odabrano rješenje i njegove posljedice. Evo što treba uključiti da ostane koristan.","mainEntityOfPage":"https://gnk-asg.hr/objave/zapisi-arhitektonskih-odluka-adr/","url":"https://gnk-asg.hr/objave/zapisi-arhitektonskih-odluka-adr/","inLanguage":"hr","image":["https://gnk-asg.hr/assets/editorial/transparent-governance.svg"],"author":{"@type":"Organization","name":"Redakcija Aktual Media"},"publisher":{"@type":"Organization","name":"Aktual Media"},"dateModified":"2026-12-12T17:21:22Z","citation":["https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/faq.html","https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/best-practices.html"]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b1720;background:#fff;font:1rem/1.65 system-ui,sans-serif}main,nav{max-width:48rem;margin:auto;padding:1rem}header{border-top:5px solid #981d29;border-bottom:1px solid #ddd}h1{line-height:1.13;font-size:clamp(2rem,7vw,3rem)}a{color:#851825;text-underline-offset:.2em}p{max-width:68ch}figure{margin:1rem 0}img{display:block;max-width:100%;height:auto}figcaption,.note{font-size:.875rem;color:#514651}footer{border-top:1px solid #ddd;margin-top:2rem}
+</style>
+</head>
+<body>
+<header><nav aria-label="Navigacija"><a href="/aktual/">Aktual Media</a> · <a href="/objave/">Objave</a></nav></header>
+<main><article>
+<h1>Zapis arhitektonske odluke: kako sačuvati razlog, a ne samo rezultat</h1>
+<p>Kratki zapis arhitektonske odluke čuva kontekst, odabrano rješenje i njegove posljedice. Evo što treba uključiti da ostane koristan.</p>
+<p>Redakcija Aktual Media</p>
+<p class="note">Urednički prerađeno izdanje na izvornoj adresi. Datum prvotne objave nije potvrđen.</p>
+<figure><img src="https://gnk-asg.hr/assets/editorial/transparent-governance.svg" alt="Urednička ilustracija za zapis odluka"><figcaption>Urednička ilustracija · Aktual Media</figcaption></figure>
+<h2>Kad kôd pamti što, ali ne i zašto</h2>
+<p>Kad novi član tima naslijedi sustav, iz koda često može doznati što aplikacija radi. Teže je doznati zašto je tim izabrao upravo to rješenje i koje je druge mogućnosti razmatrao. Dok su svi sudionici još u timu, odgovor se može dobiti razgovorom. Kad se ljudi ili odgovornosti promijene, ostaje nagađanje. Kratak zapis arhitektonske odluke, poznat kao ADR, daje odgovor koji ne ovisi o sjećanju sa sastanka.</p>
+<h2>Što zapis treba sadržavati</h2>
+<p>AWS u svojem vodiču kao minimum navodi kontekst, odluku i njezine posljedice. Kontekst opisuje problem i ograničenja u trenutku odlučivanja. Odluka kaže što je odabrano, bez općenitih formulacija. Posljedice navode što se time dobiva i koji posao ili rizik ostaje timu. Korisno je dodati barem jednu razmotrenu mogućnost i rečenicu kojom se objašnjava zašto nije prihvaćena.</p>
+<p>Dobar zapis može stati na jednu stranicu. Započnite pitanjem koje je trebalo riješiti, zatim navedite datum odluke, njezino stanje i tim koji je za nju odgovoran. Čitatelj bi iz naslova trebao znati što je odlučeno, a iz prve dvije rečenice zašto mu je to važno. Ako se odluka oslanja na mjerenje ili izvještaj, povežite izvor umjesto da u zapis kopirate cijeli dokument. Tako ga je lakše provjeriti kad se pojavi nova činjenica.</p>
+<h2>Primjer: zajednička ili odvojene baze</h2>
+<p>Zamislimo tim koji mora odlučiti hoće li dvije nove usluge koristiti zajedničku bazu ili dvije odvojene. Zajednička baza može pojednostavniti početno održavanje, dok odvojene baze mogu olakšati neovisne promjene dvaju timova. To nisu zaključci koji vrijede za svaki sustav. U zapisu je važno navesti zbog čega u ovom primjeru prvi cilj ima prednost, što zajednička baza otežava i tko će provjeriti je li početna pretpostavka i dalje točna.</p>
+<p>Ako prednosti ovise o jednom timu, zapišite tu pretpostavku. Možda nakon podjele vlasništva nad sustavom dva tima trebaju objavljivati promjene neovisno. To je dobar povod za pregled odluke, a ne razlog da se stara odluka naknadno prikaže kao pogrešna. Zapis treba objasniti što je bilo razumno s tada dostupnim informacijama i koji bi novi uvjeti promijenili izbor.</p>
+<h2>Kad odluka više ne vrijedi</h2>
+<p>Nemojte prepisivati stari zapis tako da više ne odražava okolnosti u kojima je nastao. AWS preporučuje da se stari zapis označi zamijenjenim i poveže s novim. Time je kasnijem čitatelju jasno što trenutno vrijedi i kako se do toga došlo. Važno je da poveznica radi u oba smjera: stari zapis pokazuje gdje nastaviti čitati, a novi čuva vezu s prethodnom odlukom.</p>
+<p>Nije potrebno pisati ovakav zapis za svaku malu promjenu. Dobar trenutak za ADR je odluka koju bi kasnije bilo skupo promijeniti ili čiji će učinak osjetiti više timova. Nađite ga tamo gdje budući čitatelj traži informacije o sustavu. Ako tim koristi popis odluka, neka u njemu jasno razlikuje prijedloge od prihvaćenih i zamijenjenih odluka.</p>
+<h2>Kako početi bez dodatne birokracije</h2>
+<p>Odaberite jednu odluku koju upravo donosite i iskušajte jednostavan predložak: pitanje, kontekst, odabrana mogućnost, posljedice i datum za ponovnu procjenu ako je potreban. Zamolite kolegu koji nije sudjelovao da pročita zapis i objasni zašto je tim napravio taj izbor. Ako ne može, dodajte rečenicu koja nedostaje. Takva provjera obično je korisnija od uvođenja dužeg obrasca koji će svi ispuniti, a nitko poslije čitati.</p>
+<p>Predložak drži odluke usporedivima, ali ne smije sakriti dvojbe. Ako izbor ovisi o procjeni, recite kako biste provjerili je li se ona pokazala točnom. Ako postoji neslaganje, napišite u čemu je i kada ga ima smisla ponovno razmotriti.</p>
+<footer><h2>Izvori</h2><ul><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/faq.html">AWS: česta pitanja o ADR zapisima</a></li><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/best-practices.html">AWS: najbolje prakse za ADR zapise</a></li></ul><h2>Povezano</h2><ul><li><a href="https://gnk-asg.hr/komentari/dokument-koji-nitko-ne-cita/">Dokument koji nitko ne čita</a></li><li><a href="https://gnk-asg.hr/komentari/dokument-bez-datuma-i-autora-tesko-je-provjeriti/">Zašto su datum i autor važni za provjeru</a></li><li><a href="https://gnk-asg.hr/komentari/revizijski-trag-ai-odluke-jednako-je-vazan-kao-i-sama-odluka/">Revizijski trag odluke</a></li><li><a href="https://gnk-asg.hr/objave/upravljanje-rizikom-modela-u-poslovnim-odlukama/">Upravljanje rizikom modela</a></li><li><a href="https://gnk-asg.hr/objave/sljedivost-odluka-uprave-i-nadzora/">Sljedivost odluka uprave i nadzora</a></li></ul></footer>
+</article></main>
+</body></html>

@@ -17,11 +17,11 @@ on:
         default: false
         type: boolean
       release_mode:
-        description: Use Zagreb archive only for a reviewed additive restoration
+        description: Choose the reviewed additive restoration scope or full deploy
         required: false
         default: full
         type: choice
-        options: [full, zagreb_archive]
+        options: [full, zagreb_archive, editorial_restore]
       baseline_worker_version:
         description: Exact existing 100 percent active version available for rollback
         type: string
@@ -43,7 +43,7 @@ on:
         type: string
         required: false
       expected_xml_sha256:
-        description: Reviewed content SHA-256 of exact city sitemap
+        description: Reviewed content SHA-256 of exact scoped sitemap
         type: string
         required: false
 
@@ -110,6 +110,15 @@ jobs:
             live_manifest="$(git ls-tree "$live_sha" -- "$archive_manifest" | awk '{print $3}')"
             if [ "$candidate_manifest" != "$live_manifest" ]; then
               fail 'Pending Zagreb archive must use the exact archive-only deployment. No full deployment started.'
+            fi
+          fi
+          editorial_manifest='scripts/editorial-restore-approved-sha256.json'
+          if [ -f "$editorial_manifest" ]; then
+            [[ "${live_sha:-}" =~ ^[0-9a-f]{40}$ ]] || fail 'Cannot prove live revision before checking editorial-only dispatch'
+            candidate_manifest="$(git rev-parse "$APPROVED_SHA:$editorial_manifest")"
+            live_manifest="$(git ls-tree "$live_sha" -- "$editorial_manifest" | awk '{print $3}')"
+            if [ "$candidate_manifest" != "$live_manifest" ]; then
+              fail 'Pending editorial archive must use exact editorial-only deployment. No full deployment started.'
             fi
           fi
           echo "Exact production source authorized: $APPROVED_SHA."
@@ -491,3 +500,61 @@ jobs:
         run: |
           set -euo pipefail
           node ../../scripts/deploy-zagreb-archive-guarded.mjs
+
+  editorial-restore-production:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ADMIN_AUTH_V6' && inputs.release_mode == 'editorial_restore'
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPROVED: ${{ inputs.approved_sha }}
+      BASELINE_VERSION: ${{ inputs.baseline_worker_version }}
+      BASELINE: ${{ inputs.baseline_sha }}
+      ADDITIONS: ${{ inputs.restored_count }}
+      GUARD: ${{ inputs.reviewed_guard_sha }}
+      MANIFEST_SHA: ${{ inputs.approved_manifest_sha256 }}
+      XML_SHA: ${{ inputs.expected_xml_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 50
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate exact main, production baseline and editorial restoration only
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED" =~ ^[0-9a-f]{40}$ && "$BASELINE" =~ ^[0-9a-f]{40}$ && "$GUARD" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$XML_SHA" =~ ^[0-9a-f]{64}$ && "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ && "$ADDITIONS" =~ ^[1-9][0-9]{0,3}$ ]]
+          test "$GITHUB_SHA" = "$APPROVED"
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main' --no-tags --depth=50
+          evidence="$RUNNER_TEMP/editorial-restore"
+          mkdir -p "$evidence"
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/home.headers" -o /dev/null https://gnk-asg.hr/
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/map.headers" -o "$evidence/old.xml" https://gnk-asg.hr/editorial-sitemap.xml
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/index.headers" -o "$evidence/old-index.xml" https://gnk-asg.hr/sitemap-index.xml
+          test "$(git merge-base "$GUARD" "$APPROVED")" = "$GUARD"
+          for file in .github/workflows/deploy-admin-auth-v6.yml scripts/prepare-editorial-restore.py scripts/verify-editorial-restore.py scripts/deploy-editorial-restore.mjs; do
+            test "$(git rev-parse "$GUARD:$file")" = "$(git rev-parse "$APPROVED:$file")"
+            git show "$GUARD:$file" | cmp -s - "$file"
+          done
+          python3 scripts/prepare-editorial-restore.py "$BASELINE" "$APPROVED" "$GUARD" "$MANIFEST_SHA" "$ADDITIONS" "$evidence/home.headers" "$evidence/map.headers" "$evidence/old.xml" "$evidence/index.headers" "$evidence/old-index.xml" > "$evidence/proof.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); sys.exit(p["sha256"] != sys.argv[2])' "$evidence/proof.json" "$XML_SHA"
+      - name: Install existing locked root Worker dependencies
+        working-directory: workers/gnk-asg-direct-operator
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reconfirm protected release and publish only canonical root assets
+        working-directory: workers/gnk-asg-direct-operator
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.GNK_ASG_OPERATOR_TOKEN }}
+          TOKEN_FALLBACK: ${{ secrets.OPERATOR_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node ../../scripts/deploy-editorial-restore.mjs
