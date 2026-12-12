@@ -71,6 +71,7 @@ try{
   await page.goto(base+path,{waitUntil:'load',timeout:18000})
   const covers=page.locator('img[src^="/aktual/nermin-photos/"]')
   const expected={politika:4,sport:4,biznis:2,tehnologija:1,turizam:3,lifestyle:1,'kanal/zagreb':4}
+  await covers.evaluateAll(images=>images.forEach(img=>{img.loading='eager'}))
   const dimensions=await covers.evaluateAll(async images=>Promise.all(images.map(async img=>{
    await img.decode()
    return img.currentSrc.startsWith(location.origin+'/aktual/')&&img.naturalWidth>0&&img.getBoundingClientRect().height>0

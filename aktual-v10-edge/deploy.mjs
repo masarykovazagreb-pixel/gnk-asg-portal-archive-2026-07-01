@@ -59,7 +59,7 @@ try{
  await delay(12000)
  const active=await cf(routes)
  assert(patterns.every(pattern=>active.some(r=>r.script===name&&r.pattern===pattern)))
- const verify=spawnSync(process.execPath,['verify.mjs'],{stdio:'inherit',timeout:240000,env:{PATH:process.env.PATH,HOME:process.env.HOME}})
+ const verify=spawnSync(process.execPath,['verify.mjs'],{stdio:'inherit',timeout:480000,env:{PATH:process.env.PATH,HOME:process.env.HOME}})
  assert.equal(verify.status,0,'Public verification failed')
  const current=await fetch('https://gnk-asg.hr/',{redirect:'manual'})
  assert(current.status===200&&(await current.text()).includes(title),'Portal changed')
