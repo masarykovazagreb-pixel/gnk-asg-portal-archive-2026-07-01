@@ -90,9 +90,16 @@ export class Press extends DurableObject{
   const tags=[...new Set(['#NerminSefic','#GNKASG','#AktualMedia','#'+section,...string(d.tags||'#AktualMedia',500).split(/[ ,]+/).filter(Boolean).map(t=>'#'+t.replace(/[^\p{L}\p{N}_]/gu,''))])]
   const author=ai?'Aktual Media':string(d.author||'Nermin Sefić',120)
   const meta={url,title,lang,country,portal,type,section,route:sections[section],home:portals[portal],date:new Date(at).toISOString(),images,featured:!!d.featured,urgent:!!d.urgent,front:d.front!==false,release,ai}
+  let englishBrief
+  if(d.englishBrief){
+   check(lang==='hr'&&country==='hrvatska'&&Array.isArray(d.englishBrief)&&d.englishBrief.length===4&&sources.length>0&&ai,'Provjerite engleski sažetak')
+   englishBrief=d.englishBrief.map((s,i)=>string(s,[180,64,900,900][i]))
+   check(norm(englishBrief[0])!==norm(title)&&norm(englishBrief[2])!==norm(englishBrief[3]),'Duplikat engleskog teksta')
+   meta.englishBrief=englishBrief.slice(0,2)
+  }
   const aiGovernance=ai?{role:'deployer',usedAI:true,publicInterest:true,disclosure:{visible:true,text:'Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.'},...(agent&&d.aiGovernance?d.aiGovernance:{})}:null
   check(JSON.stringify(aiGovernance).length<5000)
-  const detail={...meta,aiGovernance,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180),description:string(d.description||(subtitle||body).slice(0,160),320)}
+  const detail={...meta,englishBrief,aiGovernance,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180),description:string(d.description||(subtitle||body).slice(0,160),320)}
   check(!old.some(a=>norm(a.title)===norm(title)||a.url===url||norm(a.paragraphs.join(' '))===norm(body)),'Duplikat')
   check(!this.db.exec('SELECT id FROM posts WHERE headline=? OR digest=?',norm(title),digest).toArray().length,'Duplikat naslova ili teksta')
   const next=await this.ctx.storage.getAlarm()

@@ -17,3 +17,15 @@
 @media(max-width:650px){.am-strip>a{flex-basis:90%;min-width:235px;font-size:13px}.am-local{padding:10px;font-size:12px}.am-temperatures{gap:4px 12px}.am-local time{font-size:12px}.am-local a{font-size:11px}.am-local,.am-own{max-width:calc(100vw - 32px)}.am-strip img{max-height:160px}}
 .am-strip img[src*="/slike/"]{object-fit:contain;background:#111b30;align-self:center;min-height:80px}
 @media(max-width:650px){.pl-root .pl-header{position:relative}.pl-root .pl-header-inner{padding:10px 14px;gap:6px}.pl-root .pl-brand-text p{max-width:205px;line-height:1.35}.pl-root .pl-country-badge{padding:5px 9px;font-size:12px}.pl-root .pl-prod-bar{padding:5px 10px;gap:4px;font-size:10px}.pl-root .pl-article-meta{flex-wrap:wrap}.pl-root .pl-article-title{overflow-wrap:anywhere}.pl-root .pl-article-img-wrap{width:102px;height:80px}}
+.pl-root .pl-chips{align-items:center;min-width:0}
+.pl-root .pl-chips .pl-chip{flex-shrink:0}
+.pl-root .pl-chips select.pl-chip{min-width:154px;max-width:215px!important}
+@media(max-width:850px){
+ .pl-root .pl-country-bar{display:grid;grid-template-columns:145px minmax(0,1fr);padding:8px 14px;gap:6px}
+ .pl-root .pl-chips:first-child{grid-column:1/-1}
+ .pl-root .pl-country-search{width:100%;min-width:0;padding:7px 8px}
+ .pl-root .pl-chip{padding:6px 11px}
+ .pl-root .pl-chips{scroll-snap-type:x proximity;padding-bottom:2px}
+ .pl-root .pl-chips>*{scroll-snap-align:start}
+ .pl-root .pl-prod-bar a{font-size:11px;line-height:1.35}
+}

@@ -19,7 +19,7 @@ const editionsEN={
 }
 const kinds={Komentar:'Comment',Kolumna:'Column',Vijest:'News',Analiza:'Analysis',Intervju:'Interview',Priopćenje:'Press release'}
 const slug=a=>a.url.slice(-13,-1)
-export const english=a=>editionsEN[slug(a)]
+export const english=a=>a.englishBrief||editionsEN[slug(a)]
 export function enPage(a){
  const [title,section,...body]=english(a),url=host+a.url+'en/',photo=host+a.images[0].path
  const schema={'@context':'https://schema.org','@type':'Article',headline:title,datePublished:a.date,inLanguage:'en',mainEntityOfPage:url,image:photo,citation:a.sources,author:{'@type':'Organization',name:'Aktual Media'},publisher:{'@type':'Organization',name:'Aktual Media'}}
@@ -34,7 +34,7 @@ export function selectDesk(list,country,en=false){
  const global=en||!regional.has(country)
  const local=[...list,...previous].filter(a=>a.front&&a.country===country&&(!en||a.lang==='en'))
  const world=global?list.filter(a=>a.front&&english(a)).map(a=>({...a,title:english(a)[0],section:english(a)[1],type:kinds[a.type],url:a.url+'en/',lang:'en'})):[]
- return [...local,...world].map(a=>({id:a.url,title:a.title,link:a.url,date:a.date,sourceId:'aktual-media',sourceName:'Aktual Media',sourceUrl:host+'/aktual/',image:a.images[0].path,category:a.type+' · '+a.section,language:a.lang,country:a.country,topics:[({medicina:'zdravlje',nauka:'znanost'})[a.route]||a.route],urgent:a.urgent,featured:a.featured}))
+ return [...local,...world].slice(0,100).map(a=>({id:a.url,title:a.title,link:a.url,date:a.date,sourceId:'aktual-media',sourceName:'Aktual Media',sourceUrl:host+'/aktual/',image:a.images[0].path,category:a.type+' · '+a.section,language:a.lang,country:a.country,topics:[({medicina:'zdravlje',nauka:'znanost'})[a.route]||a.route],urgent:a.urgent,featured:a.featured}))
 }
 export function mix(items,desk,limit,tick){
  if(!desk.length)return items.slice(0,limit)
@@ -48,7 +48,7 @@ export function mix(items,desk,limit,tick){
 }
 export function rail(desk){
  if(!desk.length)return ''
- return '<section class="am-own" aria-label="Aktual Media"><div><strong>AKTUAL MEDIA</strong><a href="/aktual/arhiva/">Arhiva ↗</a></div><div class="am-strip">'+desk.map(a=>`<a href="${esc(a.link)}" lang="${esc(a.language)}"><img src="${esc(a.image)}" alt="" loading="lazy"><span><small>${esc(a.category)} · ${a.date.slice(8,10)}.${a.date.slice(5,7)}.</small>${esc(a.title)}</span></a>`).join('')+'</div></section>'
+ return '<section class="am-own" aria-label="Aktual Media"><div><strong>AKTUAL MEDIA</strong><a href="/aktual/arhiva/">Arhiva ↗</a></div><div class="am-strip">'+desk.slice(0,18).map(a=>`<a href="${esc(a.link)}" lang="${esc(a.language)}"><img src="${esc(a.image)}" alt="" loading="lazy"><span><small>${esc(a.category)} · ${a.date.slice(8,10)}.${a.date.slice(5,7)}.</small>${esc(a.title)}</span></a>`).join('')+'</div></section>'
 }
 export function cityInfo(country){
  const [city,lat,lon,tz]=capitals[country]
@@ -80,7 +80,7 @@ export async function answer(request,press){
  let ref=new URL(host)
  try{ref=new URL(request.headers.get('referer')||host,host)}catch{}
  const en=ref.searchParams.get('lang')==='en'||/\b(weather|how|where|what|news|latest|search)\b/.test(q)
- const found=Object.keys(editions).find(k=>[k,editions[k].name,editions[k].en,capitals[k][0]].some(n=>q.includes(clean(n))))
+ const found=Object.keys(editions).find(k=>[k,editions[k].name,editions[k].en,capitals[k][0]].some(n=>(' '+q.replace(/[^\p{L}\p{N}]+/gu,' ')+' ').includes(' '+clean(n)+' ')))
  const key=found||ref.searchParams.get('country'),country=Object.hasOwn(capitals,key)?key:'hrvatska'
  const send=response=>Response.json({ok:true,response,mode:'portal-search'},{headers:{'cache-control':'no-store'}})
  if(/breaking news/.test(q))return send('U gornjoj traci prikazuju se izdvojene vijesti iz trenutačnog izdanja. Klik na naslov otvara izvor.')

@@ -54,3 +54,9 @@ Obrazac pretvara slike u WebP na 84 % kvalitete, bez povećavanja malih izvornik
 [Izvještaj za 201 izdanje](IZDANJA-2026-12-12.csv) · [Primjeri članaka i pripadajućih slika](OBJAVE-2026-12-12.md) · [Rezervni urednički obrazac](https://gnk-asg.hr/aktual/objavi/)
 
 Izvještaj je snimka javnih odgovora 12. prosinca 2026. oko 18.06 UTC. Broj kartica u prva 24 mjesta nije broj lokalno napisanih članaka. U dva retka pojavljuje se Gana, pod različitim postojećim oznakama izdanja.
+
+**Međunarodna distribucija.** Ako želite međunarodni prikaz hrvatskog AI teksta, dodajte zahtjev „Uključi provjeren engleski sažetak”. Za pripremljeni sažetak sustav stvara jedno englesko odredište s nastavkom en/ i povezuje ga s izvornikom. Izvornik i odredište dijele istu sliku. Kartice se prikazuju na međunarodnim izdanjima i u engleskoj opciji. To nije prijevod na svih 201 jezika.
+
+**Primjer poruke za ChatGPT**
+
+> OBJAVI odmah na Aktual Media, Hrvatska, rubrika Znanost, vrsta Analiza. Provjeri priložene izvore. Pripremi izvornu analizu od oko 600 riječi i provjeren engleski sažetak. Priloženu fotografiju smijemo objaviti, autor je naveden uz fotografiju. Uključi naslovnicu, bez hitnog upozorenja. Vrati javni URL članka i slike te rezultate provjera.
