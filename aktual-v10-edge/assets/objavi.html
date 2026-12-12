@@ -97,7 +97,7 @@ async function monitor(){
  const xml=await (await fetch('/aktual/sitemap.xml',{cache:'no-store'})).text()
  for(const a of rows){
  const el=add(box,'div',a.title+' · '+a.date+' · '+(a.hidden?'Povučeno':Date.parse(a.date)>Date.now()?'Zakazano':'Validirano'))
- add(el,'small',' · Deploy '+a.release+' · IndexNow '+(a.idx||'čeka'))
+ add(el,'small',' · Deploy '+a.release+' · IndexNow '+(a.idx===200?'prihvaćeno (200)':a.idx===202?'čeka provjeru (202)':a.idx?'HTTP '+a.idx:'čeka')+(a.retry?' · Ponovni pokušaj '+new Date(a.retry).toLocaleString('hr-HR'):''))
  if(a.hidden)continue
  if(Date.parse(a.date)<=Date.now()){
  const link=add(el,'a',' Otvori članak');link.href=a.url

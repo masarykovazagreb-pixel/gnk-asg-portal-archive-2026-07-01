@@ -30,23 +30,33 @@ export async function authorize(req){
  if(body.length>16000000)return null
  const pub=await crypto.subtle.importKey('spki',bytes(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,bytes(req.headers.get('x-signature')),encode('aktual-v2\n'+t+'\n'+body)))return null
- return {data:JSON.parse(body),agent:!!user.agent,device:await hash(key)}
+ return {data:JSON.parse(body),agent:!!user.agent,admin:user.admin===true,device:await hash(key)}
 }
 export class Press extends DurableObject{
  constructor(ctx,env){
   super(ctx,env);this.db=ctx.storage.sql
   this.db.exec('CREATE TABLE IF NOT EXISTS posts(id TEXT PRIMARY KEY,url TEXT UNIQUE,headline TEXT UNIQUE,digest TEXT UNIQUE,at INTEGER,meta TEXT,body TEXT,device TEXT,idx INTEGER DEFAULT 0,hidden INTEGER DEFAULT 0)')
   this.db.exec('CREATE TABLE IF NOT EXISTS photos(id TEXT,n INTEGER,data BLOB,PRIMARY KEY(id,n))')
+  const upgrade=!this.db.exec("SELECT name FROM sqlite_master WHERE name='retries'").toArray().length
+  this.db.exec('CREATE TABLE IF NOT EXISTS retries(url TEXT PRIMARY KEY,due INTEGER,attempt INTEGER)')
+  if(upgrade)this.db.exec('INSERT OR IGNORE INTO retries SELECT url,at+300000,1 FROM posts WHERE idx=429 AND hidden=0')
  }
  list(){return this.db.exec('SELECT meta,idx FROM posts WHERE at<=? AND hidden=0 ORDER BY at DESC',Date.now()).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx}))}
  read(url){return this.db.exec('SELECT body FROM posts WHERE url=? AND at<=? AND hidden=0',url,Date.now()).toArray()[0]?.body}
  image(id,n){return this.db.exec('SELECT data FROM photos JOIN posts USING(id) WHERE id=? AND n BETWEEN ? AND ? AND at<=? AND hidden=0 ORDER BY n',id,n*10,n*10+9,Date.now()).toArray().map(r=>r.data)}
- async submit({data:d,agent,device}){
-  if(d.action==='status')return this.db.exec('SELECT meta,idx,hidden FROM posts WHERE device=? ORDER BY at DESC LIMIT 500',device).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx,hidden:r.hidden}))
-  if(d.action==='withdraw'){
-   this.db.exec('UPDATE posts SET hidden=1 WHERE url=? AND device=?',d.url,device)
-   return {withdrawn:this.db.exec('SELECT changes() n').one().n}
+ async submit({data:d,agent,device,admin}){
+  if(d.action==='status'){
+   const pending=this.db.exec('SELECT min(due) t FROM retries').one().t
+   if(pending&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,pending))
+   return this.db.exec('SELECT meta,idx,hidden,due FROM posts LEFT JOIN retries USING(url) WHERE device=? OR ?=1 ORDER BY at DESC LIMIT 500',device,admin?1:0).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx,hidden:r.hidden,retry:r.due}))
   }
+  if(d.action==='withdraw'){
+   this.db.exec('UPDATE posts SET hidden=1 WHERE url=? AND (device=? OR ?=1)',d.url,device,admin?1:0)
+   const withdrawn=this.db.exec('SELECT changes() n').one().n
+   if(withdrawn)this.db.exec('DELETE FROM retries WHERE url=?',d.url)
+   return {withdrawn}
+  }
+  check(!d.action||d.action==='publish')
   const title=string(d.title,180),body=string(d.body,40000),country=d.country||'hrvatska',type=d.type||'Komentar',section=d.section||'Ostalo',portal=d.portal||'Aktual Media'
   check(Object.hasOwn(editions,country)&&Object.hasOwn(types,type)&&Object.hasOwn(sections,section)&&Object.hasOwn(portals,portal))
   const lang=d.lang||editions[country].lang
@@ -83,13 +93,24 @@ export class Press extends DurableObject{
  }
  async alarm(){
   if(release==='local')return
-  const rows=this.db.exec('SELECT url FROM posts WHERE idx=0 AND at<=? AND hidden=0 LIMIT 100',Date.now()).toArray()
+  const rows=this.db.exec('SELECT posts.url,coalesce(attempt,0) attempt FROM posts LEFT JOIN retries USING(url) WHERE hidden=0 AND at<=? AND (idx=0 OR due<=?) LIMIT 100',Date.now(),Date.now()).toArray()
   if(rows.length){
    const key=indexNow.key
-   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:'gnk-asg.hr',key,keyLocation:host+root+key+'.txt',urlList:rows.map(x=>host+x.url)}),signal:AbortSignal.timeout(10000)})
-   for(const row of rows)this.db.exec('UPDATE posts SET idx=? WHERE url=?',r.status,row.url)
+   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:'gnk-asg.hr',key,keyLocation:host+root+key+'.txt',urlList:rows.map(x=>host+x.url)}),signal:AbortSignal.timeout(10000)}).catch(()=>null)
+   const status=r?.status||503
+   const wait=r?.headers.get('retry-after')
+   const after=wait?(Number(wait)*1000||Date.parse(wait)-Date.now()||0):0
+   this.ctx.storage.transactionSync(()=>{
+    for(const row of rows){
+     this.db.exec('UPDATE posts SET idx=? WHERE url=?',status,row.url)
+     if((status===429||status>=500)&&row.attempt<5){
+      const due=Date.now()+Math.max(after,300000*2**row.attempt)
+      this.db.exec('INSERT OR REPLACE INTO retries VALUES(?,?,?)',row.url,due,row.attempt+1)
+     }else this.db.exec('DELETE FROM retries WHERE url=?',row.url)
+    }
+   })
   }
-  const next=this.db.exec('SELECT min(at) t FROM posts WHERE idx=0 AND hidden=0').one().t
+  const next=this.db.exec('SELECT min(t) t FROM (SELECT min(at) t FROM posts WHERE idx=0 AND hidden=0 UNION ALL SELECT min(due) FROM retries)').one().t
   if(next)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,next))
  }
 }
