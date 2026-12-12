@@ -23,6 +23,8 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decode, isCorrupt, stripTags, themeFor } from '../../apps/region/engine/lib.mjs';
+import { retainedZagrebItems } from '../../apps/region/engine/retained-zagreb-v1.mjs';
+import { isWithdrawnItem } from '../../apps/region/engine/withdrawals.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DATA = join(ROOT, 'apps', 'region', 'data');
@@ -96,7 +98,13 @@ function run() {
     if (!existsSync(clanci) || !statSync(clanci).isDirectory()) continue;
     const dataFile = join(DATA, `${channel.id}.json`);
     const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : { version: 1, channel: channel.id, lang: channel.lang, city: channel.city, country: channel.country, items: [] };
-    const have = new Set((data.items || []).map((i) => i.slug));
+    const recent = Array.isArray(data.items) ? data.items : [];
+    const retainedFile = join(DATA, '_retained-zagreb-v1.json');
+    const retained = channel.id === 'zagreb' && existsSync(retainedFile)
+      ? retainedZagrebItems(channel, recent, JSON.parse(readFileSync(retainedFile, 'utf8')))
+      : [];
+    // Reviewed retained articles have a source record, but are not rolling-feed items.
+    const have = new Set([...recent, ...retained].filter(item => !isWithdrawnItem(item)).map(item => item.slug));
     const orphans = readdirSync(clanci).filter((d) => existsSync(join(clanci, d, 'index.html')) && !have.has(d));
     totalOrphans += orphans.length;
     const added = [];
@@ -104,6 +112,7 @@ function run() {
     for (const slug of orphans.sort()) {
       const res = parsePage(readFileSync(join(clanci, slug, 'index.html'), 'utf8'), channel, slug);
       if (res.error) failed.push(`${slug}: ${res.error}`);
+      else if (isWithdrawnItem(res.item)) failed.push(`${slug}: povučeni sadržaj nije moguće uvesti`);
       else added.push(res.item);
     }
     totalFailed += failed.length;
