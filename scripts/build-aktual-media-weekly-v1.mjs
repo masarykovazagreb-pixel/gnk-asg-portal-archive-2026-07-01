@@ -202,6 +202,7 @@ const out={
   issue_id:issueId,
   issue_week:issueWeek,
   issue_date:issueDate,
+  ...(curationDocument?.issue_timing === 'period-only' ? {issue_timing:'period-only'} : {}),
   curation_digest:curationDigest,
   issue_range:{from:issueWeek,to:weekEnd.toISOString().slice(0,10)},
   updated_at:maxDate.toISOString(),
