@@ -143,6 +143,12 @@ for(const slug of ['adria-bank-project-update','gnk-asg-504-milijuna-eura-prihod
   }
 }
 console.log('CHECK two original archive routes, both canonical, original publication metadata and ten WebP')
+for(const src of ['/assets/brand/aktual-media-mark.svg','/assets/brand/aktual-media-hr.svg','/assets/editorial/adria-bank-project-20261012-hr.svg','/assets/people/nermin-sefic/nermin-sefic-01-official-desk-portrait.webp']){
+  const old=await fetch(new URL(src,base),{redirect:'error',signal:AbortSignal.timeout(12000)})
+  assert.equal(old.status,200,src)
+  assert(old.headers.get('content-type')?.startsWith('image/'),src)
+}
+console.log('CHECK archived images already served by exact first-party shared URLs')
 const indexKey=(await import('./indexnow.json',{with:{type:'json'}})).default.key
 const ownership=await fetch(base+indexKey+'.txt')
 assert.equal(await ownership.text(),indexKey)
