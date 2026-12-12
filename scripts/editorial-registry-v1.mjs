@@ -181,6 +181,17 @@ for (const section of SECTIONS) {
     if (canonical && canonical !== expectedCanonical) continue;
 
     const schemas = parseJsonLd(html);
+    let weeklyPeriodOnly = false;
+    if (section.type === 'tjednik' && /^\d{4}-\d{2}-\d{2}$/.test(entry.name)) {
+      const first = new Date(entry.name+'T00:00:00Z');
+      if (!Number.isNaN(first.getTime()) && first.toISOString().slice(0,10) === entry.name) {
+        const last = new Date(first); last.setUTCDate(last.getUTCDate()+6);
+        const period = entry.name+'/'+last.toISOString().slice(0,10);
+        for (const schema of schemas) walkObjects(schema, obj => {
+          if (obj['@type']==='CollectionPage' && obj.url===expectedCanonical && obj.temporalCoverage===period && !obj.datePublished) weeklyPeriodOnly=true;
+        });
+      }
+    }
     const titleTag = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
     const seoTitle = unescapeHtml(titleTag.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const h1Raw = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '';
@@ -230,12 +241,12 @@ for (const section of SECTIONS) {
         if (obj.dateModified) modifiedCandidates.push({ value: obj.dateModified, source: 'jsonld:dateModified' });
       }
     });
-    if (!published) {
+    if (!published && !weeklyPeriodOnly) {
       const match = html.match(/"datePublished"\s*:\s*"([^"]+)"/);
       if (match) published = match[1];
     }
-    if (!published) published = section.type === 'tjednik' ? parseVisibleDate(entry.name) : visiblePublicationDate(html);
-    if (!published && section.language === 'hr' && plannedAt[entry.name]) {
+    if (!published && !weeklyPeriodOnly) published = section.type === 'tjednik' ? parseVisibleDate(entry.name) : visiblePublicationDate(html);
+    if (!published && !weeklyPeriodOnly && section.language === 'hr' && plannedAt[entry.name]) {
       const date = plannedAt[entry.name];
       published = `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}T08:00:00+02:00`;
     }

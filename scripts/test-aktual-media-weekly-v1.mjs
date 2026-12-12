@@ -61,7 +61,7 @@ function schemaNodes(schemas) {
   }
   return nodes;
 }
-function verifyArchivePage({ html, file, canonical, hr, en, expectedItems, expectedDate, expectedImage, label, archiveIndex = false }) {
+function verifyArchivePage({ html, file, canonical, hr, en, expectedItems, expectedDate, expectedPeriod, expectedImage, label, archiveIndex = false }) {
   if (!html.includes('<title>') || !html.includes('AKTUAL MEDIA')) fail(`${label}: branded title is missing`);
   if (canonicalOf(html) !== canonical) fail(`${label}: canonical mismatch`);
   if (!/<meta\s+name=["']description["'][^>]*content=["'][^"']{45,}/i.test(html)) fail(`${label}: useful meta description is missing`);
@@ -89,6 +89,7 @@ function verifyArchivePage({ html, file, canonical, hr, en, expectedItems, expec
     if (cardAlts.length !== expectedItems || cardAlts.some((alt) => !alt)) fail(`${label}: each source card must have meaningful image alt text (${cardAlts.length}/${expectedItems})`);
   }
   if (expectedDate && collections.length && collections[0].datePublished !== expectedDate) fail(`${label}: CollectionPage datePublished does not match issue_week`);
+  if (expectedPeriod && collections.length && (collections[0].temporalCoverage !== expectedPeriod || Object.hasOwn(collections[0], 'datePublished'))) fail(`${label}: edition period must not imply a publication date`);
   if (collections.length && collections[0].url !== canonical) fail(`${label}: CollectionPage URL does not match canonical`);
   if (collections.length && collections[0].editor?.['@id'] !== PERSON_ID) fail(`${label}: Nermin must be an editor, not an inferred article author`);
   if (collections.length && collections[0].author !== undefined) fail(`${label}: weekly selection must not claim an individual article author`);
@@ -201,6 +202,8 @@ for (const image of [issue.cover_image_hr, issue.cover_image_en]) {
 }
 
 const archiveDataFile = `apps/portal/data/aktual-weekly-archives/${issue.issue_week}.json`;
+const issueLast = new Date(issue.issue_week+'T00:00:00Z');issueLast.setUTCDate(issueLast.getUTCDate()+6);
+const expectedIssuePeriod = issue.issue_timing==='period-only' ? issue.issue_week+'/'+issueLast.toISOString().slice(0,10) : undefined;
 const issueHrPath = `/gnk-aktual/tjedni/${issue.issue_week}/`;
 const issueEnPath = `/en/gnk-aktual/weekly/${issue.issue_week}/`;
 const issueHrFile = `apps/portal${issueHrPath}index.html`;
@@ -218,13 +221,13 @@ const indexIssues = (fs.readdirSync('apps/portal/data/aktual-weekly-archives') |
 verifyArchivePage({
   html: hrIssueHtml, file: issueHrFile, canonical: `https://gnk-asg.hr${issueHrPath}`,
   hr: `https://gnk-asg.hr${issueHrPath}`, en: `https://gnk-asg.hr${issueEnPath}`,
-  expectedItems: selected.length, expectedDate: issue.issue_week, expectedImage: issue.cover_image_hr,
+  expectedItems: selected.length, expectedDate: expectedIssuePeriod ? undefined : issue.issue_week, expectedPeriod: expectedIssuePeriod, expectedImage: issue.cover_image_hr,
   label: 'HR weekly issue',
 });
 verifyArchivePage({
   html: enIssueHtml, file: issueEnFile, canonical: `https://gnk-asg.hr${issueEnPath}`,
   hr: `https://gnk-asg.hr${issueHrPath}`, en: `https://gnk-asg.hr${issueEnPath}`,
-  expectedItems: selected.length, expectedDate: issue.issue_week, expectedImage: issue.cover_image_en,
+  expectedItems: selected.length, expectedDate: expectedIssuePeriod ? undefined : issue.issue_week, expectedPeriod: expectedIssuePeriod, expectedImage: issue.cover_image_en,
   label: 'EN weekly issue',
 });
 verifyArchivePage({
