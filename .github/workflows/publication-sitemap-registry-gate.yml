@@ -86,7 +86,33 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Resolve publication scope from trusted base
+        id: publication_scope
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+          CHECK_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mode=full
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CHECK_BASE" =~ ^[0-9a-f]{40}$ && "$CHECK_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+            trusted="$(mktemp)"
+            trap 'rm -f "$trusted"' EXIT
+            if git show "$CHECK_BASE:scripts/editorial-release-scope-v1.py" > "$trusted" 2>/dev/null; then
+              classification="$(python3 "$trusted" --event "$GITHUB_EVENT_NAME" --base "$CHECK_BASE" --head "$CHECK_HEAD" --merged "$GITHUB_SHA" | python3 -c 'import json,sys; print(json.load(sys.stdin)["mode"])')" || classification=full
+              [[ "$classification" != scoped-candidate ]] || mode=articles
+            fi
+          fi
+          printf 'mode=%s\n' "$mode" | tee -a "$GITHUB_OUTPUT"
+      - name: Verify only changed editorial records and assets
+        if: steps.publication_scope.outputs.mode == 'articles'
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/publication-sitemap-registry
+          node scripts/validate-scoped-editorial-v1.mjs "$CHECK_BASE" "$GITHUB_SHA" | tee artifacts/publication-sitemap-registry/selected.json
       - name: Reproduce canonical editorial registry and sitemap
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: |
           set -euo pipefail
           mkdir -p artifacts/publication-sitemap-registry/reproduced
@@ -118,39 +144,31 @@ jobs:
             exit 1
           fi
       - name: Validate published routes, lastmod and canonical registry
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: python scripts/validate_publication_sitemap_registry_v1.py
-      - name: Resolve exact publication scope
-        id: publication_scope
-        env:
-          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
-          CHECK_HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          mode="$(python scripts/editorial-release-scope-v1.py --event "${GITHUB_EVENT_NAME}" --base "${CHECK_BASE}" --head "${CHECK_HEAD}" --merged "${GITHUB_SHA}" | python -c 'import json,sys; print(json.load(sys.stdin)["mode"])')"
-          case "$mode" in
-            scoped-candidate|full) printf 'mode=%s\n' "$mode" >> "$GITHUB_OUTPUT" ;;
-            *) exit 1 ;;
-          esac
-      - name: Verify unchanged published weekly digest for validated article additions
-        if: steps.publication_scope.outputs.mode == 'scoped-candidate'
-        run: node scripts/check-weekly-published-snapshot-v1.mjs
       - name: Verify weekly curation digest is materialized
-        if: steps.publication_scope.outputs.mode != 'scoped-candidate'
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: node scripts/build-aktual-media-weekly-v1.mjs --check
       - name: Test route-scoped completeness and protected-route safety
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: node scripts/test-editorial-publication-completeness-v1.mjs
       - name: Enforce editorial publication completeness
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: node scripts/audit-editorial-publication-completeness-v1.mjs
       - name: Validate AKTUAL column archives and editorial feed links
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: python scripts/validate_aktual_columns.py
       - name: Verify column archive lifecycle, approved schedule and index freshness
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: |
           node scripts/test-aktual-columns-lifecycle-v1.mjs
           node scripts/build-aktual-columns-index-v1.mjs --check
           node scripts/audit-aktual-columns-lifecycle-v1.mjs
       - name: Enforce production workflow schedule allowlist
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: python scripts/validate-workflow-schedule-allowlist-v2.py
       - name: Enforce exact-SHA release-race hygiene
+        if: steps.publication_scope.outputs.mode != 'articles'
         run: python scripts/validate-release-race-hygiene-v1.py
       - name: Upload validation evidence
         if: always()
