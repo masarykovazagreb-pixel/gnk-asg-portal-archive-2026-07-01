@@ -88,7 +88,7 @@ export class Press extends DurableObject{
   const blobs=files.map(f=>photo(f.photo))
   const subtitle=d.subtitle?string(d.subtitle,500):''
   const tags=[...new Set(['#NerminSefic','#GNKASG','#AktualMedia','#'+section,...string(d.tags||'#AktualMedia',500).split(/[ ,]+/).filter(Boolean).map(t=>'#'+t.replace(/[^\p{L}\p{N}_]/gu,''))])]
-  const author=ai?'Aktual Media':string(d.author||'Aktual Media',120)
+  const author=ai?'Aktual Media':string(d.author||'Nermin Sefić',120)
   const meta={url,title,lang,country,portal,type,section,route:sections[section],home:portals[portal],date:new Date(at).toISOString(),images,featured:!!d.featured,urgent:!!d.urgent,front:d.front!==false,release,ai}
   const aiGovernance=ai?{role:'deployer',usedAI:true,publicInterest:true,disclosure:{visible:true,text:'Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.'},...(agent&&d.aiGovernance?d.aiGovernance:{})}:null
   check(JSON.stringify(aiGovernance).length<5000)

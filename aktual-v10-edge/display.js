@@ -1,3 +1,4 @@
+import {english} from './world.js'
 import {branding} from './branding.js'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
@@ -15,10 +16,10 @@ export function article(a,list){
  const trail={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[[a.portal,host+root+a.home],[c.name,edition],[a.title,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
  const tags=Object.entries({'og:type':'article','og:title':title,'og:url':url,'og:description':a.description,'og:image':image[0],'og:image:alt':a.images[0].alt,'article:published_time':a.date,'article:modified_time':a.date,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':a.description,'twitter:image':image[0],description:a.description,author:a.author}).map(([k,v])=>`<meta ${/^(og|article):/.test(k)?'property':'name'}="${k}" content="${e(v)}">`).join('')
  const related=list.filter(x=>x.url!==a.url&&x.lang===a.lang&&x.country===a.country&&x.section===a.section).slice(0,5)
- return new Response(`<!doctype html><html lang="${e(a.lang)}" dir="auto"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="${e(a.lang)}" href="${url}">${identity(a)}${tags}${a.brand.tags.map(t=>'<meta property="article:tag" content="'+e(t)+'">').join('')}<script type="application/ld+json">${JSON.stringify([schema,trail]).replaceAll('<','\\u003c')}</script>
+ return new Response(`<!doctype html><html lang="${e(a.lang)}" dir="auto"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="${e(a.lang)}" href="${url}">${english(a)?'<link rel="alternate" hreflang="en" href="'+url+'en/">':''}${identity(a)}${tags}${a.brand.tags.map(t=>'<meta property="article:tag" content="'+e(t)+'">').join('')}<script type="application/ld+json">${JSON.stringify([schema,trail]).replaceAll('<','\\u003c')}</script>
 <style>body{margin:auto;max-width:760px;padding:4vw;background:#10141c;color:#f5f4ed;font:17px/1.6 system-ui;overflow-wrap:anywhere;border-top:6px solid #ff4556}a,b{color:#ffa5a9}h1{font:700 clamp(32px,5vw,56px)/1.07 system-ui;letter-spacing:-.03em}p{font:21px/1.62 Georgia,serif}figure{margin:24px 0}img{width:100%;border-radius:8px}aside,figcaption,footer{font-size:15px;color:#cbd2df}aside{padding:12px;border-left:3px solid #ff4556;background:#202632}</style>
 <nav><a href="/aktual/${a.home}">${e(a.portal)}</a> / <a href="${e(edition)}">${e(c.name)}</a> / <a href="/aktual/${a.route}">${e(a.section)}</a></nav>
-<article><h1>${e(a.title)}</h1><h2>${e(a.subtitle)}</h2><b>${a.type}</b> · ${e(a.author)} · <time datetime="${a.date}">${new Date(a.date).toLocaleString('hr-HR',{timeZone:'Europe/Zagreb'})} Zagreb</time>
+<article>${english(a)?'<a href="'+a.url+'en/" lang="en">English brief ↗</a>':''}<h1>${e(a.title)}</h1><h2>${e(a.subtitle)}</h2><b>${a.type}</b> · ${e(a.author)} · <time datetime="${a.date}">${new Date(a.date).toLocaleString('hr-HR',{timeZone:'Europe/Zagreb'})} Zagreb</time>
 ${a.ai?'<aside>Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.</aside>':''}
 ${a.images.map((i,n)=>`<figure><a href="${a.url}slika-${n+1}/"><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a><figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">Slika ${n+1} ↗</a></figcaption></figure>`).join('')}
 ${a.body.split(/\n+/).map(t=>'<p>'+e(t)+'</p>').join('')}
@@ -32,7 +33,7 @@ export async function expand(response,p,list){
  const url=host+a.url
  if(rss)return `<item><title>${e(a.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate></item>`
  const photos=news?'':a.images.map((img,n)=>`<url><loc>${url}slika-${n+1}/</loc><lastmod>${a.date}</lastmod>${images?'<image:image><image:loc>'+host+img.path+'</image:loc></image:image>':''}</url>`).join('')
- return `<url><loc>${url}</loc><lastmod>${a.date}</lastmod>${images?a.images.map(i=>'<image:image><image:loc>'+host+i.path+'</image:loc></image:image>').join(''):news?`<news:news><news:publication><news:name>Aktual Media</news:name><news:language>${e(a.lang)}</news:language></news:publication><news:publication_date>${a.date}</news:publication_date><news:title>${e(a.title)}</news:title></news:news>`:''}</url>`+photos
+ return `<url><loc>${url}</loc><lastmod>${a.date}</lastmod>${images?a.images.map(i=>'<image:image><image:loc>'+host+i.path+'</image:loc></image:image>').join(''):news?`<news:news><news:publication><news:name>Aktual Media</news:name><news:language>${e(a.lang)}</news:language></news:publication><news:publication_date>${a.date}</news:publication_date><news:title>${e(a.title)}</news:title></news:news>`:''}</url>`+photos+(!images&&!news&&english(a)?'<url><loc>'+url+'en/</loc><lastmod>'+a.date+'</lastmod></url>':'')
  }).join('')
  let xml=await response.text()
  xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+'</urlset>')

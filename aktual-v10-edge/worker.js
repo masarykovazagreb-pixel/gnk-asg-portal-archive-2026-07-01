@@ -1,9 +1,11 @@
+import {selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
+import capitals from './capitals.json'
 import {authorize,sections} from './press.js'
 export {Press} from './press.js'
 import {article,photoPage,block,expand} from './display.js'
 import archiveStories from './editorial.json'
 import indexNow from './indexnow.json'
-import {cards,render,syndicate,editionLinks} from './opinion.js'
+import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
@@ -32,6 +34,7 @@ async function serve(request,env){
   const u=new URL(request.url),path=u.pathname
   if(u.hostname!=='gnk-asg.hr'||!(path=== '/aktual'||path.startsWith(root)))return new Response(null,{status:404})
   const press=()=>env.PRESS.getByName('desk')
+  if(path==='/aktual/api/ai-agent'&&request.method==='POST')return answer(request,press())
   if(path==='/aktual/api/objavi'&&request.method==='POST'){
     try{
       const auth=await authorize(request)
@@ -42,6 +45,13 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(p==='desk-v3.css'||p==='desk-v3.js')return asset('/'+p,p.endsWith('css')?'text/css':'application/javascript')
+  if(p==='api/vrijeme')return Object.hasOwn(capitals,q.get('country'))?forecast(q.get('country')):json({error:'Unknown edition'},404)
+  if(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/en\/$/.test(p)){
+    const row=await press().read(path.slice(0,-3))
+    if(row&&english(JSON.parse(row)))return enPage(JSON.parse(row))
+    return new Response(null,{status:404})
+  }
   if(p==='izdanja.json')return asset('/izdanja.json','application/json')
   const slide=p.match(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/slika-([1-6])\/$/)
   if(slide){
@@ -126,17 +136,20 @@ async function serve(request,env){
   if(['api/news','api/breaking','api/rotate'].includes(p)&&Object.hasOwn(pages,root+'?country='+slug)){
     const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
     const mode=q.get('lang')==='en'?'en':'local'
-    const prefix='"'+encodeURIComponent(slug)+'-'+mode+'-'+limit+'-'
+    const tick=Math.floor(Date.now()/900000)
+    const desk=p==='api/news'?selectDesk(await press().list(),slug,mode==='en'):[]
+    const version=desk.length?tick+'-'+desk.length+'-'+desk[0].link.split('-').at(-1).split('/')[0]+'-':''
+    const prefix='"'+encodeURIComponent(slug)+'-'+mode+'-'+limit+'-'+version
     const prior=request.headers.get('if-none-match')||''
-    const tag=prior.startsWith(prefix)?'"'+slug+'-'+prior.slice(prefix.length):''
-    const r=await env.SYNC.fetch('https://gnk-asg.hr/aktual/api/sync/news/'+encodeURIComponent(slug),{headers:{'if-none-match':tag}})
+    const tag=prior.startsWith(prefix)&&/^[a-z0-9-]+$/.test(slug)?'"'+slug+'-'+prior.slice(prefix.length):''
+    const r=await env.SYNC.fetch('https://gnk-asg.hr/aktual/api/sync/news/'+encodeURIComponent(slug),{headers:{'if-none-match':tag}}).catch(()=>new Response(null,{status:503}))
     if(r.status===304)return new Response(null,{status:304,headers:{...headers,etag:prior}})
-    if(!r.ok)return json({error:'Sync unavailable'},503)
+    if(!r.ok)return desk.length?json({country:slug,items:desk.slice(0,limit),sourcesConfigured:0,sourcesOk:0,stale:true,lastSuccess:null,syncUnavailable:true}):json({error:'Sync unavailable'},503)
     const d=await r.json(),lang=mode==='en'?'en':d.localLanguage
     if(prior===prefix+d.lastRun+'"')return new Response(null,{status:304,headers:{...headers,etag:prior}})
     const matches=x=>x.language===lang||(lang==='sr'&&x.language==='srp')
     const stats=d.stats.filter(matches)
-    const items=d.items.filter(matches).slice(0,limit).map(x=>({...x,language:lang}))
+    const items=mix(d.items.filter(matches).slice(0,limit).map(x=>({...x,language:lang})),desk,limit,tick)
     const sourcesOk=stats.filter(x=>x.ok&&!x.skipped).length
     const lastSuccess=Math.max(0,...stats.map(x=>x.lastSuccess||0))||null
     return Response.json({country:slug,lang,items,lastRun:d.lastRun,lastSuccess,sourcesConfigured:stats.length,sourcesOk,cached:true,stale:!sourcesOk||Date.now()-lastSuccess>600000},{headers:{...headers,etag:prefix+d.lastRun+'"','cache-control':'private,no-cache'}})
@@ -171,10 +184,16 @@ async function serve(request,env){
     if(response.status!==200)return response
     const edition=key.startsWith(root+'?country=')
     const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'
-    const rows=show?(await press().list()).filter(a=>edition?a.country===slug&&(q.get('lang')!=='en'||a.lang==='en'):category?a.route===p:a.home===p&&a.front).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||Number(b.featured)-Number(a.featured)):[]
-    return new HTMLRewriter().on('body',{element(el){
-      if(rows.length)el.append(block(rows),{html:true})
-      if((key===root||key.startsWith(root+'?country='))&&q.get('lang')!=='en')el.append(editionLinks(key===root?'hrvatska':slug),{html:true})
+    const country=edition?slug:({'kanal/beograd':'srbija','kanal/sarajevo':'bih','kanal/budapest':'madjarska','kanal/ljubljana':'slovenija','kanal/roma':'italija','kanal/bucuresti':'rumunjska','kanal/sofia':'bugarska','kanal/new-york':'sad','kanal/paris':'francuska','kanal/sao-paulo':'brazil','kanal/sydney':'australija','kanal/beijing':'kina','kanal/tokyo':'japan','kanal/jakarta':'indonezija','kanal/nairobi':'kenija'})[p]||'hrvatska'
+    const local=Object.hasOwn(capitals,country)?country:'hrvatska'
+    const enabled=show||p.startsWith('article/')||['svijet','turizam','lifestyle','trending','gnk-asg','gnk-dinamo','nermin-sefic'].includes(p)||p.startsWith('kanal/')
+    const desk=enabled?selectDesk(await press().list(),local,q.get('lang')==='en'):[]
+    if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
+    const {city,tz}=cityInfo(local)
+    return new HTMLRewriter().on('head',{element(el){
+      if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
+    }}).on('body',{element(el){
+      if(enabled)el.append(rail(desk),{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
     }}).on('a[href]',{element(el){
       const href=el.getAttribute('href')

@@ -1,0 +1,5 @@
+# Izdanja i lokalni podaci
+
+Referentni gradovi i vremenske zone preuzeti su iz [GeoNames cities15000](https://download.geonames.org/export/dump/) uz prilagodbu naziva i zaokruživanje koordinata, prema [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kod više zona prikazana je zona imenovanog grada. Odabir meteorološke lokacije ne izražava stajalište o državnim granicama. Prognoze prikazuju satne točke modela [MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation), uz predmemoriju od 30 minuta.
+
+Za naslovnice se koristi odgovor API-ja vijesti, uz odvojene brojače RSS-a. Za međunarodna izdanja engleski sažeci deset hrvatskih članaka imaju jednu zajedničku kanonsku adresu po članku. Generirani su iz već provjerenih objava uz AI oznaku. Nove sažetke objavljujte tek nakon provjere izvora i jezika. Regionalni komentari ostaju na svojem jeziku. Asistent je pretraživač portala s unaprijed oblikovanim odgovorima, bez plaćenog modela. Upit se ne zapisuje u uredničku bazu.
