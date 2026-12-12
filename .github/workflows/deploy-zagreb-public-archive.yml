@@ -1,0 +1,115 @@
+name: Deploy Zagreb public archive only
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_production_deploy:
+        description: Type DEPLOY_ZAGREB_PUBLIC_ARCHIVE
+        type: string
+        required: true
+      approved_sha:
+        description: Full reviewed main SHA
+        type: string
+        required: true
+      baseline_sha:
+        description: Full current production revision before archive restore
+        type: string
+        required: true
+      restored_count:
+        description: Number of additions in reviewed archive change
+        type: number
+        required: true
+      expected_xml_sha256:
+        description: Reviewed content SHA-256 of exact city sitemap
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gnk-asg-main-mutation
+  cancel-in-progress: false
+
+jobs:
+  archive-production:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ZAGREB_PUBLIC_ARCHIVE'
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPROVED: ${{ inputs.approved_sha }}
+      BASELINE: ${{ inputs.baseline_sha }}
+      ADDITIONS: ${{ inputs.restored_count }}
+      XML_SHA: ${{ inputs.expected_xml_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 50
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate exact main, production baseline and archive-only diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED" =~ ^[0-9a-f]{40}$ && "$BASELINE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$XML_SHA" =~ ^[0-9a-f]{64}$ && "$ADDITIONS" =~ ^[1-9][0-9]{0,3}$ ]]
+          test "$GITHUB_SHA" = "$APPROVED"
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main' --no-tags --depth=50
+          evidence="$RUNNER_TEMP/zg-archive"
+          mkdir -p "$evidence"
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/home.headers" -o /dev/null https://gnk-asg.hr/
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/map.headers" -o "$evidence/old.xml" https://gnk-asg.hr/kanal/zagreb/sitemap.xml
+          python3 scripts/prepare-zagreb-archive-release.py --repo . --baseline "$BASELINE" --candidate "$APPROVED" --root-header "$evidence/home.headers" --map-header "$evidence/map.headers" --live-xml "$evidence/old.xml" --expected "$ADDITIONS" > "$evidence/proof.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); sys.exit(p["sha256"] != sys.argv[2])' "$evidence/proof.json" "$XML_SHA"
+      - name: Install existing locked root Worker dependencies
+        working-directory: workers/gnk-asg-direct-operator
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reconfirm protected release and publish only canonical root assets
+        working-directory: workers/gnk-asg-direct-operator
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.GNK_ASG_OPERATOR_TOKEN }}
+          TOKEN_FALLBACK: ${{ secrets.OPERATOR_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main' --no-tags --depth=50
+          test "$(git rev-parse origin/main)" = "$APPROVED"
+          git diff --quiet && git diff --cached --quiet
+          live="$(curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D - -o /dev/null https://gnk-asg.hr/ | tr -d '\r' | awk 'tolower($1)=="x-gnk-deploy-revision:" {print $2}')"
+          test "$live" = "$BASELINE"
+          v="${TOKEN:-$TOKEN_FALLBACK}"
+          [[ -n "$v" ]]
+          hash="$(printf '%s' "$v" | sha256sum | cut -d ' ' -f1)"
+          echo "::add-mask::$hash"
+          unset v TOKEN TOKEN_FALLBACK
+          bash ../../scripts/deploy-direct-operator-with-retry-v1.sh "$hash" "$APPROVED"
+      - name: Confirm exact public sitemap and one restored article
+        shell: bash
+        run: |
+          set -euo pipefail
+          map='apps/portal/kanal/zagreb/sitemap.xml'
+          article="$(git diff --name-only --diff-filter=A "$BASELINE" "$APPROVED" -- apps/portal/kanal/zagreb/clanak | sed -n '1p')"
+          [[ "$article" =~ ^apps/portal/kanal/zagreb/clanak/[a-z0-9-]+/index\.html$ ]]
+          url="https://gnk-asg.hr/${article#apps/portal/}"
+          url="${url%index.html}"
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS --max-redirs 0 --max-time 25 -D "$RUNNER_TEMP/zg.headers" -o "$RUNNER_TEMP/zg.xml" "https://gnk-asg.hr/kanal/zagreb/sitemap.xml?archive=$APPROVED" &&
+               grep -Fiq "x-gnk-deploy-revision: $APPROVED" "$RUNNER_TEMP/zg.headers" &&
+               echo "$XML_SHA  $RUNNER_TEMP/zg.xml" | sha256sum -c --status &&
+               cmp -s "$map" "$RUNNER_TEMP/zg.xml" &&
+               curl -fsS --max-redirs 0 --max-time 25 -o "$RUNNER_TEMP/zg.html" "$url" &&
+               grep -Fq "<link rel=\"canonical\" href=\"$url\"" "$RUNNER_TEMP/zg.html"; then
+              echo 'Exact archive sitemap and restored canonical article confirmed'
+              exit 0
+            fi
+            sleep 7
+          done
+          echo 'Public readback failed; review the precise deployed version before any rollback.' >&2
+          exit 1
