@@ -4,17 +4,23 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-12T03:23:53.504Z",
+  "updatedAt": "2026-12-12T12:00:15.157Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": true,
-      "fetched": 50,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-12T03:23:49.044Z"
+      "errors": [
+        "https://telex.hu/rss: HTTP 403",
+        "https://telex.hu/rss/belfold: HTTP 403",
+        "https://telex.hu/rss/kulfold: HTTP 403",
+        "https://telex.hu/rss/gazdasag: HTTP 403",
+        "https://telex.hu/rss/sport: HTTP 403"
+      ],
+      "checkedAt": "2026-12-12T12:00:11.092Z"
     },
     {
       "id": "444",
@@ -24,7 +30,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T03:23:50.003Z"
+      "checkedAt": "2026-12-12T12:00:11.153Z"
     },
     {
       "id": "hvg",
@@ -34,7 +40,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T03:23:50.378Z"
+      "checkedAt": "2026-12-12T12:00:11.554Z"
     },
     {
       "id": "portfolio",
@@ -44,7 +50,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T03:23:51.195Z"
+      "checkedAt": "2026-12-12T12:00:12.389Z"
     },
     {
       "id": "index",
@@ -56,7 +62,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-12T03:23:53.134Z"
+      "checkedAt": "2026-12-12T12:00:14.445Z"
     },
     {
       "id": "24hu",
@@ -66,7 +72,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T03:23:53.188Z"
+      "checkedAt": "2026-12-12T12:00:14.522Z"
     },
     {
       "id": "mandiner",
@@ -78,10 +84,435 @@
       "errors": [
         "https://mandiner.hu/rss: prazan feed"
       ],
-      "checkedAt": "2026-12-12T03:23:53.503Z"
+      "checkedAt": "2026-12-12T12:00:15.156Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-12-24hu-idoutazas-budapest-legendas-mutermeiben-23c9aa",
+      "title": "Időutazás Budapest legendás műtermeiben Fortepan-fotókkal",
+      "summary": "A műterem nem csupán az alkotómunkára használt puritán szoba lehet, hanem otthon is, amely nélkül a szobrászok és főleg a festők munkája szinte elképzelhetetlen. Molnos Péter művészettörténész írása a Heti Fortepanban. The post Időutazás Budapest legendás műtermeiben Fortepan-fotókkal first appeared on 24.hu .",
+      "date": "2026-12-12T11:53:49.000Z",
+      "url": "https://24.hu/kultura/2026/12/12/idoutazas-budapest-legendas-mutermek-heti-fortepan/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Kultúra",
+        "budapesti műtermek",
+        "festők",
+        "heti fortepan"
+      ],
+      "author": "24.hu",
+      "theme": "sigurnost",
+      "image": "https://s.24.hu/app/uploads/2026/12/sa-1024x576.jpg",
+      "imageAlt": "Időutazás Budapest legendás műtermeiben Fortepan-fotókkal",
+      "addedAt": "2026-12-12T12:00:14.523Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-hvg-valaszolt-a-szerencsejatek-zrt-a-lottozok-8f7a7d",
+      "title": "Válaszolt a Szerencsejáték Zrt. a lottózók sztrájkfenyegetésére",
+      "summary": "Nem lesz jutalékcsökkentés, csak több feltételhez kötik a jutalék megszerzését - írta a Szerencsejáték Zrt.",
+      "date": "2026-12-12T11:51:51.000Z",
+      "url": "https://hvg.hu/gazdasag/20261212_szerencsejatek-zrt-lottozo-sztrajkfenyegetes-sztrajk",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Gazdaság",
+        "vállalkozás",
+        "szerencsejáték",
+        "lottózó"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/fc4c79ee-a72c-4d51-9d6d-3e0af1eb9313.jpg",
+      "imageAlt": "Válaszolt a Szerencsejáték Zrt. a lottózók sztrájkfenyegetésére",
+      "addedAt": "2026-12-12T12:00:11.554Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-hvg-tizmillio-dollart-bukik-norris-ot-76b4d1",
+      "title": "Tízmillió dollárt bukik Norris öt másodperces büntetése miatt a McLaren",
+      "summary": "A tavalyi világbajnokot pályaelhagyás miatt büntették meg, csapata fellebbezését elutasították.",
+      "date": "2026-12-12T11:48:22.000Z",
+      "url": "https://hvg.hu/cegauto/20261212_lando-norris-buntetes-mclaren-fia-fellebbezes",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Autó",
+        "sport",
+        "Forma-1",
+        "Lando Norris"
+      ],
+      "author": "szerzo@hvg.hu (MTI)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/2fe4acad-5b87-4cb3-a0a5-7725d5248d55.jpg",
+      "imageAlt": "Tízmillió dollárt bukik Norris öt másodperces büntetése miatt a McLaren",
+      "addedAt": "2026-12-12T12:00:11.554Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-a-szomszedok-janka-nenietol-a-szinpadi-3f66f4",
+      "title": "A Szomszédok Janka néniétől a színpadi sikerekig – Pásztor Erzsi pályája képekben",
+      "summary": "Országos ismertségét a Szomszédoknak köszönhette, de hat évtizedet töltött el a színpadon. The post A Szomszédok Janka néniétől a színpadi sikerekig – Pásztor Erzsi pályája képekben first appeared on 24.hu .",
+      "date": "2026-12-12T11:47:39.000Z",
+      "url": "https://24.hu/kultura/2026/12/12/pasztor-erzsi-szinmuvesz-galeria/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Kultúra",
+        "pásztor erzsi",
+        "pályafutás",
+        "képek"
+      ],
+      "author": "Mohos Márton",
+      "theme": "sigurnost",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-0634459743-masolat-1024x576.jpg",
+      "imageAlt": "A Szomszédok Janka néniétől a színpadi sikerekig – Pásztor Erzsi pályája képekben",
+      "addedAt": "2026-12-12T12:00:14.523Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-hvg-oregedo-kontinens-elapado-munkaero-unios-1a5923",
+      "title": "Öregedő kontinens, elapadó munkaerő – uniós szakképzési körkép az EUfóriában",
+      "summary": "Egészségügyi dolgozók és kamionsofőrök: ez a két legnagyobb hiányszakma Európában, ahol a munkaerőpiac régen nem látott változások korszakát éri. Az EUfória podcastban Román Ágnessel, a Tanárok Európai Szakszervezetének szakpolitikai főkoordinátorával beszélgettünk.",
+      "date": "2026-12-12T11:42:50.000Z",
+      "url": "https://hvg.hu/eurologus/20261212_szakkepzes-foglalkoztatas-euforia-podcast-ep2026",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "EUrologus",
+        "Európai Unió",
+        "foglalkoztatás",
+        "munkaerő-piac"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/4731e734-f9fb-4bcf-9ab9-188bc5063f8c.jpg",
+      "imageAlt": "Öregedő kontinens, elapadó munkaerő – uniós szakképzési körkép az EUfóriában",
+      "addedAt": "2026-12-12T12:00:11.554Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-hvg-vasarnaptol-jon-az-uj-menetrend-a-vasuton-24d374",
+      "title": "Vasárnaptól jön az új menetrend a vasúton és a buszoknál is",
+      "summary": "Több változásra is érdekes készülni országszerte, ahogy életbe lép a 2026/2027-es menetrend.",
+      "date": "2026-12-12T11:31:47.000Z",
+      "url": "https://hvg.hu/itthon/20261212_mav-gysev-volan-busz-menetrend",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "közlekedés",
+        "MÁV",
+        "Volánbusz"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/788ce5b8-4ab5-4380-9322-f49c1ca9e551.jpg",
+      "imageAlt": "Vasárnaptól jön az új menetrend a vasúton és a buszoknál is",
+      "addedAt": "2026-12-12T12:00:11.554Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-hvg-a-dollarmilliardos-warren-buffett-a1bc65",
+      "title": "A dollármilliárdos Warren Buffett megmutatta, a sikeres befektetés gyakran éppen a cselekvés hiányáról szól",
+      "summary": "Warren Buffett élete leginkább azt bizonyítja, hogy hosszú távon nem feltétlenül az nyer, aki gyorsabban gondolkodik vagy több információval rendelkezik, hanem az, aki képes évtizedeken keresztül következetesen jó döntéseket hozni – véli Móró Tamás, a Concorde vezető stratégája. Milyen világkép áll össze Buffett közismert bölcs mondásaiból, és mit szívlelhetünk meg a filozófiájából?",
+      "date": "2026-12-12T11:30:00.000Z",
+      "url": "https://hvg.hu/360/20261212_warren-buffett-moro-tamas-essze-befektetes-filozofusa-hvg",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "hvg360",
+        "gazdaság",
+        "Warren Buffett",
+        "befektetés"
+      ],
+      "author": "szerzo@hvg.hu (Móró Tamás)",
+      "theme": "rat",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/c59353bf-24fa-45cd-be30-75ab89437699.jpg",
+      "imageAlt": "A dollármilliárdos Warren Buffett megmutatta, a sikeres befektetés gyakran éppen a cselekvés hiányáról szól",
+      "addedAt": "2026-12-12T12:00:11.555Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-norris-buntetesevel-tizmillio-dollart-1d4fb4",
+      "title": "Norris büntetésével tízmillió dollárt bukott a McLaren",
+      "summary": "Megmaradt a brit pilóta büntetése az Abu-Dzabi Nagydíjon, ezzel istállója csak a 4. lett összesítésben. The post Norris büntetésével tízmillió dollárt bukott a McLaren first appeared on 24.hu .",
+      "date": "2026-12-12T11:26:59.000Z",
+      "url": "https://24.hu/sport/forma-1/2026/12/12/forma-1-lando-norris-mclaren-elutasitott-fellebbezes/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Forma-1",
+        "forma-1",
+        "lando norris",
+        "mclaren"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/lando-norris-1024x576.jpg",
+      "imageAlt": "Norris büntetésével tízmillió dollárt bukott a McLaren",
+      "addedAt": "2026-12-12T12:00:14.523Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-magyar-peter-segitseget-kinalt-a-szerbeknek-d85ab2",
+      "title": "Magyar Péter segítséget kínált a szerbeknek a robbanóanyaggyári katasztrófa után",
+      "summary": "A miniszterelnök együttérzését fejezte ki. The post Magyar Péter segítséget kínált a szerbeknek a robbanóanyaggyári katasztrófa után first appeared on 24.hu .",
+      "date": "2026-12-12T11:16:45.000Z",
+      "url": "https://24.hu/belfold/2026/12/12/robbanas-szerbia-magyar-peter/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "robbanóanyaggyár",
+        "szerbia",
+        "belgrád"
+      ],
+      "author": "24.hu",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2026/12/afp__20261212__e2b62hq__v1__midres__hugeblastheardnearserbianexplosivesfacility-1024x683.jpg",
+      "imageAlt": "Magyar Péter segítséget kínált a szerbeknek a robbanóanyaggyári katasztrófa után",
+      "addedAt": "2026-12-12T12:00:14.523Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-444-magyar-segitseget-ajanlunk-szerbianak-a-738d19",
+      "title": "Magyar: Segítséget ajánlunk Szerbiának a mentési munkálatokhoz",
+      "summary": "„Együttérzünk a szerb néppel” – írta a miniszterelnök arra, hogy szombat reggel halálos áldozatokat követelő, rengeteg sérülttel járó robbanás volt egy Belgrádhoz közeli hadiipari üzemben.",
+      "date": "2026-12-12T11:14:13.000Z",
+      "url": "https://444.hu/2026/12/12/magyar-segitseget-ajanlunk-szerbianak-a-mentesi-munkalatokhoz?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "polgári védelem",
+        "HUNOR Mentőszervezet",
+        "segítség",
+        "magyar péter"
+      ],
+      "author": "Benics Márk",
+      "theme": "sigurnost",
+      "image": "https://assets.4cdn.hu/kraken/8QXeyo71F6LfUaHCs.jpeg",
+      "imageAlt": "Magyar: Segítséget ajánlunk Szerbiának a mentési munkálatokhoz",
+      "addedAt": "2026-12-12T12:00:11.153Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-hvg-megtalalhattak-a-petevezetek-titkos-cb2f31",
+      "title": "Megtalálhatták a petevezeték titkos rejtekhelyét, ahol napokon át túlélhetnek a hímivarsejtek",
+      "summary": "Amerikai kutatók vizsgálata alapján a petevezeték egy részén olyan redők alakulkhatnak ki, amelyekben elbújhatnak a spermiumok.",
+      "date": "2026-12-12T11:03:00.000Z",
+      "url": "https://hvg.hu/tudomany/20261212_himivarsejt-petevezetek-megtermekenyites-spermium",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Tech",
+        "tudomány",
+        "petesejt",
+        "hímivarsejt"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "sigurnost",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/50839b5e-1374-4de6-b5f0-ea91aa18f6f8.jpg",
+      "imageAlt": "Megtalálhatták a petevezeték titkos rejtekhelyét, ahol napokon át túlélhetnek a hímivarsejtek",
+      "addedAt": "2026-12-12T12:00:11.555Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-lamborghinijevel-egy-oszlopnak-csapodott-az-ef7268",
+      "title": "Lamborghinijével egy oszlopnak csapódott az Inter védője",
+      "summary": "Yann Aurel Bissecket kórházba szállították vizsgálatokra. The post Lamborghinijével egy oszlopnak csapódott az Inter védője first appeared on 24.hu .",
+      "date": "2026-12-12T11:00:03.000Z",
+      "url": "https://24.hu/sport/foci/2026/12/12/autobaleset-olasz-foci-inter-yann-aurel-bisseck/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Foci",
+        "autóbaleset",
+        "olasz foci",
+        "internazionale"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/bisseck-1024x576.jpg",
+      "imageAlt": "Lamborghinijével egy oszlopnak csapódott az Inter védője",
+      "addedAt": "2026-12-12T12:00:14.523Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-portfolio-beteljesul-a-tozsdek-egyik-leghirhedtebb-aee861",
+      "title": "Beteljesül a tőzsdék egyik leghírhedtebb átka?",
+      "summary": "Érdekes egybeesésre figyelhettek fel ma a befektetők, miután a Time magazin bejelentette, hogy Dario Amodeit választotta idén az év emberének. A Wall Streeten ugyanis már hosszú évek óta ismert egy olyan, első hallásra talán egészen bizarr elmélet, amely több alkalommal is hatalmas tőzsdei zuhanást jelzett előre. A jelenséget ráadásul már tudományos módszerekkel is vizsgálták, és meglepően érdekes eredmények születtek.",
+      "date": "2026-12-12T11:00:00.000Z",
+      "url": "https://www.portfolio.hu/befektetes/20261212/beteljesul-a-tozsdek-egyik-leghirhedtebb-atka-882848",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Portfolio signature"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-2305413858-876770.jpg",
+      "imageAlt": "Beteljesül a tőzsdék egyik leghírhedtebb átka?",
+      "addedAt": "2026-12-12T12:00:12.389Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-portfolio-legi-riado-moszkvaban-putyin-es-trump-mar-e9054e",
+      "title": "Légi riadó Moszkvában, Putyin és Trump már tűzszünetről tárgyal – híreink az ukrajnai háborúról szombaton",
+      "summary": "Donald Trump amerikai elnök bejelentése szerint Vlagyimir Putyin orosz államfő két ünnepi tűzszünetbe is beleegyezett az ukrajnai háborúban, és egy több mint háromezer hadifoglyot érintő cseréről is megállapodás született. A diplomáciai előrelépés ugyanakkor rendkívül véres nap után érkezett: Kijevben pokolgépes merényletben meghalt egy ukrán dandártábornok, Zaporizzsjában pedig több tucat civil vesztette életét orosz támadásokban. Az Európai Unió közben újabb szankciókról állapodott meg Moszkvával szemben. Az orosz–ukrán háború szombati fejleményeiről folyamatosan frissülő cikkünkben számolunk be.",
+      "date": "2026-12-12T10:49:00.000Z",
+      "url": "https://www.portfolio.hu/global/20261212/legi-riado-moszkvaban-putyin-es-trump-mar-tuzszunetrol-targyal-hireink-az-ukrajnai-haborurol-szombaton-883190",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/u/k/r/ukrajnai-haboru-877200.jpg",
+      "imageAlt": "Légi riadó Moszkvában, Putyin és Trump már tűzszünetről tárgyal – híreink az ukrajnai háborúról szombaton",
+      "addedAt": "2026-12-12T12:00:12.389Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-portfolio-sulyos-ejszakai-csapas-oroszorszagban-kozel-896780",
+      "title": "Súlyos éjszakai csapás Oroszországban: közel 900 ukrán drónról számoltak be az oroszok",
+      "summary": "Megrongálódott egy ipari létesítmény az oroszországi Novgorodi területen egy éjszakai ukrán dróntámadásban. Alekszandr Dronov kormányzó szombaton számolt be a csapásról, de az üzem pontos helyét, nevét és tevékenységi körét nem hozta nyilvánosságra. Az orosz védelmi minisztérium szerint a támadás egy jóval nagyobb szabású akció része volt, a légvédelem ugyanis összesen 892 drónt semmisített meg több mint egy tucat régió felett. Ukrajna egyelőre nem reagált az orosz jelentésekre.",
+      "date": "2026-12-12T10:49:00.000Z",
+      "url": "https://www.portfolio.hu/global/20261212/sulyos-ejszakai-csapas-oroszorszagban-kozel-900-ukran-dronrol-szamoltak-be-az-oroszok-883222",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://pcdn.hu/articles/images-xl/m/o/s/moszkva-877218.jpg",
+      "imageAlt": "Súlyos éjszakai csapás Oroszországban: közel 900 ukrán drónról számoltak be az oroszok",
+      "addedAt": "2026-12-12T12:00:12.390Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-24hu-meghalt-pasztor-erzsi-f28b5a",
+      "title": "Meghalt Pásztor Erzsi",
+      "summary": "Kossuth- és Jászai Mari-díjas színművész 90 éves volt. The post Meghalt Pásztor Erzsi first appeared on 24.hu .",
+      "date": "2026-12-12T10:47:04.000Z",
+      "url": "https://24.hu/kultura/2026/12/12/meghalt-pasztor-erzsi/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Kultúra",
+        "pásztor erzsi",
+        "meghalt",
+        "színész"
+      ],
+      "author": "Jankovics Márton",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-1138033302-masolat-1024x576.jpg",
+      "imageAlt": "Meghalt Pásztor Erzsi",
+      "addedAt": "2026-12-12T12:00:14.523Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-444-hetvegi-olvasnivalok-megfigyelesekrol-055fa7",
+      "title": "Hétvégi olvasnivalók megfigyelésekről, magyarizmusról és ünnepi kibertámadásokról",
+      "summary": "Képet kaptunk Nagy Ádámról. Megszólaltattuk Rogán Antalt. Bejártuk a Dunai Finomítót. A szolgálatokról kérdeztük Magyar Pétert. Itt a 444 napindító hírlevele.",
+      "date": "2026-12-12T10:43:38.000Z",
+      "url": "https://444.hu/2026/12/12/hetvegi-olvasnivalok-megfigyelesekrol-magyarizmusrol-es-unnepi-kibertamadasokrol?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "hírlevél",
+        "444 hírlevél",
+        "reggel 4",
+        "reggel 4"
+      ],
+      "author": "Bódog Bálint",
+      "theme": "sigurnost",
+      "image": "https://assets.4cdn.hu/kraken/8FXl37smblcifINEs.jpeg",
+      "imageAlt": "Hétvégi olvasnivalók megfigyelésekről, magyarizmusról és ünnepi kibertámadásokról",
+      "addedAt": "2026-12-12T12:00:11.153Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-portfolio-zarkozik-a-chatgpt-itt-az-uj-csucsmodell-045c77",
+      "title": "Zárkózik a ChatGPT, itt az új csúcsmodell!",
+      "summary": "Az OpenAI pénteken bemutatta legújabb csúcsmodelljét, a GPT-6.3 Astrát, amely már több mint egy napon át képes önállóan dolgozni egyetlen feladaton. A fejlesztéssel a vállalat a rivális Anthropickal igyekszik lépést tartani, miközben egyre nagyobb az aggodalom amiatt, hogy a mesterséges intelligencia idővel feltörheti a számítógépes rendszereket védő titkosítást – számolt be a Reuters.",
+      "date": "2026-12-12T10:37:00.000Z",
+      "url": "https://www.portfolio.hu/befektetes/20261212/zarkozik-a-chatgpt-itt-az-uj-csucsmodell-883218",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Befektetés"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://pcdn.hu/articles/images-xl/o/p/e/openai-mesterseges-intelligencia-ai-adatkozpont-energiafogyasztas-karbonlabnyom-zold-vilag-vi-876570.jpg",
+      "imageAlt": "Zárkózik a ChatGPT, itt az új csúcsmodell!",
+      "addedAt": "2026-12-12T12:00:12.390Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-444-meghalt-pasztor-erzsi-kossuth-es-jaszai-32de94",
+      "title": "Meghalt Pásztor Erzsi Kossuth- és Jászai Mari-díjas színművész",
+      "summary": "A Halhatatlanok Társulatának örökös tagja 90 éves volt.",
+      "date": "2026-12-12T10:31:29.000Z",
+      "url": "https://444.hu/2026/12/12/meghalt-pasztor-erzsi-kossuth-es-jaszai-mari-dijas-szinmuvesz?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "kossuth-díj",
+        "színművész",
+        "Halhatatlanok Társulata",
+        "jászai mari-díj"
+      ],
+      "author": "Benics Márk",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8QXlfvbCvfuy1Uuzws.jpeg",
+      "imageAlt": "Meghalt Pásztor Erzsi Kossuth- és Jászai Mari-díjas színművész",
+      "addedAt": "2026-12-12T12:00:11.153Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-portfolio-mar-700-felett-van-a-belgradi-robbanas-f376c7",
+      "title": "Már 700 felett van a belgrádi robbanás sérültjeinek száma, halálos áldozatokról érkeznek jelentések",
+      "summary": "Súlyos robbanássorozat történt szombatra virradóra a Belgrád közelében található Prva Iskra hadiipari üzemben. A szerb hatóságok szerint mintegy hétszáz embert kellett orvosi ellátásban részesíteni, és több halálos áldozata is van a katasztrófának. Az elhunytak között egy, a mentésben részt vevő tűzoltó is van, az áldozatok pontos számát egyelőre nem közölték.",
+      "date": "2026-12-12T10:23:00.000Z",
+      "url": "https://www.portfolio.hu/global/20261212/mar-700-felett-van-a-belgradi-robbanas-serultjeinek-szama-halalos-aldozatokrol-erkeznek-jelentesek-883214",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://pcdn.hu/articles/images-md/g/y/a/gyar-oroszorszag-tuz-orosz-ukran-konfliktus-robbanas-legvedelem-hadero-drontamadas-orosz-710139.jpg",
+      "imageAlt": "Már 700 felett van a belgrádi robbanás sérültjeinek száma, halálos áldozatokról érkeznek jelentések",
+      "addedAt": "2026-12-12T12:00:12.390Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-444-kilenc-ev-onkentes-szamuzetes-utan-hazatert-cf90f4",
+      "title": "Kilenc év önkéntes száműzetés után hazatért a katalán függetlenségi mozgalom vezetője, Carles Puigdemont",
+      "summary": "A 2017-es kudarcba fulladt függetlenségi kísérlet vezetője otthon közpénzekkel való visszaélés miatt akár 12 év börtönt is kaphatott volna, novemberben azonban amnesztiát kapott.",
+      "date": "2026-12-12T10:21:51.000Z",
+      "url": "https://444.hu/2026/12/12/kilenc-ev-onkentes-szamuzetes-utan-hazatert-a-katalan-fuggetlensegi-mozgalom-vezetoje-carles-puigdemont?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "katalónia",
+        "Junts",
+        "hazatérés",
+        "katalán függetlenség"
+      ],
+      "author": "Benics Márk",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8QXkiZTY4fGm1AepQs.jpeg",
+      "imageAlt": "Kilenc év önkéntes száműzetés után hazatért a katalán függetlenségi mozgalom vezetője, Carles Puigdemont",
+      "addedAt": "2026-12-12T12:00:11.153Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-12-444-nem-szeretjuk-amikor-akar-szovegben-akar-a-2a0de8",
+      "title": "Nem szeretjük, amikor akár szövegben, akár a képi szinten hülyének nézik a gyerekeket",
+      "summary": "A sokszínű gyerekkönyvpiacon is kitűnnek a Két Hold kiadó különleges hangulatú könyvei, melyek elmosnak minden határt a direkten gyerekeknek és a felnőtteknek szánt könyvek között. A kiadó egyike a Libri Indie programjában résztvevő öt kiskiadónak, mi most az egyik alapítóval, Fenyvesi Orsolyával beszélgettünk.",
+      "date": "2026-12-12T10:14:19.000Z",
+      "url": "https://444.hu/jo/2026/12/12/nem-szeretjuk-amikor-akar-szovegben-akar-a-kepi-szinten-hulyenek-nezik-a-gyerekeket?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "könyvkiadás",
+        "Két Hold",
+        "libri",
+        "Libri Indie"
+      ],
+      "author": "Horváth Bence",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8QGV02rzj34yOEFas.jpeg",
+      "imageAlt": "Nem szeretjük, amikor akár szövegben, akár a képi szinten hülyének nézik a gyerekeket",
+      "addedAt": "2026-12-12T12:00:11.154Z"
+    },
     {
       "slug": "budimpesta-2026-12-12-24hu-eletfogytiglani-borton-fenyegeti-az-f8c076",
       "title": "Életfogytiglani börtön fenyegeti az olimpiai bajnok NBA-sztár fiát",
