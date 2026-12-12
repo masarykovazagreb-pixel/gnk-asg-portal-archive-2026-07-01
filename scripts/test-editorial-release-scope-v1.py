@@ -3,11 +3,12 @@ from tempfile import TemporaryDirectory
 import hashlib,json,subprocess
 SCRIPT=Path(__file__).with_name('editorial-release-scope-v1.py').resolve()
 s='apps/portal/editorial-sitemap.xml'; r='apps/portal/data/editorial-registry.json'
-p='apps/portal/objave/vracena-objava/index.html'
+p='apps/portal/objave/vracena-objava/index.html'; si='apps/portal/sitemap-index.xml'
 baseurl='https://gnk-asg.hr'
 u='/objave/vracena-objava/'
 existing='/objave/postojeca/'
-row=lambda path:f'<url><loc>{baseurl}{path}</loc></url>\n'
+row=lambda path:f'<url><loc>{baseurl}{path}</loc><lastmod>{'2026-12-11' if path==existing else '2026-12-12'}</lastmod></url>\n'
+idx=lambda m,other='2026-12-11':f'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{baseurl}/editorial-sitemap.xml</loc><lastmod>{m}</lastmod></sitemap><sitemap><loc>{baseurl}/sitemap.xml</loc><lastmod>{other}</lastmod></sitemap></sitemapindex>'
 def xml(*paths):
  return '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(row(x) for x in paths)+'</urlset>\n'
 entry=lambda path:dict(path=path,url=baseurl+path,status='published',seoComplete=True)
@@ -20,12 +21,14 @@ def run(mode):
   def write(path,data):
    f=t/path;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(data)
   git('init','-q','--initial-branch=main');git('config','user.email','test@local.invalid');git('config','user.name','Local test')
-  write(s,xml(existing));write(r,registry(existing));write('apps/portal/objave/postojeca/index.html','original');git('add','.');git('commit','-qm','Baseline'); base=git('rev-parse','HEAD')
+  write(s,xml(existing));write(si,idx('2026-12-11'));write(r,registry(existing));write('apps/portal/objave/postojeca/index.html','original');git('add','.');git('commit','-qm','Baseline'); base=git('rev-parse','HEAD')
   git('switch','-qc','candidate')
-  write(s,xml(existing,u));write(r,registry(existing,u));write(p,f'<html><head><link rel="canonical" href="{baseurl}{u}"></head><article><p>New test article.</p></article></html>')
+  write(s,xml(existing,u));write(si,idx('2026-12-12'));write(r,registry(existing,u));write(p,f'<html><head><link rel="canonical" href="{baseurl}{u}"></head><article><p>New test article.</p></article></html>')
   if mode=='script':write('apps/portal/assets/script.js','console.log(1)')
   if mode=='existing-html':write('apps/portal/objave/postojeca/index.html','changed')
   if mode=='old-sitemap':write(s,xml(u))
+  if mode=='stale-index':write(si,idx('2026-12-11'))
+  if mode=='unrelated-index':write(si,idx('2026-12-12','2026-12-12'))
   if mode=='old-record':write(r,registry(existing,u).replace('"published"', '"draft"',1))
   if mode=='foreign-url':write(s,xml(existing,u).replace(baseurl+u,'https://other.invalid'+u))
   if mode=='symlink':
@@ -41,7 +44,7 @@ def run(mode):
   git('switch','-q','main');git('merge','--no-ff','candidate','-qm','Synthetic merge');merged=git('rev-parse','HEAD')
   argv=['python',str(SCRIPT),'--event','workflow_dispatch' if mode=='manual' else 'pull_request','--base',base,'--head',base if mode=='wrong-parent' else head,'--merged',merged]
   v=json.loads(subprocess.check_output(argv,cwd=t));return v['mode']
-cases=['valid','known-image','bad-image','inline-script','foreign-canonical','event-handler','workspace-code','script','existing-html','old-sitemap','old-record','foreign-url','symlink','workflow','manual','wrong-parent']
+cases=['valid','known-image','bad-image','inline-script','foreign-canonical','event-handler','workspace-code','script','existing-html','old-sitemap','stale-index','unrelated-index','old-record','foreign-url','symlink','workflow','manual','wrong-parent']
 cases.remove('workspace-code')
 for name in cases:
  out=run(name)
