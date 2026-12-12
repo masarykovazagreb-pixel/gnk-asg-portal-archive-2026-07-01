@@ -1,7 +1,7 @@
 import pages from './pages.json'
 import geo from './geo.json'
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
-const source='405473b50d11a0abef77dd217536a4759670d611'
+const source='e3194dadd04cb1e88b512d5ede44eb1561f63aae'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
 const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'cache-control':'no-store'}})
 async function serve(request,env){

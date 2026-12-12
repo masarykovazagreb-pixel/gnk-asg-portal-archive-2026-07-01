@@ -5,7 +5,7 @@ async function get(url,mime){
  const r=await fetch(new URL(url,base),{redirect:'manual',signal:AbortSignal.timeout(30000)})
  console.log('CHECK',url,r.status,r.headers.get('content-type'))
  assert.equal(r.status,200)
- assert.equal(r.headers.get('x-aktual-source'),'405473b50d11a0abef77dd217536a4759670d611')
+ assert.equal(r.headers.get('x-aktual-source'),'e3194dadd04cb1e88b512d5ede44eb1561f63aae')
  assert(r.headers.get('content-type')?.includes(mime))
  return r
 }
@@ -34,5 +34,9 @@ try{
  await page.waitForSelector('.pl-article-title',{timeout:45000})
  const scope=await page.evaluate(async()=>Promise.race([navigator.serviceWorker.ready.then(r=>r.scope),new Promise(resolve=>setTimeout(()=>resolve('timeout'),12000))]))
  assert.equal(scope,base)
- console.log('CHECK Chrome hydrated',await page.locator('.pl-article-title').count(),'scope',scope)
+ await page.locator('[aria-label="AKTUAL MEDIA RADIO"]').click({timeout:10000})
+ await page.locator('[aria-label="Pokreni radio"]').click({timeout:7000})
+ await page.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.currentTime>1),null,{timeout:25000}).catch(()=>{})
+ console.log('CHECK audio',await page.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>[a.currentTime,a.paused,a.error?.code,a.src])))
+ console.log('CHECK Chrome hydrated' ,await page.locator('.pl-article-title').count(),'scope',scope)
 }finally{await browser.close()}
