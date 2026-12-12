@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync, rmSync
 import { dirname, join } from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { preflightContentQueue } from './content-queue-preflight-v1.mjs';
+import { preflightContentQueue, readDeskCover } from './content-queue-preflight-v1.mjs';
 import { addCommentListing, addAktualLink } from './lib/editorial-visibility-links-v1.mjs';
 import { articleAuthorFor, isVerifiedNerminAuthor } from './lib/editorial-attribution-v1.mjs';
 import { normalizeEditorialAttributionHtml, extractSocialHashtags } from './lib/editorial-html-attribution-v1.mjs';
@@ -87,6 +87,8 @@ for(const it of due){
   const canonical=(html.match(/<link rel="canonical" href="([^"]+)"/i)||[])[1];
   if(!canonical||!canonical.startsWith(SITE)){console.log('BAD CANONICAL',src);continue;}
   const path=canonical.slice(SITE.length);
+  const deskCover=readDeskCover(process.cwd(),html);
+  if(deskCover&&!existsSync(deskCover.target))write(deskCover.target,deskCover.bytes);
   const publishedAt=`${it.date}T${it.time}:00${zagrebOffsetFor(it.date)}`;
   const title=(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)||[,''])[1].replace(/<[^>]+>/g,'').trim();
   const description=meta(html,'description');

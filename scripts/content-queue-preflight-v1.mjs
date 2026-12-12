@@ -30,6 +30,33 @@ function canonicalFrom(html){
     ||html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["'][^"']*canonical[^"']*["'][^>]*>/i)
     ||[])[1]||'';
 }
+// The intake can carry its own content-addressed WebP. This keeps a news
+// batch entirely inside the existing queue until its single writer releases it.
+export function readDeskCover(root,html){
+  const tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>x[0]);
+  const og=tags.filter(tag=>/\bproperty=["']og:image["']/i.test(tag));
+  const attr=tag=>(tag.match(/\bcontent=["']([^"']+)["']/i)||[])[1]||'';
+  const claims=og.map(attr).filter(src=>src.startsWith(SITE+'/assets/editorial/desk/'));
+  if(!claims.length)return null;
+  if(claims.length!==1||og.length!==1)throw new Error('conflicting desk cover metadata');
+  const match=/^https:\/\/gnk-asg\.hr(\/assets\/editorial\/desk\/([0-9a-f]{64})\.webp)$/.exec(claims[0]);
+  if(!match)throw new Error('invalid desk cover URL');
+  const [,route,digest]=match;
+  const target='apps/portal'+route;
+  const intake='content/factory-queue/assets/desk/'+digest+'.webp';
+  const candidate=fs.existsSync(file(root,intake))?intake:target;
+  if(!fs.existsSync(file(root,candidate)))throw new Error('missing desk cover: '+digest);
+  const bytes=fs.readFileSync(file(root,candidate));
+  if(bytes.length<16||bytes.length>5*1024*1024||bytes.toString('ascii',0,4)!=='RIFF'
+    ||bytes.toString('ascii',8,12)!=='WEBP'||bytes.readUInt32LE(4)!==bytes.length-8
+    ||crypto.createHash('sha256').update(bytes).digest('hex')!==digest){
+    throw new Error('invalid desk cover bytes: '+digest);
+  }
+  if(fs.existsSync(file(root,target))&&!fs.readFileSync(file(root,target)).equals(bytes)){
+    throw new Error('desk cover would overwrite an existing asset');
+  }
+  return {target,bytes};
+}
 function heldSlugs(root){
   const manifest=readJson(root,'apps/portal/data/editorial-plan/manifest.json',{optional:true});
   const holds=readJson(root,'apps/portal/data/editorial-plan/publication-holds.json',{optional:true});
@@ -106,6 +133,7 @@ export function preflightContentQueue({root=process.cwd(),now=new Date(process.e
     }
     dueRoutes.add(route);
     if(held.has(item.slug))errors.push(item.id+': active editorial hold');
+    try{readDeskCover(root,html);}catch(error){errors.push(item.id+': '+error.message);}
     checked.push({
       id:item.id,
       source,

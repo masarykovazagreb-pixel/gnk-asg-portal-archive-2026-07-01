@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import '../scripts/test-content-queue-visibility-v1.mjs';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -52,6 +53,25 @@ try{
   check('publication holds missing: fail closed',1,/Invalid publication holds/);
   write('apps/portal/data/editorial-plan/publication-holds.json',{holds:[]});
   check('safe due item accepted',0,/"ok": true/);
+
+  const deskCover=Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA','base64');
+  const coverId=createHash('sha256').update(deskCover).digest('hex');
+  const intake='content/factory-queue/assets/desk/'+coverId+'.webp';
+  const delivery='apps/portal/assets/editorial/desk/'+coverId+'.webp';
+  const htmlWithCover=html.replace('</head>','<meta property="og:image" content="https://gnk-asg.hr/assets/editorial/desk/'+coverId+'.webp"></head>');
+  write('content/factory-queue/komentari/test-odobrenje.html',htmlWithCover);
+  check('missing desk cover blocked before publication',1,/missing desk cover/);
+  write(intake,'wrong content');
+  check('corrupt desk cover blocked before publication',1,/invalid desk cover bytes/);
+  fs.writeFileSync(path.join(root,intake),deskCover);
+  check('desk cover can accompany a content-only batch',0,/"ok": true/);
+  assert.equal(fs.existsSync(path.join(root,delivery)),false,'preflight must not materialize public assets');
+  write(delivery,'old asset is never overwritten');
+  check('desk cover cannot overwrite an existing asset',1,/would overwrite/);
+  assert.equal(fs.readFileSync(path.join(root,delivery),'utf8'),'old asset is never overwritten');
+  fs.rmSync(path.join(root,delivery));
+  write('content/factory-queue/komentari/test-odobrenje.html',html);
+
 
   write('apps/portal/data/editorial-registry.json',{items:[{path:'/komentari/test-odobrenje/'}]});
   check('duplicate route blocked',1,/duplicate public route/);
