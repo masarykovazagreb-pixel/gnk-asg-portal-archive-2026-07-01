@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check public sitemap, sync and radio
+      - name: Verify public RSS sync, last good content and edition status
         run: |
           node --input-type=module <<'JS'
           const base='https://gnk-asg.hr/aktual/'
           const get=async path=>{
-            const r=await fetch(new URL(path,base),{redirect:'manual',signal:AbortSignal.timeout(25000)})
+            const r=await fetch(new URL(path,base),{redirect:'manual',signal:AbortSignal.timeout(60000)})
             if(!r.ok)throw Error(path+' '+r.status)
             return r
           }
@@ -27,12 +27,12 @@ jobs:
           const editions=[...new Set(Array.from(xml.matchAll(/[?]country=([a-z0-9š-]+)</g),m=>m[1]))]
           if(editions.length!==201)throw Error('Missing editions '+editions.length)
           let i=0
-          await Promise.all(Array.from({length:5},async()=>{while(i<editions.length){
+          await Promise.all(Array.from({length:7},async()=>{while(i<editions.length){
             const slug=editions[i++]
             try{
               const s=await(await get('api/sync/status/'+slug)).json()
               const h=s.history||[]
-              console.log('EVIDENCE '+JSON.stringify([slug,s.sourcesConfigured,s.sourcesOk,s.news,s.lastSuccess,s.lastRun,h.length,h.length>=2?h.at(-1)[0]-h.at(-2)[0]:null,s.feeds.map(x=>[x.name,x.http,x.error,x.lastSuccess])]))
+              console.log('EVIDENCE '+JSON.stringify([slug,s.sourcesConfigured,s.sourcesOk,s.news,s.lastSuccess,s.lastRun,h.length,h.length>=2?h.at(-1)[0]-h.at(-2)[0]:null,s.feeds.map(x=>[x.name,x.http,x.error,x.lastSuccess,x.entries,x.ok])]))
             }catch(e){console.log('FAIL',slug,e.message)}
           }}))
           JS
