@@ -59,12 +59,14 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 20
           sparse-checkout-cone-mode: false
           sparse-checkout: /aktual-v10-edge/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --no-fund --no-audit --ignore-scripts
+      - run: node --test release-provenance.test.mjs
       - run: node_modules/.bin/wrangler deploy --dry-run
       - name: Deploy exact SHA and verify isolated routes
         env:
