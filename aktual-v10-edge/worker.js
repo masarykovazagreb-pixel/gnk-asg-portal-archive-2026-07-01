@@ -1,3 +1,4 @@
+import archiveStories from './editorial.json'
 import indexNow from './indexnow.json'
 import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
@@ -60,6 +61,17 @@ async function serve(request,env){
     if(type)h.set('content-type',type)
     return new Response(a.body,{headers:h})
   }
+  if(['arhiva','nermin-sefic-fotografije'].includes(p)){
+    u.pathname+='/'
+    return Response.redirect(u.href,308)
+  }
+  if(p==='nermin-sefic-fotografije/')return asset('/nermin-sefic-fotografije.html','text/html;charset=utf-8')
+  if(p==='arhiva/'){
+    const page=await asset('/arhiva.html','text/html;charset=utf-8')
+    const escape=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+    const links=[...archiveStories].sort((a,b)=>b.date.localeCompare(a.date)).map(a=>'<li><a href="'+escape(a.url)+'">'+escape(a.title)+'</a></li>').join('')
+    return new Response((await page.text()).replace('<!--NEW-->',()=>'<details open><summary>Urednički tekstovi · '+archiveStories.length+'</summary><ul>'+links+'</ul></details>'),{headers:{...headers,'content-type':'text/html;charset=utf-8'}})
+  }
   if(p==='api/health')return sampledSyncHealth(env)
   if(p==='api/geoip'){
     const code=(q.get('cc')||request.cf?.country||'').toUpperCase()
@@ -118,7 +130,9 @@ async function serve(request,env){
   if(Object.hasOwn(pages,key)){
     const response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
-    return new HTMLRewriter().on('a[href]',{element(el){
+    return new HTMLRewriter().on('body',{element(el){
+      if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
+    }}).on('a[href]',{element(el){
       const href=el.getAttribute('href')
       try{
         const link=new URL(href,u)
