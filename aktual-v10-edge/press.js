@@ -17,7 +17,7 @@ function check(b,message='Neispravan zapis'){if(!b)throw Error(message)}
 function string(s,n){check(typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s));return s.trim()}
 function photo(data){
  check(data.startsWith('data:image/webp;base64,')&&data.length<=4200000,'WebP do 3 MB')
- const b=bytes(data.slice(23)),v=new DataView(b.buffer),str=new TextDecoder().decode(b.slice(0,16))
+ const b=bytes(data.slice(23)),v=new DataView(b.buffer),str=String.fromCharCode(...b.slice(0,16))
  check(str.startsWith('RIFF')&&str.slice(8,16)==='WEBPVP8 '&&v.getUint32(4,true)+8===b.length&&v.getUint32(16,true)+20+(v.getUint32(16,true)%2)===b.length&&b[23]===157&&b[24]===1&&b[25]===42,'Potrebna je optimizirana WebP slika')
  for(const i of [26,28])check(v.getUint16(i,true)>0&&v.getUint16(i,true)<=1600)
  return b
@@ -68,10 +68,13 @@ export class Press extends DurableObject{
   const tags=[...new Set(['#NerminSefic','#GNKASG','#AktualMedia','#'+section,...string(d.tags||'#AktualMedia',500).split(/[ ,]+/).filter(Boolean).map(t=>'#'+t.replace(/[^\p{L}\p{N}_]/gu,''))])]
   const author=ai?'Aktual Media':string(d.author||'Aktual Media',120)
   const meta={url,title,lang,country,portal,type,section,route:sections[section],home:portals[portal],date:new Date(at).toISOString(),images,featured:!!d.featured,urgent:!!d.urgent,front:d.front!==false,release,ai}
-  const detail={...meta,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180),description:string(d.description||(subtitle||body).slice(0,160),320)}
+  const aiGovernance=ai?{role:'deployer',usedAI:true,publicInterest:true,disclosure:{visible:true,text:'Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.'},...(agent&&d.aiGovernance?d.aiGovernance:{})}:null
+  check(JSON.stringify(aiGovernance).length<5000)
+  const detail={...meta,aiGovernance,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180),description:string(d.description||(subtitle||body).slice(0,160),320)}
   check(!old.some(a=>norm(a.title)===norm(title)||a.url===url||norm(a.paragraphs.join(' '))===norm(body)),'Duplikat')
   check(!this.db.exec('SELECT id FROM posts WHERE headline=? OR digest=?',norm(title),digest).toArray().length,'Duplikat naslova ili teksta')
-  await this.ctx.storage.setAlarm(Math.min(await this.ctx.storage.getAlarm()||Infinity,Math.max(Date.now()+2000,at)))
+  const next=await this.ctx.storage.getAlarm()
+  await this.ctx.storage.setAlarm(Math.min(next||Infinity,Math.max(Date.now()+2000,at)))
   this.ctx.storage.transactionSync(()=>{
    this.db.exec('INSERT INTO posts(id,url,headline,digest,at,meta,body,device) VALUES(?,?,?,?,?,?,?,?)',id,url,norm(title),digest,at,JSON.stringify(meta),JSON.stringify(detail),device)
    blobs.forEach((b,n)=>{for(let j=0;j<b.length;j+=900000)this.db.exec('INSERT INTO photos VALUES(?,?,?)',id,n*10+j/900000,b.slice(j,j+900000).buffer)})

@@ -72,6 +72,7 @@ async function review(rows){
  add(el,'summary',(d.type||'Komentar')+' · '+d.title)
  add(el,'small','https://gnk-asg.hr/aktual/'+path+'/'+slug+'/')
  add(el,'pre',[d.portal,d.country,d.lang,d.section,d.author,d.schedule||'Odmah',d.subtitle,d.body,...(d.sources||[])].join('\n'))
+ add(el,'small','SEO · '+(d.seo||d.title)+' | '+(d.portal||'Aktual Media')+' · META · '+(d.description||(d.subtitle||d.body).slice(0,160)))
  for(const i of [d,...(d.more||[])]){if(!i.photo.startsWith('data:image/webp;base64,'))throw Error('Slika');const pic=add(el,'img','');pic.loading='lazy';pic.src=i.photo;add(el,'small',i.caption||d.title)}
  drafts.push({d,slug,el})
  }
@@ -92,7 +93,7 @@ form.onsubmit=async ev=>{
 }
 $('load').onclick=async()=>{try{let rows=[];for(const file of $('batch').files)rows.push(...[JSON.parse(await file.text())].flat());await review(rows)}catch(e){show(e)}}
 async function monitor(){
- const rows=await api({action:'status'}),box=$('records');box.replaceChildren()
+ const rows=await api({action:'status'}),box=$('records');box.replaceChildren();if(!rows.length)add(box,'p','Nema spremljenih objava na ovom uređaju.')
  const xml=await (await fetch('/aktual/sitemap.xml',{cache:'no-store'})).text()
  for(const a of rows){
  const el=add(box,'div',a.title+' · '+a.date+' · '+(a.hidden?'Povučeno':Date.parse(a.date)>Date.now()?'Zakazano':'Validirano'))
@@ -110,14 +111,14 @@ $('status').onclick=()=>monitor().catch(show)
 $('send').onclick=async()=>{
  if(busy||!$('confirm').checked)return show('Potvrdite pregled prije objave.')
  busy=true;$('send').disabled=true
- const rows=drafts.slice();let count=0
+ const rows=drafts.slice();let count=0;form.inert=true;$('load').disabled=true
  try{
  for(const row of rows){
  if(row.sent)continue
  show('U redu za objavu · '+(++count)+' / '+rows.length)
- try{const a=await api({...row.d,reviewed:true,action:'publish'});row.sent=true;add(row.el,'p','Spremljeno · '+a.url)}catch(e){row.el.open=true;add(row.el,'p',e.message);if(e.message.includes('ovlašten'))throw e}
+ try{const a=await api({...row.d,reviewed:true,action:'publish'});row.sent=true;add(row.el,'p','Validirano i spremljeno · '+a.url)}catch(e){row.el.open=true;add(row.el,'p',e.message);if(e.message.includes('ovlašten'))throw e}
  }
  show('Spremljeno '+rows.filter(r=>r.sent).length+' / '+rows.length);await monitor()
- }catch(e){show(e)}finally{busy=false;$('send').disabled=false}
+ }catch(e){show(e)}finally{busy=false;form.inert=false;$('load').disabled=false;$('send').disabled=false}
 }
 </script></html>
