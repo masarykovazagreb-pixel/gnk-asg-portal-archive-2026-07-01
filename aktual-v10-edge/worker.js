@@ -89,7 +89,21 @@ async function serve(request,env){
       if(q.has(k)){key=root+'?'+k+'='+(q.get(k)||'1');break}
     }
   }
-  if(Object.hasOwn(pages,key))return asset(pages[key],'text/html; charset=utf-8')
+  if(Object.hasOwn(pages,key)){
+    const response=await asset(pages[key],'text/html; charset=utf-8')
+    if(response.status!==200)return response
+    return new HTMLRewriter().on('a[href]',{element(el){
+      const href=el.getAttribute('href')
+      try{
+        const link=new URL(href,u)
+        if((link.origin===u.origin&&link.pathname.replace(/\/$/,'')==='/aktual'&&link.searchParams.has('napadi'))||link.hostname==='aktualmedia.netlify.app'){
+          el.setAttribute('href','https://aktualmedia.netlify.app/')
+          el.setAttribute('target','_blank')
+          el.setAttribute('rel','noopener noreferrer')
+        }
+      }catch{}
+    }}).transform(response)
+  }
   return new Response(null,{status:404})
 }
 export default {async fetch(req,env){const response=await serve(req,env);return req.method==='HEAD'?new Response(null,response):response}}
