@@ -16,6 +16,36 @@ on:
         required: false
         default: false
         type: boolean
+      release_mode:
+        description: Use Zagreb archive only for a reviewed additive restoration
+        required: false
+        default: full
+        type: choice
+        options: [full, zagreb_archive]
+      baseline_worker_version:
+        description: Exact existing 100 percent active version available for rollback
+        type: string
+        required: false
+      baseline_sha:
+        description: Full current production revision before archive restore
+        type: string
+        required: false
+      restored_count:
+        description: Number of additions in reviewed archive change
+        type: number
+        required: false
+      reviewed_guard_sha:
+        description: Separately reviewed guard revision on approved main history
+        type: string
+        required: false
+      approved_manifest_sha256:
+        description: SHA-256 of exact reviewed file-by-file restoration manifest
+        type: string
+        required: false
+      expected_xml_sha256:
+        description: Reviewed content SHA-256 of exact city sitemap
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -26,7 +56,7 @@ concurrency:
 
 jobs:
   authorize-production:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ADMIN_AUTH_V6'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ADMIN_AUTH_V6' && (inputs.release_mode == '' || inputs.release_mode == 'full')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -157,7 +187,7 @@ jobs:
           grep -Fq 'min-height:520px' apps/portal/assets/mail-studio-ui-v28.js
 
   deploy-production:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ADMIN_AUTH_V6'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ADMIN_AUTH_V6' && (inputs.release_mode == '' || inputs.release_mode == 'full')
     needs: [authorize-production]
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -390,3 +420,60 @@ jobs:
             curl -s -o /dev/null -w "Google ping ($sm): %{http_code}\n" "https://www.google.com/ping?sitemap=https://gnk-asg.hr/$sm"
             curl -s -o /dev/null -w "Bing ping ($sm): %{http_code}\n" "https://www.bing.com/ping?sitemap=https://gnk-asg.hr/$sm"
           done
+
+  archive-production:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == 'DEPLOY_ADMIN_AUTH_V6' && inputs.release_mode == 'zagreb_archive'
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPROVED: ${{ inputs.approved_sha }}
+      BASELINE_VERSION: ${{ inputs.baseline_worker_version }}
+      BASELINE: ${{ inputs.baseline_sha }}
+      ADDITIONS: ${{ inputs.restored_count }}
+      GUARD: ${{ inputs.reviewed_guard_sha }}
+      MANIFEST_SHA: ${{ inputs.approved_manifest_sha256 }}
+      XML_SHA: ${{ inputs.expected_xml_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 50
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate exact main, production baseline and archive-only diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED" =~ ^[0-9a-f]{40}$ && "$BASELINE" =~ ^[0-9a-f]{40}$ && "$GUARD" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$XML_SHA" =~ ^[0-9a-f]{64}$ && "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ && "$ADDITIONS" =~ ^[1-9][0-9]{0,3}$ ]]
+          test "$GITHUB_SHA" = "$APPROVED"
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main' --no-tags --depth=50
+          evidence="$RUNNER_TEMP/zg-archive"
+          mkdir -p "$evidence"
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/home.headers" -o /dev/null https://gnk-asg.hr/
+          curl -fsS --max-redirs 0 --max-time 25 -H 'Cache-Control: no-cache' -D "$evidence/map.headers" -o "$evidence/old.xml" https://gnk-asg.hr/kanal/zagreb/sitemap.xml
+          test "$(git merge-base "$GUARD" "$APPROVED")" = "$GUARD"
+          for file in .github/workflows/deploy-admin-auth-v6.yml scripts/prepare-zagreb-archive-release.py scripts/verify-public-only-archive.py scripts/deploy-zagreb-archive-guarded.mjs; do
+            test "$(git rev-parse "$GUARD:$file")" = "$(git rev-parse "$APPROVED:$file")"
+            git show "$GUARD:$file" | cmp -s - "$file"
+          done
+          python3 scripts/prepare-zagreb-archive-release.py --repo . --baseline "$BASELINE" --candidate "$APPROVED" --root-header "$evidence/home.headers" --map-header "$evidence/map.headers" --live-xml "$evidence/old.xml" --expected "$ADDITIONS" --reviewed-guard "$GUARD" --manifest-sha256 "$MANIFEST_SHA" > "$evidence/proof.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); sys.exit(p["sha256"] != sys.argv[2])' "$evidence/proof.json" "$XML_SHA"
+      - name: Install existing locked root Worker dependencies
+        working-directory: workers/gnk-asg-direct-operator
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reconfirm protected release and publish only canonical root assets
+        working-directory: workers/gnk-asg-direct-operator
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.GNK_ASG_OPERATOR_TOKEN }}
+          TOKEN_FALLBACK: ${{ secrets.OPERATOR_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node ../../scripts/deploy-zagreb-archive-guarded.mjs

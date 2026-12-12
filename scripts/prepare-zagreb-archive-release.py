@@ -1,5 +1,5 @@
 """Private release preflight. Reads Git and snapshots only, never deploys."""
-import argparse, importlib.util, json, os, re, subprocess, sys
+import argparse, hashlib, importlib.util, json, os, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.dont_write_bytecode = True
@@ -15,7 +15,8 @@ def git(repo, *args):
     return subprocess.check_output(['git', '-C', str(repo), *args])
 def headers(data):
     rx = re.compile(rb'^x-gnk-deploy-revision:\s*([0-9a-f]{40})\s*$', re.M|re.I)
-    require(bool(re.search(rb'^HTTP/\S+ 200(?: |\r?$)', data, re.M)), 'live snapshot is not HTTP 200')
+    statuses=re.findall(rb'^HTTP/\S+ ([0-9]{3})(?: |\r?$)',data,re.M)
+    require(statuses and statuses[-1]==b'200', 'final live snapshot is not HTTP 200')
     found = rx.findall(data)
     require(len(found) == 1, 'live snapshot must have one exact revision marker')
     return found[0].decode()
@@ -24,7 +25,7 @@ def read_changes(repo, baseline, candidate):
     parts = raw.decode('utf-8').split('\0')
     require(parts.pop() == '' and not len(parts)%2, 'invalid NUL-delimited git diff')
     return list(zip(parts[::2], parts[1::2]))
-def verify(repo, baseline, candidate, root_header, map_header, live_xml, expected):
+def verify(repo, baseline, candidate, root_header, map_header, live_xml, expected, reviewed_guard=None, manifest_digest=None):
     require(not sys.flags.optimize, 'do not disable the archive policy checks')
     require(bool(SHA.fullmatch(baseline) and SHA.fullmatch(candidate)), 'expected exact full SHAs')
     require(headers(root_header) == headers(map_header) == baseline, 'public release changed or disagrees')
@@ -33,9 +34,17 @@ def verify(repo, baseline, candidate, root_header, map_header, live_xml, expecte
     require(not git(repo, 'status', '--porcelain', '--untracked-files=no'), 'dirty tracked checkout')
     require(git(repo, 'merge-base', baseline, candidate).decode().strip() == baseline, 'public baseline is not an ancestor')
     changes = read_changes(repo, baseline, candidate)
-    metadata = {'.github/workflows/deploy-zagreb-public-archive.yml',
+    metadata = {'.github/workflows/deploy-admin-auth-v6.yml',
                 'scripts/prepare-zagreb-archive-release.py',
-                'scripts/verify-public-only-archive.py'}
+                'scripts/verify-public-only-archive.py','scripts/deploy-zagreb-archive-guarded.mjs'}
+    manifest='scripts/zagreb-archive-approved-sha256.json'
+    if reviewed_guard is not None:
+        require(bool(SHA.fullmatch(reviewed_guard)), 'require exact independently reviewed guard revision')
+        require(git(repo,'merge-base',reviewed_guard,candidate).decode().strip()==reviewed_guard, 'reviewed guard revision is not on approved main history')
+        for path in metadata:
+            expected_guard=git(repo,'show',f'{reviewed_guard}:{path}')
+            require((repo/path).read_bytes()==expected_guard, 'trusted guard blob changed: '+path)
+        metadata.add(manifest)
     require(all(status in ('A','M') for status,path in changes if path in metadata), 'deploy guard files may not be removed')
     changes = [(status,path) for status,path in changes if path not in metadata]
     require(git(repo, 'show', f'{baseline}:{guard.SITEMAP}') == live_xml, 'committed baseline does not match the live XML')
@@ -45,6 +54,11 @@ def verify(repo, baseline, candidate, root_header, map_header, live_xml, expecte
         tree = git(repo, 'ls-tree', '-z', candidate, '--', f)
         require(tree.startswith(b'100644 blob ') and tree.count(b'\0') == 1, 'expected a regular file, got ' + f)
         require(git(repo, 'show', f'{candidate}:{f}') == (repo/f).read_bytes(), 'tracked bytes differ on disk: ' + f)
+    if reviewed_guard is not None:
+        raw=(repo/manifest).read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==manifest_digest, 'approved manifest checksum differs')
+        approved=json.loads(raw)
+        require(approved=={f:hashlib.sha256((repo/f).read_bytes()).hexdigest() for f in files+[guard.SITEMAP]},'approved per-path checksums differ')
     proof = guard.verify(changes, live_xml, (repo/guard.SITEMAP).read_bytes(), repo)
     return dict(proof, baseline=baseline, candidate=candidate)
 def main():
@@ -56,7 +70,9 @@ def main():
     p.add_argument('--map-header', type=Path, required=True)
     p.add_argument('--live-xml', type=Path, required=True)
     p.add_argument('--expected', type=int, default=236)
+    p.add_argument('--reviewed-guard', required=True)
+    p.add_argument('--manifest-sha256', required=True)
     a=p.parse_args()
-    print(json.dumps(verify(a.repo.resolve(), a.baseline, a.candidate, a.root_header.read_bytes(), a.map_header.read_bytes(), a.live_xml.read_bytes(), a.expected), sort_keys=True))
+    print(json.dumps(verify(a.repo.resolve(), a.baseline, a.candidate, a.root_header.read_bytes(), a.map_header.read_bytes(), a.live_xml.read_bytes(), a.expected, a.reviewed_guard, a.manifest_sha256), sort_keys=True))
 if __name__ == '__main__':
     main()

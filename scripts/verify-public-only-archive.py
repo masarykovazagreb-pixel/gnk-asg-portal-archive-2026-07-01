@@ -9,6 +9,11 @@ SITEMAP='apps/portal/kanal/zagreb/sitemap.xml'
 PREFIX='https://gnk-asg.hr/kanal/zagreb/clanak/'
 PATH=re.compile(r'apps/portal/kanal/zagreb/clanak/[a-z0-9-]+/index\.html')
 ROWS=re.compile(rb'<url>[\s\S]*?</url>')
+NS='http://www.sitemaps.org/schemas/sitemap/0.9'
+SCRIPTS={'/assets/aktual-radio-mini-v1.js?v=20261023-edmini',
+         '../../assets/spiderweb-v1.js?v=20261023',
+         '/assets/am-refresh-v1.js?v=2026-12-11',
+         '/assets/am-refresh-v1.js?v=2026-12-12'}
 class Metadata(HTMLParser):
  def __init__(self):super().__init__();self.canon=[];self.robots=[];self.entries=[];self.active=False;self.ld=None
  def handle_starttag(self,k,atts):
@@ -16,7 +21,10 @@ class Metadata(HTMLParser):
   if k=='link' and a.get('rel')=='canonical':self.canon.append(a.get('href'))
   if k=='meta' and a.get('name','').lower()=='robots':self.robots.append(a.get('content','').lower())
   if k=='script' and a.get('type')=='application/ld+json':self.ld=''
-  if k in ('iframe','object','embed','form') or any(n.startswith('on') for n,v in atts):self.active=True
+  if k=='script' and a.get('type')!='application/ld+json' and a.get('src') not in SCRIPTS:self.active=True
+  if k=='script' and a.get('type')=='application/ld+json' and a.get('src'):self.active=True
+  if k=='meta' and a.get('http-equiv','').casefold()=='refresh':self.active=True
+  if k in ('iframe','object','embed','form','base') or any(n.startswith('on') or (n in ('href','src','action') and (v or '').lstrip().lower().startswith(('javascript:','data:text/html'))) for n,v in atts):self.active=True
  def handle_data(self,d):
   if self.ld is not None:self.ld+=d
  def handle_endtag(self,k):
@@ -30,11 +38,16 @@ class Metadata(HTMLParser):
      if '@graph' in value:read_news(value['@graph'])
    read_news(m)
 def rows(data):
- E.fromstring(data)
+ root=E.fromstring(data)
+ assert root.tag=='{'+NS+'}urlset' and not root.attrib
+ rawrows=ROWS.findall(data); assert len(rawrows)==len(root)
  out={}
- for raw in ROWS.findall(data):
+ for raw,node in zip(rawrows,root):
+  assert node.tag=='{'+NS+'}url' and not node.attrib
+  assert [x.tag for x in node].count('{'+NS+'}loc')==1
+  assert all(not x.attrib and not len(x) and x.tag in {'{'+NS+'}'+k for k in ('loc','lastmod','priority','changefreq')} for x in node)
   e=E.fromstring(raw);u=e.findtext('loc')
-  assert u and u not in out
+  assert u and node.findtext('{'+NS+'}loc')==u and u not in out
   out[u]=(raw,e.findtext('lastmod'))
  return out
 def classify(changes):
