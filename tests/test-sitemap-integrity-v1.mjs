@@ -23,6 +23,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const PORTAL = join(ROOT, 'apps', 'portal');
 const ORIGIN = 'https://gnk-asg.hr/';
+// Exact dedicated Worker URL only. Public XML is checked by site-health-check.
+const V10_EXTERNAL_CHILD = ORIGIN + 'aktual/sitemap.xml';
+
 
 const failures = [];
 const notes = [];
@@ -75,6 +78,7 @@ for (const file of sitemaps) {
     if (!loc.startsWith(ORIGIN)) { external += 1; continue; }
     local += 1;
     total += 1;
+    if (rel === 'sitemap-index.xml' && isIndex && loc === V10_EXTERNAL_CHILD) continue;
     if (!existsSync(toFile(loc))) fail(`${rel}: ${loc} ne postoji kao datoteka`);
   }
   perSitemap.set(rel, { urls: local, index: isIndex });
@@ -103,6 +107,7 @@ else {
     if (!indexed.has(rel)) fail(`sitemap-index.xml ne navodi ${rel}`);
   }
   for (const loc of indexed) {
+    if (ORIGIN + loc === V10_EXTERNAL_CHILD) continue;
     if (!existsSync(join(PORTAL, loc))) fail(`sitemap-index.xml vodi na ${loc}, koji ne postoji`);
   }
   if (indexed.size < sitemaps.length - 1) notes.push(`indeks ima ${indexed.size} unosa za ${sitemaps.length - 1} sitemapa`);
