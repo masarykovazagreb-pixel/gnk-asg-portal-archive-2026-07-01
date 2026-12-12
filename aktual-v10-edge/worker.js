@@ -50,6 +50,7 @@ async function serve(request,env){
   }
   if(p==='api/stats'||p==='api/network-agents')return asset('/'+p.replace('/','-'),'application/json')
   const slug=q.get('country')||'hrvatska'
+  if(/^editorial-media\/[a-f0-9]{64}\.webp$/.test(p))return asset('/'+p,'image/webp','public,max-age=31536000,immutable')
   if(p==='api/komentari')return json(cards(slug))
   if(p.startsWith('komentari/'))return render(path,headers)
   if(['sitemap.xml','news-sitemap.xml','api/rss/central'].includes(p))return syndicate(asset,p,headers)
