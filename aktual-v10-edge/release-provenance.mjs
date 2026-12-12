@@ -21,3 +21,9 @@ export function validateBaseline({base,current,branchTip,checkout,firstParents,c
  const sync=path=>path.startsWith('aktual-sync/')||path==='.github/workflows/aktual-sync.yml'
  assert(changed.some(edge)&&changed.every(path=>edge(path)||sync(path)),'Unexpected changes outside V10 or no edge change')
 }
+
+export function parseBranchTip(text,ref){
+ const [id,found,...other]=text.split('\t')
+ assert(sha.test(id)&&found===ref&&!other.length,'Unable to confirm latest V10 branch')
+ return id
+}

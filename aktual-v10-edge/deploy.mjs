@@ -3,7 +3,7 @@ import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {setTimeout as delay} from 'node:timers/promises'
 import fs from 'node:fs'
-import {soleVersion,stampedSha,validateBaseline} from './release-provenance.mjs'
+import {soleVersion,stampedSha,validateBaseline,parseBranchTip} from './release-provenance.mjs'
 const account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN
 const name='gnk-asg-aktual-v10-isolated',domain='gnk-asg.hr',patterns=[domain+'/aktual/*',domain+'/aktual/',domain+'/aktual']
 assert(token&&account)
@@ -26,11 +26,8 @@ const git=(...args)=>{
  assert.equal(run.status,0,'Unable to verify checked-out release')
  return run.stdout.trim()
 }
-const branchTip=async()=>{
- const r=await fetch('https://api.github.com/repos/masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01/git/ref/heads/isolated/aktual-v10-edge',{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(10000)})
- assert(r.ok,'Unable to confirm latest V10 branch')
- return (await r.json()).object?.sha
-}
+const branchRef='refs/heads/isolated/aktual-v10-edge'
+const branchTip=()=>parseBranchTip(git('ls-remote','--exit-code','https://github.com/masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01.git',branchRef),branchRef)
 const expected=await currentVersion()
 const base=stampedSha(await versionMetadata(expected),expected)
 const firstParents=git('rev-list','--first-parent','--max-count=20','HEAD').split('\n')
