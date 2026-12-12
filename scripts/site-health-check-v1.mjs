@@ -42,7 +42,8 @@ const sitemapFiles = [
 for (const f of sitemapFiles) {
   try {
     const xml = fs.readFileSync(f, 'utf8');
-    const tag = f.endsWith('/sitemap-index.xml') ? 'sitemap' : 'url';
+    const tag = /<sitemapindex\b/i.test(xml) ? 'sitemap' : /<urlset\b/i.test(xml) ? 'url' : null;
+    if (!tag) throw new Error('missing sitemap root element');
     const openTags = (xml.match(new RegExp('<' + tag + '>', 'g')) || []).length;
     const closeTags = (xml.match(new RegExp('</' + tag + '>', 'g')) || []).length;
     const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/gs), m => m[1].trim());
