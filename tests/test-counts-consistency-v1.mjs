@@ -32,17 +32,42 @@ if (!counts) { console.log(JSON.stringify({ ok: false, failures: fails.length })
 
 /* --- 1. zapis odgovara podacima --- */
 const regionDir = join(ROOT, 'apps/region/data');
+const declared = readJSON(join(ROOT, 'apps/region/channels.json'));
+const cityIds = (Array.isArray(declared?.channels) ? declared.channels : []).map(row => row?.id);
+const expected = new Set(cityIds);
+check(cityIds.length > 0 && cityIds.length === expected.size && cityIds.every(id => typeof id === 'string' && /^[a-z0-9-]+$/.test(id)), 'neispravan popis regionalnih izdavačkih kanala');
+
 let realTexts = 0;
-let channels = 0;
+const seen = new Set();
+let withdrawalPolicySeen=false;
 for (const name of readdirSync(regionDir)) {
   if (!name.endsWith('.json') || name.startsWith('_')) continue;
-  const data = readJSON(join(regionDir, name), { items: [] });
-  realTexts += (data.items || []).length;
-  channels += 1;
+  const data = readJSON(join(regionDir, name));
+  if (name === 'withdrawn-content-v1.json') {
+    // Editorial exclusion policy, not a city or a collection of public stories.
+    // Keep the fence: a malformed policy must not be silently ignored.
+    withdrawalPolicySeen=true;
+    check(data?.schema === 'AKTUAL_REGION_WITHDRAWN_V1'
+      && data.publicContentExcluded === true
+      && ['slugHashes', 'sourceUrlHashes', 'titleHashes'].every(key => Array.isArray(data[key]) && data[key].every(h => typeof h === 'string' && /^[a-f0-9]{64}$/.test(h)))
+      && !Object.hasOwn(data, 'items'), 'neispravan registar povučenog sadržaja');
+    continue;
+  }
+  const id = name.slice(0, -5);
+  check(expected.has(id), `neregistrirani regionalni podaci: ${name}`);
+  check(Array.isArray(data?.items), `neispravni regionalni podaci: ${name}`);
+  if (!expected.has(id) || !Array.isArray(data?.items)) continue;
+  seen.add(id);
+  realTexts += data.items.length;
 }
+check(withdrawalPolicySeen, 'nedostaje registar povučenog sadržaja');
+for (const id of expected) check(seen.has(id), `nedostaju regionalni podaci: ${id}`);
+const channels = seen.size;
 check(counts.texts === realTexts, `zapis kaže ${counts.texts} tekstova, podaci ${realTexts}`);
 check(counts.cities === channels, `zapis kaže ${counts.cities} gradova, podaci ${channels}`);
-check(Array.isArray(counts.channels) && counts.channels.length === channels, 'po kanalu nema svih zapisa');
+check(Array.isArray(counts.channels) && counts.channels.length === channels
+  && new Set(counts.channels.map(row => row?.id)).size === channels
+  && counts.channels.every(row => seen.has(row?.id)), 'po kanalu nema svih zapisa');
 check(/^\d{4}-\d{2}-\d{2}$/.test(counts.dataDay || ''), 'nema podatkovnog dana');
 
 /* --- 2. javne stranice ne nose stari zbroj --- */
