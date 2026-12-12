@@ -86,6 +86,18 @@ for(const slug of ['','nermin-sefic','gnk-asg','gnk-dinamo','radioaktual']){
 const typo=await fetch(base+'nerin-sefic',{redirect:'manual'})
 assert(typo.status===308&&typo.headers.get('location')===base+'nermin-sefic')
 console.log('CHECK metadata, sitemap, linked tags and spelling redirect')
+for(const path of ['sport','kanal/zagreb','nermin-sefic']){
+  const target=new URL(path+'?utm_source=link',base)
+  const alias=await fetch(new URL(path+'/?utm_source=link',base),{redirect:'manual'})
+  assert.equal(alias.status,308)
+  assert.equal(alias.headers.get('location'),target.href)
+  const final=await get(path,'text/html')
+  assert((await final.text()).includes('rel="canonical" href="'+new URL(path,base).href+'"'))
+}
+for(const path of ['not-a-known-section/','api/news/']){
+  assert.equal((await fetch(new URL(path,base),{redirect:'manual'})).status,404)
+}
+console.log('CHECK known page aliases, preserved query and scoped 404s')
 const indexKey=(await import('./indexnow.json',{with:{type:'json'}})).default.key
 const ownership=await fetch(base+indexKey+'.txt')
 assert.equal(await ownership.text(),indexKey)

@@ -13,8 +13,14 @@ async function serve(request,env){
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
   if(p===indexNow.key+'.txt')return new Response(indexNow.key,{headers:{...headers,'content-type':'text/plain;charset=utf-8'}})
-  if(['nerin-sefic','nerin-sefic/','nermin-sefic/','radioaktual/','gnk-asg/','gnk-dinamo/'].includes(p)){
-    u.pathname=root+p.replace(/\/$/,'').replace(/^nerin-sefic$/,'nermin-sefic')
+  if(p==='nerin-sefic'||p==='nerin-sefic/'){
+    u.pathname=root+'nermin-sefic'
+    return Response.redirect(u.href,308)
+  }
+  // Normalize only aliases of known static pages; leave API, assets, and
+  // commentary canonicals alone. Keep query strings for inbound links.
+  if(p&&path.endsWith('/')&&Object.hasOwn(pages,path.slice(0,-1))){
+    u.pathname=path.slice(0,-1)
     return Response.redirect(u.href,308)
   }
   async function asset(key,type,cache='public,max-age=60'){
