@@ -1,0 +1,36 @@
+<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Priprema objave | Aktual Media</title>
+<style>body{margin:auto;max-width:680px;background:#11141b;color:#f8f8fb;padding:5vw;font:17px/1.5 system-ui}a{color:#ff979d}label{display:block;margin:20px 0}textarea,input,button{box-sizing:border-box;width:100%;display:block;padding:13px;font:inherit;background:#202632;color:white;border:1px solid #525b6a;border-radius:9px}button{background:#bc1428;cursor:pointer;font-weight:bold}img{max-width:100%;max-height:300px}small{display:block;color:#bbc6cf}output{overflow-wrap:anywhere}input[type=checkbox]{display:inline;width:auto}</style></head>
+<body><a href="/aktual/">← AKTUAL MEDIA</a><h1>Nova objava</h1>
+<p>Pripremite članak na uređaju. Tek kad ga ovlašteni urednik spremi na GitHub, počinje javna objava.</p>
+<form id="editor"><label>Naslov<input name="headline" required maxlength="180"></label><label>Tekst<textarea name="body" required rows="10" maxlength="40000"></textarea></label>
+<label>Slika<input name="picture" type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="preview" alt=""><label>Opis slike za čitače zaslona (neobavezno)<input name="caption" maxlength="200"></label>
+<label><input required type="checkbox"> Pregledao sam tekst, odgovaram za sadržaj i imam pravo objaviti sliku.</label>
+<button>Pripremi datoteku za objavu</button></form>
+<p><output id="result"></output></p><p><a id="upload" hidden target="_blank" rel="noopener noreferrer" href="https://github.com/masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01/upload/isolated/aktual-v10-edge/aktual-v10-edge/objave">Učitaj datoteku na GitHub →</a></p>
+<small>Učitajte preuzetu datoteku i odaberite Commit changes na grani isolated/aktual-v10-edge. Spremanjem datoteka postaje javna. <a href="https://github.com/masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01/actions/workflows/aktual-v10.yml">Pratite status objave</a>.</small>
+<script>
+const form=document.querySelector('form'),out=document.querySelector('output'),image=document.querySelector('img')
+let link
+form.elements.picture.onchange=()=>{if(link)URL.revokeObjectURL(link);const f=form.elements.picture.files[0];if(f)image.src=link=URL.createObjectURL(f)}
+form.oninput=()=>{out.textContent='';document.querySelector('#upload').hidden=true}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ try{
+ const v=new FormData(form),title=v.get('headline').trim(),body=v.get('body').trim()
+ if(!title||!body)throw Error('Unesite naslov i tekst.')
+ await image.decode()
+ const c=document.createElement('canvas'),s=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight))
+ c.width=Math.max(1,Math.round(image.naturalWidth*s));c.height=Math.max(1,Math.round(image.naturalHeight*s))
+ c.getContext('2d').drawImage(image,0,0,c.width,c.height)
+ const photo=c.toDataURL('image/webp',0.84)
+ if(!photo.startsWith('data:image/webp;')||photo.length>4200000)throw Error('Pokušajte s manjom slikom u Chromeu.')
+ const sha=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(title+'\n'+body))
+ const suffix=Array.from(new Uint8Array(sha).slice(0,6),n=>n.toString(16).padStart(2,'0')).join('')
+ const slug=(title.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,72).replace(/^-+|-+$/g,'')||'objava')+'-'+suffix
+ const data={title,body,photo,caption:v.get('caption').trim(),date:new Date().toISOString(),reviewed:true}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=slug+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ out.textContent='Nakon uspješne objave otvorite https://gnk-asg.hr/aktual/komentari/'+slug+'/'
+ document.querySelector('#upload').hidden=false
+ }catch(err){out.textContent=err.message}
+}
+</script></body></html>

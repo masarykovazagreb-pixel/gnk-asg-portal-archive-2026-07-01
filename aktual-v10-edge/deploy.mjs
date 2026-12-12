@@ -1,3 +1,4 @@
+import './prepare-posts.mjs'
 import './normalize-images.mjs'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'

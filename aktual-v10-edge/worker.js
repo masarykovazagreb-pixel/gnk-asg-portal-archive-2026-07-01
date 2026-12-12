@@ -31,6 +31,14 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(p==='objavi/') {
+    const form=await asset('/objavi.html','text/html;charset=utf-8','no-store')
+    const h=new Headers(form.headers)
+    h.set('x-robots-tag','noindex, nofollow')
+    h.set('content-security-policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+    return new Response(form.body,{status:form.status,headers:h})
+  }
+  if(/^objave-slike\/[a-z0-9-]+\.webp$/.test(p))return asset('/'+p,'image/webp')
   // Open the external SOC as a top-level document, never a blocked iframe.
   if(!p&&q.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>q.has(k)))return new Response(null,{status:302,headers:{location:'https://aktualmedia.netlify.app/','cache-control':'no-store'}})
   // Two identified historical pages plus their original, exact image names.

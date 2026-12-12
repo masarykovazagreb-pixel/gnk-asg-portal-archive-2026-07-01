@@ -92,6 +92,16 @@ try{
   assert(registry.registry.every(e=>e.status==='unverified'))
   console.log('CHECK V10 network roster real browser hydrated/filter changed; activity unverified')
  }finally{await rosterContext.close()}
+ await page.goto(base+'objavi/',{waitUntil:'load'})
+ await page.locator('[name=headline]').fill('Provjera pripreme')
+ await page.locator('[name=body]').fill('Urednički test na uređaju.')
+ await page.locator('[name=picture]').setInputFiles('assets/nermin-photos/politika-800.webp')
+ await page.locator('input[type=checkbox]').check()
+ const [download]=await Promise.all([page.waitForEvent('download',{timeout:9000}),page.locator('form button').click()])
+ const draft=JSON.parse(await readFile(await download.path(),'utf8'))
+ assert(draft.photo.startsWith('data:image/webp;base64,')&&draft.title==='Provjera pripreme')
+ assert(download.suggestedFilename().endsWith('.json'))
+ console.log('CHECK local preparation without publishing a test story')
 }finally{await browser.close()}
 const stories=await(await get('api/komentari?country=hrvatska','json')).json()
 assert(stories.length>=5)
@@ -193,3 +203,10 @@ assert.equal(gallery.split('<figure>').length-1,65)
 assert(gallery.includes('ImageGallery')&&photoMap.includes(base+'nermin-sefic-fotografije/'))
 assert(html.includes('href="/aktual/arhiva/"')&&xml.includes(base+'arhiva/'))
 console.log('CHECK archive and 65 gallery entries')
+const published=JSON.parse(await readFile('editorial.json','utf8'))
+for(const post of published.filter(p=>p.images?.[0]?.path?.startsWith('/aktual/objave-slike/'))){
+ const path=post.images[0].path
+ assert(xml.includes('https://gnk-asg.hr'+post.url)&&photoMap.includes('https://gnk-asg.hr'+path))
+ assert(archivePage.includes(post.url))
+ assert(Buffer.from(await(await get(path,'image/webp')).arrayBuffer()).toString('ascii',0,4)==='RIFF')
+}
