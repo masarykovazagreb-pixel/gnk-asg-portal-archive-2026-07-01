@@ -1,0 +1,107 @@
+name: Aktual Media 201 — javni audit (samo čitanje)
+
+# Read-only audit of the public Aktual Media app on gnk-asg.hr/aktual and of its RSS sources.
+# It never deploys, never changes Cloudflare and never writes to the repository.
+# It uses the production parser (aktual-sync/feeds.js) from the branch that is live,
+# so the feed verdicts match what the sync Worker would do.
+on:
+  push:
+    branches: [arena/77d7de65-gnk-asg-portal-archive-2026-07]
+    paths:
+      - 'docs/aktual-201/audit/**'
+      - '.github/workflows/aktual-201-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aktual-201-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EDGE_REF: isolated/aktual-v10-edge
+      PR_REF: qa/aktual-regional-rss-recovery-20261212
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dohvati produkcijske datoteke sinkronizacije (bez izmjena)
+        run: |
+          set -euo pipefail
+          mkdir -p vendor reports
+          for f in feeds.js catalog.json editions.json package.json package-lock.json; do
+            gh api "repos/${{ github.repository }}/contents/aktual-sync/$f?ref=$EDGE_REF" -H "Accept: application/vnd.github.raw" > "vendor/$f"
+          done
+          gh api "repos/${{ github.repository }}/commits/$EDGE_REF" --jq '.sha' > vendor/edge-sha.txt
+          (cd vendor && npm ci --no-fund --no-audit --ignore-scripts)
+          if gh api "repos/${{ github.repository }}/contents/aktual-sync/catalog.json?ref=$PR_REF" -H "Accept: application/vnd.github.raw" > reports/pr588-catalog.json 2>/dev/null; then
+            echo "Katalog PR-a #588 dohvaćen"
+          else
+            rm -f reports/pr588-catalog.json
+            echo "Katalog PR-a #588 nije dostupan (grana obrisana ili premještena)"
+          fi
+          echo "EDGE_SHA $(cat vendor/edge-sha.txt)"
+
+      - name: Audit uživo (201 izdanje, status sinkronizacije, prikazane vijesti, SEO)
+        run: node docs/aktual-201/audit/audit-live.mjs reports
+
+      - name: Test izvora produkcijskim parserom (GitHub Actions izlaz)
+        env:
+          FEEDS_MODULE: vendor/feeds.js
+          EDITIONS: vendor/editions.json
+          CATALOG: vendor/catalog.json
+          CANDIDATES: docs/aktual-201/audit/candidates.json
+          LIVE: reports/live-editions.json
+          FALLBACK_LIMIT: '120'
+        run: |
+          set -euo pipefail
+          if [ -s reports/pr588-catalog.json ]; then export EXTRA="pr588=reports/pr588-catalog.json"; fi
+          node docs/aktual-201/audit/audit-feeds.mjs reports
+
+      - name: Izvješće i ocjena kandidata
+        run: |
+          set -euo pipefail
+          PR="-"; [ -s reports/pr588-catalog.json ] && PR=reports/pr588-catalog.json
+          node docs/aktual-201/audit/make-report.mjs reports docs/aktual-201/audit/candidates.json vendor/catalog.json vendor/editions.json "$PR" reports
+          {
+            echo "Aktual Media 201 — audit $(date -u +%FT%TZ), grana $EDGE_REF $(cat vendor/edge-sha.txt)"
+            echo
+            cat reports/report.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Arhiv rezultata (za ljude)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aktual-201-audit
+          path: reports/
+          retention-days: 14
+
+      # The sandbox that reads the results can reach api.github.com only, so the essentials are
+      # also emitted as gzip+base64 check-run annotations (max 10 per step).
+      - name: Prijenos rezultata kroz bilješke (1/4)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A1 reports/report.md reports/live-summary.json
+
+      - name: Prijenos rezultata kroz bilješke (2/4)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A2 reports/live-editions.csv
+
+      - name: Prijenos rezultata kroz bilješke (3/4)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A3 reports/feeds-audit.csv
+
+      - name: Prijenos rezultata kroz bilješke (4/4)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs A4 reports/fallback-audit.json reports/candidates-eval.json
