@@ -42,8 +42,10 @@ async function serve(request,env){
     if(r.status===304)return new Response(null,{status:304,headers:{...headers,etag:prior}})
     if(!r.ok)return json({error:'Sync unavailable'},503)
     const d=await r.json(),lang=mode==='en'?'en':d.localLanguage
-    const stats=d.stats.filter(x=>x.language===lang)
-    const items=d.items.filter(x=>x.language===lang).slice(0,limit)
+    if(prior===prefix+d.lastRun+'"')return new Response(null,{status:304,headers:{...headers,etag:prior}})
+    const matches=x=>x.language===lang||(lang==='sr'&&x.language==='srp')
+    const stats=d.stats.filter(matches)
+    const items=d.items.filter(matches).slice(0,limit).map(x=>({...x,language:lang}))
     const sourcesOk=stats.filter(x=>x.ok&&!x.skipped).length
     const lastSuccess=Math.max(0,...stats.map(x=>x.lastSuccess||0))||null
     return Response.json({country:slug,lang,items,lastRun:d.lastRun,lastSuccess,sourcesConfigured:stats.length,sourcesOk,cached:true,stale:!sourcesOk||Date.now()-lastSuccess>600000},{headers:{...headers,etag:prefix+d.lastRun+'"','cache-control':'private,no-cache'}})

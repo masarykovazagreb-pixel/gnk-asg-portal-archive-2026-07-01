@@ -46,3 +46,6 @@ for(const s of stories)assert((await(await get(s.url,'text/html')).text()).inclu
 const latest=await get('api/news?country=hrvatska','json')
 const recheck=await fetch(latest.url,{headers:{'if-none-match':latest.headers.get('etag')}})
 console.log('CHECK conditional',recheck.status)
+const me=await(await get('api/news?country=crna-gora','json')).json()
+assert(me.items.length>0&&me.items.every(i=>i.language==='sr'))
+console.log('CHECK Montenegro',me.items.length)
