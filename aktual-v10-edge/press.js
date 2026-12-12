@@ -17,7 +17,17 @@ function check(b,message='Neispravan zapis'){if(!b)throw Error(message)}
 function string(s,n){check(typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s));return s.trim()}
 function photo(data){
  check(data.startsWith('data:image/webp;base64,')&&data.length<=4200000,'WebP do 3 MB')
- const b=bytes(data.slice(23)),v=new DataView(b.buffer),str=String.fromCharCode(...b.slice(0,16))
+ let b=bytes(data.slice(23)),v=new DataView(b.buffer),str=String.fromCharCode(...b.slice(0,16))
+ // Chromium may wrap an opaque VP8 payload with a color profile.
+ if(str.startsWith('RIFF')&&str.slice(8)==='WEBPVP8X'&&v.getUint32(4,true)+8===b.length){
+  check(v.getUint32(16,true)===10&&b[20]===32&&String.fromCharCode(...b.slice(30,34))==='ICCP')
+  const size=v.getUint32(34,true),offset=38+size+size%2
+  check(offset+18<=b.length)
+  const clean=new Uint8Array(12+b.length-offset)
+  clean.set(b.slice(0,12));clean.set(b.slice(offset),12)
+  b=clean;v=new DataView(b.buffer);v.setUint32(4,b.length-8,true)
+  str=String.fromCharCode(...b.slice(0,16))
+ }
  check(str.startsWith('RIFF')&&str.slice(8,16)==='WEBPVP8 '&&v.getUint32(4,true)+8===b.length&&v.getUint32(16,true)+20+(v.getUint32(16,true)%2)===b.length&&b[23]===157&&b[24]===1&&b[25]===42,'Potrebna je optimizirana WebP slika')
  for(const i of [26,28])check(v.getUint16(i,true)>0&&v.getUint16(i,true)<=1600)
  return b

@@ -33,5 +33,5 @@ export async function expand(response,p,list){
  }).join('')
  let xml=await response.text()
  xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+'</urlset>')
- return new Response(xml,{headers:{'content-type':response.headers.get('content-type'),'cache-control':'no-store'}})
+ const h=new Headers(response.headers);h.delete('content-length');h.delete('etag');h.delete('content-encoding');h.set('cache-control','no-store');return new Response(xml,{headers:h})
 }
