@@ -9,6 +9,8 @@ on:
       - 'apps/portal/en/publications/**'
       - 'apps/portal/en/commentary/**'
       - 'apps/portal/en/analyses/**'
+      - 'apps/portal/gnk-aktual/kolumne/**/index.html'
+      - 'apps/portal/en/gnk-aktual/columns/**/index.html'
       - 'apps/portal/digital-workforce/newsroom/**'
       - 'apps/portal/en/digital-workforce/newsroom/**'
       - 'apps/portal/editorial-sitemap.xml'
@@ -46,7 +48,7 @@ jobs:
           after="${{ github.sha }}"
           git diff --name-only "$before" "$after" > /tmp/changed.txt
           cat /tmp/changed.txt
-          if grep -Ev '^(apps/portal/(objave|komentari|analize|en/publications|en/commentary|en/analyses)/|apps/portal/(en/)?digital-workforce/newsroom/|apps/portal/(editorial-sitemap|corporate-editorials-sitemap|feed|atom)\.xml$|apps/portal/gnk-aktual/index\.html$|apps/portal/assets/editorial/|apps/portal/(sitemap\.xml|sitemap-index\.xml|image-sitemap\.xml)$|apps/portal/data/(news\.json|news_archive\.json|update_status\.json|seo-visibility-status\.json|editorial-registry\.json)$|apps/portal/data/editorial-plan/manifest\.json$|artifacts/(editorial-scheduled-publish|seo-visibility-report)\.json$)' /tmp/changed.txt | grep -q .; then
+          if grep -Ev '^(apps/portal/(objave|komentari|analize|en/publications|en/commentary|en/analyses)/|apps/portal/(gnk-aktual/kolumne|en/gnk-aktual/columns)/([a-z0-9-]+/)?index\.html$|apps/portal/(en/)?digital-workforce/newsroom/|apps/portal/(editorial-sitemap|corporate-editorials-sitemap|feed|atom)\.xml$|apps/portal/gnk-aktual/index\.html$|apps/portal/assets/editorial/|apps/portal/(sitemap\.xml|sitemap-index\.xml|image-sitemap\.xml)$|apps/portal/data/(news\.json|news_archive\.json|update_status\.json|seo-visibility-status\.json|editorial-registry\.json)$|apps/portal/data/editorial-plan/manifest\.json$|artifacts/(editorial-scheduled-publish|seo-visibility-report)\.json$)' /tmp/changed.txt | grep -q .; then
             # Push mijesa urednicke i neuredničke promjene. Automatski deploy se
             # NE pokrece, ali posao se ne obiljezava kao pad: lazni padovi su
             # zatrpavali prave greske u povijesti izvodenja.
