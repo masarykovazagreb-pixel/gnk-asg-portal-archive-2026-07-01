@@ -1,0 +1,32 @@
+name: Aktual regional RSS recovery QA
+on:
+  push:
+    branches: [qa/aktual-regional-rss-recovery-20261212]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: aktual-sync
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /aktual-sync/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit --ignore-scripts
+      - run: node test.mjs && node_modules/.bin/wrangler deploy --dry-run
+      - run: node audit-recovery.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rss-recovery-audit
+          path: aktual-sync/rss-recovery-audit.json
+          retention-days: 7
