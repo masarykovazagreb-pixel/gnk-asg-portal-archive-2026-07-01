@@ -8,6 +8,35 @@ import indexNow from './indexnow.json'
 import {cards,render,syndicate} from './opinion.js'
 import pages from './pages.json'
 import geo from './geo.json'
+import editionsLive from './assets/izdanja.json'
+const liveRoute='/aktual/izvori-uzivo/'
+const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+async function countryLive(u,env){
+  const asked=u.searchParams.get('country')||'hrvatska'
+  const known=Object.hasOwn(editionsLive,asked), slug=known?asked:'hrvatska'
+  const edition=editionsLive[slug],now=Date.now(),cut=now-600000
+  let d
+  if(known)try{
+    const reply=await env.SYNC.fetch('https://gnk-asg.hr/aktual/api/sync/news/'+encodeURIComponent(slug),{signal:AbortSignal.timeout(3200)})
+    if(reply.ok)d=await reply.json()
+  }catch{}
+  const match=s=>s===edition.lang||(edition.lang==='sr'&&s==='srp')
+  const good=d?.country===slug&&Number.isSafeInteger(d.lastRun)&&d.lastRun>=cut&&d.lastRun<=now+60000&&Array.isArray(d.stats)
+    ?d.stats.filter(x=>match(x.language)&&x.ok===true&&x.lastSuccess>=cut&&x.lastSuccess<=now+60000).length:0
+  const listing=[]
+  if(good&&Array.isArray(d.items))for(const x of d.items){
+    if(listing.length>=30)break
+    if(x.country!==slug||!match(x.language)||typeof x.link!=='string'||typeof x.title!=='string'||typeof x.sourceName!=='string'||!x.title.trim()||!x.sourceName.trim())continue
+    try{
+      const url=new URL(x.link)
+      if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.href.length>1600)continue
+      listing.push('<li><a href="'+liveEscape(url.href)+'" rel="noopener noreferrer">'+liveEscape(x.title.slice(0,320))+'</a> <small>· '+liveEscape(x.sourceName.slice(0,140))+'</small></li>')
+    }catch{}
+  }
+  const opts=Object.entries(editionsLive).map(([k,v])=>'<option value="'+liveEscape(k)+'"'+(k===slug?' selected':'')+'>'+liveEscape(v.name)+'</option>').join('')
+  const status=!known?'Nepoznato izdanje.':listing.length?'Prikazane su poveznice iz zadnjeg raspoloživog ciklusa.':'Svježe lokalne poveznice trenutačno nisu dostupne. Stari unosi nisu prikazani.'
+  return new Response('<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Izvori uživo po državama | GNK Aktual</title><style>body{background:#131722;color:#fff;font:1rem/1.5 system-ui;max-width:60rem;margin:auto;padding:1rem}a{color:#f4c778}select,button{padding:.5rem}li{margin:.75rem 0}small{color:#ddd}</style></head><body><nav><a href="/aktual/">Aktual</a> · <a href="/gnk-aktual/novosti/rss-izvori/">GNK RSS imenik</a> · <a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media izvori</a></nav><h1>Izvori uživo po državama</h1><p>Naslovi i izravne poveznice na izdavače, bez preslika članaka i fotografija. Google News agregati označeni su nazivom izvora.</p><form method="get" action="/aktual/izvori-uzivo/"><label for="country">Izdanje države</label> <select id="country" name="country">'+opts+'</select> <button type="submit">Prikaži</button></form><h2>'+liveEscape(edition.name)+'</h2><p role="status">'+status+'</p>'+(listing.length?'<ul>'+listing.join('')+'</ul>':'')+'</body></html>',{status:known?200:404,headers:{...headers,'content-type':'text/html;charset=utf-8','x-robots-tag':'noindex, follow','cache-control':'no-store'}})
+}
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
 const source='d055b2b7fe15b4e390c185122217e8814073edc0'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
@@ -33,6 +62,8 @@ async function sampledSyncHealth(env){
 async function serve(request,env){
   const u=new URL(request.url),path=u.pathname
   if(u.hostname!=='gnk-asg.hr'||!(path=== '/aktual'||path.startsWith(root)))return new Response(null,{status:404})
+  if(['GET','HEAD'].includes(request.method)&&path==='/aktual/izvori-uzivo')return Response.redirect(new URL(liveRoute+u.search,u),308)
+  if(['GET','HEAD'].includes(request.method)&&path===liveRoute)return countryLive(u,env)
   const press=()=>env.PRESS.getByName('desk')
   if(path==='/aktual/api/ai-agent'&&request.method==='POST')return answer(request,press())
   if(path==='/aktual/api/objavi'&&request.method==='POST'){
@@ -204,7 +235,7 @@ async function serve(request,env){
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
     }}).on('body',{element(el){
       if(enabled)el.append(rail(desk),{html:true})
-      if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a></nav>',{html:true})
+      if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a>　·　<a href="/aktual/izvori-uzivo/">Izvori uživo</a></nav>',{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
     }}).on('a[href]',{element(el){
       const href=el.getAttribute('href')
