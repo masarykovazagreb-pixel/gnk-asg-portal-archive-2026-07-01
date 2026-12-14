@@ -15,7 +15,7 @@ assert(zone)
 const routes='zones/'+zone.id+'/workers/routes',scripts='accounts/'+account+'/workers/scripts'
 const prior=(await cf(routes)).find(r=>r.pattern===pattern)
 assert(prior?.script===name,'Expected existing V10 sync route; refusing to create or change a route')
-const expected='5f358fd9-1c26-4fe1-b64d-5b7405d91a6c'
+const expected='68ea9c48-de12-4a74-9a11-f647f6599813'
 const activeVersion=async()=>{
  const v=(await cf(scripts+'/'+name+'/deployments')).deployments[0].versions
  assert(v.length===1&&v[0].percentage===100,'Expected one active sync version')
@@ -49,18 +49,31 @@ try{
  const priorTgw=await get('api/news?country=gvatemala')
  assert(priorTgw.items?.some(x=>x.sourceName==='Radio TGW Guatemala'),'Previously verified TGW links interrupted')
 
- let found=false
- for(let i=0;i<15;i++){
-   const country=await get('api/sync/news/uzbekistan')
-   const group=country.items?.filter(x=>x.sourceUrl==='https://cbu.uz')??[]
-   if(group.length>0){
+ const desiredAz='https://president.az/az/rss'
+ let foundUz=false,foundAz=false
+ for(let i=0;i<15&&!(foundUz&&foundAz);i++){
+   const pending=[]
+   if(!foundUz)pending.push(get('api/sync/news/uzbekistan').then(country=>{
+     const group=country.items?.filter(x=>x.sourceUrl==='https://cbu.uz')??[]
+     if(!group.length)return
      assert(group.every(x=>x.image===null&&!('description' in x)&&new URL(x.link).origin==='https://cbu.uz'))
      console.log('CHECK Uzbekistan attributed Central Bank links',group.length)
-     found=true;break
-   }
-   await delay(24000)
+     foundUz=true
+   }))
+   if(!foundAz)pending.push(get('api/sync/news/azerbajdzan').then(country=>{
+     assert.equal(country.country,'azerbajdzan')
+     assert.equal(country.localLanguage,'az')
+     const group=country.items?.filter(x=>x.sourceId===desiredAz)??[]
+     if(!group.length)return
+     assert(group.every(x=>x.country==='azerbajdzan'&&x.language==='az'&&x.sourceUrl==='https://president.az'&&x.image===null&&!('description' in x)&&!('body' in x)&&new URL(x.link).origin==='https://president.az'))
+     console.log('CHECK Azerbaijan attributed same-origin Azerbaijani links',group.length)
+     foundAz=true
+   }))
+   await Promise.all(pending)
+   if(!(foundUz&&foundAz)&&i<14)await delay(24000)
  }
- assert(found,'CBU did not appear during one complete rotation')
+ assert(foundUz,'CBU did not appear during one complete rotation')
+ assert(foundAz,'Azerbaijan official AZ feed did not appear during one complete rotation')
  console.log('CHECK previous sync route and cron unchanged')
 }catch(err){
  if(await activeVersion()===version){
