@@ -204,6 +204,7 @@ async function serve(request,env){
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
     }}).on('body',{element(el){
       if(enabled)el.append(rail(desk),{html:true})
+      if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a></nav>',{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
     }}).on('a[href]',{element(el){
       const href=el.getAttribute('href')
