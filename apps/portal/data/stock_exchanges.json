@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-15T03:28:21+00:00",
-  "updated_at": "2026-12-15T03:28:21+00:00",
+  "checked_at": "2026-12-16T02:54:10+00:00",
+  "updated_at": "2026-12-16T02:54:10+00:00",
   "status": "ok",
   "refresh_frequency": "Twice-daily automated reference check via the canonical market writer",
   "refresh_frequency_hr": "Automatska provjera dvaput dnevno kroz kanonski tržišni writer",
@@ -22,7 +22,7 @@
       "value": null,
       "change_percent": null,
       "points": [],
-      "checked_at": "2026-12-15T03:28:21+00:00"
+      "checked_at": "2026-12-16T02:54:10+00:00"
     },
     {
       "id": "crobex10",
@@ -38,7 +38,7 @@
       "value": null,
       "change_percent": null,
       "points": [],
-      "checked_at": "2026-12-15T03:28:21+00:00"
+      "checked_at": "2026-12-16T02:54:10+00:00"
     },
     {
       "id": "nyse",
@@ -51,9 +51,9 @@
       "delay_hr": "Javni informativni indeksni podatak; vrijednost može biti odgođena",
       "delay_en": "Public informational index data; value may be delayed",
       "official_url": "https://www.nyse.com/quote/index/NYA",
-      "checked_at": "2026-12-15T03:28:21+00:00",
-      "value": 22822.37,
-      "change_percent": -5.55,
+      "checked_at": "2026-12-16T02:54:10+00:00",
+      "value": 22497.65,
+      "change_percent": -6.9,
       "points": [
         [
           1794839400000,
@@ -133,12 +133,16 @@
         ],
         [
           1797258600000,
-          22822.3671875
+          22822.36914062
+        ],
+        [
+          1797345000000,
+          22497.65429688
         ]
       ],
       "currency": "USD",
-      "source_timestamp": "2026-12-14T14:30:00+00:00",
-      "last_successful_refresh_at": "2026-12-15T03:28:21+00:00"
+      "source_timestamp": "2026-12-15T14:30:00+00:00",
+      "last_successful_refresh_at": "2026-12-16T02:54:10+00:00"
     },
     {
       "id": "nasdaq",
@@ -151,9 +155,9 @@
       "delay_hr": "Javni informativni indeksni podatak; vrijednost može biti odgođena",
       "delay_en": "Public informational index data; value may be delayed",
       "official_url": "https://www.nasdaq.com/market-activity/index/comp",
-      "checked_at": "2026-12-15T03:28:21+00:00",
-      "value": 23308.75,
-      "change_percent": -4.9,
+      "checked_at": "2026-12-16T02:54:10+00:00",
+      "value": 23106.43,
+      "change_percent": -5.73,
       "points": [
         [
           1794839400000,
@@ -234,11 +238,15 @@
         [
           1797258600000,
           23308.75
+        ],
+        [
+          1797345000000,
+          23106.42773438
         ]
       ],
       "currency": "USD",
-      "source_timestamp": "2026-12-14T14:30:00+00:00",
-      "last_successful_refresh_at": "2026-12-15T03:28:21+00:00"
+      "source_timestamp": "2026-12-15T14:30:00+00:00",
+      "last_successful_refresh_at": "2026-12-16T02:54:10+00:00"
     }
   ],
   "errors": [],
