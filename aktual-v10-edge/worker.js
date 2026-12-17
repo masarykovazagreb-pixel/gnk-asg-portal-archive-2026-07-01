@@ -178,7 +178,7 @@ async function serve(request,env){
     const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
     const mode=q.get('lang')==='en'?'en':'local'
     const tick=Math.floor(Date.now()/900000)
-    const desk=p==='api/news'?selectDesk(await press().list(),slug,mode==='en'):[]
+    const desk=p==='api/news'?selectDesk(await press().list(),slug,mode==='en',q.has('country')):[]
     const version=desk.length?tick+'-'+desk.length+'-'+desk[0].link.split('-').at(-1).split('/')[0]+'-':''
     const prefix='"'+encodeURIComponent(slug)+'-'+mode+'-'+limit+'-'+version
     const prior=request.headers.get('if-none-match')||''
@@ -228,7 +228,7 @@ async function serve(request,env){
     const country=edition?slug:({'kanal/beograd':'srbija','kanal/sarajevo':'bih','kanal/budapest':'madjarska','kanal/ljubljana':'slovenija','kanal/roma':'italija','kanal/bucuresti':'rumunjska','kanal/sofia':'bugarska','kanal/new-york':'sad','kanal/paris':'francuska','kanal/sao-paulo':'brazil','kanal/sydney':'australija','kanal/beijing':'kina','kanal/tokyo':'japan','kanal/jakarta':'indonezija','kanal/nairobi':'kenija'})[p]||'hrvatska'
     const local=Object.hasOwn(capitals,country)?country:'hrvatska'
     const enabled=show||p.startsWith('article/')||['svijet','turizam','lifestyle','trending','gnk-asg','gnk-dinamo','nermin-sefic'].includes(p)||p.startsWith('kanal/')
-    const desk=enabled?selectDesk(await press().list(),local,q.get('lang')==='en'):[]
+    const desk=enabled?selectDesk(await press().list(),local,q.get('lang')==='en',edition):[]
     if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
     const {city,tz}=cityInfo(local)
     return new HTMLRewriter().on('head',{element(el){

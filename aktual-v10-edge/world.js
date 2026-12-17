@@ -30,11 +30,14 @@ export function enPage(a){
 const icons=['biznis','moda','politika','svijet','putovanja','tehnologija','ljubimci','sigurnost','biznis','politika','svijet']
 const previous=archive.map((a,i)=>({...a,type:'Komentar',front:true,route:['obrazovanje','glazba','biznis','kultura','putovanja','okolis','biznis','putovanja','biznis','obrazovanje','biznis'][i],images:a.images||(covers[a.slug]?[covers[a.slug]]:[{path:'/aktual/nermin-photos/'+icons[i%icons.length]+'-800.webp'}])}))
 export const oldPhotos=previous.filter(a=>Object.hasOwn(covers,a.slug)).map(a=>({...a,portal:'Aktual Media',ai:true,body:a.paragraphs.join(' '),keywords:a.section,description:a.paragraphs[0].slice(0,160),tags:['#'+a.section.replaceAll(' ','')]}))
-export function selectDesk(list,country,en=false){
+const WORLD_EN_CANONICALS=new Set(['/aktual/priopcenja/gnk-asg-and-gnk-dinamo-ltd-reach-across-200-countries-and-territories-ba6b455e7c05/'])
+export function selectDesk(list,country,en=false,editionFanout=false){
  const global=en||!regional.has(country)
  const local=[...list,...previous].filter(a=>a.front&&a.country===country&&(!en||a.lang==='en'))
  const world=global?list.filter(a=>a.front&&english(a)).map(a=>({...a,title:english(a)[0],section:english(a)[1],type:kinds[a.type],url:a.url+'en/',lang:'en'})):[]
- return [...local,...world].slice(0,100).map(a=>({id:a.url,title:a.title,link:a.url,date:a.date,sourceId:'aktual-media',sourceName:'Aktual Media',sourceUrl:host+'/aktual/',image:a.images[0].path,category:a.type+' · '+a.section,language:a.lang,country:a.country,topics:[({medicina:'zdravlje',nauka:'znanost'})[a.route]||a.route],urgent:a.urgent,featured:a.featured}))
+ const selected=editionFanout?list.find(a=>a.front&&a.lang==='en'&&WORLD_EN_CANONICALS.has(a.url)):null
+ const rows=selected?[{...selected,featured:true},...[...local,...world].filter(a=>a.url!==selected.url)]:[...local,...world]
+ return rows.slice(0,100).map(a=>({id:a.url,title:a.title,link:a.url,date:a.date,sourceId:'aktual-media',sourceName:'Aktual Media',sourceUrl:host+'/aktual/',image:a.images[0].path,category:a.type+' · '+a.section,language:a.lang,country:a.country,topics:[({medicina:'zdravlje',nauka:'znanost'})[a.route]||a.route],urgent:a.urgent,featured:a.featured}))
 }
 export function mix(items,desk,limit,tick){
  if(!desk.length)return items.slice(0,limit)
