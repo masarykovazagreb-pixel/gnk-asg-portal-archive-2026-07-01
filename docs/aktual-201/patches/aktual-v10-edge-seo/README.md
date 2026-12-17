@@ -2,6 +2,8 @@
 
 **Grana:** `isolated/aktual-v10-edge` · **Baza:** `4834a7ae91d7503cf8ad86ab5d712a97db4a3d43` (16. 12. 2026. 14:48 UTC)
 **Vlasnik grane:** račun `beckuphome-gnk` (commitove potpisuje `codex`). Ova sesija ne gura na tu granu.
+**Noviji vrh grane:** `f54ec04fca39afd833dfc813dabfa5c2e83d4e5e` (17. 12. 2026. 09:38 UTC) razlikuje se od baze
+samo u `devices.json`; `worker.js` i `pages.json` su identični, pa patch vrijedi i na njemu.
 
 > **Promjena baze 17. 12. 2026.** Grana je od 12. 12. dobila 34 commita, a `worker.js` je izmijenjen
 > (uklonjen uvoz `editionLinks`, prepisan `/aktual/api/news`, drukčiji lanac `HTMLRewriter`). Ranija

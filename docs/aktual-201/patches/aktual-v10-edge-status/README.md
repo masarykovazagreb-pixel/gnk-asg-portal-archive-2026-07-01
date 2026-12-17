@@ -2,6 +2,8 @@
 
 **Grana:** `isolated/aktual-v10-edge` · **Baza:** `4834a7ae91d7503cf8ad86ab5d712a97db4a3d43` (16. 12. 2026. 14:48 UTC)
 **Vlasnik grane:** račun `beckuphome-gnk` (commitove potpisuje `codex`). Ova sesija ne gura na tu granu.
+**Noviji vrh grane:** `f54ec04fca39afd833dfc813dabfa5c2e83d4e5e` (17. 12. 2026. 09:38 UTC) razlikuje se od baze
+samo u `devices.json`; `worker.js` i `pages.json` su identični, pa patch vrijedi i na njemu.
 
 > **Promjena baze 17. 12. 2026.** `pages.json` na novom vrhu grane i dalje ima 290 ključeva i nema
 > `/aktual/status`, pa `apply-pages.py` radi bez izmjena (290 → 291, idempotentno). Promijenio se
