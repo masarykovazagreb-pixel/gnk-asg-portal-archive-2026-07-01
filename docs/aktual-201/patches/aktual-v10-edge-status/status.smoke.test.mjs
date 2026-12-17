@@ -48,7 +48,9 @@ const status = {
 }
 const y = new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate() - 1, 10, 0, 0)).toISOString()
 const news = {
-  antigva: { country: 'antigva', lang: 'en', items: [{ title: 'Antigua vijest', link: 'https://antiguaobserver.com/a', date: y, sourceName: 'Antigua Observer' }, { title: 'Danas', link: 'https://antiguaobserver.com/b', date: new Date(now).toISOString(), sourceName: 'Antigua Observer' }] },
+  antigva: { country: 'antigva', lang: 'en', items: [{ title: 'Antigua vijest', link: 'https://antiguaobserver.com/a', date: y, sourceName: 'Antigua Observer' }, { title: 'Danas', link: 'https://antiguaobserver.com/b', date: new Date(now).toISOString(), sourceName: 'Antigua Observer' },
+    { title: 'Tuđi vlastiti članak', link: '/aktual/analize/strani-000000000000/en/', date: y, sourceName: 'Aktual Media', sourceId: 'aktual-media', country: 'hrvatska' },
+    { title: 'Vlastiti članak o Antigvi', link: '/aktual/vijesti/antigva-000000000000/en/', date: y, sourceName: 'Aktual Media', sourceId: 'aktual-media', country: 'antigva' }] },
   hrvatska: { country: 'hrvatska', lang: 'hr', items: [] },
 }
 const calls = []
@@ -109,8 +111,11 @@ test('page renders the live strip, cards, filters and table from the public API'
   await settle()
   const out = document.els.get('jucer-izlaz').innerHTML
   assert.match(out, /antigva/)
-  assert.match(out, /1 naslova objavljenih/)
+  assert.match(out, /2 naslova objavljenih/)
   assert.match(out, /Antigua Observer \(1\)/)
+  assert.match(out, /Aktual Media \(1\)/)
+  assert.match(out, /<a href="\/aktual\/vijesti\/antigva-000000000000\/en\/" rel="nofollow noopener">Vlastiti članak o Antigvi<\/a>/)
+  assert(!out.includes('Tuđi vlastiti članak'))
   assert.match(out, /<a href="https:\/\/antiguaobserver\.com\/a" rel="nofollow noopener">Antigua vijest<\/a>/)
   assert(!out.includes('Danas'))
 

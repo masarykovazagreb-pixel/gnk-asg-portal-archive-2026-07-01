@@ -130,11 +130,16 @@ function summarize(rows) {
   out.availabilityMean = avN ? av / avN : null;
   return out;
 }
-function yesterday(items, now) {
+function yesterday(items, now, slug) {
   const d = new Date(now);
   const y = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - 1));
   const from = y.getTime(), to = from + 86400000;
-  const list = (Array.isArray(items) ? items : []).filter(function (x) { const t = Date.parse(x && x.date); return Number.isFinite(t) && t >= from && t < to; });
+  const list = (Array.isArray(items) ? items : []).filter(function (x) {
+    const t = Date.parse(x && x.date);
+    if (!Number.isFinite(t) || t < from || t >= to) return false;
+    // Since 12. 12. 2026. /aktual/api/news also returns Aktual Media's own articles from other countries.
+    return !(slug && x && x.sourceId === 'aktual-media' && x.country && x.country !== slug);
+  });
   const by = {};
   for (const x of list) { const s = String(x.sourceName || '(nepoznat izvor)'); by[s] = (by[s] || 0) + 1; }
   return { date: y.toISOString().slice(0, 10), items: list, bySource: Object.keys(by).map(function (k) { return [k, by[k]]; }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); }) };
@@ -231,12 +236,13 @@ function rowFrom(slug, meta, status, now) {
     var out = $('jucer-izlaz');
     out.textContent = 'Učitavam vijesti za ' + slug + '…';
     getJson(B + 'api/news?country=' + encodeURIComponent(slug) + '&limit=300').then(function (d) {
-      var y = yesterday(d.items, Date.now());
+      var y = yesterday(d.items, Date.now(), slug);
       if (!y.items.length) { out.innerHTML = '<p>Za izdanje <b>' + esc(slug) + '</b> nema naslova s datumom ' + esc(y.date) + ' u sinkronizaciji.</p>'; return; }
       var head = '<p><b>' + esc(slug) + '</b> · ' + y.items.length + ' naslova objavljenih ' + esc(y.date) + ' · ' + esc(y.bySource.length) + ' izvora</p>';
       var sources = '<p class="muted">' + y.bySource.slice(0, 12).map(function (s) { return esc(s[0]) + ' (' + s[1] + ')'; }).join(' · ') + '</p>';
       var list = '<ul class="news">' + y.items.slice(0, 60).map(function (x) {
-        var href = /^https:\/\//.test(x.link || '') ? esc(x.link) : '#';
+        var link = String(x.link || '');
+        var href = /^https:\/\//.test(link) || /^\/(?!\/)/.test(link) ? esc(link) : '#';
         return '<li><a href="' + href + '" rel="nofollow noopener">' + esc(x.title) + '</a> <span class="muted">· ' + esc(x.sourceName || '') + ' · ' + esc(String(x.date).slice(11, 16)) + ' UTC</span></li>';
       }).join('') + '</ul>';
       out.innerHTML = head + sources + list + (y.items.length > 60 ? '<p class="muted">Prikazano prvih 60 od ' + y.items.length + ' naslova.</p>' : '');

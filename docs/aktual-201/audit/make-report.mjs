@@ -99,6 +99,7 @@ add(`- Konfigurirani izvori (produkcija): **${S.sourcesConfiguredTotal}**; uspje
 add(`- Google News fallback izvori: ${S.googleFallbacksTotal}; uspješni: ${S.googleFallbacksOk}; u produkciji po HTTP statusu: ${JSON.stringify(S.googleFallbackHttp || {})}`)
 add(`- Izdanja kojima je lokalni jezik ≠ EN, u lokalnom prikazu imaju 0, a na engleskom > 0 vijesti: ${(S.editionsOnlyEnglish || []).length}`)
 add(`- Zastarjeli prikaz (stale) u kojem ipak ima lokalnih vijesti: ${S.staleWithLocalItems ?? '–'}`)
+add(`- Vlastiti članci (Aktual Media) u lokalnom prikazu: ukupno ${S.ownItemsLocalTotal ?? '–'} u ${S.editionsWithOwnItems ?? '–'} izdanja; o samom izdanju: u ${S.editionsWithOwnEditionItems ?? '–'} izdanja; izdanja s 0 vanjskih vijesti, ali s vlastitim člancima: ${(S.emptyDisplayedButOwn || []).length}; poslužiteljski prikaz vlastitih članaka u HTML-u: ${S.pageServerOwnRail ?? '–'}/${S.editions}`)
 add(`- Stranice izdanja navedene u /aktual/sitemap.xml: ${S.editionsInAktualSitemap ?? '–'}/${S.editions} (URL-ova s ?country= u karti: ${S.aktualSitemapCountryUrls ?? '–'})`)
 add(`- Centralni RSS (/aktual/api/rss/central): HTTP ${S.centralRss?.http ?? '–'}, stavki ${S.centralRss?.items ?? '–'}, demo stavki s #item-N: ${S.centralRss?.demoItems ?? '–'}; oglašava ga ${S.editionsDeclaringCentralRss ?? '–'} stranica izdanja`)
 add(`- Sinkronizacija: zadnji run (min) min/medijan/max = ${S.lastRunAgeMin.min}/${S.lastRunAgeMin.median}/${S.lastRunAgeMin.max}; stariji od 6 min: ${S.lastRunOlderThan6Min.length}; stariji od 15 min: ${S.lastRunOlderThan15Min.length}`)
@@ -108,11 +109,11 @@ add(`- Indeksiranje: root sitemap-index sadrži /aktual/: ${S.rootSitemapIndexHa
 add()
 add('## 1. Izdanja po broju prikazanih vijesti (lokalni jezik)')
 add()
-add('| izdanje | država | jezik | izvori konf./OK | vijesti (lokalno) | vijesti (EN) | zadnji run (min) | zadnji uspjeh (min) | neuspjeli izvori |')
-add('|---|---|---|---|---|---|---|---|---|')
+add('| izdanje | država | jezik | izvori konf./OK | vijesti (lokalno) | vijesti (EN) | vlastiti članci | zadnji run (min) | zadnji uspjeh (min) | neuspjeli izvori |')
+add('|---|---|---|---|---|---|---|---|---|---|')
 for (const e of byItems) {
   const fails = (e.sync?.feedsFailed || []).map((f) => `${f.name} [${f.error || f.http}]`).slice(0, 4).join('; ')
-  add(`| ${e.slug} | ${e.en} | ${e.lang} | ${e.sync?.sourcesConfigured ?? '–'}/${e.sync?.sourcesOk ?? '–'} | ${localItems(e)} | ${e.english?.items ?? '–'} | ${e.sync?.lastRunAgeMin ?? '–'} | ${e.sync?.lastSuccessAgeMin ?? '–'} | ${fails} |`)
+  add(`| ${e.slug} | ${e.en} | ${e.lang} | ${e.sync?.sourcesConfigured ?? '–'}/${e.sync?.sourcesOk ?? '–'} | ${localItems(e)} | ${e.english?.items ?? '–'} | ${e.local?.own ?? '–'} | ${e.sync?.lastRunAgeMin ?? '–'} | ${e.sync?.lastSuccessAgeMin ?? '–'} | ${fails} |`)
 }
 add()
 add('## 2. Test izvora (produkcijski parser, GitHub Actions izlaz)')

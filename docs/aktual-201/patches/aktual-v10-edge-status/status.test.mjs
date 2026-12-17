@@ -62,6 +62,14 @@ test('yesterday keeps only the previous UTC day and groups by source', () => {
   assert.deepEqual(y.items.map((x) => x.title), ['a', 'b', 'c', 'g'])
   assert.deepEqual(y.bySource, [['A', 2], ['(nepoznat izvor)', 1], ['B', 1]])
   assert.deepEqual(yesterday(null, now).items, [])
+  // own articles of other countries (mixed into /api/news since 12. 12. 2026.) are not part of the edition's digest
+  const mixed = [
+    { title: 'vanjski', date: '2026-12-11T10:00:00Z', sourceName: 'B', country: 'antigva' },
+    { title: 'vlastiti o izdanju', date: '2026-12-11T11:00:00Z', sourceName: 'Aktual Media', sourceId: 'aktual-media', country: 'antigva', link: '/aktual/vijesti/a-000000000000/en/' },
+    { title: 'tudi vlastiti', date: '2026-12-11T12:00:00Z', sourceName: 'Aktual Media', sourceId: 'aktual-media', country: 'hrvatska', link: '/aktual/vijesti/b-000000000000/en/' },
+  ]
+  assert.deepEqual(yesterday(mixed, now, 'antigva').items.map((x) => x.title), ['vanjski', 'vlastiti o izdanju'])
+  assert.deepEqual(yesterday(mixed, now).items.map((x) => x.title), ['vanjski', 'vlastiti o izdanju', 'tudi vlastiti'])
   assert.equal(yesterday([], now).date, '2026-12-11')
 })
 

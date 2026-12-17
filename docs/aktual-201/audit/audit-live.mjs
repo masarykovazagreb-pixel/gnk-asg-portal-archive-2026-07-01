@@ -79,6 +79,9 @@ function pageSeo(html, headers) {
   // publishers (the static shell has none). Infrastructure and own-domain links do not count.
   const serverArticles = (html.match(/<article[\s>]/gi) || []).length
   const externalNewsAnchors = anchors.filter((h) => /^https?:\/\//i.test(h) && !/^https?:\/\/([^/]*\.)?(gnk-asg\.hr|zai-ai\.site|googleapis\.com|gstatic\.com|googletagmanager\.com|google-analytics\.com|googlesyndication\.com|cloudflare|unpkg\.com|jsdelivr\.net|schema\.org|w3\.org)([/:]|$)/i.test(h)).length
+  // Since 12. 12. 2026. the Worker renders Aktual Media's own articles into the page (rail, class "am-own").
+  const ownArticleAnchors = anchors.filter((h) => /^\/aktual\/(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\//.test(h)).length
+  const serverOwnRail = /class="am-own"/.test(html)
   return {
     title,
     description: meta('description'),
@@ -104,27 +107,39 @@ function pageSeo(html, headers) {
     xAktualSource: headers['x-aktual-source'] || '',
     serverArticles,
     externalNewsAnchors,
+    ownArticleAnchors,
+    serverOwnRail,
     serverNews: /id="aktual-izvori"/.test(html) || serverArticles > 0 || externalNewsAnchors >= 3,
     rssLinks: links.filter((l) => l.rel === 'alternate' && /rss|atom/i.test(l.type || '') || /feed|rss/i.test(l.href)).map((l) => l.href).slice(0, 5),
   }
 }
 
-function newsSummary(r) {
+// Since 12. 12. 2026. /aktual/api/news mixes Aktual Media's own articles (sourceId 'aktual-media', relative
+// links) into the external cards. They are counted separately: "items" stays the number of external cards
+// in the requested language, "own" the number of own articles in the same response.
+function newsSummary(r, slug) {
   if (!r.data) return { http: r.http, error: r.error || 'http' }
   const d = r.data
-  const items = Array.isArray(d.items) ? d.items : []
-  const bySource = {}, byCategory = {}, byLang = {}
-  let withImage = 0, regional = 0
+  const allItems = Array.isArray(d.items) ? d.items : []
+  const isOwn = (x) => !!x && x.sourceId === 'aktual-media'
+  const own = allItems.filter(isOwn)
+  const items = allItems.filter((x) => !isOwn(x))
+  const bySource = {}, byCategory = {}, byLang = {}, ownByLang = {}
+  let withImage = 0
   for (const x of items) {
     bySource[x.sourceName || '(none)'] = (bySource[x.sourceName || '(none)'] || 0) + 1
     byCategory[x.category || '(none)'] = (byCategory[x.category || '(none)'] || 0) + 1
     byLang[x.language || '(none)'] = (byLang[x.language || '(none)'] || 0) + 1
     if (x.image) withImage++
   }
+  for (const x of own) ownByLang[x.language || '(none)'] = (ownByLang[x.language || '(none)'] || 0) + 1
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8)
   return {
     http: r.http,
     items: items.length,
+    own: own.length,
+    ownEdition: own.filter((x) => x.country === slug).length,
+    ownLanguages: top(ownByLang),
     lang: d.lang,
     stale: d.stale,
     sourcesConfigured: d.sourcesConfigured,
@@ -194,8 +209,8 @@ async function main() {
         googleFallbacks: feeds.filter((f) => /news\.google\.com/.test(f.url || '')).map((f) => ({ url: f.url, ok: !!f.ok, skipped: !!f.skipped, http: f.http || 0, error: f.error || '', failures: f.failures ?? null, entries: f.entries || 0, match: f.match || '', lastSuccessAgeMin: ageMin(f.lastSuccess) })),
       }
     } else row.sync = { http: st.http, error: st.error || 'http' }
-    row.local = newsSummary(nl)
-    row.english = e.lang === 'en' ? null : newsSummary(ne)
+    row.local = newsSummary(nl, slug)
+    row.english = e.lang === 'en' ? null : newsSummary(ne, slug)
     if (pg.status === 200) row.page = { http: 200, ...pageSeo(pg.text, pg.headers) }
     else row.page = { http: pg.status, error: pg.error || '', location: pg.location }
     report.editions.push(row)
@@ -241,7 +256,7 @@ async function main() {
   // 4. Key pages (Aktual + portal) with SEO extraction.
   const pages = [
     '/aktual/', '/aktual/nermin-sefic', '/aktual/gnk-asg', '/aktual/gnk-dinamo', '/aktual/radioaktual', '/aktual/arhiva/',
-    '/aktual/nermin-sefic-fotografije/', '/aktual/sport', '/aktual/politika', '/aktual/svijet', '/aktual/trending', '/aktual/portal', '/aktual/mreza',
+    '/aktual/nermin-sefic-fotografije/', '/aktual/sport', '/aktual/politika', '/aktual/svijet', '/aktual/trending', '/aktual/portal', '/aktual/mreza', '/aktual/izvori-uzivo/?country=antigva',
     '/', '/en/', '/gnk-aktual/', '/aktual-media/', '/en/aktual-media/', '/radio/', '/en/radio/', '/nermin-sefic/', '/en/nermin-sefic/',
     '/izdanja/', '/kanal/', '/objave/', '/en/publications/', '/analize/', '/en/analyses/', '/komentari/', '/en/commentary/', '/gnk-aktual/novosti/',
   ]
@@ -313,6 +328,11 @@ async function main() {
     pageCanonicalWrongHost: ed.filter((r) => r.page.http === 200 && r.page.canonical && !r.page.canonical.startsWith(BASE)).map((r) => r.slug + ' -> ' + r.page.canonical),
     pageNoindex: ed.filter((r) => r.page.http === 200 && /noindex/i.test(r.page.robots + ' ' + r.page.xRobotsTag)).map((r) => r.slug),
     pageServerNews: ed.filter((r) => r.page.http === 200 && r.page.serverNews).length,
+    pageServerOwnRail: ed.filter((r) => r.page.http === 200 && r.page.serverOwnRail).length,
+    ownItemsLocalTotal: ed.reduce((a, r) => a + (r.local?.own || 0), 0),
+    editionsWithOwnItems: ed.filter((r) => (r.local?.own || 0) > 0).length,
+    editionsWithOwnEditionItems: ed.filter((r) => (r.local?.ownEdition || 0) > 0).length,
+    emptyDisplayedButOwn: ed.filter((r) => localItems(r) === 0 && (r.local?.own || 0) > 0).map((r) => r.slug),
     lastRunAgeMin: { min: Math.min(...ed.map((r) => r.sync?.lastRunAgeMin ?? Infinity)), median: median(ed.map((r) => r.sync?.lastRunAgeMin).filter(Number.isFinite)), max: Math.max(...ed.map((r) => r.sync?.lastRunAgeMin ?? -1)) },
     lastRunOlderThan6Min: ed.filter((r) => Number.isFinite(r.sync?.lastRunAgeMin) && r.sync.lastRunAgeMin > 6).map((r) => r.slug + ':' + r.sync.lastRunAgeMin),
     lastRunOlderThan15Min: ed.filter((r) => Number.isFinite(r.sync?.lastRunAgeMin) && r.sync.lastRunAgeMin > 15).map((r) => r.slug + ':' + r.sync.lastRunAgeMin),
@@ -342,17 +362,17 @@ async function main() {
   report.summary = summary
 
   fs.writeFileSync(path.join(OUT, 'live-editions.json'), JSON.stringify(report, null, 1))
-  const cols = ['slug', 'name', 'en', 'lang', 'code', 'sourcesConfigured', 'sourcesOk', 'newsAllLanguages', 'displayedLocal', 'displayedEnglish', 'stale', 'lastRun', 'lastRunAgeMin', 'lastSuccess', 'lastSuccessAgeMin', 'cadenceMedianMin', 'runsLastHour', 'feedsFailed', 'feedsOk', 'feedsSkipped', 'googleFallbacks', 'googleOk', 'googleHttp', 'pageHttp', 'canonical', 'pageRobots', 'pageTitle', 'serverNews', 'externalNewsAnchors', 'centralRssLink']
+  const cols = ['slug', 'name', 'en', 'lang', 'code', 'sourcesConfigured', 'sourcesOk', 'newsAllLanguages', 'displayedLocal', 'displayedEnglish', 'ownLocal', 'ownEditionLocal', 'ownEnglish', 'stale', 'lastRun', 'lastRunAgeMin', 'lastSuccess', 'lastSuccessAgeMin', 'cadenceMedianMin', 'runsLastHour', 'feedsFailed', 'feedsOk', 'feedsSkipped', 'googleFallbacks', 'googleOk', 'googleHttp', 'pageHttp', 'canonical', 'pageRobots', 'pageTitle', 'serverNews', 'externalNewsAnchors', 'serverOwnRail', 'ownArticleAnchors', 'centralRssLink']
   const esc = (v) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s }
   const lines = [cols.join(',')]
   for (const r of ed) {
     lines.push([
       r.slug, r.name, r.en, r.lang, r.code, r.sync?.sourcesConfigured, r.sync?.sourcesOk, r.sync?.newsAllLanguages,
-      r.local?.items, r.english?.items, r.local?.stale, iso(r.sync?.lastRun), r.sync?.lastRunAgeMin, iso(r.sync?.lastSuccess), r.sync?.lastSuccessAgeMin,
+      r.local?.items, r.english?.items, r.local?.own, r.local?.ownEdition, r.english?.own, r.local?.stale, iso(r.sync?.lastRun), r.sync?.lastRunAgeMin, iso(r.sync?.lastSuccess), r.sync?.lastSuccessAgeMin,
       r.sync?.cadenceMedianMin, r.sync?.runsLastHour, (r.sync?.feedsFailed || []).map((f) => f.name + ' [' + (f.error || f.http) + ']').join('; '),
       r.sync?.feedsOk, r.sync?.feedsSkipped, r.sync?.googleFallbacks?.length, r.sync?.googleFallbacks?.filter((g) => g.ok).length,
       (r.sync?.googleFallbacks || []).filter((g) => !g.ok).map((g) => g.http || g.error || '?').join(';'),
-      r.page?.http, r.page?.canonical, r.page?.robots, r.page?.title, r.page?.serverNews, r.page?.externalNewsAnchors,
+      r.page?.http, r.page?.canonical, r.page?.robots, r.page?.title, r.page?.serverNews, r.page?.externalNewsAnchors, r.page?.serverOwnRail, r.page?.ownArticleAnchors,
       (r.page?.rssLinks || []).some((l) => l.includes('api/rss/central')),
     ].map(esc).join(','))
   }

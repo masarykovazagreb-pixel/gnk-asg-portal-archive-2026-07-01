@@ -1,7 +1,13 @@
 # Patch: stranica „Stanje sinkronizacije” i izvješće „dan poslije” (`/aktual/status`)
 
-**Grana:** `isolated/aktual-v10-edge` · **Baza:** `865dc39a398e8f7a83a8e03f960567ce8e1cfbe9` (12. 12. 2026. 13:49 UTC)
+**Grana:** `isolated/aktual-v10-edge` · **Baza:** `4834a7ae91d7503cf8ad86ab5d712a97db4a3d43` (16. 12. 2026. 14:48 UTC)
 **Vlasnik grane:** račun `beckuphome-gnk` (commitove potpisuje `codex`). Ova sesija ne gura na tu granu.
+
+> **Promjena baze 17. 12. 2026.** `pages.json` na novom vrhu grane i dalje ima 290 ključeva i nema
+> `/aktual/status`, pa `apply-pages.py` radi bez izmjena (290 → 291, idempotentno). Promijenio se
+> `/aktual/api/news`: od 12. 12. u odgovor miješa vlastite članke Aktual Medije (`sourceId: aktual-media`,
+> relativne poveznice, često iz drugih država). „Jučer” zato uzima samo vlastite članke o odabranom
+> izdanju i prihvaća relativne poveznice; testovi su dopunjeni (8/8).
 
 ## Zašto
 
@@ -40,7 +46,8 @@ node --test docs/aktual-201/patches/aktual-v10-edge-status/status.test.mjs docs/
 git add aktual-v10-edge && git commit -m "Add public sync status and previous-day report page" && git push
 ```
 
-Push pokreće postojeći `aktual-v10.yml`. `validateBaseline` dopušta datoteke pod `aktual-v10-edge/`.
+Push pokreće postojeći `aktual-v10.yml`. `validateBaseline` u `release-provenance.mjs` dopušta datoteke
+pod `aktual-v10-edge/` (provjereno 17. 12. na `4834a7ae91d7`).
 
 ## Provjera nakon objave
 
@@ -50,7 +57,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://gnk-asg.hr/aktual/status/      
 curl -s https://gnk-asg.hr/aktual/status | grep -c 'content="noindex, follow"'     # 1
 ```
 
-U pregledniku: traka na vrhu, osam kartica, tablica s filtrima „P0 / 1–99 / 100–399 / 400+”, gumb
+U pregledniku: traka na vrhu, devet kartica, tablica s filtrima „P0 / 1–99 / 100–399 / 400+”, gumb
 „Jučer” uz svako izdanje i odjeljak o SOC-u.
 
 ## Ograničenja i povrat
@@ -60,4 +67,5 @@ U pregledniku: traka na vrhu, osam kartica, tablica s filtrima „P0 / 1–99 / 
 - „Vijesti” u tablici su naslovi u sinkronizaciji (svi jezici), a ne broj koji aplikacija prikazuje nakon
   filtriranja po jeziku.
 - „Jučer” računa prethodni UTC dan; izdanja u drugim vremenskim zonama mogu imati drukčiji lokalni prijelaz.
+  Vlastiti članci iz drugih država, koje `/aktual/api/news` ubacuje u svaki prikaz, nisu dio izvješća.
 - Povrat: `git revert` commita i push.
