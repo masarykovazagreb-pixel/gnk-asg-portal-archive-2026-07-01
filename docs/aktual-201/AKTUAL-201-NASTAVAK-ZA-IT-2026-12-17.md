@@ -149,11 +149,11 @@ vanjskih vijesti u HTML-u 0 od 201.
 2. Objaviti SEO patch i/ili status patch na edge grani (vlasnik grane).
 3. Ponašanje izdanja bez lokalnih vijesti (odjeljak 3).
 4. PR #534: spojiti `main` u granu ili zatvoriti PR; dokumenti se mogu prenijeti u zaseban, čist PR.
-5. Prenijeti ovaj izlaz na Drive (prethodni izlaz od 12. 12. nije prenesen).
+Prijenos na Drive obavljen je 17. 12. (ovaj dokument i izlaz od 12. 12.).
 
 ## 7. Dokazi
 
-- Commit `108a6ebdcba0` (grana sesije): patchevi, audit alati, handoff, ovaj dokument.
+- Commiti na grani sesije: `108a6ebdcba0` (patchevi, audit alati, handoff) i `7594d1bf134b` (ovaj dokument i sažetak audita).
 - Audit: run `50022897738`; rezultati su u check-runovima commita `108a6ebdcba0`:
   `python3 docs/aktual-201/audit/read-checkruns.py 50022897738 <direktorij>`.
 - Sažetak audita: `docs/aktual-201/results/2026-12-17/live-summary.json` i `report.md`.
