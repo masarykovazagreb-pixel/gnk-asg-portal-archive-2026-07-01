@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poslije prekida rada: kako napisati analizu bez traženja krivca | Aktual Media</title>
+<meta name="description" content="Kako dokumentirati posljedice prekida, uzroke i zadatke nakon incidenta, a da se analiza ne svede na traženje osobe koju treba okriviti.">
+<meta name="author" content="Redakcija Aktual Media">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gnk-asg.hr/objave/blameless-postmortems-ucenje/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="Aktual Media">
+<meta property="og:url" content="https://gnk-asg.hr/objave/blameless-postmortems-ucenje/">
+<meta property="og:title" content="Poslije prekida rada: kako napisati analizu bez traženja krivca">
+<meta property="og:description" content="Kako dokumentirati posljedice prekida, uzroke i zadatke nakon incidenta, a da se analiza ne svede na traženje osobe koju treba okriviti.">
+<meta property="og:image" content="https://gnk-asg.hr/assets/editorial/cyber-resilience.svg">
+<meta property="og:image:alt" content="Urednička ilustracija o otpornosti sustava">
+<meta property="article:modified_time" content="2026-12-12T17:21:22Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poslije prekida rada: kako napisati analizu bez traženja krivca">
+<meta name="twitter:description" content="Kako dokumentirati posljedice prekida, uzroke i zadatke nakon incidenta, a da se analiza ne svede na traženje osobe koju treba okriviti.">
+<meta name="twitter:image" content="https://gnk-asg.hr/assets/editorial/cyber-resilience.svg">
+<meta name="twitter:image:alt" content="Urednička ilustracija o otpornosti sustava">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Poslije prekida rada: kako napisati analizu bez traženja krivca","description":"Kako dokumentirati posljedice prekida, uzroke i zadatke nakon incidenta, a da se analiza ne svede na traženje osobe koju treba okriviti.","mainEntityOfPage":"https://gnk-asg.hr/objave/blameless-postmortems-ucenje/","url":"https://gnk-asg.hr/objave/blameless-postmortems-ucenje/","inLanguage":"hr","image":["https://gnk-asg.hr/assets/editorial/cyber-resilience.svg"],"author":{"@type":"Organization","name":"Redakcija Aktual Media"},"publisher":{"@type":"Organization","name":"Aktual Media"},"dateModified":"2026-12-12T17:21:22Z","citation":["https://sre.google/workbook/postmortem-culture/"]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b1720;background:#fff;font:1rem/1.65 system-ui,sans-serif}main,nav{max-width:48rem;margin:auto;padding:1rem}header{border-top:5px solid #981d29;border-bottom:1px solid #ddd}h1{line-height:1.13;font-size:clamp(2rem,7vw,3rem)}a{color:#851825;text-underline-offset:.2em}p{max-width:68ch}figure{margin:1rem 0}img{display:block;max-width:100%;height:auto}figcaption,.note{font-size:.875rem;color:#514651}footer{border-top:1px solid #ddd;margin-top:2rem}
+</style>
+</head>
+<body>
+<header><nav aria-label="Navigacija"><a href="/aktual/">Aktual Media</a> · <a href="/objave/">Objave</a></nav></header>
+<main><article>
+<h1>Poslije prekida rada: kako napisati analizu bez traženja krivca</h1>
+<p>Kako dokumentirati posljedice prekida, uzroke i zadatke nakon incidenta, a da se analiza ne svede na traženje osobe koju treba okriviti.</p>
+<p>Redakcija Aktual Media</p>
+<p class="note">Urednički prerađeno izdanje na izvornoj adresi. Datum prvotne objave nije potvrđen.</p>
+<figure><img src="https://gnk-asg.hr/assets/editorial/cyber-resilience.svg" alt="Urednička ilustracija o otpornosti sustava"><figcaption>Urednička ilustracija · Aktual Media</figcaption></figure>
+<p>Kad se usluga oporavi, posao nije gotov. Zapišite što su korisnici primijetili, koliko je prekid trajao, kako je otkriven i što je zaustavilo problem. Odvojite ono što znate od onoga što još treba provjeriti. Ako se poslije pokaže da se neki događaj zbio ranije nego što ste prvotno mislili, ispravite vremenski slijed i zabilježite odakle dolazi novi podatak.</p>
+<p>Googleov priručnik za pouzdanost opisuje analizu bez okrivljavanja kao priliku da se prepoznaju uvjeti u kojima je pogreška bila moguća. Umjesto pitanja „tko je pogriješio”, pitajte koje su informacije ljudima bile dostupne i zašto postojeće zaštite nisu zaustavile problem. To ne ukida odgovornost za ispravke. Razlika je u tome što je odgovornost usmjerena na posao koji treba napraviti, a ne na pronalaženje osobe na kojoj će razgovor završiti.</p>
+<p>Zamislimo da kupci tijekom jutra nisu mogli dovršiti narudžbu. Prva prijava u korisničkoj podršci može biti dobar trag, ali ne mora označavati početak prekida. Ako dnevnik rada bilježi odstupanje ranije, to je zaseban podatak. U izvještaju napišite je li cijeli postupak bio nedostupan ili samo njegov posljednji korak. Izbjegnite preciznu procjenu broja pogođenih kupaca ako je ne možete obraniti podacima.</p>
+<p>Vremenski slijed nije prepiska sa sastanka. Uvrstite događaje koji pomažu razumjeti što se promijenilo: pojavu problema, prvo opažanje, odluku o privremenoj mjeri i potvrdu oporavka. Ako je neko upozorenje stiglo, ali nije izgledalo povezano s poteškoćom, zapišite zašto je to bilo teško prepoznati. Sljedeća provjera tada može biti usmjerena na poruku i način na koji je tim prima, a ne samo na broj upozorenja.</p>
+<p>U dijelu o uzrocima razlikujte događaj koji je pokrenuo problem od uvjeta koji su mu omogućili da se proširi. Ako je promjena doista neposredno prethodila prekidu, to još ne objašnjava zašto dio usluge nije nastavio raditi. Zapišite što je potvrđeno, koja se objašnjenja još razmatraju i tko treba provjeriti nedostajuće dokaze. Bolje je ostaviti otvoreno pitanje nego nagađanje pretvoriti u službeni zaključak.</p>
+<p>Na kraju odredite tko vodi svaki zadatak i kad ćete provjeriti učinak. Zadatak „poboljšati nadzor” teško je zatvoriti. Zadatak „provjeriti stiže li upozorenje odgovornoj osobi kad sustav prestane prihvaćati narudžbe” ima jasan završetak. Ako je mjera uvježbavanje postupka, unaprijed dogovorite kako ćete znati da je vježba uspjela. Ako je mjera promjena u sustavu, zapišite što treba raditi drukčije nakon nje.</p>
+<p>Dobar izvještaj provjerljiv je i nekome tko nije bio na dežurstvu. Prije zaključivanja zamolite osobu iz podrške ili drugog povezanog tima da provjeri razumije li utjecaj na korisnike, privremeno rješenje i sljedeće zadatke. U širem sažetku izostavite zapise s identifikatorima kupaca i druge podatke koji nisu potrebni za razumijevanje događaja. Timu trebaju upotrebljive činjenice, ne sve pojedinosti iz interne komunikacije.</p>
+<p>Dogovorite i naknadni pregled nakon što su mjere imale vremena djelovati. Na tom pregledu nemojte gledati samo jesu li zadaci označeni kao dovršeni. Provjerite može li se kvar sada prije uočiti, može li odgovorna osoba brže dobiti potrebne informacije i je li oporavak jednostavniji. Ako na ta pitanja još nemate odgovor, odredite što treba ispitati prije nego što zaključite da je rizik smanjen.</p>
+<footer><h2>Izvori</h2><ul><li><a href="https://sre.google/workbook/postmortem-culture/">Google SRE: Postmortem Culture</a></li></ul><h2>Povezano</h2><ul><li><a href="https://gnk-asg.hr/komentari/otpornost-se-gradi-prije-krize/">Otpornost se gradi prije krize</a></li><li><a href="https://gnk-asg.hr/komentari/otpornost-se-ne-vidi-dok-nije-testirana/">Otpornost se ne vidi dok nije testirana</a></li><li><a href="https://gnk-asg.hr/objave/operativna-otpornost-i-kontinuitet-poslovanja/">Operativna otpornost i kontinuitet poslovanja</a></li><li><a href="https://gnk-asg.hr/komentari/sigurnosni-incident-koji-se-ne-prijavljuje-postaje-veci/">Sigurnosni incident koji se prešuti postaje veći problem</a></li><li><a href="https://gnk-asg.hr/objave/upravljanje-krizom-reputacije-nakon-incidenta/">Upravljanje reputacijom nakon incidenta</a></li></ul></footer>
+</article></main>
+</body></html>
