@@ -196,12 +196,31 @@ try {
   check((await response.text()) === 'stara-slika', 'stale kopija mora vratiti spremljenu sliku');
   if (realCaches === undefined) delete globalThis.caches; else globalThis.caches = realCaches;
 
-  globalThis.fetch = async () => new Response('nope', { status: 404 });
-  response = await handleImageProxy(
-    new Request(workerUrl(IMAGE_PROXY_PATH, '?u=https%3A%2F%2Fi.guim.co.uk%2Fa.jpg')),
-    {}, ctx
-  );
-  check(response?.status === 502, 'pad izvora mora biti 502');
+  // Definitive missing upstream assets preserve 404/410 instead of
+  // presenting a false transient gateway outage to Google and other clients.
+  for (const status of [404, 410]) {
+    let calls = 0;
+    globalThis.fetch = async () => { calls += 1; return new Response('nope', { status }); };
+    response = await handleImageProxy(
+      new Request(workerUrl(IMAGE_PROXY_PATH, '?u=https%3A%2F%2Fi.guim.co.uk%2Fa.jpg')),
+      {}, ctx
+    );
+    check(response?.status === status, `nedostupna slika mora zadržati ${status}`);
+    const payload = await response.json();
+    check(payload.error === 'upstream_status' && payload.status === status, 'status izvora mora ostati u JSON odgovoru');
+    check(response.headers.get('cache-control') === 'no-store', 'nestala slika ne smije u pozitivan keš');
+    check(calls === 1, '404/410 ne smiju pokrenuti dodatni dohvat');
+  }
+  for (const status of [403, 429, 503]) {
+    let calls = 0;
+    globalThis.fetch = async () => { calls += 1; return new Response('busy', { status }); };
+    response = await handleImageProxy(
+      new Request(workerUrl(IMAGE_PROXY_PATH, '?u=https%3A%2F%2Fi.guim.co.uk%2Fa.jpg')),
+      {}, ctx
+    );
+    check(response?.status === 502, `blokada ili pad izvora ${status} mora ostati 502`);
+    check(calls === (status >= 500 ? 2 : 1), 'postojeće pravilo ponovnog pokušaja zadržano');
+  }
 
   globalThis.fetch = async () => { throw new Error('offline'); };
   response = await handleImageProxy(

@@ -165,7 +165,14 @@ export async function handleImageProxy(request, env, ctx) {
     return json({ ok: false, error: lastError || 'upstream_unreachable' }, 502);
   }
 
-  if (!upstream.ok) return json({ ok: false, error: 'upstream_status', status: upstream.status }, 502);
+  // A definitive missing/gone asset is not an outage of this Worker. Preserve
+  // upstream 404/410 so crawlers do not treat a dead image as a transient 5xx.
+  // Authorization failures, rate limits and other upstream errors keep the
+  // existing gateway-error semantics; never invent replacement imagery.
+  if (!upstream.ok) {
+    const status = upstream.status === 404 || upstream.status === 410 ? upstream.status : 502;
+    return json({ ok: false, error: 'upstream_status', status: upstream.status }, status);
+  }
 
   // Izdavači često preusmjeravaju slike na svoj CDN. Preusmjeravanje smije
   // završiti samo na hostu s popisa — inače bi posrednik vodio bilo kamo.
