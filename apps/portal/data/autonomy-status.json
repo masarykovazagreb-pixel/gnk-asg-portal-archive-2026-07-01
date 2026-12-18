@@ -1,6 +1,6 @@
 {
   "version": "GNK_ASG_AUTONOMY_365_V1_20261021",
-  "generatedAt": "2026-12-17T22:13:32Z",
+  "generatedAt": "2026-12-18T05:33:38Z",
   "horizon": {
     "starts": "2026-10-21",
     "ends": "2027-10-21",
@@ -28,7 +28,7 @@
       "id": "kanali-svjezina",
       "state": "watch",
       "severity": "watch",
-      "actual": "131 h",
+      "actual": "138.4 h",
       "target": "48 h",
       "owner": "region-daily.yml",
       "route": "/kanal/",
@@ -37,8 +37,8 @@
         "en": "The newest story in every channel is no older than 48 h"
       },
       "note": {
-        "hr": "zagreb 130.7 h · beograd 130.2 h · sarajevo 130.8 h · budimpesta 130.3 h · ljubljana 130.7 h · rim 130.5 h · sofija 130.8 h · bukurest 130.2 h · nairobi 131 h · jakarta 130.2 h · newyork 130.9 h · saopaulo 130.2 h · sydney 131 h · singapur 130.5 h · kairo 130.7 h · tokio 130.2 h · peking 130.7 h",
-        "en": "zagreb 130.7 h · beograd 130.2 h · sarajevo 130.8 h · budimpesta 130.3 h · ljubljana 130.7 h · rim 130.5 h · sofija 130.8 h · bukurest 130.2 h · nairobi 131 h · jakarta 130.2 h · newyork 130.9 h · saopaulo 130.2 h · sydney 131 h · singapur 130.5 h · kairo 130.7 h · tokio 130.2 h · peking 130.7 h"
+        "hr": "zagreb 138.1 h · beograd 137.6 h · sarajevo 138.1 h · budimpesta 137.7 h · ljubljana 138.1 h · rim 137.9 h · sofija 138.1 h · bukurest 137.5 h · nairobi 138.4 h · jakarta 137.5 h · newyork 138.2 h · saopaulo 137.5 h · sydney 138.4 h · singapur 137.9 h · kairo 138.1 h · tokio 137.6 h · peking 138 h",
+        "en": "zagreb 138.1 h · beograd 137.6 h · sarajevo 138.1 h · budimpesta 137.7 h · ljubljana 138.1 h · rim 137.9 h · sofija 138.1 h · bukurest 137.5 h · nairobi 138.4 h · jakarta 137.5 h · newyork 138.2 h · saopaulo 137.5 h · sydney 138.4 h · singapur 137.9 h · kairo 138.1 h · tokio 137.6 h · peking 138 h"
       }
     },
     {
@@ -62,7 +62,7 @@
       "id": "proxy-popis",
       "state": "fail",
       "severity": "hard",
-      "actual": "92 / 96",
+      "actual": "93 / 97",
       "target": null,
       "owner": "tests/test-image-proxy-v1.mjs",
       "route": "/gnk-aktual/",
@@ -71,8 +71,8 @@
         "en": "The proxy allow-list matches the hosts actually present in the feed"
       },
       "note": {
-        "hr": "nedostaje: cdn.avaz.ba, nation.africahttps, amayei.nyc3.digitaloceanspaces.com, ychef.files.bbci.co.uk · rezervni: img.youtube.com",
-        "en": "missing: cdn.avaz.ba, nation.africahttps, amayei.nyc3.digitaloceanspaces.com, ychef.files.bbci.co.uk · reserved: img.youtube.com"
+        "hr": "nedostaje: cdn.avaz.ba, nation.africahttps, amayei.nyc3.digitaloceanspaces.com, ychef.files.bbci.co.uk · rezervni: —",
+        "en": "missing: cdn.avaz.ba, nation.africahttps, amayei.nyc3.digitaloceanspaces.com, ychef.files.bbci.co.uk · reserved: —"
       }
     },
     {
@@ -156,103 +156,103 @@
         "id": "zagreb",
         "items": 5000,
         "newest": "2026-12-12T11:29:13.000Z",
-        "ageHours": 130.7
+        "ageHours": 138.1
       },
       {
         "id": "beograd",
         "items": 3441,
         "newest": "2026-12-12T11:59:16.000Z",
-        "ageHours": 130.2
+        "ageHours": 137.6
       },
       {
         "id": "sarajevo",
         "items": 4908,
         "newest": "2026-12-12T11:26:07.000Z",
-        "ageHours": 130.8
+        "ageHours": 138.1
       },
       {
         "id": "budimpesta",
         "items": 3357,
         "newest": "2026-12-12T11:53:49.000Z",
-        "ageHours": 130.3
+        "ageHours": 137.7
       },
       {
         "id": "ljubljana",
         "items": 4840,
         "newest": "2026-12-12T11:28:56.000Z",
-        "ageHours": 130.7
+        "ageHours": 138.1
       },
       {
         "id": "rim",
         "items": 2376,
         "newest": "2026-12-12T11:42:23.000Z",
-        "ageHours": 130.5
+        "ageHours": 137.9
       },
       {
         "id": "sofija",
         "items": 3516,
         "newest": "2026-12-12T11:28:00.000Z",
-        "ageHours": 130.8
+        "ageHours": 138.1
       },
       {
         "id": "bukurest",
         "items": 4788,
         "newest": "2026-12-12T12:01:09.000Z",
-        "ageHours": 130.2
+        "ageHours": 137.5
       },
       {
         "id": "nairobi",
         "items": 2139,
         "newest": "2026-12-12T11:10:34.000Z",
-        "ageHours": 131
+        "ageHours": 138.4
       },
       {
         "id": "jakarta",
         "items": 3208,
         "newest": "2026-12-12T12:00:41.000Z",
-        "ageHours": 130.2
+        "ageHours": 137.5
       },
       {
         "id": "newyork",
         "items": 3172,
         "newest": "2026-12-12T11:19:25.000Z",
-        "ageHours": 130.9
+        "ageHours": 138.2
       },
       {
         "id": "saopaulo",
         "items": 4008,
         "newest": "2026-12-12T12:03:07.926Z",
-        "ageHours": 130.2
+        "ageHours": 137.5
       },
       {
         "id": "sydney",
         "items": 2926,
         "newest": "2026-12-12T11:12:37.000Z",
-        "ageHours": 131
+        "ageHours": 138.4
       },
       {
         "id": "singapur",
         "items": 1955,
         "newest": "2026-12-12T11:41:00.000Z",
-        "ageHours": 130.5
+        "ageHours": 137.9
       },
       {
         "id": "kairo",
         "items": 1527,
         "newest": "2026-12-12T11:30:26.000Z",
-        "ageHours": 130.7
+        "ageHours": 138.1
       },
       {
         "id": "tokio",
         "items": 3299,
         "newest": "2026-12-12T11:59:54.000Z",
-        "ageHours": 130.2
+        "ageHours": 137.6
       },
       {
         "id": "peking",
         "items": 2610,
         "newest": "2026-12-12T11:31:36.000Z",
-        "ageHours": 130.7
+        "ageHours": 138
       }
     ],
     "news": {
@@ -262,7 +262,7 @@
     },
     "proxies": {
       "allowed": 94,
-      "feedHosts": 96
+      "feedHosts": 97
     },
     "desks": {
       "withImages": 9,
