@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Indeksabilnost: robots, sitemapi, uzorak stranica, main, kopije, GitHub Pages
+      - name: "Indeksabilnost: robots, sitemapi, uzorak stranica, main, kopije, GitHub Pages"
         run: node docs/aktual-201/index-audit/audit-index.mjs reports
 
       - name: Arhiv rezultata (za ljude)
