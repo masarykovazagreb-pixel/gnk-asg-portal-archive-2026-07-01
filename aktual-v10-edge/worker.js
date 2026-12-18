@@ -1,4 +1,4 @@
-import {manifestPath,radioManifest,ui as radioInstallUi,nav as radioNav} from './radio-app.mjs'
+import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
 import {authorize,sections} from './press.js'
@@ -212,7 +212,11 @@ async function serve(request,env){
   if(p==='sw.js')return asset('/sw.js','application/javascript','no-cache')
   if(p==='manifest.webmanifest')return asset('/'+p,'application/manifest+json')
   if(path===manifestPath)return new Response(JSON.stringify(radioManifest),{headers:{...headers,'content-type':'application/manifest+json; charset=utf-8','cache-control':'max-age=300'}})
-  if(p==='deploy/radio-install.js')return asset('/'+p,'application/javascript; charset=utf-8','max-age=300')
+  if(p==='deploy/radio-install.js'){
+    const js=await asset('/'+p,'application/javascript; charset=utf-8','max-age=300')
+    if(!js.ok)return js
+    return new Response('const aktualRadioUi='+JSON.stringify(radioInstallUi(q.get('lang')==='en'))+';\n'+await js.text(),{headers:{...headers,'content-type':'application/javascript; charset=utf-8','cache-control':'max-age=300'}})
+  }
   if(['sitemap.xml','news-sitemap.xml','image-sitemap.xml'].includes(p))return asset('/'+p,'application/xml; charset=utf-8')
   if(p.startsWith('_next/static/'))return asset('/'+p,null,'public,max-age=31536000,immutable')
   if(p==='robots.txt'||/^(deploy\/[^/]+\.png|nermin-photos\/.+\.(webp|jpg|svg|png)|[\w-]+\.svg)$/.test(p))return asset('/'+p)
@@ -235,14 +239,11 @@ async function serve(request,env){
     if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
     const {city,tz}=cityInfo(local)
     const radioPage=p==='radioaktual'
-    return new HTMLRewriter().on('head link[rel="manifest"],head link[rel="apple-touch-icon"]',{element(el){if(radioPage)el.remove()}})
-    .on('head',{element(el){
-      if(radioPage)el.prepend('<link rel="manifest" href="'+manifestPath+'"><link rel="apple-touch-icon" href="/aktual/deploy/radio-icon-180.png"><script src="/aktual/deploy/radio-install.js"></script>',{html:true})
-      else if(!p&&q.get('radio')==='1')el.prepend('<script src="/aktual/deploy/radio-install.js"></script>',{html:true})
+    return new HTMLRewriter().on('head',{element(el){
+      if(radioPage)el.append('<script src="/aktual/deploy/radio-install.js'+(q.get('lang')==='en'?'?lang=en':'')+'"></script>',{html:true})
+      else if(!p&&q.get('radio')==='1')el.prepend('<script src="/aktual/deploy/radio-install.js'+(q.get('lang')==='en'?'?lang=en':'')+'"></script>',{html:true})
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
-    }}).on('main',{element(el){if(radioPage)el.append(radioInstallUi(q.get('lang')==='en'),{html:true})}})
-    .on('body',{element(el){
-      if(!p)el.append(radioNav(q.get('lang')==='en'),{html:true})
+    }}).on('body',{element(el){
       if(enabled)el.append(rail(desk),{html:true})
       if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a>　·　<a href="/aktual/izvori-uzivo/">Izvori uživo</a></nav>',{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})

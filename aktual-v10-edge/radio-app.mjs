@@ -17,3 +17,6 @@ export const ui=(en=false)=>'<section id="aktual-radio-install" aria-labelledby=
 '<p><strong>Android:</strong> '+(en?'Tap Install Aktual Radio if offered. Otherwise, open the Chrome menu ⋮ and choose Add to Home Screen or Install app.':'Dodirni Instaliraj Aktual Radio ako je ponuđeno. Inače u izborniku Chromea ⋮ odaberi Dodaj na početni zaslon ili Instaliraj aplikaciju.')+'</p>'+
 '<p>'+ (en?'The icon opens this radio directly. Live streams require an internet connection.':'Ikona otvara ovaj radio. Za slušanje uživo potrebna je internetska veza.')+'</p>'+
 '<p><a style="color:#ffdc72" lang="'+(en?'hr':'en')+'" href="'+route+(en?'':'?lang=en')+'">'+(en?'Upute na hrvatskom':'Instructions in English')+'</a></p>'+nav(en)+'</section>'
+export const promoTarget='https://gnk-asg.hr'+route
+export const isRadioPromo=a=>a?.portal==='GNK Aktual'&&['Kultura','Glazba'].includes(a.section)&&a.sources?.includes(promoTarget)&&a.tags?.includes('#AktualRadioPromo')
+export const renderRadioPromoCta=en=>'<p style="margin:.85rem 0 0"><a style="display:inline-flex;align-items:center;padding:.5rem 1rem;min-height:44px;background:#7527ac;color:#fff;border-radius:.65rem;font:bold 1rem system-ui;outline-offset:3px" href="'+promoTarget+'">'+(en?'Click here to listen':'Klikni ovdje i slušaj radio')+'</a></p>'

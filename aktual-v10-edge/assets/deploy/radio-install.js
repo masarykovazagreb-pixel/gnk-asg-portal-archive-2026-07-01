@@ -40,3 +40,34 @@
  if(document.readyState==='complete')ready()
  else window.addEventListener('load',ready,{once:true})
 })()
+;(() => {
+ if(!/^\/aktual\/radioaktual\/?$/.test(location.pathname))return
+ const target='/aktual/radioaktual/manifest.webmanifest'
+ const icon='/aktual/deploy/radio-icon-180.png'
+ const normalize=(rel,href)=>{
+   const elements=Array.from(document.head.querySelectorAll('link[rel="'+rel+'"]'))
+   if(!elements.length){const node=document.createElement('link');node.rel=rel;node.href=href;document.head.append(node);return}
+   // Keep framework-owned nodes; after hydration every matching link must have the radio value.
+   for(const node of elements)if(node.getAttribute('href')!==href)node.setAttribute('href',href)
+ }
+ const reconcile=()=>{normalize('manifest',target);normalize('apple-touch-icon',icon)}
+ new MutationObserver(reconcile).observe(document.head,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})
+ reconcile()
+})()
+;(() => {
+ if(!/^\/aktual\/radioaktual\/?$/.test(location.pathname)||typeof aktualRadioUi!=='string')return
+ const insert=()=>{
+  if(document.querySelector('#aktual-radio-install'))return
+  const main=document.querySelector('main')
+  if(!main)return
+  const template=document.createElement('template')
+  template.innerHTML=aktualRadioUi
+  main.insertAdjacentElement('afterend',template.content.firstElementChild)
+ }
+ let pending
+ const observer=new MutationObserver(()=>{
+  if(!document.querySelector('#aktual-radio-install')&&!pending)pending=setTimeout(()=>{pending=undefined;insert()},25)
+ })
+ const start=()=>{insert();observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),8000)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
+})()
