@@ -179,7 +179,12 @@ async function serve(request,env){
     const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
     const mode=q.get('lang')==='en'?'en':'local'
     const tick=Math.floor(Date.now()/900000)
-    const desk=p==='api/news'?selectDesk(await press().list(),slug,mode==='en',q.has('country')):[]
+    let desk=p==='api/news'?selectDesk(await press().list(),slug,mode==='en',q.has('country')):[]
+    if(slug==='crna-gora'&&mode==='local'&&q.has('country')){
+      // Montenegro's local feed is Serbian. Keep English originals in the English edition, not here.
+      desk=desk.filter(item=>item.language==='sr'||item.language==='srp')
+      if(desk.some(item=>item.language==='srp'))desk=desk.map(item=>item.language==='srp'?{...item,language:'sr'}:item)
+    }
     const version=desk.length?tick+'-'+desk.length+'-'+desk[0].link.split('-').at(-1).split('/')[0]+'-':''
     const prefix='"'+encodeURIComponent(slug)+'-'+mode+'-'+limit+'-'+version
     const prior=request.headers.get('if-none-match')||''
