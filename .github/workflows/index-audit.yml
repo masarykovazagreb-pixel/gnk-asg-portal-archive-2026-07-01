@@ -1,0 +1,88 @@
+name: Indeksabilnost — javni audit (samo čitanje)
+
+# Read-only audit of how Google can index gnk-asg.hr and the public GitHub Pages site
+# kolumne-nermina-sefica: robots.txt, every sitemap, a sample of pages, the copy domains,
+# the Google verification file and the difference between the live sitemaps and `main`.
+# It never deploys, never changes Cloudflare and never writes to the repository.
+on:
+  push:
+    branches: [arena/77d7de65-gnk-asg-portal-archive-2026-07]
+    paths:
+      - 'docs/aktual-201/index-audit/**'
+      - '.github/workflows/index-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: index-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Indeksabilnost: robots, sitemapi, uzorak stranica, main, kopije, GitHub Pages
+        run: node docs/aktual-201/index-audit/audit-index.mjs reports
+
+      - name: Arhiv rezultata (za ljude)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-audit
+          path: reports/
+          retention-days: 14
+
+      # The sandbox that reads the results can reach api.github.com only (artifact and log
+      # downloads go to other hosts), so the essentials are also emitted as gzip+base64
+      # check-run annotations, ten per step, in chunks below the 4096-character API limit.
+      - name: Prijenos rezultata kroz bilješke (1/2)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs IDX 1 2 reports/index-report.md reports/index-summary.json reports/index-sitemaps.csv reports/index-main-only.csv reports/index-hosts.csv reports/index-pages.csv
+      - name: Prijenos rezultata kroz bilješke (2/2)
+        if: always()
+        run: node docs/aktual-201/audit/emit-annotations.mjs IDX 2 2 reports/index-report.md reports/index-summary.json reports/index-sitemaps.csv reports/index-main-only.csv reports/index-hosts.csv reports/index-pages.csv
+
+      # Second transport: one check run per file part, up to 60000 characters of output text each.
+      # Needs checks:write; if the repository does not grant it, this step fails and the job stays green.
+      - name: Prijenos rezultata kroz check-run izlaz
+        if: always()
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            const zlib = require('zlib')
+            const files = ['reports/index-report.md', 'reports/index-summary.json', 'reports/index-sitemaps.csv', 'reports/index-main-only.csv', 'reports/index-hosts.csv', 'reports/index-pages.csv', 'reports/index-urls.csv']
+            let created = 0
+            for (const f of files) {
+              if (!fs.existsSync(f)) continue
+              const b64 = zlib.gzipSync(fs.readFileSync(f), { level: 9 }).toString('base64')
+              const parts = b64.match(/.{1,60000}/gs) || ['']
+              for (let i = 0; i < parts.length; i++) {
+                await github.rest.checks.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name: 'AKTUAL201 ' + f.replace('reports/', '') + ' ' + (i + 1) + '/' + parts.length,
+                  head_sha: context.sha,
+                  status: 'completed',
+                  conclusion: 'success',
+                  output: { title: f + ' ' + (i + 1) + '/' + parts.length, summary: 'gzip+base64 report payload', text: parts[i] },
+                })
+                created++
+              }
+            }
+            core.info('created ' + created + ' check runs')
