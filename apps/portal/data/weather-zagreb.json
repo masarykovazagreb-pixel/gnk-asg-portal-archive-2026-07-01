@@ -2,43 +2,43 @@
   "city": "Zagreb",
   "lat": 45.815,
   "lon": 15.9819,
-  "updated_at": "2026-12-17T08:19:42.240Z",
+  "updated_at": "2026-12-18T08:01:54.829Z",
   "source": "open-meteo.com",
   "state": "live",
   "current": {
-    "temperature_c": 5.6,
-    "feels_like_c": 3.2,
-    "humidity_pct": 87,
-    "wind_kmh": 6,
+    "temperature_c": 9.5,
+    "feels_like_c": 8.1,
+    "humidity_pct": 81,
+    "wind_kmh": 4,
     "is_day": true,
-    "weather_code": 2,
-    "condition_hr": "Djelomično oblačno",
-    "condition_en": "Partly cloudy"
+    "weather_code": 61,
+    "condition_hr": "Slaba kiša",
+    "condition_en": "Slight rain"
   },
   "forecast": [
     {
-      "date": "2026-12-17",
-      "max_c": 12.8,
-      "min_c": 1.5,
-      "weather_code": 3,
-      "condition_hr": "Oblačno",
-      "condition_en": "Overcast"
-    },
-    {
       "date": "2026-12-18",
-      "max_c": 12.4,
-      "min_c": 6.4,
-      "weather_code": 3,
-      "condition_hr": "Oblačno",
-      "condition_en": "Overcast"
-    },
-    {
-      "date": "2026-12-19",
-      "max_c": 14.5,
-      "min_c": 7,
+      "max_c": 15.1,
+      "min_c": 8.5,
       "weather_code": 61,
       "condition_hr": "Slaba kiša",
       "condition_en": "Slight rain"
+    },
+    {
+      "date": "2026-12-19",
+      "max_c": 16.1,
+      "min_c": 9.1,
+      "weather_code": 61,
+      "condition_hr": "Slaba kiša",
+      "condition_en": "Slight rain"
+    },
+    {
+      "date": "2026-12-20",
+      "max_c": 17,
+      "min_c": 8.3,
+      "weather_code": 80,
+      "condition_hr": "Slabi pljuskovi",
+      "condition_en": "Slight rain showers"
     }
   ]
 }

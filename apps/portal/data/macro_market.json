@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T13:29:23.196Z",
+  "updated_at": "2026-12-17T19:08:42.102Z",
   "title": "BTC, zlato, Brent nafta i USD/EUR - statistička usporedba",
   "period": "posljednjih 30 dostupnih dnevnih tržišnih vrijednosti",
   "disclaimer": "Indikativni javni tržišni podatci; prikaz nije usluga trgovanja niti investicijski savjet.",
@@ -12,9 +12,9 @@
       "unit": "USD / BTC",
       "invert": false,
       "source": "Yahoo Finance public chart",
-      "current": 45532.75,
-      "change_7d_percent": -2.87,
-      "change_30d_percent": -29.84,
+      "current": 46184.69140625,
+      "change_7d_percent": -1.48,
+      "change_30d_percent": -28.83,
       "low_30d": 43018.3359375,
       "high_30d": 64893.9453125,
       "indexed_points": [
@@ -140,7 +140,7 @@
         ],
         [
           1797465600000,
-          70.16
+          71.17
         ]
       ],
       "points": [
@@ -266,7 +266,7 @@
         ],
         [
           1797465600000,
-          45532.75
+          46184.69140625
         ]
       ]
     },
@@ -277,9 +277,9 @@
       "unit": "USD / oz",
       "invert": false,
       "source": "Yahoo Finance public chart",
-      "current": 3702.800048828125,
-      "change_7d_percent": -2.48,
-      "change_30d_percent": -4.18,
+      "current": 3726.199951171875,
+      "change_7d_percent": -1.87,
+      "change_30d_percent": -3.57,
       "low_30d": 3515.39990234375,
       "high_30d": 3864.199951171875,
       "indexed_points": [
@@ -369,7 +369,7 @@
         ],
         [
           1797483600000,
-          95.82
+          96.43
         ]
       ]
     },
@@ -380,9 +380,9 @@
       "unit": "USD / barrel",
       "invert": false,
       "source": "Yahoo Finance public chart",
-      "current": 86.95999908447266,
-      "change_7d_percent": -4.18,
-      "change_30d_percent": -6.64,
+      "current": 87.22000122070312,
+      "change_7d_percent": -3.89,
+      "change_30d_percent": -6.36,
       "low_30d": 83.16999816894531,
       "high_30d": 95.66000366210938,
       "indexed_points": [
@@ -472,7 +472,7 @@
         ],
         [
           1797483600000,
-          93.36
+          93.64
         ]
       ]
     },
@@ -483,11 +483,11 @@
       "unit": "EUR / USD",
       "invert": true,
       "source": "Yahoo Finance public chart, inverted EURUSD",
-      "current": 0.9330999788432579,
-      "change_7d_percent": 1.44,
-      "change_30d_percent": 2.62,
+      "current": 0.933000037259461,
+      "change_7d_percent": 1.43,
+      "change_30d_percent": 2.61,
       "low_30d": 0.9092399746974731,
-      "high_30d": 0.9330999788432579,
+      "high_30d": 0.933000037259461,
       "indexed_points": [
         [
           1794873600000,
@@ -579,20 +579,20 @@
         ],
         [
           1797465600000,
-          102.62
+          102.61
         ]
       ]
     }
   },
   "correlations": {
-    "btc_gold": -0.098,
-    "btc_oil": -0.12,
-    "btc_usd": 0.016
+    "btc_gold": -0.063,
+    "btc_oil": -0.102,
+    "btc_usd": 0.025
   },
   "status": "ok",
   "successful_assets": 4,
   "configured_assets": 4,
   "skipped_assets_private": [],
   "failed_assets": [],
-  "runtime_seconds": 0.25
+  "runtime_seconds": 0.2
 }
