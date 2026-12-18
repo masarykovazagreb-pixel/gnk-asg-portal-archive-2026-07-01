@@ -36,7 +36,7 @@
   // Hydration may not yet be complete. Stop as soon as the existing player renders.
   setTimeout(()=>tryOpen(left-1),250)
  }
- const ready=()=>setTimeout(()=>tryOpen(8),100)
+ const ready=()=>setTimeout(()=>tryOpen(6),450)
  if(document.readyState==='complete')ready()
  else window.addEventListener('load',ready,{once:true})
 })()
@@ -51,8 +51,15 @@
    for(const node of elements)if(node.getAttribute('href')!==href)node.setAttribute('href',href)
  }
  const reconcile=()=>{normalize('manifest',target);normalize('apple-touch-icon',icon)}
- new MutationObserver(reconcile).observe(document.head,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})
- reconcile()
+ const afterHydrate=(remaining)=>{
+  if(document.querySelector('button[aria-label="Pokreni radio"],button[aria-label="Zaustavi radio"]')){
+   new MutationObserver(reconcile).observe(document.head,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})
+   setTimeout(reconcile,600);return
+  }
+  if(remaining>0)setTimeout(()=>afterHydrate(remaining-1),150)
+ }
+ if(document.readyState==='complete')afterHydrate(24)
+ else window.addEventListener('load',()=>afterHydrate(24),{once:true})
 })()
 ;(() => {
  if(!/^\/aktual\/radioaktual\/?$/.test(location.pathname)||typeof aktualRadioUi!=='string')return
@@ -68,6 +75,12 @@
  const observer=new MutationObserver(()=>{
   if(!document.querySelector('#aktual-radio-install')&&!pending)pending=setTimeout(()=>{pending=undefined;insert()},25)
  })
- const start=()=>{insert();observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),8000)}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
+ const start=(remaining=24)=>{
+  if(!document.querySelector('button[aria-label="Pokreni radio"],button[aria-label="Zaustavi radio"]')){
+   if(remaining>0)setTimeout(()=>start(remaining-1),150)
+   return
+  }
+  setTimeout(()=>{insert();observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),5000)},700)
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>start(),{once:true});else start()
 })()

@@ -212,11 +212,7 @@ async function serve(request,env){
   if(p==='sw.js')return asset('/sw.js','application/javascript','no-cache')
   if(p==='manifest.webmanifest')return asset('/'+p,'application/manifest+json')
   if(path===manifestPath)return new Response(JSON.stringify(radioManifest),{headers:{...headers,'content-type':'application/manifest+json; charset=utf-8','cache-control':'max-age=300'}})
-  if(p==='deploy/radio-install.js'){
-    const js=await asset('/'+p,'application/javascript; charset=utf-8','max-age=300')
-    if(!js.ok)return js
-    return new Response('const aktualRadioUi='+JSON.stringify(radioInstallUi(q.get('lang')==='en'))+';\n'+await js.text(),{headers:{...headers,'content-type':'application/javascript; charset=utf-8','cache-control':'max-age=300'}})
-  }
+
   if(['sitemap.xml','news-sitemap.xml','image-sitemap.xml'].includes(p))return asset('/'+p,'application/xml; charset=utf-8')
   if(p.startsWith('_next/static/'))return asset('/'+p,null,'public,max-age=31536000,immutable')
   if(p==='robots.txt'||/^(deploy\/[^/]+\.png|nermin-photos\/.+\.(webp|jpg|svg|png)|[\w-]+\.svg)$/.test(p))return asset('/'+p)
@@ -238,10 +234,7 @@ async function serve(request,env){
     const desk=enabled?selectDesk(await press().list(),local,q.get('lang')==='en',edition):[]
     if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
     const {city,tz}=cityInfo(local)
-    const radioPage=p==='radioaktual'
     return new HTMLRewriter().on('head',{element(el){
-      if(radioPage)el.append('<script src="/aktual/deploy/radio-install.js'+(q.get('lang')==='en'?'?lang=en':'')+'"></script>',{html:true})
-      else if(!p&&q.get('radio')==='1')el.prepend('<script src="/aktual/deploy/radio-install.js'+(q.get('lang')==='en'?'?lang=en':'')+'"></script>',{html:true})
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
     }}).on('body',{element(el){
       if(enabled)el.append(rail(desk),{html:true})
