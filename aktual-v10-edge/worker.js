@@ -1,3 +1,4 @@
+import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
 import {authorize,sections} from './press.js'
@@ -210,6 +211,8 @@ async function serve(request,env){
   }
   if(p==='sw.js')return asset('/sw.js','application/javascript','no-cache')
   if(p==='manifest.webmanifest')return asset('/'+p,'application/manifest+json')
+  if(path===manifestPath)return new Response(JSON.stringify(radioManifest),{headers:{...headers,'content-type':'application/manifest+json; charset=utf-8','cache-control':'max-age=300'}})
+
   if(['sitemap.xml','news-sitemap.xml','image-sitemap.xml'].includes(p))return asset('/'+p,'application/xml; charset=utf-8')
   if(p.startsWith('_next/static/'))return asset('/'+p,null,'public,max-age=31536000,immutable')
   if(p==='robots.txt'||/^(deploy\/[^/]+\.png|nermin-photos\/.+\.(webp|jpg|svg|png)|[\w-]+\.svg)$/.test(p))return asset('/'+p)
