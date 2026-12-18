@@ -39,5 +39,7 @@ for fname, by_part in sorted(parts.items()):
         text = gh(f"repos/{repo}/check-runs/{by_part[part]}").get("output", {}).get("text") or ""
         buf.append(text)
     data = gzip.decompress(base64.b64decode("".join(buf)))
-    (out / fname).write_bytes(data)
+    target = out / fname
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
     print(f"{fname:28s} {len(data):9d} B  dijelova: {len(by_part)}")

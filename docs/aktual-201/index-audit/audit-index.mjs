@@ -389,6 +389,59 @@ async function main() {
     googlebotUa: gb,
   }
 
+  // 8. origin of the live sitemaps: raw copies, response headers, cache-busting, deployed revision
+  const rawDir = `${OUT}/raw`
+  fs.mkdirSync(rawDir, { recursive: true })
+  const stamp = Date.now()
+  const entries = (t) => (looksXml(t) ? (isSitemapIndex(t) ? parseSitemapIndex(t).length : parseUrlSet(t).length) : 0)
+  const headKeys = ['content-type', 'content-length', 'cache-control', 'etag', 'last-modified', 'age', 'cf-cache-status', 'server', 'x-gnk-deploy-revision', 'x-gnk-active-release', 'x-gnk-active-entrypoint', 'x-gnk-explicit-html-route', 'x-gnk-editorial-assets', 'x-gnk-index-contract-injection', 'x-robots-tag']
+  const pickHeaders = (h) => { const o = {}; for (const k of headKeys) if (h[k] !== undefined) o[k] = h[k]; return o }
+  const saveRaw = (rel, text) => { const f = `${rawDir}${rel}`; fs.mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true }); fs.writeFileSync(f, text) }
+  const probes = []
+  for (const p of ['/sitemap.xml', '/izdanja/sitemap.xml', '/sitemap-index.xml', '/robots.txt']) {
+    const a = await get(`${BASE}${p}`, { accept: 'application/xml,text/xml,text/plain,*/*' })
+    const b = await get(`${BASE}${p}?audit=${stamp}`, { accept: 'application/xml,text/xml,text/plain,*/*' })
+    probes.push({ path: p, status: a.status, bytes: a.text.length, entries: entries(a.text), headers: pickHeaders(a.headers), allHeaders: a.headers, busted: { status: b.status, bytes: b.text.length, entries: entries(b.text), headers: pickHeaders(b.headers), same: a.text === b.text } })
+    if (a.status === 200) saveRaw(p, a.text)
+  }
+  const verify = { status: ver.status, location: ver.location, headers: pickHeaders(ver.headers), tokenInBody: /google-site-verification:\s*google3f31d1251c985c15\.html/.test(ver.text) }
+  if (ver.status >= 300 && ver.status < 400 && ver.location) {
+    const target = new URL(ver.location, `${BASE}/`).toString()
+    const f = await get(target, { accept: 'text/html' })
+    verify.finalUrl = target
+    verify.finalStatus = f.status
+    verify.finalHeaders = pickHeaders(f.headers)
+    verify.tokenInFinalBody = /google-site-verification:\s*google3f31d1251c985c15\.html/.test(f.text)
+    verify.finalBody = f.text.slice(0, 600)
+    if (f.status === 200) saveRaw('/verify-final.html', f.text)
+  }
+  if (home.status === 200) saveRaw('/home.html', home.text)
+  const missing = []
+  for (const sm of summary.sitemaps.listedButMissing) {
+    const r = await get(sm, { accept: 'application/xml,text/xml,*/*' })
+    missing.push({ url: sm, status: r.status, location: r.location, isIndex: r.status === 200 && isSitemapIndex(r.text), entries: r.status === 200 ? entries(r.text) : 0 })
+  }
+  let deployed = null
+  const rev = String(home.headers['x-gnk-deploy-revision'] || '')
+  if (USE_MAIN && /^[0-9a-f]{40}$/.test(rev)) {
+    try {
+      const rawAt = (path) => execFileSync('gh', ['api', `repos/${REPO}/contents/${path}?ref=${rev}`, '-H', 'Accept: application/vnd.github.raw'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+      const repoRoot = parseUrlSet(rawAt('apps/portal/sitemap.xml')).map((x) => norm(x.loc))
+      const repoIz = parseUrlSet(rawAt('apps/portal/izdanja/sitemap.xml')).map((x) => norm(x.loc))
+      const lr = parseUrlSet((await get(`${BASE}/sitemap.xml`, { accept: 'application/xml' })).text).map((x) => norm(x.loc))
+      const li = parseUrlSet((await get(`${BASE}/izdanja/sitemap.xml`, { accept: 'application/xml' })).text).map((x) => norm(x.loc))
+      const minus = (a, b) => { const sb = new Set(b); return a.filter((u) => !sb.has(u)) }
+      const rel = (u) => u.replace(BASE, '')
+      deployed = {
+        revision: rev,
+        root: { repo: repoRoot.length, live: lr.length, repoOnly: minus(repoRoot, lr).map(rel), liveOnly: minus(lr, repoRoot).map(rel) },
+        izdanja: { repo: repoIz.length, live: li.length, repoOnly: minus(repoIz, li).map(rel), liveOnly: minus(li, repoIz).map(rel) },
+      }
+    } catch (e) { deployed = { error: String(e?.message || e).slice(0, 300) } }
+  }
+  summary.origin = { probes, verification: verify, listedButMissing: missing, deployRevision: rev, deployed }
+  fs.writeFileSync(`${rawDir}/headers.json`, JSON.stringify({ probes, verification: verify, listedButMissing: missing, home: home.headers, deployRevision: rev }, null, 2))
+
   // 7. GitHub Pages site
   const pg = {}
   const prb = await get(`${PAGES}/robots.txt`, { accept: 'text/plain' })
@@ -445,7 +498,7 @@ async function main() {
     ['bez naslova / bez opisa', `${summary.crawl.noTitle} / ${summary.crawl.noDesc}`],
     ['kratke stranice (< 400 znakova teksta)', `${summary.crawl.thin} (${pct(summary.crawl.thin, summary.crawl.ok)} % od 200)`],
     ['Kopije koje su indeksabilne', `${summary.hosts.indexable.length} od ${hostRows.length}: ${summary.hosts.indexable.join(', ') || '—'}`],
-    ['Google verifikacija', `datoteka ${summary.google.verificationFile}; meta ${summary.google.verificationMeta ? 'da' : 'ne'}`],
+    ['Google verifikacija', `datoteka ${summary.google.verificationFile}${verify.finalStatus ? ' → ' + verify.finalStatus : ''}; oznaka u tijelu ${(verify.tokenInFinalBody ?? verify.tokenInBody) ? 'da' : 'ne'}; meta ${summary.google.verificationMeta ? 'da' : 'ne'}`],
     ['GitHub Pages kolumne', `${pg.ok}/${pUrls.length} stranica 200; noindex ${pg.noindex}; bez canonicala ${pg.noCanonical}; robots.txt ${pg.robotsTxt}; link s portala: ${pg.linksFromPortal.length ? pg.linksFromPortal.join(', ') : 'nema'}`],
   ])
 
@@ -519,7 +572,25 @@ async function main() {
   for (const g of gb) L.push(`  - ${g.url.replace(BASE, '') || '/'} → ${g.status}${g.location ? ' → ' + g.location : ''}; naslov: ${short(g.title, 70)}`)
   L.push('')
 
-  L.push('## 8. GitHub Pages: kolumne-nermina-sefica', '')
+  L.push('## 8. Podrijetlo živih sitemapa i verifikacija', '')
+  table(['putanja', 'status', 'zapisa', 'bajtova', 's keš-busterom', 'isto', 'zaglavlja'], probes.map((p) => [p.path, p.status, p.entries, p.bytes, `${p.busted.status} / ${p.busted.entries} / ${p.busted.bytes}`, p.busted.same ? 'da' : 'NE', Object.entries(p.headers).map(([k, v]) => `${k}=${short(String(v), 70)}`).join('; ') || '—']))
+  L.push(`- verifikacijska datoteka: ${ver.status}${verify.location ? ' → ' + verify.location : ''}; konačni status ${verify.finalStatus ?? ver.status}; oznaka u tijelu: ${verify.tokenInFinalBody ?? verify.tokenInBody ? 'da' : 'ne'}`)
+  if (verify.finalBody) L.push(`- tijelo konačnog odgovora (prvih 300 znakova): ${short(verify.finalBody.replace(/\s+/g, ' '), 300)}`)
+  for (const m of missing) L.push(`- iz robots.txt, a nije u indeksu: ${m.url} → ${m.status}${m.location ? ' → ' + m.location : ''}${m.status === 200 ? ` (${m.isIndex ? 'indeks' : 'urlset'}, ${m.entries} zapisa)` : ''}`)
+  if (!deployed) L.push(`- usporedba s revizijom iz zaglavlja: preskočena (revizija "${rev}")`, '')
+  else if (deployed.error) L.push(`- usporedba s revizijom iz zaglavlja: ${deployed.error}`, '')
+  else {
+    L.push(`- revizija iz zaglavlja naslovnice: ${deployed.revision}`, '')
+    table(['sitemap', 'u repou na toj reviziji', 'živo', 'samo u repou', 'samo živo'], [
+      ['/sitemap.xml', deployed.root.repo, deployed.root.live, deployed.root.repoOnly.length, deployed.root.liveOnly.length],
+      ['/izdanja/sitemap.xml', deployed.izdanja.repo, deployed.izdanja.live, deployed.izdanja.repoOnly.length, deployed.izdanja.liveOnly.length],
+    ])
+    if (deployed.root.repoOnly.length) L.push(`Samo u repou (${deployed.root.repoOnly.length}): ${deployed.root.repoOnly.slice(0, 60).join(', ')}${deployed.root.repoOnly.length > 60 ? ' …' : ''}`, '')
+    if (deployed.root.liveOnly.length) L.push(`Samo živo (${deployed.root.liveOnly.length}): ${deployed.root.liveOnly.join(', ')}`, '')
+    if (deployed.izdanja.repoOnly.length || deployed.izdanja.liveOnly.length) L.push(`izdanja — samo u repou: ${deployed.izdanja.repoOnly.join(', ') || '—'}; samo živo: ${deployed.izdanja.liveOnly.join(', ') || '—'}`, '')
+  }
+
+  L.push('## 9. GitHub Pages: kolumne-nermina-sefica', '')
   table(['stavka', 'vrijednost'], [
     ['robots.txt', `${pg.robotsTxt}${pg.robotsSitemaps.length ? '; Sitemap: ' + pg.robotsSitemaps.join(', ') : ''}`],
     ['sitemap.xml', `${pg.sitemap.status}; ${pg.sitemap.urls} URL-ova; lastmod ${pg.sitemap.lastmod}`],
@@ -535,7 +606,7 @@ async function main() {
   ])
   if (idxHtml) L.push(`Naslovnica: „${idxHtml.title}”, opis: „${short(idxHtml.description, 120)}”, lang ${idxHtml.lang}, tekst ${idxHtml.textLen} znakova.`, '')
 
-  L.push('## 9. Nalazi', '')
+  L.push('## 10. Nalazi', '')
   const findings = []
   if (summary.robots.blocksAll) findings.push('robots.txt blokira cijeli site za sve korisničke agente.')
   if (summary.sitemaps.errors) findings.push(`${summary.sitemaps.errors} sitemapa vraća pogrešku ili nije ispravan XML.`)
@@ -551,7 +622,9 @@ async function main() {
     if (mainInfo.mainRoot !== summary.sitemaps.rootUrls) findings.push(`Glavni sitemap na mainu (${mainInfo.mainRoot}) i živi (${summary.sitemaps.rootUrls}) razlikuju se.`)
   }
   if (summary.hosts.indexable.length) findings.push(`Indeksabilne kopije: ${summary.hosts.indexable.join(', ')}.`)
-  if (summary.google.verificationFile !== 200) findings.push(`Datoteka za verifikaciju Googlea nije dostupna (${summary.google.verificationFile}).`)
+  if (summary.google.verificationFile !== 200) findings.push(`Datoteka za verifikaciju Googlea vraća ${summary.google.verificationFile}${verify.finalStatus ? ' (konačni status ' + verify.finalStatus + ')' : ''}.`)
+  if (probes.some((p) => !p.busted.same)) findings.push('Odgovor za barem jedan sitemap razlikuje se sa i bez keš-bustera.')
+  if (deployed && !deployed.error && (deployed.root.repoOnly.length || deployed.root.liveOnly.length)) findings.push(`Živi /sitemap.xml nije datoteka iz repozitorija na reviziji iz zaglavlja (${deployed.revision}): samo u repou ${deployed.root.repoOnly.length}, samo živo ${deployed.root.liveOnly.length}.`)
   if (pg.robotsTxt !== 200) findings.push('GitHub Pages stranica nema robots.txt pa se sitemap ne oglašava.')
   if (pg.noCanonical) findings.push(`GitHub Pages: ${pg.noCanonical} stranica nema canonical oznaku.`)
   if (!pg.linksFromPortal.length) findings.push('GitHub Pages stranica nije povezana ni s jednom provjerenom stranicom gnk-asg.hr.')

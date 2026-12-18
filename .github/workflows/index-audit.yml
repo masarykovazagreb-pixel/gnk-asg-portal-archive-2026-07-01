@@ -66,7 +66,7 @@ jobs:
           script: |
             const fs = require('fs')
             const zlib = require('zlib')
-            const files = ['reports/index-report.md', 'reports/index-summary.json', 'reports/index-sitemaps.csv', 'reports/index-main-only.csv', 'reports/index-hosts.csv', 'reports/index-pages.csv', 'reports/index-urls.csv']
+            const files = ['reports/index-report.md', 'reports/index-summary.json', 'reports/index-sitemaps.csv', 'reports/index-main-only.csv', 'reports/index-hosts.csv', 'reports/index-pages.csv', 'reports/index-urls.csv', 'reports/raw/sitemap.xml', 'reports/raw/izdanja/sitemap.xml', 'reports/raw/sitemap-index.xml', 'reports/raw/robots.txt', 'reports/raw/home.html', 'reports/raw/verify-final.html', 'reports/raw/headers.json']
             let created = 0
             for (const f of files) {
               if (!fs.existsSync(f)) continue
