@@ -2,6 +2,11 @@ import { linkSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, 
 import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 
+// Start with the three cities whose archive/sitemap ownership is verified.
+// Other city editions keep their existing behavior until separately audited.
+const RETAINED_CITY_ARCHIVES = new Set(['zagreb', 'beograd', 'budimpesta']);
+export const keepsCityArchive = id => RETAINED_CITY_ARCHIVES.has(id);
+
 function stat(path) {
   try { return lstatSync(path); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; }
