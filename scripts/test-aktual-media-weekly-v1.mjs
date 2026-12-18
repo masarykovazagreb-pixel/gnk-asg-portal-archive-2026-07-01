@@ -1,9 +1,29 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { WEBSITE_ID, ORGANIZATION_ID, PERSON_ID } from './lib/editorial-attribution-v1.mjs';
+
+// Exercise the actual generator in an isolated fixture; no portal writes.
+const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'weekly-future-date-'));
+try {
+  const dataDir=path.join(fixture,'apps/portal/data');
+  fs.mkdirSync(dataDir,{recursive:true});
+  const now=new Date(), past=new Date(now.getTime()-60000),future=new Date(now.getTime()+14*86400000);
+  const monday=new Date(Date.UTC(past.getUTCFullYear(),past.getUTCMonth(),past.getUTCDate()));
+  monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()||7)+1);
+  const row={title:'Fixture only',url:'https://example.org/item',image:'/fixture.webp'};
+  fs.writeFileSync(path.join(dataDir,'news.json'),JSON.stringify([{...row,published_at:past.toISOString()},{...row,url:'https://example.org/future',published_at:future.toISOString()}]));
+  const result=JSON.parse(execFileSync(process.execPath,[path.resolve('scripts/build-aktual-media-weekly-v1.mjs'),'--readiness'],{cwd:fixture,encoding:'utf8'}));
+  assert.equal(result.issue_week,monday.toISOString().slice(0,10));
+  assert.equal(result.future_dated_excluded,1);
+  assert.equal(result.ready,false);
+  assert.equal(fs.existsSync(path.join(dataDir,'aktual-weekly.json')),false);
+  console.log('Future-dated weekly feed regression: PASS');
+} finally {fs.rmSync(fixture,{recursive:true,force:true});}
 
 const failures = [];
 const fail = (message) => failures.push(message);

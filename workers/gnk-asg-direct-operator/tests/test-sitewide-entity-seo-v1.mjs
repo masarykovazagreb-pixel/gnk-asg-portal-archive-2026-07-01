@@ -28,4 +28,21 @@ const api=await enhancePublicEntitySeo(new Response(json,{headers:{'content-type
 assert.equal(await api.text(),json);
 assert.equal(api.headers.get('x-gnk-entity-seo'),null);
 
+// A collection with an existing entity graph must not acquire invented author metadata.
+const existing={'@context':'https://schema.org','@graph':[
+ {'@type':'WebSite','@id':'https://gnk-asg.hr/#website',name:'GNK ASG'},
+ {'@type':'Organization','@id':'https://gnk-asg.hr/#gnk-dinamo-ltd',url:'https://gnk-asg.hr/usa/'},
+ {'@type':'Person','@id':'https://gnk-asg.hr/#nermin-sefic',name:'Nermin Sefić'},
+ {'@type':'CollectionPage','@id':'https://gnk-asg.hr/gnk-aktual/#webpage'}]};
+const newsHtml='<html><head><title>Aktual Media</title><link rel="canonical" href="https://gnk-asg.hr/gnk-aktual/"><script type="application/ld+json">'+JSON.stringify(existing)+'</script></head><body>News</body></html>';
+const newsRequest=new Request('https://gnk-asg.hr/gnk-aktual/');
+const news=await enhancePublicEntitySeo(new Response(newsHtml,{headers:{'content-type':'text/html'}}),newsRequest);
+const newsBody=await news.text();
+assert.doesNotMatch(newsBody,/<meta name="author"|<link rel="author"|<meta name="keywords"/i);
+assert.equal((newsBody.match(/"@type":"WebSite"/g)||[]).length,1);
+assert.equal((newsBody.match(/"@id":"https:\/\/gnk-asg.hr\/#gnk-dinamo-ltd","url"/g)||[]).length,1);
+assert.equal(await (await enhancePublicEntitySeo(new Response(newsBody,{headers:{'content-type':'text/html'}}),newsRequest)).text(),newsBody);
+const blocked=await enhancePublicEntitySeo(new Response(newsHtml,{headers:{'content-type':'text/html','x-robots-tag':'noindex'}}),newsRequest);
+assert.equal(await blocked.text(),newsHtml);
+assert.equal(blocked.headers.get('x-gnk-entity-seo'),null);
 console.log(JSON.stringify({ok:true,version:VERSION}));
