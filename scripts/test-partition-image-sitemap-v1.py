@@ -23,6 +23,14 @@ with tempfile.TemporaryDirectory() as directory:
     sitemap = portal / 'image-sitemap.xml'
     sitemap.write_text(initial, encoding='utf-8')
     assert sitemap.stat().st_size > 25 * 1024 * 1024
+    main = portal / 'sitemap-index.xml'
+    main.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        '<sitemap><loc>https://gnk-asg.hr/sitemap.xml</loc><lastmod>2026-10-12</lastmod></sitemap>'
+        '<sitemap><loc>https://gnk-asg.hr/image-sitemap.xml</loc></sitemap></sitemapindex>',
+        encoding='utf-8',
+    )
 
     subprocess.run([sys.executable, str(script), str(portal)], check=True)
     ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -36,5 +44,11 @@ with tempfile.TemporaryDirectory() as directory:
         assert part.stat().st_size <= 25 * 1024 * 1024
         count += len(ET.parse(part).getroot().findall('sm:url', ns))
     assert count == 240000, f'Lost image sitemap URLs: {count}/240000'
+    merged_index = ET.parse(main).getroot()
+    locs = [x.text for x in merged_index.findall('sm:sitemap/sm:loc', ns)]
+    assert locs == ['https://gnk-asg.hr/sitemap.xml'] + [x.text for x in urls], locs
+    assert merged_index.find('sm:sitemap/sm:lastmod', ns).text == '2026-10-12'
+    before = main.read_bytes()
     subprocess.run([sys.executable, str(script), str(portal)], check=True)
+    assert main.read_bytes() == before, 'Flat index must be idempotent'
     print(f'PASS: retained {count} indexed pages in {len(urls)} XML shards.')
