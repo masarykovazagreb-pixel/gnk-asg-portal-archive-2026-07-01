@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWithdrawnItem } from './withdrawals.mjs';
-import { assertCityArchivePublishable, cityArchiveSlug, readCitySitemap, withCityArchiveLock, writeAbsentCityArtifact, writeMergedCitySitemap } from './archive-additive-v1.mjs';
+import { assertCityArchivePublishable, cityArchiveSlug, keepsCityArchive, readCitySitemap, withCityArchiveLock, writeAbsentCityArtifact, writeMergedCitySitemap } from './archive-additive-v1.mjs';
 import { esc, longDate, shortDate, stampLocal, slugify, isoWeek, themeFor, scoreFromTitle, truncate, safeJson } from './lib.mjs';
 import { t, ANALYSIS } from '../src/strings.mjs';
 import { logoFor, logoAlternate, channelLogoSlug, LOGO_W, LOGO_H } from './brand.mjs';
@@ -1343,7 +1343,7 @@ ${footer(channel, strings)}`;
 }
 
 export function buildChannel(channel) {
-  if (channel.id === 'zagreb') return withCityArchiveLock(APP, channel.id, () => renderChannel(channel, true));
+  if (keepsCityArchive(channel.id)) return withCityArchiveLock(APP, channel.id, () => renderChannel(channel, true));
   return renderChannel(channel, false);
 }
 
