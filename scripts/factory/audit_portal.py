@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import subprocess
 import urllib.parse
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -51,7 +52,41 @@ def resolves(path_part):
     return os.path.isfile(p + ".html")
 
 
+
+def load_verified_aktual_route():
+    """Use the same pinned source and exact-worker routing evidence as JS CI."""
+    verifier = """
+      import {readEvidence,validateEvidence,isOwnedRoute} from './tests/owned-aktual-route.mjs';
+      const r=validateEvidence(readEvidence());
+      if (!isOwnedRoute(r.path,'https://'+r.host,r)) process.exit(1);
+      console.log(JSON.stringify(r));
+    """
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", verifier], cwd=ROOT, check=True,
+        text=True, stdout=subprocess.PIPE,
+    )
+    route = json.loads(result.stdout)
+    if route["host"] != "gnk-asg.hr" or route["path"] != "/aktual/":
+        raise RuntimeError("Unexpected audited Aktual origin/path")
+    return route
+
+
+def matches_verified_runtime_link(html, href, route):
+    # The existing failure metric stays page + normalized href. Only stop
+    # classifying it as missing if every source href at this path was literal
+    # (no fragment/query) and a real eligible link exists in default origin HTML.
+    if href != route["path"] or route["host"] != "gnk-asg.hr":
+        return False
+    source = re.sub(r"(?is)<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<!--.*?-->", "", html)
+    if re.search(r"(?i)<base\b", source):
+        return False
+    raw = set(re.findall(r'<a [^>]*href="([^"]*)"', source))
+    variants = {x for x in raw if re.split(r"[?#]", x, maxsplit=1)[0] == href}
+    return variants == {href}
+
+
 def main():
+    runtime_route = load_verified_aktual_route()
     pages = []
     for dp, _dn, fn in os.walk(PORTAL):
         if "/." in dp or "podijeli" in dp or "index.html" not in fn:
@@ -122,7 +157,7 @@ def main():
         for href in set(re.findall(r'<a [^>]*href="(/[^"#?]*)', html)):
             if "'" in href or "$" in href or "+" in href:
                 continue
-            if not resolves(urllib.parse.unquote(href)):
+            if not resolves(urllib.parse.unquote(href)) and not matches_verified_runtime_link(html, href, runtime_route):
                 broken_href[href] += 1
 
     repeated = [(c, s) for s, c in para_pages.items() if c >= 50]
