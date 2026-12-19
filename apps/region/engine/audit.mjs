@@ -39,6 +39,29 @@ for (const channel of readdirSync(SITE).filter((d) => statSync(join(SITE, d)).is
   const dataFile = join(DATA, `${channel}.json`);
   const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : { items: [] };
   const slugs = new Set((data.items || []).map((i) => i.slug));
+  // Zagreb uses the additive builder, keeping a separately reviewed archive.
+  // Never infer archive membership from the mere existence of an HTML file.
+  const archived = new Set();
+  const archiveFile = join(DATA, 'archive', 'zagreb.json');
+  if (channel === 'zagreb' && existsSync(archiveFile)) {
+    const archive = JSON.parse(readFileSync(archiveFile, 'utf8'));
+    if (archive.version !== 1 || archive.channel !== channel || !Array.isArray(archive.items)) {
+      errors.push(`${channel}: nevaljan inventar arhive`);
+    } else for (const item of archive.items) {
+      const slug = item?.slug;
+      let upstream;
+      try { upstream = new URL(item?.url); } catch {}
+      if (typeof slug !== 'string' || !/^zagreb-[a-z0-9-]+$/.test(slug) ||
+          archived.has(slug) || slugs.has(slug) || !upstream || upstream.protocol !== 'https:' ||
+          upstream.username || upstream.password || typeof item.title !== 'string' || !item.title.trim() ||
+          !Number.isFinite(Date.parse(item.date)) ||
+          !existsSync(join(root, 'clanak', slug, 'index.html'))) {
+        errors.push(`${channel}: nevaljan zapis ili datoteka arhive (${String(slug)})`);
+        continue;
+      }
+      archived.add(slug);
+    }
+  }
 
   for (const page of pages) {
     const rel = `/${relative(root, page).replace(/\\/g, '/')}`;
@@ -92,7 +115,10 @@ for (const channel of readdirSync(SITE).filter((d) => statSync(join(SITE, d)).is
       }
       if (!/<time datetime="\d{4}-\d{2}-\d{2}/.test(html)) errors.push(`${channel}${rel}: nema datum`);
       const slug = rel.split('/')[2];
-      if (!slugs.has(slug)) errors.push(`${channel}${rel}: slug nije u podacima (${slug})`);
+      if (!slugs.has(slug) && !archived.has(slug)) errors.push(`${channel}${rel}: slug nije u podacima (${slug})`);
+      if (archived.has(slug) && canonical !== `https://gnk-asg.hr/kanal/zagreb/clanak/${slug}/`) {
+        errors.push(`${channel}${rel}: pogrešan canonical arhive`);
+      }
     }
   }
 
@@ -110,9 +136,13 @@ for (const channel of readdirSync(SITE).filter((d) => statSync(join(SITE, d)).is
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     if (!locs.length) errors.push(`${channel}: sitemap je prazan`);
     for (const slug of slugs) if (!locs.some((l) => l.endsWith(`/clanak/${slug}/`))) errors.push(`${channel}: sitemap ne sadrži ${slug}`);
+    const exactLocs = new Set(locs);
+    for (const slug of archived) if (!exactLocs.has(`https://gnk-asg.hr/kanal/zagreb/clanak/${slug}/`)) {
+      errors.push(`${channel}: sitemap ne sadrži arhivu ${slug}`);
+    }
   }
 
-  report.push({ channel, pages: pages.length, items: (data.items || []).length });
+  report.push({ channel, pages: pages.length, items: (data.items || []).length, archive: archived.size });
 }
 
 console.log(JSON.stringify({ ok: errors.length === 0, channels: report, errors: [...new Set(errors)].slice(0, 60), warnings: [...new Set(warnings)].slice(0, 30) }, null, 2));
