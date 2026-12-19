@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "repository": "masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01",
+  "isolatedBranch": "isolated/aktual-v10-edge",
+  "isolatedCommit": "dccd886a9992d316bab62151ee88546a8c46ca42",
+  "route": "https://gnk-asg.hr/aktual/",
+  "worker": "gnk-asg-aktual-v10-isolated",
+  "blobs": {
+    "deploymentCode": "fbec5fc55ec56435d2a0c2e15bef6a8085f893ef",
+    "workerConfig": "ed61d013e3ee9ad57076b61b6533ed58acd72bb7",
+    "workerSource": "0c7de56d83a9ac077e54ec527e37650feaf3708c",
+    "workflow": "e441aa56ee1021178d4e3f25d9f410035d585595",
+    "existingPublicVerification": "7da8a900ec4583cebc4b971c6bc3c122a44609b6"
+  },
+  "observed": {
+    "observedUTC": "2026-12-18T15:51:28Z",
+    "httpStatus": 200,
+    "canonical": "https://gnk-asg.hr/aktual/",
+    "mediaType": "text/html",
+    "robots": "index, follow",
+    "title": "Aktual Media | Vijesti iz Hrvatske i svijeta – GNK ASG",
+    "sourceMarker": "d055b2b7fe15b4e390c185122217e8814073edc0"
+  },
+  "bindingAudit": {
+    "workflowRun": 50329156590,
+    "job": 155251927246,
+    "repository": "masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01",
+    "head": "dccd886a9992d316bab62151ee88546a8c46ca42",
+    "inspection": "success",
+    "postDeployJob": 155252090756,
+    "postDeployRouteVerification": "success"
+  }
+}

@@ -18,6 +18,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {readEvidence,validateEvidence,isOwnedRoute} from './owned-aktual-route.mjs';
+const verifiedAktualRoute=validateEvidence(readEvidence());
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const PORTAL = join(ROOT, 'apps', 'portal');
@@ -58,12 +60,14 @@ for (const page of pages) {
   const rel = relative(PORTAL, page);
   let html = readFileSync(page, 'utf8');
   html = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
-  for (const match of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
-    const href = match[1];
+  // A <base> can change a relative link's browser destination. Never grant the cross-Worker proof on such pages.
+  const unambiguousOrigin=/<base\b/i.test(html)?null:'https://gnk-asg.hr';
+  for (const match of html.matchAll(/href="((\/[^"#?]*)(?:[#?][^"]*)?)"/g)) {
+    const rawHref=match[1], href=match[2];
     if (href.startsWith('//')) continue;
     if (ALLOWED_PREFIXES.some((prefix) => href.startsWith(prefix))) continue;
     links += 1;
-    if (!existsSync(resolveTarget(href))) failures.push(`${rel}: veza ${href} ne postoji`);
+    if (!existsSync(resolveTarget(href)) && !isOwnedRoute(rawHref, unambiguousOrigin, verifiedAktualRoute)) failures.push(`${rel}: veza ${href} ne postoji`);
   }
 }
 
