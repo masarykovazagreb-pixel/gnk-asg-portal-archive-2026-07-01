@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PORTAL = ROOT / "apps/portal"
 LOCAL_BASE = "http://127.0.0.1:4173"
 LIVE_BASE = "https://gnk-asg.hr"
+CROSS_WORKER_LINKS = json.loads((ROOT / "tests/fixtures/cross-worker-public-links-v1.json").read_text(encoding="utf-8"))
 ROUTES = (
     "/",
     "/objave/",
@@ -89,13 +90,15 @@ class PageParser(HTMLParser):
             self._jsonld_buf.append(data)
 
 
-def request(url: str, attempts: int = 3, timeout: int = 20) -> tuple[int, str, dict[str, str]]:
+def request(url: str, attempts: int = 3, timeout: int = 20, exact_url: bool = False) -> tuple[int, str, dict[str, str]]:
     headers = {"User-Agent": "GNK-ASG-CI-Audit/1.0"}
     last_error = ""
     for attempt in range(1, attempts + 1):
         try:
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as response:
+                if exact_url and response.geturl() != url:
+                    raise RuntimeError(f"expected exact URL {url}, got {response.geturl()}")
                 body = response.read().decode("utf-8", errors="replace")
                 return response.status, body, {k.lower(): v for k, v in response.headers.items()}
         except (urllib.error.URLError, TimeoutError) as exc:
@@ -158,6 +161,9 @@ def validate_page(base: str, route: str, check_internal_links: bool) -> dict[str
             parsed = urllib.parse.urlparse(absolute)
             if parsed.netloc not in {"127.0.0.1:4173", "localhost:4173"}:
                 continue
+            # Local static preview does not own this exact separately published route.
+            if route in CROSS_WORKER_LINKS.get(href, ()) and not (PORTAL / href[1:] / "index.html").is_file():
+                continue
             normalized = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", "", ""))
             if normalized in seen:
                 continue
@@ -198,6 +204,29 @@ def validate_discovery(base: str) -> list[dict[str, object]]:
     return results
 
 
+def validate_cross_worker_targets(base: str) -> list[dict[str, object]]:
+    results: list[dict[str, object]] = []
+    for route in CROSS_WORKER_LINKS:
+        url = base + route
+        errors: list[str] = []
+        status = None
+        try:
+            status, body, headers = request(url, exact_url=True)
+            parser = PageParser()
+            parser.feed(body)
+            if status != 200 or "text/html" not in headers.get("content-type", ""):
+                errors.append(f"{route}: cross-worker target must return HTML and HTTP 200")
+            if parser.canonical != LIVE_BASE + route or not parser.title.strip() or parser.h1_count == 0:
+                errors.append(f"{route}: cross-worker target is missing its canonical or editorial document")
+            robots = (parser.meta.get("robots", "") + "," + headers.get("x-robots-tag", "")).lower()
+            if "noindex" in re.split(r"[\s,;]+", robots):
+                errors.append(f"{route}: cross-worker target is noindex")
+        except RuntimeError as exc:
+            errors.append(f"{route}: cross-worker target unavailable: {exc}")
+        results.append({"route": route, "url": url, "status": status, "errors": errors})
+    return results
+
+
 def main() -> int:
     if not PORTAL.exists():
         raise SystemExit("apps/portal not found")
@@ -206,6 +235,8 @@ def main() -> int:
     base = LIVE_BASE if mode == "--live" else LOCAL_BASE
     reports = [validate_page(base, route, check_internal_links=(mode == "--local")) for route in ROUTES]
     reports.extend(validate_discovery(base))
+    if mode == "--live":
+        reports.extend(validate_cross_worker_targets(base))
     errors = [error for report in reports for error in report["errors"]]
 
     output = {
