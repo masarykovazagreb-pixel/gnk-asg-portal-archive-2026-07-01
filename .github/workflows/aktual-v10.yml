@@ -3,11 +3,43 @@ on:
   push:
     branches: [isolated/aktual-v10-edge]
     paths: ['.github/workflows/aktual-v10.yml', 'aktual-v10-edge/**']
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    paths: ['.github/workflows/aktual-v10.yml', 'aktual-v10-edge/**']
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: aktual-media-v10-production
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('aktual-v10-qa-{0}', github.event.pull_request.number) || 'aktual-media-v10-production' }}
 jobs:
+  qa:
+    if: github.event_name == 'pull_request' && github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: aktual-v10-edge
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /aktual-v10-edge/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact QA commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - run: npm ci --no-fund --no-audit --ignore-scripts
+      - run: node --test release-provenance.test.mjs rss-feed.test.mjs
+      - name: Bundle only (no production deployment)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: node_modules/.bin/wrangler deploy --dry-run
   inspect:
     if: github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.ref == 'refs/heads/isolated/aktual-v10-edge'
     runs-on: ubuntu-latest
@@ -66,7 +98,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-fund --no-audit --ignore-scripts
-      - run: node --test release-provenance.test.mjs
+      - run: node --test release-provenance.test.mjs rss-feed.test.mjs
       - run: node_modules/.bin/wrangler deploy --dry-run
       - name: Deploy exact SHA and verify isolated routes
         env:
