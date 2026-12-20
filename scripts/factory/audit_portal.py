@@ -32,6 +32,16 @@ ENTITIES = {
     "aktual_media": r"AKTUAL MEDIA",
     "gnk_dinamo_ltd": r"GNK DINAMO Ltd",
 }
+SAMPLE_LIMIT = 40
+
+
+def note_sample(samples, key, path, *, href=None):
+    """Preserve exact portal-relative evidence without unbounded CI output."""
+    if len(samples[key]) < SAMPLE_LIMIT:
+        rel = os.path.relpath(path, PORTAL).replace(os.sep, "/")
+        samples[key].append(rel if href is None else {"path": rel, "href": href})
+
+
 OWNER_TAGS = {"#NerminSefić", "#NerminSefic"}
 REVERSED = {"#SeficNermin", "#SEFICNERMIN", "#SefićNermin"}
 
@@ -68,8 +78,9 @@ def main():
     para_pages = collections.Counter()
     broken_img = collections.Counter()
     broken_href = collections.Counter()
+    issue_paths = collections.defaultdict(list)
 
-    for p in pages:
+    for p in sorted(pages):
         with open(p, encoding="utf-8", errors="ignore") as f:
             html = f.read()
         if "noindex" in html:
@@ -80,12 +91,15 @@ def main():
         for key, pat in ENTITIES.items():
             if not re.search(pat, text):
                 missing_entity[key] += 1
+                note_sample(issue_paths, "missing_entity:" + key, p)
 
         tags = set(re.findall(r"#[A-Za-zČĆŠŽĐčćšžđ][A-Za-zČĆŠŽĐčćšžđ0-9]+", text))
         if tags:
             tag_pages += 1
         if tags & OWNER_TAGS:
             owner_tag_pages += 1
+        else:
+            note_sample(issue_paths, "missing_owner_hashtag", p)
         if tags & REVERSED:
             reversed_pages += 1
 
@@ -98,6 +112,7 @@ def main():
                 desc["short"] += 1
             elif n > 160:
                 desc["long"] += 1
+                note_sample(issue_paths, "long_meta_description", p)
             else:
                 desc["ok"] += 1
 
@@ -119,11 +134,12 @@ def main():
                 continue
             if not os.path.isfile(os.path.join(PORTAL, urllib.parse.unquote(src).lstrip("/"))):
                 broken_img[src] += 1
-        for href in set(re.findall(r'<a [^>]*href="(/[^"#?]*)', html)):
+        for href in sorted(set(re.findall(r'<a [^>]*href="(/[^"#?]*)', html))):
             if "'" in href or "$" in href or "+" in href:
                 continue
             if not resolves(urllib.parse.unquote(href)):
                 broken_href[href] += 1
+                note_sample(issue_paths, "broken_internal_href", p, href=href)
 
     repeated = [(c, s) for s, c in para_pages.items() if c >= 50]
     repeated.sort(reverse=True)
@@ -140,6 +156,8 @@ def main():
         "top_repeated_paragraphs": [{"pages": c, "text": s[:160]} for c, s in repeated[:10]],
         "broken_local_images": sum(broken_img.values()),
         "broken_internal_links": sum(broken_href.values()),
+        "issue_path_sample_limit": SAMPLE_LIMIT,
+        "issue_path_samples": dict(issue_paths),
         "broken_internal_link_targets": [
             {"href": h, "occurrences": n} for h, n in broken_href.most_common(20)
         ],

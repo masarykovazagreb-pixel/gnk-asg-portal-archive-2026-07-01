@@ -62,6 +62,11 @@ def main():
             failures.append(f"unreadable images rose to {iq.get('necitljiva')} (baseline 5)")
     for f in failures:
         print("FAIL", f)
+    # Keep one compact evidence line near the end: test-all displays only the tail.
+    # Report the same failed criteria; samples do not participate in the gate.
+    if failures:
+        print(json.dumps({"issue_path_sample_limit": a["issue_path_sample_limit"],
+                          "issue_path_samples": a["issue_path_samples"]}, ensure_ascii=False))
     print(json.dumps({"indexable": a["indexable_pages"], "failures": failures}, ensure_ascii=False))
     return 1 if failures else 0
 
