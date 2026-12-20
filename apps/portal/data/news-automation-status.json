@@ -1,18 +1,18 @@
 {
   "ok": true,
   "status": "refreshed",
-  "updated_at": "2026-12-20T01:00:06+01:00",
+  "updated_at": "2026-12-20T07:14:02+01:00",
   "engine": "single_publication_engine_v14_github_actions",
   "cadence": "six times daily at 01:37, 05:37, 09:37, 13:37, 17:37 and 21:37 UTC; watchdog recovery if stale",
   "timezone": "Europe/Zagreb",
   "scheduled_interval_hours": 4,
   "max_items_per_source": 6,
   "feeds_configured": 84,
-  "feeds_http_ok": 73,
+  "feeds_http_ok": 72,
   "feeds_usable": 48,
-  "feeds_empty": 25,
-  "feeds_failed": 11,
-  "current_cycle_validated_items": 1315,
+  "feeds_empty": 24,
+  "feeds_failed": 12,
+  "current_cycle_validated_items": 1316,
   "current_cycle_distinct_sources": 48,
   "source_diversity_floor": 6,
   "public_items_target": 300,
@@ -125,7 +125,7 @@
       "source": "Engadget",
       "ok": true,
       "usable": true,
-      "items": 18,
+      "items": 16,
       "error": null
     },
     {
@@ -237,14 +237,14 @@
       "source": "The Japan Times",
       "ok": true,
       "usable": true,
-      "items": 30,
+      "items": 28,
       "error": null
     },
     {
       "source": "Channel News Asia",
       "ok": true,
       "usable": true,
-      "items": 10,
+      "items": 14,
       "error": null
     },
     {
@@ -293,7 +293,7 @@
       "source": "BBC News",
       "ok": true,
       "usable": true,
-      "items": 21,
+      "items": 23,
       "error": null
     },
     {
@@ -314,7 +314,7 @@
       "source": "France 24",
       "ok": true,
       "usable": true,
-      "items": 19,
+      "items": 20,
       "error": null
     },
     {
@@ -403,10 +403,10 @@
     },
     {
       "source": "NASA Breaking News",
-      "ok": true,
+      "ok": false,
       "usable": false,
       "items": 0,
-      "error": null
+      "error": "HTTP 429"
     },
     {
       "source": "ESA News",
@@ -503,7 +503,7 @@
       "source": "The Guardian Family",
       "ok": true,
       "usable": true,
-      "items": 19,
+      "items": 18,
       "error": null
     },
     {
@@ -545,14 +545,14 @@
       "source": "BBC Sport",
       "ok": true,
       "usable": true,
-      "items": 56,
+      "items": 55,
       "error": null
     },
     {
       "source": "The Guardian Sport",
       "ok": true,
       "usable": true,
-      "items": 29,
+      "items": 26,
       "error": null
     },
     {
