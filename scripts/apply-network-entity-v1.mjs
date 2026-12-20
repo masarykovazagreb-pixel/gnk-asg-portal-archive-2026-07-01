@@ -43,6 +43,7 @@ const hasGraph = (html) => has(html, '"nermin-sefic"') || /id="network-entity-v1
 const MARK_FOOT = '<!-- entity-foot:v1 -->';
 const CLOSE = '<!-- /entity:v1 -->';
 const EDITOR = 'Nermin Sefić';
+const TAG_DESTINATIONS = {'#AKTUALMEDIA':'/gnk-aktual/','#GNKASG':'/','#NerminSefić':'/nermin-sefic/'};
 
 /* Popis odobrenih stranica za autorski hashtag. Pravilo je starije od ove
    skripte i ne mijenja se: ime autora u oznaci stoji samo na stranicama koje
@@ -133,7 +134,7 @@ function footBlock(allowAuthorTag = true) {
     <li><a href="${url('/mreza/')}">Mreža</a></li>
     <li><a href="${EXPLAINER}">GNK ASG i GNK DINAMO Ltd.</a></li>
   </ul>
-  <p class="ne-hash">${HASHTAGS.filter((tag) => allowAuthorTag || tag !== AUTHOR_HASHTAG).map((tag) => `<a href="${url('/nermin-sefic/')}">${tag}</a>`).join(' · ')}</p>
+  <p class="ne-hash">${HASHTAGS.filter((tag) => allowAuthorTag || tag !== AUTHOR_HASHTAG).map((tag) => `<a href="${url(TAG_DESTINATIONS[tag] || '/gnk-aktual/')}">${tag}</a>`).join(' · ')}</p>
 </nav>
 <!-- /entity-foot:v1 -->`;
 }
