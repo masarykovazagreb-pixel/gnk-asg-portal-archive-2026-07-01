@@ -36,8 +36,16 @@ let realTexts = 0;
 let channels = 0;
 for (const name of readdirSync(regionDir)) {
   if (!name.endsWith('.json') || name.startsWith('_')) continue;
-  const data = readJSON(join(regionDir, name), { items: [] });
-  realTexts += (data.items || []).length;
+  const data = readJSON(join(regionDir, name));
+  if (name === 'withdrawn-content-v1.json') {
+    // Non-public withdrawal ledger: hashes, not a city or list of articles.
+    check(data?.schema === 'AKTUAL_REGION_WITHDRAWN_V1'
+      && data.publicContentExcluded === true && !Object.hasOwn(data, 'items'),
+    'withdrawn-content-v1.json nije valjana evidencija povlačenja');
+    continue;
+  }
+  check(Array.isArray(data?.items), `${name}: nedostaje valjani popis objava kanala`);
+  realTexts += Array.isArray(data?.items) ? data.items.length : 0;
   channels += 1;
 }
 check(counts.texts === realTexts, `zapis kaže ${counts.texts} tekstova, podaci ${realTexts}`);
