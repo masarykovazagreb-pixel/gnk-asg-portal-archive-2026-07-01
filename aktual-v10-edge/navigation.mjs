@@ -1,5 +1,5 @@
 const oldChunk='0jgql-vm-3vht.js'
-export const cleanChunk=oldChunk.replace('.js','-nav-v1.js')
+export const cleanChunk=oldChunk.replace('.js','-nav-rss-v2.js')
 const radio='/aktual/radioaktual'
 const sources='/aktual/izvori-uzivo/'
 const title='Aktual Radio — slušajte uživo'
@@ -27,6 +27,8 @@ export function cleanPortalChunk(s){
   for(const [a,b] of labels)s=s.replaceAll('href:g,target:"_blank",rel:"noopener noreferrer",children:"'+a+'"',
       'href:"/aktual/",children:"'+b+'"')
   return pairs(s,[
+    ['className:"pl-side-link",href:"/aktual/api/rss/central",target:"_blank",rel:"noopener noreferrer",children:"📰 RSS feed"',
+     'className:"pl-side-link",href:i?"/aktual/api/rss/"+encodeURIComponent(i)+(E?"?lang=en":""):"/aktual/api/rss/central",target:i?void 0:"_blank",rel:i?void 0:"noopener noreferrer",children:i?(E?"📰 Edition RSS":"📰 RSS izdanja"):"📰 RSS feed"'],
     ['href:"/aktual/?napadi=1",className:"pl-soc-link",title:"'+socTitle+'",children:"'+socText+'"',
      'href:"'+radio+'",className:"pl-soc-link",children:"'+title+'"'],
     ['href:"https://gnk-asg.hr/gnk-aktual/",target:"_blank",rel:"noopener noreferrer",children:"gnk-asg.hr/gnk-aktual ↗"',

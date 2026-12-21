@@ -1,3 +1,4 @@
+import {editionFeed,attachEditionRss} from './edition-rss.mjs'
 import {cleanPortalHtml,cleanPortalChunk,cleanChunk,internalSources} from './navigation.mjs'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
@@ -169,6 +170,15 @@ async function serve(request,env){
   if(/^editorial-media\/[a-f0-9]{64}\.webp$/.test(p))return asset('/'+p,'image/webp','public,max-age=31536000,immutable')
   if(p==='api/komentari')return json(cards(slug))
   if(p.startsWith('komentari/'))return render(path,headers)
+  const rssEdition=p.match(/^api\/rss\/([^/]{1,180})$/)
+  if(rssEdition&&rssEdition[1]!=='central'&&['GET','HEAD'].includes(request.method)){
+    let country
+    try{country=decodeURIComponent(rssEdition[1])}catch{return new Response(null,{status:404})}
+    const mode=q.get('lang')||'local'
+    if(!['local','en'].includes(mode)||!Object.hasOwn(editionsLive,country))return new Response(null,{status:404})
+    const xml=editionFeed(country,mode,await press().list(),editionsLive)
+    return new Response(xml,{headers:{...headers,'content-type':'application/rss+xml; charset=utf-8','cache-control':'public,max-age=120'}})
+  }
   if(['sitemap.xml','news-sitemap.xml','api/rss/central','image-sitemap.xml'].includes(p))return expand(p==='image-sitemap.xml'?await asset('/'+p,'application/xml; charset=utf-8'):await syndicate(asset,p,headers),p,await press().list())
   const category=Object.values(sections).includes(p)
   if(['drustvo','ostalo'].includes(p)){
@@ -244,7 +254,9 @@ async function serve(request,env){
     if(response.status!==200)return response
     if(!p){
       const html=await response.text()
-      response=rewritten(response,cleanPortalHtml(html))
+      const cleaned=cleanPortalHtml(html)
+      const rssCountry=key.startsWith(root+'?country=')&&Object.hasOwn(editionsLive,slug)?slug:null
+      response=rewritten(response,rssCountry?attachEditionRss(cleaned,rssCountry,q.get('lang')==='en'):cleaned)
     }
     const edition=key.startsWith(root+'?country=')
     const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'

@@ -162,11 +162,24 @@ assert.doesNotMatch(html,/<a\b[^>]*\bhref="https:\/\/(?:aktualmedia\.netlify\.ap
 assert.doesNotMatch(html,/Službena stranica: gnk-asg\.hr\/gnk-aktual/)
 assert.match(html,/<a href="\/aktual\/radioaktual" class="pl-soc-link">Aktual Radio/)
 assert.match(html,/<a href="\/aktual\/izvori-uzivo\/">/)
-assert.match(html,/<script[^>]+src="\/aktual\/_next\/static\/chunks\/0jgql-vm-3vht-nav-v1\.js"/)
-const navClient=await(await get('_next/static/chunks/0jgql-vm-3vht-nav-v1.js','javascript')).text()
+assert.match(html,/<script[^>]+src="\/aktual\/_next\/static\/chunks\/0jgql-vm-3vht-nav-rss-v2\.js"/)
+const navClient=await(await get('_next/static/chunks/0jgql-vm-3vht-nav-rss-v2.js','javascript')).text()
 assert.match(navClient,/href:"\/aktual\/radioaktual",className:"pl-soc-link"/)
 assert.doesNotMatch(navClient,/Službena stranica: gnk-asg\.hr\/gnk-aktual/)
 console.log('CHECK same-origin primary navigation, hydrated radio and protected query')
+for(const [country,lang] of [['hrvatska','hr'],['srbija','sr'],['slovenija','sl'],['italija','it'],['austrija','de']]){
+ const edition=await (await get('?country='+country,'text/html')).text()
+ const rss=new URL('api/rss/'+country,base).href
+ assert(edition.includes('type="application/rss+xml" href="'+rss+'"'))
+ assert(edition.includes('href="/aktual/api/rss/'+country+'">📰 RSS izdanja'))
+ const xml=await (await get('api/rss/'+country,'rss')).text()
+ assert.match(xml,/<rss version="2.0"/)
+ assert(xml.includes('<language>'+lang+'</language>'))
+ assert(xml.includes('href="'+rss+'"'))
+}
+assert.equal((await fetch(new URL('api/rss/does-not-exist',base),{redirect:'manual'})).status,404)
+console.log('CHECK advertised local RSS and actual matching-language feeds')
+
 const photoMap=await(await get('image-sitemap.xml','xml')).text()
 const listedPhotoMap=await readFile(new URL('./assets/image-sitemap.xml',import.meta.url),'utf8')
 function imageGroups(content){
