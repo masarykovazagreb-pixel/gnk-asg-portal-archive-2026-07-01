@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import crypto from 'node:crypto';
+import { publicTimestamp, hasPublicTimestamp } from './lib/news-public-date-v1.mjs';
 
 const TZ = 'Europe/Zagreb';
 const PUBLIC_TARGET = 300;
@@ -214,24 +215,19 @@ function normalizeUrl(value) {
   }
 }
 
-function parseDate(value) {
-  const time = Date.parse(value || '');
-  return Number.isFinite(time) ? new Date(time).toISOString() : new Date().toISOString();
-}
-
 function idFor(url, title) {
   return crypto.createHash('sha256').update(`${url}|${title}`).digest('hex').slice(0, 18);
 }
 
-function parseFeed(xml, feed) {
+function parseFeed(xml, feed, cutoff) {
   return splitItems(xml).map(item => {
     const title = tag(item, 'title');
     let url = normalizeUrl(tag(item, 'link'));
     if (!url) url = normalizeUrl(attr(item.match(/<link\b[^>]*>/i)?.[0] || '', 'href'));
     const summary = decode(tag(item, 'description') || tag(item, 'summary') || tag(item, 'content:encoded'));
-    const publishedAt = parseDate(tag(item, 'pubDate') || tag(item, 'published') || tag(item, 'updated') || tag(item, 'dc:date'));
+    const publishedAt = publicTimestamp(tag(item, 'pubDate') || tag(item, 'published') || tag(item, 'dc:date') || tag(item, 'updated'), cutoff);
     const image = firstImage(item);
-    if (!title || !url || summary.length < 80) return null;
+    if (!title || !url || !publishedAt || summary.length < 80) return null;
     if (!image) return null;  // korisnicki zahtjev: preskoci vijesti bez prave slike
     if (/promo code|coupon code|% off|discount code|deals? this|save \d+%/i.test(title)) return null;
     return {
@@ -265,13 +261,13 @@ function parseFeed(xml, feed) {
   }).filter(Boolean);
 }
 
-async function fetchFeed(feed) {
+async function fetchFeed(feed, cutoff) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch(feed.url, { signal: controller.signal, headers: { 'user-agent': 'GNK-ASG-NewsBot/1.0' } });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return { feed, items: parseFeed(await response.text(), feed), ok: true };
+    return { feed, items: parseFeed(await response.text(), feed, cutoff), ok: true };
   } catch (error) {
     return { feed, items: [], ok: false, error: String(error?.message || error) };
   } finally {
@@ -317,7 +313,9 @@ function balanceBySource(items, cap, target) {
 }
 
 async function main() {
-  const results = await Promise.all(FEEDS.map(fetchFeed));
+  // One fixed timestamp across all sources and public fallback paths in this cycle.
+  const cutoff = Date.now();
+  const results = await Promise.all(FEEDS.map(feed => fetchFeed(feed, cutoff)));
   const fresh = uniqueSorted(results.flatMap(result => result.items));
   const previousPublic = await readJson(NEWS_PATH, []);
   const previousArchivePayload = await readJson(ARCHIVE_PATH, { updatedAt: null, items: [] });
@@ -364,14 +362,15 @@ async function main() {
   console.log(`Image HEAD check: ${freshValidated.length}/${fresh.length} passed (${droppedByImageCheck} dropped)`);
 
   const isReal = it => it && it.image && !/news-fallback\.svg$/i.test(it.image);
-  const merged = uniqueSorted([...freshValidated, ...previousPublic.filter(isReal)]);
+  const isPublic = it => isReal(it) && hasPublicTimestamp(it, cutoff);
+  const merged = uniqueSorted([...freshValidated, ...previousPublic.filter(isPublic)]);
   const publicItems = balanceBySource(merged, MAX_PER_SOURCE, PUBLIC_TARGET);
   // Sigurnosni sloj: ako je publicItems < MIN_ITEMS_FLOOR, dopuni iz arhive
   let publicItemsFinal = publicItems;
   if (publicItemsFinal.length < MIN_ITEMS_FLOOR) {
     const seen = new Set(publicItemsFinal.map(it => it.id));
     const filler = [...previousPublic, ...previousArchive]
-      .filter(it => it && it.image && !seen.has(it.id) && !/news-fallback\.svg$/i.test(it.image));
+      .filter(it => isPublic(it) && !seen.has(it.id));
     for (const it of filler) {
       if (publicItemsFinal.length >= MIN_ITEMS_FLOOR) break;
       publicItemsFinal.push(it);
@@ -414,6 +413,8 @@ async function main() {
     source_diversity_floor: 6,
     public_items_target: PUBLIC_TARGET,
     public_items_written: publicItemsFinal.length,
+    public_date_cutoff: new Date(cutoff).toISOString(),
+    previous_public_items_held_for_date: previousPublic.filter(it => isReal(it) && !hasPublicTimestamp(it, cutoff)).length,
     archive_policy: 'archive_latest_1000_prune_to_500_when_full',
     archive_items_written: archiveItems.length,
     rss_images_enabled: true,
