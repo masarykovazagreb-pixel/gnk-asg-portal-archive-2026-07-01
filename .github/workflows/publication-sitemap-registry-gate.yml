@@ -79,6 +79,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          fetch-tags: false
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -115,7 +119,35 @@ jobs:
           fi
       - name: Validate published routes, lastmod and canonical registry
         run: python scripts/validate_publication_sitemap_registry_v1.py
-      - name: Verify weekly curation digest is materialized
+      - name: Select weekly checks from the exact patch scope
+        id: weekly_scope
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          scope=weekly-or-mixed
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CHECK_BASE" =~ ^[a-f0-9]{40}$ ]] &&
+             [[ "$(git rev-parse --verify HEAD^1 2>/dev/null || true)" == "$CHECK_BASE" ]]; then
+            git diff --name-only --no-renames -z "$CHECK_BASE" HEAD > "$RUNNER_TEMP/registry-scope-files"
+            mapfile -d '' -t changed < "$RUNNER_TEMP/registry-scope-files"
+            removed="$(git diff --name-only --no-renames --diff-filter=D "$CHECK_BASE" HEAD)"
+            if (( ${#changed[@]} > 0 )) && [[ -z "$removed" ]]; then
+              scope=content
+              for file in "${changed[@]}"; do
+                case "$file" in
+                  content/factory-queue/*|apps/portal/objave/*|apps/portal/komentari/*|apps/portal/analize/*|apps/portal/gnk-aktual/kolumne/*|apps/portal/en/publications/*|apps/portal/en/commentary/*|apps/portal/en/analyses/*|apps/portal/editorial-sitemap.xml|apps/portal/sitemap-index.xml|apps/portal/data/editorial-registry.json|apps/portal/data/editorial-image-manifest.json|apps/portal/data/content-queue-state.json|scripts/content-queue-publish-v1.mjs|scripts/check-weekly-published-snapshot-v1.mjs|.github/workflows/content-queue-publish.yml|.github/workflows/publication-sitemap-registry-gate.yml) ;;
+                  *) scope=weekly-or-mixed; break ;;
+                esac
+              done
+            fi
+          fi
+          printf 'mode=%s\n' "$scope" >> "$GITHUB_OUTPUT"
+      - name: Verify stored weekly edition is intact for article-only changes
+        if: steps.weekly_scope.outputs.mode == 'content'
+        run: node scripts/check-weekly-published-snapshot-v1.mjs
+      - name: Verify current weekly curation for weekly and mixed changes
+        if: steps.weekly_scope.outputs.mode != 'content'
         run: node scripts/build-aktual-media-weekly-v1.mjs --check
       - name: Test route-scoped completeness and protected-route safety
         run: node scripts/test-editorial-publication-completeness-v1.mjs
