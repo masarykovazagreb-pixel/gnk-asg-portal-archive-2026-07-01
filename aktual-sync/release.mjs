@@ -50,8 +50,9 @@ try{
  assert(priorTgw.items?.some(x=>x.sourceName==='Radio TGW Guatemala'),'Previously verified TGW links interrupted')
 
  const desiredAz='https://president.az/az/rss'
- let foundUz=false,foundAz=false
- for(let i=0;i<15&&!(foundUz&&foundAz);i++){
+ const desiredDanas='https://www.danas.rs/rubrika/vesti/ekonomija/feed/'
+ let foundUz=false,foundAz=false,foundDanas=false
+ for(let i=0;i<15&&!(foundUz&&foundAz&&foundDanas);i++){
    const pending=[]
    if(!foundUz)pending.push(get('api/sync/news/uzbekistan').then(country=>{
      const group=country.items?.filter(x=>x.sourceUrl==='https://cbu.uz')??[]
@@ -69,11 +70,24 @@ try{
      console.log('CHECK Azerbaijan attributed same-origin Azerbaijani links',group.length)
      foundAz=true
    }))
+   if(!foundDanas)pending.push(get('api/sync/news/srbija').then(country=>{
+     assert.equal(country.country,'srbija')
+     assert.equal(country.localLanguage,'sr')
+     const group=country.items?.filter(x=>x.sourceId===desiredDanas)??[]
+     if(!group.length)return
+     const allDanas=country.items.filter(x=>[desiredDanas,'https://www.danas.rs/feed/'].includes(x.sourceId))
+     assert(group.every(x=>x.country==='srbija'&&x.language==='sr'&&x.category==='biznis'&&x.sourceUrl==='https://www.danas.rs'&&new URL(x.link).pathname.startsWith('/vesti/ekonomija/')))
+     assert(allDanas.every(x=>x.image===null&&!('description' in x)&&!('content' in x)&&!('body' in x)&&new URL(x.link).origin==='https://www.danas.rs'&&!/^\/(dijalog|kolumne|licni-stavovi)(\/|$)/i.test(new URL(x.link).pathname)))
+     assert.equal(new Set(allDanas.map(x=>x.link)).size,allDanas.length)
+     console.log('CHECK Serbia attributed Danas economy links',group.length)
+     foundDanas=true
+   }))
    await Promise.all(pending)
-   if(!(foundUz&&foundAz)&&i<14)await delay(24000)
+   if(!(foundUz&&foundAz&&foundDanas)&&i<14)await delay(24000)
  }
  assert(foundUz,'CBU did not appear during one complete rotation')
  assert(foundAz,'Azerbaijan official AZ feed did not appear during one complete rotation')
+ assert(foundDanas,'Danas economy attributed links did not appear during one complete rotation')
  console.log('CHECK previous sync route and cron unchanged')
 }catch(err){
  if(await activeVersion()===version){

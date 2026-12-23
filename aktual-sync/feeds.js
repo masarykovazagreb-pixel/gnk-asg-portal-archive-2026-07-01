@@ -10,7 +10,7 @@ function url(raw){
  u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k)
  return u.href}catch{return ''}
 }
-export function parse(text,now){
+export function parse(text,now,config={}){
  if(/<!ENTITY/i.test(text)||XMLValidator.validate(text)!==true)throw Error('xml')
  const doc=parser.parse(text)
  const channel=doc.rss?.channel??doc.RDF??doc.feed
@@ -21,6 +21,7 @@ export function parse(text,now){
   const link=url(array(raw.link).map(a=>a?.['@href']&&(!a['@rel']||a['@rel']==='alternate')?a['@href']:a).find(a=>url(a)))
   const ts=Date.parse(clean(raw.pubDate??raw.published??raw.date??raw.updated))
   if(!title||!link||!Number.isFinite(ts)||ts>now+3600000||ts<now-7*86400000)continue
+  if(config.linkOnly&&(!eligibleLink(link,config)||excludedCategory(raw.category,config)))continue
   const files=[...array(raw.thumbnail),...array(raw.content),...array(raw.enclosure)]
   const img=files.find(t=>t?.['@url']&&!/audio|video/.test(t['@type']||''))
   const image=url(img?.['@url']||String(raw.description||'').match(/<img[^>]*src=["'](https?:[^"']+)/i)?.[1])
@@ -32,7 +33,7 @@ export function parse(text,now){
 export function merged(state){
  const links=new Set(),titles=new Set(),items=[]
  for(const f of state.feeds)for(const item of f.items||[]){
-  if(f.linkOnly && !samePublisher(item.link,f.url))continue
+  if(f.linkOnly && !eligibleLink(item.link,f))continue
   const k=item.title.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,'')
   if(!k||titles.has(k)||links.has(item.link))continue
   links.add(item.link);titles.add(k)
@@ -52,7 +53,26 @@ async function limited(response){
 function samePublisher(link,feed){
  try{const a=new URL(link),b=new URL(feed);return a.protocol==='https:'&&a.hostname===b.hostname&&!a.username&&!a.password&&a.port===b.port}catch{return false}
 }
+// Optional source-specific rights filters. Generic feeds keep their old behavior.
+const folded=value=>clean(value).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
+function excludedCategory(raw,config){
+ const excluded=(config.excludeCategories||[]).map(folded)
+ return excluded.length>0&&array(raw).some(category=>excluded.includes(folded(category?.['@term']??category)))
+}
+function eligibleLink(link,config){
+ if(!samePublisher(link,config.url))return false
+ try{
+  const path=decodeURIComponent(new URL(link).pathname).toLowerCase()
+  if(config.linkPathPrefix&&!path.startsWith(config.linkPathPrefix))return false
+  return !(config.excludePathPrefixes||[]).some(prefix=>path.startsWith(prefix)||path===prefix.replace(/\/$/,''))
+ }catch{return false}
+}
+const rightsPolicy=source=>JSON.stringify([!!source.linkOnly,source.linkPathPrefix??null,source.excludePathPrefixes??[],source.excludeCategories??[]])
+const linkRows=(items,config)=>items.filter(t=>eligibleLink(t.link,config)).map(({title,link,date})=>({title,link,date,image:null}))
 export async function refresh(config,prior={},now=Date.now(),limit=15,request=fetch){
+ // Never retain validators, retry timers or unclassified last-good entries
+ // across a newly introduced source restriction.
+ if(config.linkOnly&&prior.url&&rightsPolicy(config)!==rightsPolicy(prior))prior={}
  if(prior.next>now)return {...prior,ok:false,skipped:true}
  const row={...prior,...config,attempt:now,skipped:false,ok:false,http:0}
  try{
@@ -63,6 +83,10 @@ export async function refresh(config,prior={},now=Date.now(),limit=15,request=fe
   row.http=res.status
   if(res.status===304&&prior.items?.length){
    if(Date.parse(prior.items[0].date)<now-604800000)throw Error('stale')
+   if(config.linkOnly){
+    row.items=linkRows(prior.items,config)
+    if(!row.items.length)throw Error('no_fresh_entries')
+   }
   }else{
    if(res.status===429){
     const val=res.headers.get('retry-after')
@@ -70,9 +94,9 @@ export async function refresh(config,prior={},now=Date.now(),limit=15,request=fe
    }
    if(!res.ok){await res.body?.cancel();throw Error('http')}
    const body=await limited(res)
-   let fresh=parse(body,now)
+   let fresh=parse(body,now,config)
    if(config.linkOnly){
-    fresh=fresh.filter(t=>samePublisher(t.link,config.url)).map(({title,link,date})=>({title,link,date,image:null}))
+    fresh=linkRows(fresh,config)
     if(!fresh.length)throw Error('no_fresh_entries')
    }
    if(config.match){
