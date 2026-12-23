@@ -87,7 +87,7 @@ export function parsePage(html, channel, slug) {
 }
 
 // Zagreb's historic archive remains disjoint from the active publication stream.
-function registerZagrebArchive(channel, directory, have) {
+export function registerZagrebArchive(channel, directory, have) {
   if (channel.id !== 'zagreb') return;
   const file = join(DATA, 'archive', 'zagreb.json');
   if (!existsSync(file)) return;
@@ -154,7 +154,7 @@ function run() {
   return totalFailed ? 1 : 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--check-zagreb-archive')) {
     const channel = CHANNELS.find(x => x.id === 'zagreb');
     if (!channel || !existsSync(join(DATA, 'archive', 'zagreb.json'))) throw Error('Nedostaje evidencija zagrebačke arhive.');
