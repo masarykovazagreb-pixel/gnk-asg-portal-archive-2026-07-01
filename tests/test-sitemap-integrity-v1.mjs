@@ -9,8 +9,8 @@
  *   1. sitemap je dobro oblikovan (urlset ili sitemapindex) i ima barem jednu
  *      adresu;
  *   2. svaka adresa na gnk-asg.hr ima stvarnu datoteku (ili index.html u mapi);
- *   3. svaki sitemap je naveden u sitemap-index.xml, a svaki unos indeksa
- *      pokazuje na postojeći sitemap;
+ *   3. svaki URLSET je naveden u glavnom indeksu, svaki unos je izravni
+ *      URLSET, a zasebni slikovni indeks je izravno u robots.txt;
  *   4. nijedan sitemap nije prazan i nijedna adresa nije prazna.
  *
  * Test ne piše ništa i ne pristupa mreži.
@@ -37,7 +37,8 @@ const walk = (dir) => {
     if (entry.isDirectory()) {
       if (['assets', 'data', 'node_modules'].includes(entry.name)) continue;
       walk(full);
-    } else if (/sitemap[^/]*\.xml$/i.test(entry.name)) {
+    } else if (/sitemap[^/]*\.xml$/i.test(entry.name)
+        || (relative(PORTAL, dir) === 'image-sitemaps' && /^part-\d{4,}\.xml$/.test(entry.name))) {
       sitemaps.push(full);
     }
   }
@@ -98,14 +99,37 @@ else {
     .map((match) => match[1].trim())
     .filter((loc) => loc.startsWith(ORIGIN))
     .map((loc) => loc.slice(ORIGIN.length)));
+  let standaloneIndexes = 0;
   for (const [rel] of perSitemap) {
     if (rel === 'sitemap-index.xml') continue;
+    if (rel === 'image-sitemap.xml' && perSitemap.get(rel).index) {
+      standaloneIndexes += 1;
+      const robotsPath = join(PORTAL, 'robots.txt');
+      const robots = existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : '';
+      const declarations = [...robots.matchAll(/^Sitemap:\s*(\S+)\s*$/gim)].map((m) => m[1]);
+      if (!declarations.includes(ORIGIN + rel)) fail(`${rel}: zasebni indeks nije izravno u robots.txt`);
+      // Sitemaps.org/Google require index entries to be leaf URL sets.
+      // Keep the standalone image index valid, and require every one of its
+      // image parts to be a real leaf directly present in the root index.
+      const imageXml = readFileSync(join(PORTAL, rel), 'utf8');
+      const children = [...imageXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1].trim());
+      if (indexed.has(rel)) fail('sitemap-index.xml ne smije sadržavati ugniježđeni image-sitemap.xml');
+      for (const child of children) {
+        const part = child.startsWith(ORIGIN) ? child.slice(ORIGIN.length) : '';
+        if (!perSitemap.has(part) || perSitemap.get(part).index || !indexed.has(part)) {
+          fail(`image-sitemap.xml: ${child} mora biti izravni URL-set u sitemap-index.xml`);
+        }
+      }
+      continue;
+    }
     if (!indexed.has(rel)) fail(`sitemap-index.xml ne navodi ${rel}`);
   }
   for (const loc of indexed) {
     if (!existsSync(join(PORTAL, loc))) fail(`sitemap-index.xml vodi na ${loc}, koji ne postoji`);
+    else if (!perSitemap.has(loc) || perSitemap.get(loc).index) fail(`sitemap-index.xml: ${loc} nije izravni URL-set`);
   }
-  if (indexed.size < sitemaps.length - 1) notes.push(`indeks ima ${indexed.size} unosa za ${sitemaps.length - 1} sitemapa`);
+  const expected = sitemaps.length - 1 - standaloneIndexes;
+  if (indexed.size < expected) notes.push(`indeks ima ${indexed.size} unosa za ${expected} URLSET-ova`);
 }
 
 /* ---------- 4. sažetak ---------- */
