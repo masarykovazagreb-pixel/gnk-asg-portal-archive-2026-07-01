@@ -33,3 +33,16 @@ test('Server markup and backlink show the correct RSS variant',()=>{
  assert(local.includes('href="https://gnk-asg.hr/aktual/api/rss/srbija"'))
  assert(attachEditionRss(html,'srbija',true).includes('href="/aktual/api/rss/srbija?lang=en">📰 Edition RSS'))
 })
+
+test('All supported published article types, including interviews, enter the matching RSS edition',()=>{
+ const types=['vijesti','komentari','analize','intervjui','kolumne','priopcenja']
+ for(const [country,edition] of Object.entries(catalog)){
+  for(const mode of ['local','en']){
+   const lang=mode==='local'?edition.lang:'en'
+   const articles=types.map((route,i)=>({...Hr,country,lang,url:'/aktual/'+route+'/story-'+i+'-abc012345def/',title:'Article '+route}))
+   const xml=editionFeed(country,mode,articles,catalog,now)
+   assert.equal((xml.match(/<item>/g)||[]).length,types.length,country+' '+mode)
+   for(const a of articles)assert(xml.includes('https://gnk-asg.hr'+a.url),a.url)
+  }
+ }
+})

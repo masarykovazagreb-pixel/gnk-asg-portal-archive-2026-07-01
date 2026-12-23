@@ -1,7 +1,7 @@
 const root='/aktual/'
 const origin='https://gnk-asg.hr'
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))
-const route=/^\/aktual\/(?:vijesti|analize|kolumne|komentari|priopcenja|objave)\/[a-z0-9-]+-[0-9a-f]{12}\/$/
+const route=/^\/aktual\/(?:vijesti|analize|intervjui|kolumne|komentari|priopcenja|objave)\/[a-z0-9-]+-[0-9a-f]{12}\/$/
 export const feedPath=(country,english=false)=>root+'api/rss/'+encodeURIComponent(country)+(english?'?lang=en':'')
 export function editionFeed(country,mode,list,catalog,now=Date.now()){
  if(!Object.hasOwn(catalog,country)||!['local','en'].includes(mode))return null
