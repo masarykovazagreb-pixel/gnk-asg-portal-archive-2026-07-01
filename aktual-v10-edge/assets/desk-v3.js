@@ -4,6 +4,7 @@
  const en=new URLSearchParams(location.search).get('lang')==='en'
  const panel=document.querySelector('.am-own')
  const promo=document.querySelector('.am-edition-promo')
+ const rotation=document.querySelector('.am-global-rotation')
  let mounted=false,attempts=0
  function mount(){
   if(mounted)return
@@ -39,6 +40,7 @@
    }
   }
   if(promo)local.before(promo)
+  if(rotation)local.before(rotation)
   async function forecast(){
    const out=local.querySelector('.am-temperatures')
    try{

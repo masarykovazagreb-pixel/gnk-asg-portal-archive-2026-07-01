@@ -1,0 +1,25 @@
+name: Aktual free rotation candidate CI
+on:
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    paths:
+      - 'aktual-v10-edge/edition-rotation.js'
+      - 'aktual-v10-edge/edition-rotation.test.mjs'
+      - 'aktual-v10-edge/worker.js'
+      - 'aktual-v10-edge/assets/desk-v3.js'
+      - '.github/workflows/aktual-ad-rotation-candidate-ci.yml'
+permissions:
+  contents: read
+jobs:
+  rotation-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check aktual-v10-edge/edition-rotation.js
+      - run: node --check aktual-v10-edge/worker.js
+      - run: node --check aktual-v10-edge/assets/desk-v3.js
+      - run: node aktual-v10-edge/edition-rotation.test.mjs
