@@ -3,6 +3,7 @@ import {canonicalHostRedirect} from './canonical-host-redirect-v1.js';
 import {handleDigitalWorkforce,ensureEditorDeskSchema,VERSION as DIGITAL_WORKFORCE_VERSION} from './digital-workforce-api-v1.js';
 import {handleDigitalWorkforcePublicRead,VERSION as PUBLIC_READ_VERSION} from './digital-workforce-public-read-v1.js';
 import {applyPortalVisualRedesign,VERSION as PORTAL_VISUAL_VERSION} from './sitewide-visual-redesign-v1.js';
+import {applyRadioPlayerSocialMeta} from './radio-player-social-meta-v1.js';
 export const VERSION=`GNK_ASG_DIGITAL_WORKFORCE_WRAPPER_V4_20260809_PRODUCTION_V38_PUBLIC_READ_${PUBLIC_READ_VERSION}_${DIGITAL_WORKFORCE_VERSION}_${BASE_VERSION}`;
 const MENU_AUGMENT='/assets/public-digital-workforce-menu-v1.js?v=20261012-language-routes-v1';
 const WORKFORCE_SUITE_ASSET='/assets/digital-workforce-suite-v1.js?v=20261012-runtime-health-status-v1';
@@ -16,6 +17,9 @@ async function inject(request,response){
   const sourceHtml=await response.clone().text();
   let html=applyPortalVisualRedesign(sourceHtml,new URL(request.url).pathname);
   const visualApplied=html!==sourceHtml;
+  const radioMeta=applyRadioPlayerSocialMeta(request,html);
+  const radioMetaApplied=radioMeta!==html;
+  html=radioMeta;
   let suiteScriptInserted=false;
   html=html.replace(/<script\b[^>]*digital-workforce-suite-v1\.js[^>]*>\s*<\/script>/gi,()=>{
    if(suiteScriptInserted)return '';
@@ -32,6 +36,7 @@ async function inject(request,response){
   h.delete('content-md5');
   h.set('content-type','text/html; charset=utf-8');
   if(visualApplied)h.set('x-gnk-portal-visual',PORTAL_VISUAL_VERSION);
+  if(radioMetaApplied)h.set('cache-control','no-store, no-cache, must-revalidate, max-age=0');
   return new Response(html,{status:response.status,statusText:response.statusText,headers:h});
  }catch{return response}
 }
