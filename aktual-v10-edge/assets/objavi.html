@@ -92,6 +92,14 @@ form.onsubmit=async ev=>{
  }catch(e){show(e)}
 }
 $('load').onclick=async()=>{try{let rows=[];for(const file of $('batch').files)rows.push(...[JSON.parse(await file.text())].flat());await review(rows)}catch(e){show(e)}}
+const editorialCorrectionUrl='/aktual/analize/od-izvornog-koda-do-javne-nabavke-ko-odredjuje-cenu-a-ko-odgovara-za-sof-5665d77df159/'
+const editorialCorrectionId='5665d77df159f5295b650b6bf796dfd2f6d7708d048dd97e1d8a89bdee52929d'
+async function correctAttribution(button,a){
+ if(busy||a.url!==editorialCorrectionUrl)return
+ if(!window.confirm('Ukloniti osobno pripisivanje u rečenici o poslovnim modelima dobavljača softvera? Zamjena: Poslovni modeli dobavljača softvera mogu uključivati izradu po narudžbi i prenos ugovorenih prava kupcu. Ostali sadržaj, datum i slika ostaju isti.'))return
+ busy=true;button.disabled=true
+ try{const r=await api({action:'correctAttribution',url:editorialCorrectionUrl,id:editorialCorrectionId,reviewed:true});show('Urednička ispravka spremljena · '+r.url);await monitor()}catch(e){show(e)}finally{busy=false;button.disabled=false}
+}
 const busHeroUrl='/aktual/priopcenja/aktual-on-the-road-gnk-asg-explores-a-mobile-radio-tv-and-beverage-campa-008998e0c9f9/'
 const busHeroId='008998e0c9f99a5171d28cde918c0bec39ecfc950391ae4e69b52f99a8dfa0d0'
 const digestHex=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
@@ -130,6 +138,7 @@ async function monitor(){
  if(a.hidden)continue
  if(Date.parse(a.date)<=Date.now()){
  const link=add(el,'a',' Otvori članak');link.href=a.url
+ if(a.url===editorialCorrectionUrl){const correct=add(el,'button','Urednička ispravka pripisivanja');correct.type='button';correct.onclick=()=>correctAttribution(correct,a)}
  if(a.url===busHeroUrl){const edit=add(el,'button','Zamijeni naslovnu sliku');edit.type='button';edit.onclick=()=>heroEditor(el,a,edit)}
  for(let j=1;j<=a.images.length;j++){const slide=a.url+'slika-'+j+'/';const imageLink=add(el,'a',' · Slika '+j+(xml.includes('<loc>'+location.origin+slide+'</loc>')?' ✓':''));imageLink.href=slide}
  const r=await fetch(a.url,{cache:'no-store'})

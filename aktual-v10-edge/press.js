@@ -12,6 +12,10 @@ export const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 const encode=s=>new TextEncoder().encode(s)
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encode(s))),n=>n.toString(16).padStart(2,'0')).join('')
+const editorialCorrectionUrl='/aktual/analize/od-izvornog-koda-do-javne-nabavke-ko-odredjuje-cenu-a-ko-odgovara-za-sof-5665d77df159/'
+const editorialCorrectionId='5665d77df159f5295b650b6bf796dfd2f6d7708d048dd97e1d8a89bdee52929d'
+const correctionOldSentenceHash='41b207f8a4ab14c0db8ed8676620d1b0bbdd33cb7338194c86917d533d95d446'
+const correctionNewSentence='Poslovni modeli dobavljača softvera mogu uključivati izradu po narudžbi i prenos ugovorenih prava kupcu.'
 const busHeroUrl='/aktual/priopcenja/aktual-on-the-road-gnk-asg-explores-a-mobile-radio-tv-and-beverage-campa-008998e0c9f9/'
 const busHeroId='008998e0c9f99a5171d28cde918c0bec39ecfc950391ae4e69b52f99a8dfa0d0'
 const digestBytes=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('')
@@ -69,6 +73,27 @@ export class Press extends DurableObject{
    const pending=this.db.exec('SELECT min(due) t FROM retries').one().t
    if(pending&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,pending))
    return this.db.exec('SELECT meta,idx,hidden,due FROM posts LEFT JOIN retries USING(url) WHERE device=? OR ?=1 ORDER BY at DESC LIMIT 500',device,admin?1:0).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx,hidden:r.hidden,retry:r.due}))
+  }
+  if(d.action==='correctAttribution'){
+   check(d.url===editorialCorrectionUrl&&d.id===editorialCorrectionId&&d.reviewed===true,'Neispravna ili nepotvrđena urednička ispravka')
+   const select=()=>this.db.exec('SELECT id,meta,body FROM posts WHERE url=? AND id=? AND (device=? OR ?=1) AND hidden=0 AND at<=?',editorialCorrectionUrl,editorialCorrectionId,device,admin?1:0,Date.now()).toArray()[0]
+   const before=select();check(before,'Provjerite ovlasti ili dostupnost članka')
+   const detail=JSON.parse(before.body)
+   check(detail.url===editorialCorrectionUrl&&typeof detail.body==='string'&&await hash(detail.title+'\n'+detail.body)===editorialCorrectionId,'Neispravan ili već ispravljen zapis')
+   const matches=[]
+   for(const m of detail.body.matchAll(/[^.!?\n]+[.!?]/gu)){
+    const sentence=m[0].trim();if(await hash(sentence)===correctionOldSentenceHash)matches.push({start:m.index+m[0].indexOf(sentence),length:sentence.length})
+   }
+   check(matches.length===1,'Neispravna ili već ispravljena rečenica')
+   const {start,length}=matches[0],oldBodyHash=await hash(detail.body),next=detail.body.slice(0,start)+correctionNewSentence+detail.body.slice(start+length),newBodyHash=await hash(next)
+   detail.body=next
+   this.ctx.storage.transactionSync(()=>{
+    const present=select();check(present&&present.meta===before.meta&&present.body===before.body,'Neispravna ili već ispravljena rečenica')
+    this.db.exec('CREATE TABLE IF NOT EXISTS editorial_corrections(id INTEGER PRIMARY KEY AUTOINCREMENT,url TEXT NOT NULL,old_sha TEXT NOT NULL,new_sha TEXT NOT NULL,device TEXT NOT NULL,at INTEGER NOT NULL)')
+    this.db.exec('UPDATE posts SET body=? WHERE id=?',JSON.stringify(detail),editorialCorrectionId)
+    this.db.exec('INSERT INTO editorial_corrections(url,old_sha,new_sha,device,at) VALUES(?,?,?,?,?)',editorialCorrectionUrl,oldBodyHash,newBodyHash,device,Date.now())
+   })
+   return {url:editorialCorrectionUrl,date:detail.date,corrected:true}
   }
   if(d.action==='replaceHero'){
    check(d.url===busHeroUrl&&d.id===busHeroId&&typeof d.expectedHero==='string'&&/^[a-f0-9]{64}$/.test(d.expectedHero),'Neispravna ciljana slika')
