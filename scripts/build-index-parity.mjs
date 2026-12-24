@@ -94,7 +94,7 @@ function deskStrip(lang) {
   const tjednik = `<li><a href="https://gnk-asg-tjednik.pages.dev/" rel="external noopener"><b>Business Tjednik</b><span>${en ? 'weekly' : 'tjednik'}</span></a></li>`;
   const hub = `<li><a href="${en ? '/en/gnk-aktual/' : '/gnk-aktual/'}"><b>AKTUAL MEDIA</b><span>${en ? 'hub' : 'središte'}</span></a></li>`;
   const satellites = `<li><a href="https://gnk-asg-arhiva.pages.dev/${en ? 'en/' : ''}" rel="external noopener"><b>${en ? 'AKTUAL ARCHIVE' : 'AKTUAL ARHIVA'}</b><span>${en ? 'portal' : 'portal'}</span></a></li><li><a href="https://gnk-asg-dnevnik.pages.dev/${en ? 'en/' : ''}" rel="external noopener"><b>${en ? 'AKTUAL DAILY' : 'AKTUAL DNEVNIK'}</b><span>${en ? 'portal' : 'portal'}</span></a></li>`;
-  const week = `<li><a href="https://gnk-asg-tjednik.pages.dev/tjednik/2026-W43/" rel="external noopener"><b>Tjednik W43</b><span>${en ? 'this week' : 'ovaj tjedan'}</span></a></li>`;
+  const week = `<li><a href="https://gnk-asg-tjednik.pages.dev/tjednik/2026-W43/" rel="external noopener"><b>Tjednik W43</b><span>${en ? 'archive · 19–25 October 2026' : 'arhiv · 19.–25. listopada 2026.'}</span></a></li>`;
   return `<ul class="amz-net" aria-label="${en ? 'Desks, radio and other AKTUAL MEDIA pages' : 'Deskovi, radio i ostale stranice AKTUAL MEDIA'}">${desk}${tail}${gallery}${channels}${tjednik}${hub}${satellites}${week}</ul>`;
 }
 
