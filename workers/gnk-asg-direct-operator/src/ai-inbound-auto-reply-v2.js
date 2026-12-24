@@ -493,7 +493,7 @@ function buildPayload(payload, reply, subject, references, signature, model) {
   return { ...signed, html: wrappedHtml, bodyHtml: wrappedHtml };
 }
 
-async function personalize(payload, message, rawTextPromise, env) {
+async function personalize(payload, message, rawTextPromise, env, inboundCampaign) {
   if (!isAutomaticReply(payload, message)) return payload;
   if (/^(1|true|yes|on)$/i.test(clean(env?.AI_AUTO_REPLY_DISABLED))) return payload;
 
@@ -511,10 +511,15 @@ async function personalize(payload, message, rawTextPromise, env) {
     const references = exactReferences(payload);
     const signature = signatureParts(payload);
     if (campaign) {
-      const result = await registerCampaignReceipt({
+      const receipt = payloadHeader(payload, 'X-GNK-ASG-Receipt');
+      const secondReceipt = payloadHeader(payload, 'X-GNK-ASG-Reference');
+      const replyRecipients = addressList(payload?.to || payload?.recipient || payload?.recipients);
+      const cached = inboundCampaign?.reference === receipt && receipt === secondReceipt &&
+        JSON.stringify(inboundCampaign?.replyRecipients) === JSON.stringify(replyRecipients) ? inboundCampaign.result : null;
+      const result = cached ? await cached : await registerCampaignReceipt({
         body, sender: address(message?.from), headerSender: address(messageHeader(message, 'from')),
-        replyRecipients: addressList(payload?.to || payload?.recipient || payload?.recipients),
-        reference: payloadHeader(payload, 'X-GNK-ASG-Receipt'), secondReference: payloadHeader(payload, 'X-GNK-ASG-Reference'),
+        replyRecipients,
+        reference: receipt, secondReference: secondReceipt,
         messageId: messageHeader(message, 'message-id'), sensitive, env
       });
       return buildPayload(payload, campaignReceiptReply(result, body, language), subject, references, signature, 'deterministic-campaign-receipt');
@@ -559,8 +564,31 @@ async function personalize(payload, message, rawTextPromise, env) {
 
 export function prepareAiAutoReply(message, env) {
   const split = splitMessage(message);
+  // Private registration is independent of permission to send an auto-reply.
+  // The trusted receipt comes from the inbound handler (not raw message headers).
+  let inboundCampaign = null;
+  async function registerInboundApplication({ reference, replyTo }) {
+    const subject = decodeMimeWords(messageHeader(split.message, 'subject'));
+    if (!limitedEditionApplication(subject, split.message)) return { applicable: false };
+    const replyRecipients = addressList(replyTo);
+    if (!inboundCampaign) {
+      const result = (async () => {
+        const raw = await split.rawText.catch(() => '');
+        const body = incomingBody(raw, subject);
+        return registerCampaignReceipt({
+          body, sender: address(split.message?.from), headerSender: address(messageHeader(split.message, 'from')),
+          replyRecipients, reference, secondReference: reference,
+          messageId: messageHeader(split.message, 'message-id'), sensitive: sensitiveBusinessRequest(`${subject}\n${body}`), env
+        });
+      })();
+      inboundCampaign = { reference, replyRecipients, result };
+    }
+    const registered = await inboundCampaign.result;
+    // Do not export personal fields from the registration callback.
+    return { applicable: true, enabled: registered.enabled, stored: registered.stored, duplicate: registered.duplicate };
+  }
   const binding = env?.EMAIL;
-  if (!binding?.send) return { message: split.message, env };
+  if (!binding?.send) return { message: split.message, env, registerInboundApplication };
 
   const wrapped = Object.create(env || null);
   Object.defineProperty(wrapped, 'EMAIL', {
@@ -570,7 +598,7 @@ export function prepareAiAutoReply(message, env) {
       send: async (payload) => {
         let toSend = payload;
         try {
-          const personalized = await personalize(payload, split.message, split.rawText, wrapped);
+          const personalized = await personalize(payload, split.message, split.rawText, wrapped, inboundCampaign);
           if (personalized && personalized.to && personalized.from) toSend = personalized;
         } catch (error) {
           console.error('personalize-call-failed', error);
@@ -579,7 +607,7 @@ export function prepareAiAutoReply(message, env) {
       }
     }
   });
-  return { message: split.message, env: wrapped };
+  return { message: split.message, env: wrapped, registerInboundApplication };
 }
 
 export const __test = {

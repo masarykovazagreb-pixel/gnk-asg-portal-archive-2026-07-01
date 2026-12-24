@@ -357,7 +357,7 @@ async function sendMail(request, env) {
   }
 }
 
-async function handleInbound(message, env) {
+async function handleInbound(message, env, registerInboundApplication) {
   const fromRaw = message?.from || header(message, 'from');
   const toRaw = message?.to || header(message, 'to') || DEFAULT_FROM;
   const sender = emailAddress(header(message, 'reply-to') || fromRaw);
@@ -395,6 +395,19 @@ async function handleInbound(message, env) {
   if (securityReason) {
     await prependLog(env, 'mail:sent', { ...base, status: 'auto_reply_suppressed_security', securityReason });
     return;
+  }
+  // A campaign application must be recorded before the independent send
+  // dedupe/rate-limit/binding gates. Existing automated/security exclusions and
+  // forwarding are unchanged. The registry itself is idempotent and opt-in.
+  if (typeof registerInboundApplication === 'function') {
+    try {
+      const registration = await registerInboundApplication({ reference: id, replyTo: sender });
+      if (registration?.applicable && registration.enabled && !registration.stored && !registration.duplicate) {
+        console.warn('limited-edition-registry-unverified', id);
+      }
+    } catch {
+      console.warn('limited-edition-registry-unavailable', id);
+    }
   }
   if (!(await claimMessage(env, messageId, `${sender}|${toAddress}|${subject}`))) {
     await prependLog(env, 'mail:sent', { ...base, status: 'auto_reply_skipped_duplicate' });
@@ -513,7 +526,7 @@ export default {
       console.error('prepareAiAutoReply-wrap-failed', error);
       target = { message, env: runtimeEnv };
     }
-    const task = handleInbound(target.message, target.env);
+    const task = handleInbound(target.message, target.env, target.registerInboundApplication);
     if (ctx?.waitUntil) {
       ctx.waitUntil(task);
       return;

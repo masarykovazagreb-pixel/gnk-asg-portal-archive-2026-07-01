@@ -45,6 +45,16 @@ async function persist(db, record) {
   } catch { return false; }
 }
 
+// A repeat delivery may arrive with a fresh worker receipt. Verify the prior
+// record by exact message ID and form/routing, never confirm the fresh number.
+async function verifiedDuplicate(db, record) {
+  try {
+    const row = await db?.prepare(`SELECT receipt,message_id,sender_email,reply_email,form_json,status,is_test FROM limited_edition_applications_v1 WHERE message_id = ? LIMIT 1`).bind(record.message_id).first();
+    return !!row && validReceipt(row.receipt) && row.receipt !== record.receipt &&
+      ['message_id','sender_email','reply_email','form_json','status','is_test'].every(key => row[key] === record[key]);
+  } catch { return false; }
+}
+
 export async function registerCampaignReceipt({body, sender, headerSender, replyRecipients, reference, secondReference, messageId, sensitive, env}) {
   const {form, missing, testMarker} = parseCampaignForm(body);
   const source = email(sender), fromHeader = email(headerSender);
@@ -55,15 +65,17 @@ export async function registerCampaignReceipt({body, sender, headerSender, reply
   const authorizedTest = testMarker && matched && source === email(env?.LIMITED_EDITION_QA_SENDER);
   const enabled = (mode === 'qa' && authorizedTest) || (mode === 'open' && (!testMarker || authorizedTest));
   const status = authorizedTest ? 'QA_TEST' : (!matched || sensitive) ? 'REVIEW_REQUIRED' : missing.length ? 'INCOMPLETE' : 'PENDING_REVIEW';
-  let stored = false;
+  let stored = false, duplicate = false;
   if (enabled && source && validReceipt(reference) && reference === secondReference && validMessageId(messageId)) {
-    stored = await persist(env?.GNK_ASG_D1, {
+    const record = {
       receipt: reference, message_id: messageId, received_at: new Date().toISOString(),
       sender_email: source, reply_email: destinations.length === 1 ? destinations[0] : '',
       form_json: JSON.stringify(form), status, is_test: Number(authorizedTest)
-    });
+    };
+    stored = await persist(env?.GNK_ASG_D1, record);
+    if (!stored) duplicate = await verifiedDuplicate(env?.GNK_ASG_D1, record);
   }
-  return { form, missing, matched, stored, status, enabled, authorizedTest, sensitive: Boolean(sensitive), reference: validReceipt(reference) && reference === secondReference ? reference : '' };
+  return { form, missing, matched, stored, duplicate, status, enabled, authorizedTest, sensitive: Boolean(sensitive), reference: validReceipt(reference) && reference === secondReference ? reference : '' };
 }
 
 export function campaignReceiptReply(result, body, language) {
