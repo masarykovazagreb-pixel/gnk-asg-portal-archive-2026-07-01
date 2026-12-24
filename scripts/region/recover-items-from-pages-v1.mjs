@@ -87,7 +87,7 @@ export function parsePage(html, channel, slug) {
 }
 
 // Zagreb's historic archive remains disjoint from the active publication stream.
-function registerZagrebArchive(channel, directory, have) {
+export function registerZagrebArchive(channel, directory, have) {
   if (channel.id !== 'zagreb') return;
   const file = join(DATA, 'archive', 'zagreb.json');
   if (!existsSync(file)) return;
@@ -111,8 +111,10 @@ function registerZagrebArchive(channel, directory, have) {
     }
     const html = readFileSync(page, 'utf8');
     const {item} = parsePage(html, channel, slug);
+    let upstream;
+    try { upstream = new URL(item?.url); } catch {}
     if (!item || !Number.isFinite(Date.parse(item.date)) ||
-        !/^https?:\/\//i.test(item.url) ||
+        !upstream || upstream.protocol !== 'https:' || upstream.username || upstream.password ||
         !html.includes(`<link rel="canonical" href="https://gnk-asg.hr/kanal/zagreb/clanak/${slug}/">`) ||
         fields.some(key => typeof row[key] !== 'string' || row[key] !== item[key])) {
       throw Error(`Evidencija ne odgovara izvornoj stranici arhive: ${slug}`);
@@ -154,7 +156,7 @@ function run() {
   return totalFailed ? 1 : 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--check-zagreb-archive')) {
     const channel = CHANNELS.find(x => x.id === 'zagreb');
     if (!channel || !existsSync(join(DATA, 'archive', 'zagreb.json'))) throw Error('Nedostaje evidencija zagrebačke arhive.');
