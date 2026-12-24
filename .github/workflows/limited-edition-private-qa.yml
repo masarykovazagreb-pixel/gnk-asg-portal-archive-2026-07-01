@@ -1,0 +1,33 @@
+name: Limited Edition private fixture QA
+on:
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    paths:
+      - 'aktual-v10-edge/assets/limited-edition-quiz.html'
+      - 'aktual-v10-edge/qa/limited-edition/**'
+      - '.github/workflows/limited-edition-private-qa.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install existing pinned dependencies
+        working-directory: aktual-v10-edge
+        run: npm ci
+      - name: Static closed and synthetic mailto contracts
+        working-directory: aktual-v10-edge/qa/limited-edition
+        run: node test-contract.mjs
+      - name: Local-only D1 atomic quota
+        working-directory: aktual-v10-edge/qa/limited-edition
+        run: node test-d1.mjs
+      - name: Install headless browser for local fixture
+        working-directory: aktual-v10-edge
+        run: npx playwright-core install --with-deps chromium
+      - name: Mobile browser synthetic fixture (no network, no mail)
+        working-directory: aktual-v10-edge/qa/limited-edition
+        run: node test-quiz.mjs
