@@ -90,7 +90,7 @@ async function serve(request,env){
     const h=new Headers(form.headers)
     h.set('x-robots-tag','noindex, nofollow')
     h.set('referrer-policy','no-referrer')
-    h.set('content-security-policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+    h.set('content-security-policy',"default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
     return new Response(form.body,{status:form.status,headers:h})
   }
   if(p==='izdanja.json')return asset('/izdanja.json','application/json')
