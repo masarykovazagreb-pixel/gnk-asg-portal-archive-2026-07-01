@@ -12,6 +12,14 @@ export const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 const encode=s=>new TextEncoder().encode(s)
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encode(s))),n=>n.toString(16).padStart(2,'0')).join('')
+const busHeroUrl='/aktual/priopcenja/aktual-on-the-road-gnk-asg-explores-a-mobile-radio-tv-and-beverage-campa-008998e0c9f9/'
+const busHeroId='008998e0c9f99a5171d28cde918c0bec39ecfc950391ae4e69b52f99a8dfa0d0'
+const digestBytes=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('')
+function joinPhotos(rows){
+ const size=rows.reduce((n,x)=>n+x.data.byteLength,0),b=new Uint8Array(size);let offset=0
+ for(const x of rows){const a=new Uint8Array(x.data);b.set(a,offset);offset+=a.length}return b
+}
+const equalBytes=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i])
 const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 function check(b,message='Neispravan zapis'){if(!b)throw Error(message)}
 function string(s,n){check(typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s));return s.trim()}
@@ -61,6 +69,29 @@ export class Press extends DurableObject{
    const pending=this.db.exec('SELECT min(due) t FROM retries').one().t
    if(pending&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,pending))
    return this.db.exec('SELECT meta,idx,hidden,due FROM posts LEFT JOIN retries USING(url) WHERE device=? OR ?=1 ORDER BY at DESC LIMIT 500',device,admin?1:0).toArray().map(r=>({...JSON.parse(r.meta),idx:r.idx,hidden:r.hidden,retry:r.due}))
+  }
+  if(d.action==='replaceHero'){
+   check(d.url===busHeroUrl&&d.id===busHeroId&&typeof d.expectedHero==='string'&&/^[a-f0-9]{64}$/.test(d.expectedHero),'Neispravna ciljana slika')
+   check(d.reviewed===true,'Potvrdite prava i zamjenu naslovne slike')
+   const alt=string(d.caption,200),credit=string(d.credit,200),replacement=photo(d.photo)
+   const select=()=>this.db.exec('SELECT id,meta,body FROM posts WHERE url=? AND id=? AND (device=? OR ?=1) AND hidden=0 AND at<=?',busHeroUrl,busHeroId,device,admin?1:0,Date.now()).toArray()[0]
+   const photos=()=>this.db.exec('SELECT n,data FROM photos WHERE id=? AND n BETWEEN 0 AND 9 ORDER BY n',busHeroId).toArray()
+   const before=select();check(before,'Provjerite ovlasti ili dostupnost članka')
+   const existing=joinPhotos(photos());check(existing.length&&await digestBytes(existing)===d.expectedHero,'Neispravna ili promijenjena naslovna slika. Osvježite nadzor.')
+   const newDigest=await digestBytes(replacement);check(newDigest!==d.expectedHero,'Neispravna zamjena: slika je ista')
+   const meta=JSON.parse(before.meta),detail=JSON.parse(before.body)
+   const basePath=root+'slike/'+busHeroId+'-0.webp';const validPath=x=>x===basePath||new RegExp('^'+basePath.replaceAll('.','\\.')+'\\?v=[a-f0-9]{64}$').test(x)
+   check(meta.url===busHeroUrl&&detail.url===busHeroUrl&&meta.images?.length&&detail.images?.length&&validPath(meta.images[0].path)&&meta.images[0].path===detail.images[0].path&&d.expectedPath===meta.images[0].path,'Neispravan postojeći zapis naslovne slike')
+   for(const a of [meta,detail])a.images[0]={...a.images[0],path:basePath+'?v='+newDigest,alt,credit}
+   this.ctx.storage.transactionSync(()=>{
+    const present=select();check(present&&present.meta===before.meta&&present.body===before.body&&equalBytes(joinPhotos(photos()),existing),'Neispravna ili promijenjena naslovna slika. Osvježite nadzor.')
+    this.db.exec('CREATE TABLE IF NOT EXISTS hero_revisions(id INTEGER PRIMARY KEY AUTOINCREMENT,url TEXT NOT NULL,old_sha TEXT NOT NULL,new_sha TEXT NOT NULL,device TEXT NOT NULL,at INTEGER NOT NULL)')
+    this.db.exec('DELETE FROM photos WHERE id=? AND n BETWEEN 0 AND 9',busHeroId)
+    for(let j=0;j<replacement.length;j+=900000)this.db.exec('INSERT INTO photos VALUES(?,?,?)',busHeroId,j/900000,replacement.slice(j,j+900000).buffer)
+    this.db.exec('UPDATE posts SET meta=?,body=? WHERE id=?',JSON.stringify(meta),JSON.stringify(detail),busHeroId)
+    this.db.exec('INSERT INTO hero_revisions(url,old_sha,new_sha,device,at) VALUES(?,?,?,?,?)',busHeroUrl,d.expectedHero,newDigest,device,Date.now())
+   })
+   return {url:busHeroUrl,oldHero:d.expectedHero,newHero:newDigest,hero:meta.images[0],date:meta.date}
   }
   if(d.action==='withdraw'){
    this.db.exec('UPDATE posts SET hidden=1 WHERE url=? AND (device=? OR ?=1)',d.url,device,admin?1:0)

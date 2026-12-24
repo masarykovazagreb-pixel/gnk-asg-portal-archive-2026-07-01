@@ -92,6 +92,35 @@ form.onsubmit=async ev=>{
  }catch(e){show(e)}
 }
 $('load').onclick=async()=>{try{let rows=[];for(const file of $('batch').files)rows.push(...[JSON.parse(await file.text())].flat());await review(rows)}catch(e){show(e)}}
+const busHeroUrl='/aktual/priopcenja/aktual-on-the-road-gnk-asg-explores-a-mobile-radio-tv-and-beverage-campa-008998e0c9f9/'
+const busHeroId='008998e0c9f99a5171d28cde918c0bec39ecfc950391ae4e69b52f99a8dfa0d0'
+const digestHex=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
+async function heroEditor(el,a,open){
+ if(busy)return show('Pričekajte završetak trenutnog zapisa.')
+ open.disabled=true
+ try{
+ const expectedPath=a.images?.[0]?.path,basePath='/aktual/slike/'+busHeroId+'-0.webp'
+ if(a.url!==busHeroUrl||typeof expectedPath!=='string'||!(expectedPath===basePath||expectedPath.startsWith(basePath+'?v=')&&/^[a-f0-9]{64}$/.test(expectedPath.slice(basePath.length+3))))throw Error('Nepoznata naslovna slika.')
+ const prev=await fetch(expectedPath,{cache:'no-store',redirect:'error'});if(!prev.ok||!prev.headers.get('content-type')?.startsWith('image/webp'))throw Error('Ne mogu provjeriti trenutnu sliku.')
+ const prevBytes=await prev.arrayBuffer(),expectedHero=await digestHex(prevBytes)
+ if(expectedPath.includes('?v=')&&!expectedPath.endsWith(expectedHero))throw Error('Slika se promijenila. Osvježite nadzor.')
+ const panel=add(el,'fieldset','');add(panel,'legend','Zamijeni samo naslovnu sliku');add(panel,'p','URL članka, naslov, tekst, datum objave i ostale fotografije ostaju isti.')
+ const img=add(panel,'img','');img.alt='Trenutna naslovna slika';img.src=expectedPath;img.style.maxWidth='320px'
+ const input=add(add(panel,'label','Nova slika'),'input','');input.type='file';input.accept='image/jpeg,image/png,image/webp';
+ const preview=add(panel,'img','');preview.alt='Pregled nove naslovne slike';preview.style.maxWidth='320px';preview.hidden=true
+ let photoData='';input.onchange=async()=>{photoData='';preview.hidden=true;try{if(input.files[0]){photoData=await optimize(input.files[0]);preview.src=photoData;preview.hidden=false}}catch(e){show(e)}}
+ const caption=add(add(panel,'label','ALT opis nove slike'),'input','');caption.maxLength=200;caption.required=true
+ const credit=add(add(panel,'label','Autor i prava nove slike'),'input','');credit.maxLength=200;credit.required=true
+ const confirm=add(add(panel,'label','Potvrđujem novu sliku, opis i prava objave.'),'input','');confirm.type='checkbox'
+ const save=add(panel,'button','Potvrdi zamjenu naslovne slike');save.type='button';save.onclick=async()=>{
+ if(busy||!photoData||!caption.value.trim()||!credit.value.trim()||!confirm.checked)return show('Odaberite sliku, unesite opis i prava te potvrdite zamjenu.')
+ if(!window.confirm('Zamijeniti samo naslovnu sliku ovog članka?'))return
+ busy=true;save.disabled=true
+ try{const res=await api({action:'replaceHero',url:busHeroUrl,id:busHeroId,expectedPath,expectedHero,photo:photoData,caption:caption.value.trim(),credit:credit.value.trim(),reviewed:true});show('Naslovna slika zamijenjena · '+res.url);await monitor()}catch(e){show(e)}finally{busy=false;save.disabled=false}
+ }
+ const cancel=add(panel,'button','Odustani');cancel.type='button';cancel.onclick=()=>{if(!busy){panel.remove();open.disabled=false}}
+ }catch(e){open.disabled=false;show(e)}
+}
 async function monitor(){
  const rows=await api({action:'status'}),box=$('records');box.replaceChildren();if(!rows.length)add(box,'p','Nema spremljenih objava na ovom uređaju.')
  const xml=await (await fetch('/aktual/sitemap.xml',{cache:'no-store'})).text()
@@ -101,6 +130,7 @@ async function monitor(){
  if(a.hidden)continue
  if(Date.parse(a.date)<=Date.now()){
  const link=add(el,'a',' Otvori članak');link.href=a.url
+ if(a.url===busHeroUrl){const edit=add(el,'button','Zamijeni naslovnu sliku');edit.type='button';edit.onclick=()=>heroEditor(el,a,edit)}
  for(let j=1;j<=a.images.length;j++){const slide=a.url+'slika-'+j+'/';const imageLink=add(el,'a',' · Slika '+j+(xml.includes('<loc>'+location.origin+slide+'</loc>')?' ✓':''));imageLink.href=slide}
  const r=await fetch(a.url,{cache:'no-store'})
  add(el,'p',(r.ok&&(await r.text()).includes('href="'+location.origin+a.url+'"')?'Javno dostupno':'Provjera nije prošla')+' · Sitemap '+(xml.includes('<loc>'+location.origin+a.url+'</loc>')?'da':'ne'))
