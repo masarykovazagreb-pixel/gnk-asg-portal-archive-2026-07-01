@@ -47,11 +47,24 @@ async function rendered(origin,lang,station,{change=false,autoplay=false}={}){
  await page.route('**/*',route=>{const u=new URL(route.request().url());if(route.request().resourceType()==='media'){mediaRequests++;return route.abort()}if(u.origin!==origin||!allow.has(u.pathname))return route.abort();return route.continue()})
  const target=origin+'/radio/player/?lang='+encodeURIComponent(lang)+'&station='+encodeURIComponent(station)+(autoplay?'&autoplay=1':'')
  await page.goto(target,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__aktualRadio&&document.querySelectorAll('#radioStationChips button').length===6)
- if(change){await page.selectOption('#radioStationSelect','5');await page.waitForFunction(()=>window.__aktualRadio.currentStation.id==='usa-jazz-soul');await page.evaluate(()=>window.__aktualRadio.onPlayRejected({name:'NotAllowedError'}))}
+ if(change){
+  // The actual player intentionally nests the station select in a collapsed
+  // native details disclosure. Open it through its visible summary just as a
+  // listener would; do not force interaction with a hidden element.
+  const disclosure=page.locator('.rp-more')
+  await disclosure.locator('summary').click()
+  await page.locator('.rp-more[open]').waitFor({state:'visible'})
+  const select=page.locator('#radioStationSelect')
+  await select.waitFor({state:'visible'})
+  await select.selectOption('5')
+  await page.waitForFunction(()=>window.__aktualRadio.currentStation.id==='usa-jazz-soul')
+  await page.evaluate(()=>window.__aktualRadio.onPlayRejected({name:'NotAllowedError'}))
+ }
  const ui=await page.evaluate(()=>{
   const el=id=>document.getElementById(id),text=id=>el(id)?.textContent.trim(),link=document.querySelector('.rp-brand a');return {lang:document.documentElement.lang,title:document.title,station:window.__aktualRadio.currentStation.id,playing:window.__aktualRadio.isPlaying,href:link.getAttribute('href'),link:link.textContent.trim(),status:text('radioStatusLabel'),play:text('radioPlayBtn'),tag:text('radioStationTag'),track:text('radioTrackName'),artist:text('radioTrackArtist'),summary:document.querySelector('.rp-more summary').textContent.trim(),volume:el('radioVolSlider').getAttribute('aria-label'),help:text('radioInstallHelp'),install:text('radioInstallBtn'),next:text('radioNextBtn'),banner:text('radioAnnounceBanner'),options:el('radioStationSelect').options.length,chips:document.querySelectorAll('#radioStationChips button').length,audio:window.__audioGuard}
  })
  assert.equal(mediaRequests,0);assert.equal(ui.audio.play,0);assert.equal(ui.audio.src,0);assert.equal(ui.audio.load,0);assert.equal(ui.playing,false);assert.equal(ui.options,6);assert.equal(ui.chips,6)
+ console.log('PASS browser case',lang,station,change?'paused station dropdown after opening disclosure':'standby',autoplay?'ignored autoplay query':'',ui.lang,ui.station)
  await context.close();return ui
 }
 try{
