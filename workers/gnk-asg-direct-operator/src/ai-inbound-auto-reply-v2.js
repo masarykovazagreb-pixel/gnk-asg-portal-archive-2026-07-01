@@ -1,4 +1,5 @@
 import { enforceRequiredSignature } from './email-signature-contract-v1.js';
+import { registerCampaignReceipt, campaignReceiptReply } from './limited-edition-application-v1.js';
 
 export const VERSION = 'GNK_ASG_CLOUDFLARE_AI_AUTO_REPLY_V2_20260703';
 
@@ -363,26 +364,6 @@ function limitedEditionApplication(subject, message) {
     /^APPLICATION FOR LIMITED EDITION 2027$/i.test(clean(subject));
 }
 
-function limitedEditionName(body) {
-  const fields = [...String(body || '').matchAll(/^[ \t]*(?:Full name|Ime i prezime)[ \t]*:[ \t]*([^\r\n]*)$/gim)];
-  if (fields.length !== 1) return '';
-  const name = clean(fields[0][1]).replace(/[ \t]+/g, ' ');
-  return name.length <= 80 && /^[\p{L}\p{M}][\p{L}\p{M}'’.-]*(?: [\p{L}\p{M}][\p{L}\p{M}'’.-]*){1,5}$/u.test(name) ? name : '';
-}
-
-function limitedEditionReply(body, name, language) {
-  const test = /^(?:INTERNAL (?:QA )?TEST|TEST ONLY)\b/im.test(body);
-  // English is the official form language; other supported body languages
-  // can be handled without guessing a person's gender or repeating PII.
-  const englishForm = /^[ \t]*Full name[ \t]*:/im.test(body);
-  const hr = !englishForm && (language === 'hr' || language === 'sr');
-  const de = !englishForm && language === 'de';
-  const named = name ? ` ${name}` : '';
-  if (hr) return { language: 'hr', body: `Pozdrav${named},\n\nHvala na interesu za GNK ASG Limited Edition 2027. Vaša je poruka zaprimljena. ${test ? 'Vaša je poruka označena kao interni test. ' : ''}Ova automatska potvrda ne potvrđuje pravo na paket, rezervaciju niti dostavu.\n\nMolimo pratite službenu objavu i pravila na https://gnk-asg.hr/aktual/. Ako prijave još nisu otvorene, pričekajte službenu obavijest. Referentni broj i osobne podatke čuvajte privatnima; ne objavljujte ih na društvenim mrežama.\n\nSrdačan pozdrav` };
-  if (de) return { language: 'de', body: `Guten Tag${named},\n\nVielen Dank für Ihr Interesse an GNK ASG Limited Edition 2027. Ihre Nachricht wurde empfangen. ${test ? 'Ihre Nachricht ist als interner Test gekennzeichnet. ' : ''}Diese automatische Bestätigung ist keine Zusage zur Teilnahme, Reservierung oder Lieferung eines Pakets.\n\nBitte beachten Sie die offizielle Ankündigung und Teilnahmebedingungen unter https://gnk-asg.hr/aktual/. Falls die Anmeldung noch nicht geöffnet ist, warten Sie bitte auf die offizielle Mitteilung. Halten Sie Ihre Referenznummer und persönlichen Daten vertraulich.\n\nMit freundlichen Grüßen` };
-  return { language: 'en', body: `Hello${named},\n\nThank you for your interest in GNK ASG Limited Edition 2027. Your email has been received. ${test ? 'Your message is marked as an internal test. ' : ''}This automated acknowledgement does not confirm eligibility, reserve a gift pack or arrange delivery.\n\nPlease follow the official campaign announcement and published rules at https://gnk-asg.hr/aktual/. If registration has not opened yet, please wait for the official notice. Keep your reference number and personal details private; do not post them on social media.\n\nKind regards` };
-}
-
 function deterministicReply({ subject, body, name, language, unit }) {
   const topic = `${subject}\n${body}`;
   const sensitiveBusiness = sensitiveBusinessRequest(topic);
@@ -522,15 +503,23 @@ async function personalize(payload, message, rawTextPromise, env) {
     const raw = await rawTextPromise.catch(() => '');
     const body = incomingBody(raw, subject);
     const campaign = limitedEditionApplication(subject, message);
-    const name = campaign ? limitedEditionName(body) : signatureName(body, from);
+    const name = campaign ? '' : signatureName(body, from);
     const language = detectLanguage(`${subject}\n${body}`);
     const operatorIntent = operatorAccessIntent(subject, body);
     const sensitive = sensitiveBusinessRequest(`${subject}\n${body}`);
     const unit = unitName(message, payload);
     const references = exactReferences(payload);
     const signature = signatureParts(payload);
+    if (campaign) {
+      const result = await registerCampaignReceipt({
+        body, sender: address(message?.from), headerSender: address(messageHeader(message, 'from')),
+        replyRecipients: addressList(payload?.to || payload?.recipient || payload?.recipients),
+        reference: payloadHeader(payload, 'X-GNK-ASG-Receipt'), secondReference: payloadHeader(payload, 'X-GNK-ASG-Reference'),
+        messageId: messageHeader(message, 'message-id'), sensitive, env
+      });
+      return buildPayload(payload, campaignReceiptReply(result, body, language), subject, references, signature, 'deterministic-campaign-receipt');
+    }
     if (sensitive) return buildPayload(payload, deterministicReply({ subject, body, name, language, unit }), subject, references, signature, 'deterministic-fallback');
-    if (campaign) return buildPayload(payload, limitedEditionReply(body, name, language), subject, references, signature, 'deterministic-campaign-ack');
     const prompt = [
       `UNIT: ${unit}`,
       `SENDER: ${from || 'not provided'}`,
