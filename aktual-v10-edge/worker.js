@@ -1,3 +1,5 @@
+import {editionFeed,attachEditionRss} from './edition-rss.mjs'
+import {cleanPortalHtml,cleanPortalChunk,cleanChunk,internalSources} from './navigation.mjs'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
@@ -13,6 +15,11 @@ import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+function rewritten(response,text){
+  const h=new Headers(response.headers)
+  for(const k of ['content-length','content-encoding','etag','last-modified'])h.delete(k)
+  return new Response(text,{status:response.status,headers:h})
+}
 async function countryLive(u,env){
   const asked=u.searchParams.get('country')||'hrvatska'
   const known=Object.hasOwn(editionsLive,asked), slug=known?asked:'hrvatska'
@@ -37,7 +44,7 @@ async function countryLive(u,env){
   }
   const opts=Object.entries(editionsLive).map(([k,v])=>'<option value="'+liveEscape(k)+'"'+(k===slug?' selected':'')+'>'+liveEscape(v.name)+'</option>').join('')
   const status=!known?'Nepoznato izdanje.':listing.length?'Prikazane su poveznice iz zadnjeg raspoloživog ciklusa.':'Svježe lokalne poveznice trenutačno nisu dostupne. Stari unosi nisu prikazani.'
-  return new Response('<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Izvori uživo po državama | GNK Aktual</title><style>body{background:#131722;color:#fff;font:1rem/1.5 system-ui;max-width:60rem;margin:auto;padding:1rem}a{color:#f4c778}select,button{padding:.5rem}li{margin:.75rem 0}small{color:#ddd}</style></head><body><nav><a href="/aktual/">Aktual</a> · <a href="/gnk-aktual/novosti/rss-izvori/">GNK RSS imenik</a> · <a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media izvori</a></nav><h1>Izvori uživo po državama</h1><p>Naslovi i izravne poveznice na izdavače, bez preslika članaka i fotografija. Google News agregati označeni su nazivom izvora.</p><form method="get" action="/aktual/izvori-uzivo/"><label for="country">Izdanje države</label> <select id="country" name="country">'+opts+'</select> <button type="submit">Prikaži</button></form><h2>'+liveEscape(edition.name)+'</h2><p role="status">'+status+'</p>'+(listing.length?'<ul>'+listing.join('')+'</ul>':'')+'</body></html>',{status:known?200:404,headers:{...headers,'content-type':'text/html;charset=utf-8','x-robots-tag':'noindex, follow','cache-control':'no-store'}})
+  return new Response('<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Izvori uživo po državama | GNK Aktual</title><style>body{background:#131722;color:#fff;font:1rem/1.5 system-ui;max-width:60rem;margin:auto;padding:1rem}a{color:#f4c778}select,button{padding:.5rem}li{margin:.75rem 0}small{color:#ddd}</style></head><body><nav><a href="/aktual/">Aktual</a> · <a href="/aktual/api/rss/central">Središnji RSS</a> · <a href="/aktual/">Aktual Media</a></nav><h1>Izvori uživo po državama</h1><p>Naslovi i izravne poveznice na izdavače, bez preslika članaka i fotografija. Google News agregati označeni su nazivom izvora.</p><form method="get" action="/aktual/izvori-uzivo/"><label for="country">Izdanje države</label> <select id="country" name="country">'+opts+'</select> <button type="submit">Prikaži</button></form><h2>'+liveEscape(edition.name)+'</h2><p role="status">'+status+'</p>'+(listing.length?'<ul>'+listing.join('')+'</ul>':'')+'</body></html>',{status:known?200:404,headers:{...headers,'content-type':'text/html;charset=utf-8','x-robots-tag':'noindex, follow','cache-control':'no-store'}})
 }
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
 const source='d055b2b7fe15b4e390c185122217e8814073edc0'
@@ -120,8 +127,8 @@ async function serve(request,env){
     return new Response(form.body,{status:form.status,headers:h})
   }
   if(/^objave-slike\/[a-z0-9-]+\.webp$/.test(p))return asset('/'+p,'image/webp')
-  // Open the external SOC as a top-level document, never a blocked iframe.
-  if(!p&&q.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>q.has(k)))return new Response(null,{status:302,headers:{location:'https://aktualmedia.netlify.app/','cache-control':'no-store'}})
+  // Old navigation shortcut returns to Aktual while the SOC is on editorial hold.
+  if(!p&&q.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>q.has(k)))return new Response(null,{status:302,headers:{location:'/aktual/','cache-control':'no-store'}})
   // Two identified historical pages plus their original, exact image names.
   if(p==='adria-bank-project-update'||p==='gnk-asg-504-milijuna-eura-prihoda'){
     u.pathname=path+'/'
@@ -172,6 +179,15 @@ async function serve(request,env){
   if(/^editorial-media\/[a-f0-9]{64}\.webp$/.test(p))return asset('/'+p,'image/webp','public,max-age=31536000,immutable')
   if(p==='api/komentari')return json(cards(slug))
   if(p.startsWith('komentari/'))return render(path,headers)
+  const rssEdition=p.match(/^api\/rss\/([^/]{1,180})$/)
+  if(rssEdition&&rssEdition[1]!=='central'&&['GET','HEAD'].includes(request.method)){
+    let country
+    try{country=decodeURIComponent(rssEdition[1])}catch{return new Response(null,{status:404})}
+    const mode=q.get('lang')||'local'
+    if(!['local','en'].includes(mode)||!Object.hasOwn(editionsLive,country))return new Response(null,{status:404})
+    const xml=editionFeed(country,mode,await press().list(),editionsLive)
+    return new Response(xml,{headers:{...headers,'content-type':'application/rss+xml; charset=utf-8','cache-control':'public,max-age=120'}})
+  }
   if(['sitemap.xml','news-sitemap.xml','api/rss/central','image-sitemap.xml'].includes(p))return expand(p==='image-sitemap.xml'?await asset('/'+p,'application/xml; charset=utf-8'):await syndicate(asset,p,headers),p,await press().list())
   const category=Object.values(sections).includes(p)
   if(['drustvo','ostalo'].includes(p)){
@@ -228,6 +244,11 @@ async function serve(request,env){
   if(path===manifestPath)return new Response(JSON.stringify(radioManifest),{headers:{...headers,'content-type':'application/manifest+json; charset=utf-8','cache-control':'max-age=300'}})
 
   if(['sitemap.xml','news-sitemap.xml','image-sitemap.xml'].includes(p))return asset('/'+p,'application/xml; charset=utf-8')
+  if(p==='_next/static/chunks/'+cleanChunk){
+    const upstream=await asset('/_next/static/chunks/0jgql-vm-3vht.js','application/javascript','public,max-age=31536000,immutable')
+    if(!upstream.ok)return upstream
+    return rewritten(upstream,cleanPortalChunk(await upstream.text()))
+  }
   if(p.startsWith('_next/static/'))return asset('/'+p,null,'public,max-age=31536000,immutable')
   if(p==='robots.txt'||/^(deploy\/[^/]+\.png|nermin-photos\/.+\.(webp|jpg|svg|png)|[\w-]+\.svg)$/.test(p))return asset('/'+p)
   let key=path
@@ -238,8 +259,14 @@ async function serve(request,env){
     }
   }
   if(Object.hasOwn(pages,key)){
-    const response=await asset(pages[key],'text/html; charset=utf-8')
+    let response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
+    if(!p){
+      const html=await response.text()
+      const cleaned=cleanPortalHtml(html)
+      const rssCountry=key.startsWith(root+'?country=')&&Object.hasOwn(editionsLive,slug)?slug:null
+      response=rewritten(response,rssCountry?attachEditionRss(cleaned,rssCountry,q.get('lang')==='en'):cleaned)
+    }
     const edition=key.startsWith(root+'?country=')
     const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'
     const country=edition?slug:({'kanal/beograd':'srbija','kanal/sarajevo':'bih','kanal/budapest':'madjarska','kanal/ljubljana':'slovenija','kanal/roma':'italija','kanal/bucuresti':'rumunjska','kanal/sofia':'bugarska','kanal/new-york':'sad','kanal/paris':'francuska','kanal/sao-paulo':'brazil','kanal/sydney':'australija','kanal/beijing':'kina','kanal/tokyo':'japan','kanal/jakarta':'indonezija','kanal/nairobi':'kenija'})[p]||'hrvatska'
@@ -255,18 +282,8 @@ async function serve(request,env){
     }}).on('body',{element(el){
       if(promotionalNotice)el.append(promotionalNotice,{html:true})
       if(enabled)el.append(rail(desk),{html:true})
-      if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a>　·　<a href="/aktual/izvori-uzivo/">Izvori uživo</a></nav>',{html:true})
+      if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/aktual/api/rss/central">Središnji RSS</a>　·　<a href="'+internalSources+'">Izvori uživo po državama</a></nav>',{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
-    }}).on('a[href]',{element(el){
-      const href=el.getAttribute('href')
-      try{
-        const link=new URL(href,u)
-        if((link.origin===u.origin&&link.pathname.replace(/\/$/,'')==='/aktual'&&link.searchParams.has('napadi')&&!['automatizacija','api-docs','admin'].some(k=>link.searchParams.has(k)))||(link.href==='https://aktualmedia.netlify.app/'&&/sentinel|shield|\bsoc\b|napadi/i.test((el.getAttribute('aria-label')||'')+' '+(el.getAttribute('title')||'')))){
-          el.setAttribute('href','https://aktualmedia.netlify.app/')
-          el.setAttribute('target','_blank')
-          el.setAttribute('rel','noopener noreferrer')
-        }
-      }catch{}
     }}).transform(response)
   }
   return new Response(null,{status:404})

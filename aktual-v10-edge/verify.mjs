@@ -153,17 +153,33 @@ for(const path of ['not-a-known-section/','api/news/']){
   assert.equal((await fetch(new URL(path,base),{redirect:'manual'})).status,404)
 }
 console.log('CHECK known page aliases, preserved query and scoped 404s')
-const socTarget='https://aktualmedia.netlify.app/'
-const soc=await fetch(new URL('?napadi=1',base),{redirect:'manual',signal:AbortSignal.timeout(12000)})
-assert.equal(soc.status,302)
-assert.equal(soc.headers.get('location'),socTarget)
-assert.equal(soc.headers.get('cache-control'),'no-store')
+const oldShortcut=await fetch(new URL('?napadi=1',base),{redirect:'manual',signal:AbortSignal.timeout(12000)})
+assert.equal(oldShortcut.status,302)
+assert.equal(new URL(oldShortcut.headers.get('location'),base).href,base.href)
+assert.equal(oldShortcut.headers.get('cache-control'),'no-store')
 assert.equal((await fetch(new URL('?napadi=1&admin=1',base),{redirect:'manual'})).status,403)
-const panel=await fetch(socTarget,{redirect:'error',signal:AbortSignal.timeout(15000)})
-assert.equal(panel.status,200)
-assert.match(await panel.text(),/<title[^>]*>[^<]*SENTINEL SHIELD SOC/i)
-assert.match(html,/<a\b[^>]*\bhref="https:\/\/aktualmedia\.netlify\.app\/"[^>]*>/i)
-console.log('CHECK authorized SOC departure and unchanged production homepage')
+assert.doesNotMatch(html,/<a\b[^>]*\bhref="https:\/\/(?:aktualmedia\.netlify\.app|aktual-media\.pages\.dev)/i)
+assert.doesNotMatch(html,/Službena stranica: gnk-asg\.hr\/gnk-aktual/)
+assert.match(html,/<a href="\/aktual\/radioaktual" class="pl-soc-link">Aktual Radio/)
+assert.match(html,/<a href="\/aktual\/izvori-uzivo\/">/)
+assert.match(html,/<script[^>]+src="\/aktual\/_next\/static\/chunks\/0jgql-vm-3vht-nav-rss-v2\.js"/)
+const navClient=await(await get('_next/static/chunks/0jgql-vm-3vht-nav-rss-v2.js','javascript')).text()
+assert.match(navClient,/href:"\/aktual\/radioaktual",className:"pl-soc-link"/)
+assert.doesNotMatch(navClient,/Službena stranica: gnk-asg\.hr\/gnk-aktual/)
+console.log('CHECK same-origin primary navigation, hydrated radio and protected query')
+for(const [country,lang] of [['hrvatska','hr'],['srbija','sr'],['slovenija','sl'],['italija','it'],['austrija','de']]){
+ const edition=await (await get('?country='+country,'text/html')).text()
+ const rss=new URL('api/rss/'+country,base).href
+ assert(edition.includes('type="application/rss+xml" href="'+rss+'"'))
+ assert(edition.includes('href="/aktual/api/rss/'+country+'">📰 RSS izdanja'))
+ const xml=await (await get('api/rss/'+country,'rss')).text()
+ assert.match(xml,/<rss version="2.0"/)
+ assert(xml.includes('<language>'+lang+'</language>'))
+ assert(xml.includes('href="'+rss+'"'))
+}
+assert.equal((await fetch(new URL('api/rss/does-not-exist',base),{redirect:'manual'})).status,404)
+console.log('CHECK advertised local RSS and actual matching-language feeds')
+
 const photoMap=await(await get('image-sitemap.xml','xml')).text()
 const listedPhotoMap=await readFile(new URL('./assets/image-sitemap.xml',import.meta.url),'utf8')
 function imageGroups(content){
