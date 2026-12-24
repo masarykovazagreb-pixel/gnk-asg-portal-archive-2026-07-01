@@ -1,0 +1,74 @@
+/* GNK ASG / AKTUAL MEDIA – home visual refinement, 24 Dec 2026.
+ * Scoped to the corporate HR and EN home pages: no changes to articles,
+ * canonical tags, feeds, existing JS behavior, or protected applications.
+ * Navy/gold remains the corporate identity; editorial red and radio teal
+ * identify explicit destinations. The data refresh is in document flow.
+ */
+body:has(#homeHero) {
+  --home-navy: #14284b;
+  --home-gold: #efc66c;
+  --home-news: #a9243c;
+  --home-radio: #09645f;
+  --home-muted: #40546b;
+  --home-safe-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: calc(146px + var(--home-safe-bottom)) !important;
+}
+html:has(#homeHero) { scroll-padding-bottom: 146px; }
+#homeHero .container.hero-grid { gap: clamp(24px, 4vw, 52px); }
+#homeHero .hero-actions { gap: 10px; align-items: stretch; }
+#homeHero .hero-actions .btn { min-height: 46px; text-align: center; line-height: 1.24; letter-spacing: .035em; padding-inline: 16px; }
+#homeHero .hero-actions .home-news-link { color: #fff !important; background: var(--home-news) !important; border-color: #ef9fac !important; }
+#homeHero .hero-actions .home-radio-link { color: #fff !important; background: var(--home-radio) !important; border-color: #78c9bf !important; }
+#homeHero .hero-actions .home-news-link:hover { background:#881b31 !important; }
+#homeHero .hero-actions .home-radio-link:hover { background:#074a47 !important; }
+#homeHero .hero-actions .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#homeHero .lead { line-height: 1.65; }
+#homeHero .profile-board { border-radius: 20px; }
+#homeHero .quick-data div { min-width: 0; overflow-wrap: anywhere; }
+#aktual-izdanja .amz-head { column-gap: 16px; row-gap: 8px; }
+#aktual-izdanja .amz-flag { border-radius: 4px; background: var(--home-news); color: #fff; letter-spacing: .09em; }
+#aktual-izdanja .amz-net a { min-height: 52px; }
+#aktual-izdanja .amz-net .is-radio { background: #e7f5f2; border-color: #769f98; }
+#aktual-izdanja .amz-net .is-radio b { color: #07534e; }
+#aktual-izdanja .amz-net .is-radio span { color: #335a57; }
+/* Keep every existing launcher, but allocate separate, non-overlapping slots.
+ * The alternate large radio player retains its original expanded placement.
+ * All dynamic selectors are confirmed in the live home DOM.
+ */
+body:has(#homeHero) .am-refresh {
+  position: relative !important; inset: auto !important;
+  width: fit-content; max-width: calc(100% - 32px); margin: 20px auto 0;
+  min-height: 44px; flex-wrap: wrap; justify-content: center;
+  box-shadow: none; border-radius: 12px; padding: 10px 12px;
+  z-index: auto !important;
+}
+body:has(#homeHero) .am-refresh-k { display: inline !important; }
+body:has(#homeHero) #amrm { right: 16px !important; bottom: calc(14px + var(--home-safe-bottom)) !important; width: 190px; max-width: calc(100vw - 32px); }
+body:has(#homeHero) #amrm .amrm-bar { width: 100%; }
+body:has(#homeHero) #amrm .amrm-meta { flex: 1 1 auto; min-width: 0; }
+body:has(#homeHero) #amrm .amrm-name { text-overflow: ellipsis; white-space: nowrap; }
+body:has(#homeHero) #amrm .amrm-panel { bottom: 116px !important; max-height: min(60vh, 360px); overflow-y: auto; }
+body:has(#homeHero) #aktualMediaRadioFloat.amr-closed { right: 216px !important; bottom: calc(14px + var(--home-safe-bottom)) !important; }
+body:has(#homeHero) #gnkFloatingHomeButton { left: 16px !important; bottom: calc(14px + var(--home-safe-bottom)) !important; }
+body:has(#homeHero) #gnk-splus-floating-button { left: 16px !important; right: auto !important; bottom: calc(78px + var(--home-safe-bottom)) !important; }
+body:has(#homeHero) #gnk-whatsapp-fab { right: 16px !important; bottom: calc(78px + var(--home-safe-bottom)) !important; }
+body:has(#homeHero) #aiFab { right: 82px !important; bottom: calc(78px + var(--home-safe-bottom)) !important; }
+@media (max-width: 620px) {
+  #homeHero .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #homeHero .hero-actions .btn { padding: 10px 8px; font-size: .73rem; white-space: normal; }
+  #homeHero .container.hero-grid { min-width: 0; }
+  #homeHero .hero-grid > * { min-width: 0; }
+  body:has(#homeHero) #amrm { right: 10px !important; width: 156px; }
+  body:has(#homeHero) #aktualMediaRadioFloat.amr-closed { right: 176px !important; }
+  body:has(#homeHero) #gnkFloatingHomeButton { left: 10px !important; }
+  body:has(#homeHero) #gnk-splus-floating-button { left: 10px !important; max-width: 145px; padding-inline: 9px !important; font-size: 11px !important; white-space: normal !important; }
+  body:has(#homeHero) #gnk-whatsapp-fab { right: 10px !important; }
+  body:has(#homeHero) #aiFab { right: 76px !important; }
+}
+@media (max-width: 340px) {
+  body:has(#homeHero) #gnk-splus-floating-button { max-width: 128px; }
+  #homeHero .hero-actions .btn { font-size: .69rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #homeHero .hero-actions .btn, #aktual-izdanja .amz-net a { transition: none !important; }
+}
