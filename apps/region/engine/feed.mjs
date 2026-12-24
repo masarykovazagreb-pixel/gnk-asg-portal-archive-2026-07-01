@@ -43,6 +43,17 @@ export const resolveUrl = (href, base) => {
   try { return new URL(href, base).toString(); } catch { return href; }
 };
 
+/* Feeds occasionally concatenate a source host and a second HTTPS scheme
+   without its colon (e.g. https://nation.africahttps//...). The URL parser
+   treats the concatenated hostname as valid; never request that host or
+   guess a replacement image. Continue to the next candidate instead. */
+export function hasDuplicatedImageScheme(value = '') {
+  return /^https:\/\/[^/?#]+https?\/\//i.test(String(value).trim());
+}
+export function clearMalformedImage(item) {
+  return hasDuplicatedImageScheme(item?.image) ? { ...item, image: '' } : item;
+}
+
 const firstText = (xml, names) => {
   for (const name of names) {
     const value = tag(xml, name);
@@ -82,6 +93,7 @@ const imageFrom = (node, base, decodedSummary = '') => {
   for (const raw of candidates) {
     const url = resolveUrl(decode(raw).trim(), base);
     if (!/^https:\/\//i.test(url)) continue;
+    if (hasDuplicatedImageScheme(url)) continue;
     if (!/\.[a-z0-9]{2,5}(?:[?#].*)?$/i.test(url)) continue;
     return url;
   }
