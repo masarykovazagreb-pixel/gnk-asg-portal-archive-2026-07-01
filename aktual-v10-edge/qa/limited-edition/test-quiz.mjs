@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright-core';
+import {renderApprovedLimitedEditionMailto} from '../../limited-edition-entry.js';
+const gateTime=Date.parse('2027-01-05T12:00:00Z');
+const approvedResponse=await renderApprovedLimitedEditionMailto({LIMITED_EDITION_MAILTO_MODE:'approved-open-v1',LIMITED_EDITION_MAILTO_START_AT:'2027-01-02T00:00:00Z',LIMITED_EDITION_MAILTO_END_AT:'2027-01-09T00:00:00Z',LIMITED_EDITION_STATUS:{async fetch(){return Response.json({campaign:'limited-edition-2027',state:'OPEN',capacity:1000,remaining:1,stockConfirmed:true,termsApproved:true,deliveryApproved:true,privacyApproved:true,receiptVerified:true,allocationReady:true,asOf:'2027-01-05T12:00:00Z'})}}},gateTime);
+const approved=await approvedResponse.text(),approvedCsp=approvedResponse.headers.get('content-security-policy');
 const closed=fs.readFileSync('../../assets/limited-edition-quiz.html','utf8'), active=fs.readFileSync('quiz-synthetic-fixture.html','utf8');
 const ccsp=fs.readFileSync('quiz-closed-csp.txt','utf8').trim(), acsp=fs.readFileSync('quiz-synthetic-csp.txt','utf8').trim();
 const img=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==','base64');
@@ -16,6 +20,7 @@ try {
     const url=new URL(r.request().url());requests.push({url:url.href,method:r.request().method()});
     if(url.origin!=='http://fixture.invalid'){blocked.push(url.href);await r.abort();return;}
     if(url.pathname==='/closed')return r.fulfill({status:200,contentType:'text/html',headers:{'content-security-policy':ccsp,'referrer-policy':'no-referrer'},body:closed});
+    if(url.pathname==='/approved')return r.fulfill({status:200,contentType:'text/html',headers:{'content-security-policy':approvedCsp,'referrer-policy':'no-referrer'},body:approved});
     if(url.pathname==='/synthetic')return r.fulfill({status:200,contentType:'text/html',headers:{'content-security-policy':acsp,'referrer-policy':'no-referrer'},body:active});
     if(url.pathname.startsWith('/aktual/slike/'))return r.fulfill({status:200,contentType:'image/png',body:img});
     return r.fulfill({status:404,body:''});
@@ -82,6 +87,18 @@ try {
   await page.getByRole('button',{name:'C · 8 cans'}).click();assert.equal(await page.locator('#field-name').inputValue(),'');
   await page.keyboard.press('Escape');assert.equal(await page.locator('#entry-dialog').isVisible(),false);
   ok('reload and Escape clear fixture without private persistence');
+  await page.goto('http://fixture.invalid/approved');
+  await page.getByRole('button',{name:'C · 8 cans'}).click();
+  assert.equal(await page.locator('#entry-dialog').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  for(const [id,value] of Object.entries(fields))await page.locator('#field-'+id).fill(value);
+  await page.locator('#terms').check();await page.getByRole('button',{name:'Prepare private email'}).click();
+  const liveUri=new URL(await page.locator('#email-draft').getAttribute('href'));
+  assert.equal(liveUri.pathname,'info@gnk-asg.hr');assert.equal(liveUri.searchParams.get('subject'),'APPLICATION FOR LIMITED EDITION 2027');
+  assert.match(await page.locator('#draft-status').innerText(),/send it yourself.*not a receipt, reservation/s);
+  assert.equal(await page.locator('#email-draft').getAttribute('aria-disabled'),null);
+  // Never click the real handoff; UI preparation alone tested. No actual mail.
+  await page.getByRole('button',{name:'Close and clear'}).click();assert.equal(await page.locator('#email-draft').getAttribute('href'),null);
+  ok('approved-gate actual mobile frontend prepares exact manual email, no send, clears on close');
   assert.deepEqual(errors,[]);assert.equal(blocked.length,0);
   console.log('ALL '+pass+' browser scenarios passed; no mail, no real data, no production deployment.');
 } finally { await browser.close(); }

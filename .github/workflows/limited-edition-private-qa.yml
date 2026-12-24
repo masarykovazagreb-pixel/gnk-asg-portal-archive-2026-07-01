@@ -4,6 +4,8 @@ on:
     branches: [isolated/aktual-v10-edge]
     paths:
       - 'aktual-v10-edge/assets/limited-edition-quiz.html'
+      - 'aktual-v10-edge/limited-edition-entry.js'
+      - 'aktual-v10-edge/worker.js'
       - 'aktual-v10-edge/qa/limited-edition/**'
       - '.github/workflows/limited-edition-private-qa.yml'
 permissions:
@@ -22,6 +24,9 @@ jobs:
       - name: Static closed and synthetic mailto contracts
         working-directory: aktual-v10-edge/qa/limited-edition
         run: node test-contract.mjs
+      - name: Explicit temporary open gate
+        working-directory: aktual-v10-edge/qa/limited-edition
+        run: node test-open-gate.mjs
       - name: Local-only D1 atomic quota
         working-directory: aktual-v10-edge/qa/limited-edition
         run: node test-d1.mjs
