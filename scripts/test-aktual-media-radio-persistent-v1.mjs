@@ -44,6 +44,20 @@ if(!engine.includes("'mediaSession' in navigator")) failures.push('engine: Media
 if(!engine.includes("navigator.mediaSession.setActionHandler(action, handler)")) failures.push('engine: Media Session action-handler bridge missing');
 if(!engine.includes("safeSet('play'")) failures.push('engine: OS play handler missing');
 if(!engine.includes("safeSet('pause'")) failures.push('engine: OS pause handler missing');
+// Only explicit links to a known station request autoplay. Browser policy fallback remains intact.
+const linkGate=engine.match(/const request = new URLSearchParams\(location.search\);[\s\S]*?radio\.play\(\);\s*\}/)?.[0];
+if(!linkGate) failures.push('engine: explicit station autoplay gate missing');
+else {
+  const run=new Function('location','stationIndexById','radio',linkGate);
+  for(const [search,expected] of [['?station=synthwave-energy&autoplay=1',1],['?station=usa-rock&autoplay=1',1],['?station=invalid&autoplay=1',0],['?station=synthwave-energy',0],['?autoplay=1',0],['?station=synthwave-energy&autoplay=0',0]]) {
+    let played=0;
+    run({search},id=>['synthwave-energy','usa-rock'].indexOf(id),{play:()=>played++});
+    if(played!==expected) failures.push('engine: unexpected autoplay for '+search);
+  }
+}
+if(!engine.includes("err.name === 'NotAllowedError'")) failures.push('engine: autoplay policy fallback missing');
+if(!player.includes('aktual-radio-player-v1.js?v=20261224-station-autoplay-v1')) failures.push('player: updated cache version missing');
+
 if(!engine.includes("type: 'STATE'")) failures.push('engine: state broadcast missing');
 if(!floatJs.includes("new BroadcastChannel('aktual-media-radio-v1')")) failures.push('float: BroadcastChannel missing');
 if(!floatJs.includes("window.open(url,'aktual-media-radio-player'")) failures.push('float: named persistent popup missing');
