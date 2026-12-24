@@ -83,7 +83,7 @@ assert.equal(res.status,404)
 assert.doesNotMatch(invalid,/am-edition-promo/)
 assetStatus=200
 const [qr,qh]=await request('/aktual/limited-edition-quiz/')
-assert.equal(qr.status,200);assert.match(qh,/Not quite. Try again!/);assert.match(qh,/application.showModal/);assert.match(qh,/readonly value="test@example.invalid"/);assert.match(qh,/Registration not yet open/);assert.doesNotMatch(qh,/fetch\(|localStorage|mailto:/);assert.equal(qr.headers.get('x-robots-tag'),'noindex, nofollow');assert.match(qr.headers.get('content-security-policy'),/connect-src 'none'/)
+assert.equal(qr.status,200);assert.match(qh,/Not quite. Try again!/);assert.match(qh,/href="#application" data-answer="8"/);assert.match(qh,/entry-panel:target\{display:block;position:fixed/);assert.equal([...qh.matchAll(/href="#retry" data-answer=/g)].length,3);assert.match(qh,/wrong-feedback:target\{display:block\}/);assert.match(qh,/readonly value="test@example.invalid"/);assert.match(qh,/Send application — not open/);assert.doesNotMatch(qh,/fetch\(|localStorage|mailto:/);assert.equal(qr.headers.get('x-robots-tag'),'noindex, nofollow');assert.match(qr.headers.get('content-security-policy'),/connect-src 'none'/)
 const [post]=await request('/aktual/limited-edition-quiz/','POST');assert.equal(post.status,405)
 console.log('PASS 202/202 central + edition worker.fetch routes with simulated CF bindings; expiry, absence, fallbacks and unrelated pages checked')
 
