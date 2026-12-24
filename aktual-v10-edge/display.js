@@ -34,6 +34,19 @@ function popupCampaignArticle(a,oldTarget){
  }
  return {...a,body,sources:[...new Set(a.sources.map(source=>source===oldTarget?radioPopupTarget:source))]}
 }
+const busRadioArticle='/aktual/priopcenja/aktual-on-the-road-gnk-asg-explores-a-mobile-radio-tv-and-beverage-campa-008998e0c9f9/'
+function popupBusArticle(a){
+ if(a.url!==busRadioArticle||a.portal!=='Aktual Media'||a.type!=='Priopćenje'||a.section!=='Ostalo'||a.country!=='sad'||a.lang!=='en'||!Array.isArray(a.sources)||!a.sources.includes('https://gnk-asg.hr/aktual/radioaktual'))return a
+ const stationNames=[['Synthwave','synthwave-energy'],['Classic Rock','usa-rock'],['Top Hits','usa-hits'],['Lo-Fi','lofi-lounge'],['Country','usa-country-roots'],['Jazz','usa-jazz-soul']]
+ const former=stationNames.map(([name,id])=>[name,'https://gnk-asg.hr/radio/player/?lang=en&station='+id])
+ const intro='Each station can already be accessed through its own online player. Open the player and start listening:'
+ const lines=a.body.split('\n'),expected=former.map(([name,url])=>name+': '+url)
+ // Only the exact existing approved campaign's complete list and instructions.
+ if(!lines.some(line=>line.endsWith(intro))||!expected.every(line=>lines.filter(value=>value.trim()===line).length===1))return a
+ const byLine=new Map(former.map(([name,url])=>[name+': '+url,name+': '+radioPopupTarget])),oldUrls=new Set(former.map(([,url])=>url))
+ const body=lines.map(line=>byLine.has(line.trim())?line.replace(line.trim(),byLine.get(line.trim())):line.endsWith(intro)?line.replace(intro,'Open the Aktual Radio menu, choose one of the six stations below, then start listening when ready. Each link opens the same station menu:'):line).join('\n')
+ return {...a,body,sources:[...new Set(a.sources.map(source=>oldUrls.has(source)?radioPopupTarget:source))]}
+}
 function stationHeroCta(target,en){
  return '<a data-station-hero-cta rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;margin:12px 0;padding:14px 18px;background:#7527ac;color:#fff;border:2px solid #dcb4ff;border-radius:12px;font:700 clamp(19px,4vw,25px)/1.2 system-ui;text-decoration:underline;text-align:center;outline-offset:4px" href="'+e(target)+'">'+(en?'OPEN RADIO':'OTVORI RADIO')+'</a>'
 }
@@ -46,7 +59,7 @@ export function block(list){
 export function article(a,list){
  const oldStationTarget=formerStationTarget(a)
  const stationTarget=oldStationTarget?radioPopupTarget:null
- a={...popupCampaignArticle(a,oldStationTarget),brand:branding(a)}
+ a={...popupBusArticle(popupCampaignArticle(a,oldStationTarget)),brand:branding(a)}
  const radioPromo=!stationTarget&&isRadioPromo(a)
  const url=host+a.url,c=editions[a.country],edition=host+root+'?country='+encodeURIComponent(a.country)+(a.lang==='en'&&c.lang!=='en'?'&lang=en':'')
  const articleHome=a.home==='gnk-aktual'?root:root+a.home
