@@ -69,6 +69,17 @@ function mdToHtml(md){
   flushPara();flushList();flushTable(); return out.join('\n');
 }
 function splitTitle(text){const lines=text.replace(/\r/g,'').split('\n');const title=(lines.shift()||'').replace(/^#\s*/,'').trim();return [title,lines.join('\n').trim()];}
+const EN_DESCRIPTION_BY_SLUG = Object.freeze({
+  "antimicrobial-resistance-silent-pandemic": "How antibiotic resistance makes common infections harder to treat, and why surveillance, prevention and careful antibiotic use matter.",
+  "critical-infrastructure-cybersecurity": "How power, water and health services can strengthen digital resilience through continuity planning and better oversight of suppliers.",
+  "critical-minerals-energy-transition-geopolitics": "Why concentrated mining and refining create supply risks for clean energy, and what recycling and diversification can realistically change.",
+  "demographic-reshuffling-global-economy": "How ageing, migration and changing workforces are reshaping pension systems, labour markets and the balance of global economic power.",
+  "end-cheap-globalization-supply-chains": "Why firms are diversifying suppliers and moving some production closer to customers, and what that means for costs and resilience.",
+  "global-debt-two-decades-cheap-money": "Why public debt grew through successive crises, how refinancing costs vary across countries, and what limits the policy response.",
+  "global-food-security-ten-billion": "How climate pressures, trade, agricultural innovation and food waste shape the challenge of feeding a growing population.",
+  "global-water-scarcity-next-crisis": "Why freshwater shortages threaten agriculture, cities and industry, and where better water management can reduce exposure.",
+  "space-economy-private-capital-orbit": "How private investment is reshaping launch services, satellites and the wider space economy, and what still limits growth."
+});
 function descFrom(body){for(const b of body.split(/\n\s*\n/)){let s=b.replace(/[#*_>`\[\]()]/g,' ').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();if(s.length>80)return s.length>205?s.slice(0,202).replace(/\s+\S*$/,'')+'…':s;}return ''}
 
 function pageFor(t,lang){
@@ -80,7 +91,7 @@ function pageFor(t,lang){
     const fn=base+'.webp';
     return '@@FIG:'+fn+'|'+(alt||'').replace(/[|@]/g,' ')+'|'+(cap||'').replace(/[|@]/g,' ')+'@@';
   });
-  const desc=descFrom(body);
+  const desc = (isHr ? undefined : EN_DESCRIPTION_BY_SLUG[t.enSlug]) ?? descFrom(body);
   const slug=isHr?t.hrSlug:t.enSlug;
   const altSlug=isHr?t.enSlug:t.hrSlug;
   const route=isHr?`/objave/${slug}/`:`/en/publications/${slug}/`;
