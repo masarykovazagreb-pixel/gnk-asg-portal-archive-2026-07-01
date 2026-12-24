@@ -170,7 +170,13 @@ export async function handleImageProxy(request, env, ctx) {
   // Authorization failures, rate limits and other upstream errors keep the
   // existing gateway-error semantics; never invent replacement imagery.
   if (!upstream.ok) {
-    const status = upstream.status === 404 || upstream.status === 410 ? upstream.status : 502;
+    let finalTarget;
+    try { finalTarget = new URL(upstream.url || target.href); } catch {}
+    const trustedFinalTarget = finalTarget?.protocol === 'https:' && !finalTarget.username &&
+      !finalTarget.password && (!finalTarget.port || finalTarget.port === '443') &&
+      ALLOWED_HOSTS.has(finalTarget.hostname.toLowerCase());
+    const status = trustedFinalTarget && (upstream.status === 404 || upstream.status === 410)
+      ? upstream.status : 502;
     return json({ ok: false, error: 'upstream_status', status: upstream.status }, status);
   }
 

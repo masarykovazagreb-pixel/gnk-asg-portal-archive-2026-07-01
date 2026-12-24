@@ -211,6 +211,29 @@ try {
     check(response.headers.get('cache-control') === 'no-store', 'nestala slika ne smije u pozitivan keš');
     check(calls === 1, '404/410 ne smiju pokrenuti dodatni dohvat');
   }
+  // A missing response after an untrusted redirect is not a trusted 404/410.
+  // Keep the original gateway error unless the final HTTPS host is allowed.
+  for (const status of [404, 410]) {
+    for (const [finalUrl, expected] of [
+      ['https://ichef.bbci.co.uk/photo.jpg', status],
+      ['https://evil.example.com/photo.jpg', 502],
+      ['http://i.guim.co.uk/photo.jpg', 502],
+      ['https://u:p@i.guim.co.uk/photo.jpg', 502],
+      ['https://i.guim.co.uk:8443/photo.jpg', 502],
+    ]) {
+      globalThis.fetch = async () => {
+        const moved = new Response('nope', { status });
+        Object.defineProperty(moved, 'url', { value: finalUrl });
+        return moved;
+      };
+      response = await handleImageProxy(
+        new Request(workerUrl(IMAGE_PROXY_PATH, '?u=https%3A%2F%2Fi.guim.co.uk%2Fa.jpg')),
+        {}, ctx
+      );
+      check(response?.status === expected, `konačna adresa ${finalUrl}: očekivan status ${expected}`);
+      check(response.headers.get('cache-control') === 'no-store', 'nestali ili nedopušteni odgovor ne smije u pozitivan keš');
+    }
+  }
   for (const status of [403, 429, 503]) {
     let calls = 0;
     globalThis.fetch = async () => { calls += 1; return new Response('busy', { status }); };
