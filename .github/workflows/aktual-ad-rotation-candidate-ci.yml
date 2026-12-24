@@ -1,10 +1,14 @@
 name: Aktual free rotation candidate CI
 on:
   pull_request:
-    branches: [isolated/aktual-v10-edge]
+    branches: [isolated/aktual-v10-edge, fix/aktual-ad-rotation-pilot-20261225]
     paths:
       - 'aktual-v10-edge/edition-rotation.js'
       - 'aktual-v10-edge/edition-rotation.test.mjs'
+      - 'aktual-v10-edge/global-edition-rotation.js'
+      - 'aktual-v10-edge/global-edition-rotation.test.mjs'
+      - 'aktual-v10-edge/global-native-fixture.mjs'
+      - 'aktual-v10-edge/global-native.test.mjs'
       - 'aktual-v10-edge/worker.js'
       - 'aktual-v10-edge/assets/desk-v3.js'
       - '.github/workflows/aktual-ad-rotation-candidate-ci.yml'
@@ -23,3 +27,8 @@ jobs:
       - run: node --check aktual-v10-edge/worker.js
       - run: node --check aktual-v10-edge/assets/desk-v3.js
       - run: node aktual-v10-edge/edition-rotation.test.mjs
+      - run: node aktual-v10-edge/global-edition-rotation.test.mjs
+      - run: npm ci --no-fund --no-audit --ignore-scripts
+        working-directory: aktual-v10-edge
+      - run: node global-native.test.mjs
+        working-directory: aktual-v10-edge

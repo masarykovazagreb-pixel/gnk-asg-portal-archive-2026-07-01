@@ -12,6 +12,8 @@ import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
 import {renderRotation} from './edition-rotation.js'
+import {prepareGlobalRotation,renderGlobalRotation} from './global-edition-rotation.js'
+const globalRotationPlan=prepareGlobalRotation(editionsLive,pages)
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 async function countryLive(u,env){
@@ -249,7 +251,8 @@ async function serve(request,env){
     const rows=enabled?await press().list():[]
     const desk=enabled?selectDesk(rows,local,q.get('lang')==='en',edition):[]
     const promotionalNotice=(key===root||edition&&Object.hasOwn(editionsLive,slug))?editionPromo(false,rows):''
-    const rotationNotice=edition?renderRotation({target:slug,lang:q.get('lang'),rows,editions:editionsLive,pages,existingPromo:!!promotionalNotice}):''
+    const rotationInput={target:slug,lang:q.get('lang'),rows,existingPromo:!!promotionalNotice}
+    const rotationNotice=edition?(globalRotationPlan?renderGlobalRotation({...rotationInput,plan:globalRotationPlan}):renderRotation({...rotationInput,editions:editionsLive,pages})):''
     if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
     const {city,tz}=cityInfo(local)
     return new HTMLRewriter().on('head',{element(el){
