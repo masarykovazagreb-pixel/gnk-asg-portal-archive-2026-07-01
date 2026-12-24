@@ -1,4 +1,5 @@
 import { enforceRequiredSignature } from './email-signature-contract-v1.js';
+import { registerCampaignReceipt, campaignReceiptReply } from './limited-edition-application-v1.js';
 
 export const VERSION = 'GNK_ASG_CLOUDFLARE_AI_AUTO_REPLY_V2_20260703';
 
@@ -363,26 +364,6 @@ function limitedEditionApplication(subject, message) {
     /^APPLICATION FOR LIMITED EDITION 2027$/i.test(clean(subject));
 }
 
-function limitedEditionName(body) {
-  const fields = [...String(body || '').matchAll(/^[ \t]*(?:Full name|Ime i prezime)[ \t]*:[ \t]*([^\r\n]*)$/gim)];
-  if (fields.length !== 1) return '';
-  const name = clean(fields[0][1]).replace(/[ \t]+/g, ' ');
-  return name.length <= 80 && /^[\p{L}\p{M}][\p{L}\p{M}'’.-]*(?: [\p{L}\p{M}][\p{L}\p{M}'’.-]*){1,5}$/u.test(name) ? name : '';
-}
-
-function limitedEditionReply(body, name, language) {
-  const test = /^(?:INTERNAL (?:QA )?TEST|TEST ONLY)\b/im.test(body);
-  // English is the official form language; other supported body languages
-  // can be handled without guessing a person's gender or repeating PII.
-  const englishForm = /^[ \t]*Full name[ \t]*:/im.test(body);
-  const hr = !englishForm && (language === 'hr' || language === 'sr');
-  const de = !englishForm && language === 'de';
-  const named = name ? ` ${name}` : '';
-  if (hr) return { language: 'hr', body: `Pozdrav${named},\n\nHvala na interesu za GNK ASG Limited Edition 2027. Vaša je poruka zaprimljena. ${test ? 'Vaša je poruka označena kao interni test. ' : ''}Ova automatska potvrda ne potvrđuje pravo na paket, rezervaciju niti dostavu.\n\nMolimo pratite službenu objavu i pravila na https://gnk-asg.hr/aktual/. Ako prijave još nisu otvorene, pričekajte službenu obavijest. Referentni broj i osobne podatke čuvajte privatnima; ne objavljujte ih na društvenim mrežama.\n\nSrdačan pozdrav` };
-  if (de) return { language: 'de', body: `Guten Tag${named},\n\nVielen Dank für Ihr Interesse an GNK ASG Limited Edition 2027. Ihre Nachricht wurde empfangen. ${test ? 'Ihre Nachricht ist als interner Test gekennzeichnet. ' : ''}Diese automatische Bestätigung ist keine Zusage zur Teilnahme, Reservierung oder Lieferung eines Pakets.\n\nBitte beachten Sie die offizielle Ankündigung und Teilnahmebedingungen unter https://gnk-asg.hr/aktual/. Falls die Anmeldung noch nicht geöffnet ist, warten Sie bitte auf die offizielle Mitteilung. Halten Sie Ihre Referenznummer und persönlichen Daten vertraulich.\n\nMit freundlichen Grüßen` };
-  return { language: 'en', body: `Hello${named},\n\nThank you for your interest in GNK ASG Limited Edition 2027. Your email has been received. ${test ? 'Your message is marked as an internal test. ' : ''}This automated acknowledgement does not confirm eligibility, reserve a gift pack or arrange delivery.\n\nPlease follow the official campaign announcement and published rules at https://gnk-asg.hr/aktual/. If registration has not opened yet, please wait for the official notice. Keep your reference number and personal details private; do not post them on social media.\n\nKind regards` };
-}
-
 function deterministicReply({ subject, body, name, language, unit }) {
   const topic = `${subject}\n${body}`;
   const sensitiveBusiness = sensitiveBusinessRequest(topic);
@@ -512,7 +493,7 @@ function buildPayload(payload, reply, subject, references, signature, model) {
   return { ...signed, html: wrappedHtml, bodyHtml: wrappedHtml };
 }
 
-async function personalize(payload, message, rawTextPromise, env) {
+async function personalize(payload, message, rawTextPromise, env, inboundCampaign) {
   if (!isAutomaticReply(payload, message)) return payload;
   if (/^(1|true|yes|on)$/i.test(clean(env?.AI_AUTO_REPLY_DISABLED))) return payload;
 
@@ -522,15 +503,28 @@ async function personalize(payload, message, rawTextPromise, env) {
     const raw = await rawTextPromise.catch(() => '');
     const body = incomingBody(raw, subject);
     const campaign = limitedEditionApplication(subject, message);
-    const name = campaign ? limitedEditionName(body) : signatureName(body, from);
+    const name = campaign ? '' : signatureName(body, from);
     const language = detectLanguage(`${subject}\n${body}`);
     const operatorIntent = operatorAccessIntent(subject, body);
     const sensitive = sensitiveBusinessRequest(`${subject}\n${body}`);
     const unit = unitName(message, payload);
     const references = exactReferences(payload);
     const signature = signatureParts(payload);
+    if (campaign) {
+      const receipt = payloadHeader(payload, 'X-GNK-ASG-Receipt');
+      const secondReceipt = payloadHeader(payload, 'X-GNK-ASG-Reference');
+      const replyRecipients = addressList(payload?.to || payload?.recipient || payload?.recipients);
+      const cached = inboundCampaign?.reference === receipt && receipt === secondReceipt &&
+        JSON.stringify(inboundCampaign?.replyRecipients) === JSON.stringify(replyRecipients) ? inboundCampaign.result : null;
+      const result = cached ? await cached : await registerCampaignReceipt({
+        body, sender: address(message?.from), headerSender: address(messageHeader(message, 'from')),
+        replyRecipients,
+        reference: receipt, secondReference: secondReceipt,
+        messageId: messageHeader(message, 'message-id'), sensitive, env
+      });
+      return buildPayload(payload, campaignReceiptReply(result, body, language), subject, references, signature, 'deterministic-campaign-receipt');
+    }
     if (sensitive) return buildPayload(payload, deterministicReply({ subject, body, name, language, unit }), subject, references, signature, 'deterministic-fallback');
-    if (campaign) return buildPayload(payload, limitedEditionReply(body, name, language), subject, references, signature, 'deterministic-campaign-ack');
     const prompt = [
       `UNIT: ${unit}`,
       `SENDER: ${from || 'not provided'}`,
@@ -570,8 +564,31 @@ async function personalize(payload, message, rawTextPromise, env) {
 
 export function prepareAiAutoReply(message, env) {
   const split = splitMessage(message);
+  // Private registration is independent of permission to send an auto-reply.
+  // The trusted receipt comes from the inbound handler (not raw message headers).
+  let inboundCampaign = null;
+  async function registerInboundApplication({ reference, replyTo }) {
+    const subject = decodeMimeWords(messageHeader(split.message, 'subject'));
+    if (!limitedEditionApplication(subject, split.message)) return { applicable: false };
+    const replyRecipients = addressList(replyTo);
+    if (!inboundCampaign) {
+      const result = (async () => {
+        const raw = await split.rawText.catch(() => '');
+        const body = incomingBody(raw, subject);
+        return registerCampaignReceipt({
+          body, sender: address(split.message?.from), headerSender: address(messageHeader(split.message, 'from')),
+          replyRecipients, reference, secondReference: reference,
+          messageId: messageHeader(split.message, 'message-id'), sensitive: sensitiveBusinessRequest(`${subject}\n${body}`), env
+        });
+      })();
+      inboundCampaign = { reference, replyRecipients, result };
+    }
+    const registered = await inboundCampaign.result;
+    // Do not export personal fields from the registration callback.
+    return { applicable: true, enabled: registered.enabled, stored: registered.stored, duplicate: registered.duplicate };
+  }
   const binding = env?.EMAIL;
-  if (!binding?.send) return { message: split.message, env };
+  if (!binding?.send) return { message: split.message, env, registerInboundApplication };
 
   const wrapped = Object.create(env || null);
   Object.defineProperty(wrapped, 'EMAIL', {
@@ -581,7 +598,7 @@ export function prepareAiAutoReply(message, env) {
       send: async (payload) => {
         let toSend = payload;
         try {
-          const personalized = await personalize(payload, split.message, split.rawText, wrapped);
+          const personalized = await personalize(payload, split.message, split.rawText, wrapped, inboundCampaign);
           if (personalized && personalized.to && personalized.from) toSend = personalized;
         } catch (error) {
           console.error('personalize-call-failed', error);
@@ -590,7 +607,7 @@ export function prepareAiAutoReply(message, env) {
       }
     }
   });
-  return { message: split.message, env: wrapped };
+  return { message: split.message, env: wrapped, registerInboundApplication };
 }
 
 export const __test = {
