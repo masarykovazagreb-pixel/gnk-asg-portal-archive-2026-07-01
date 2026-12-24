@@ -111,8 +111,10 @@ export function registerZagrebArchive(channel, directory, have) {
     }
     const html = readFileSync(page, 'utf8');
     const {item} = parsePage(html, channel, slug);
+    let upstream;
+    try { upstream = new URL(item?.url); } catch {}
     if (!item || !Number.isFinite(Date.parse(item.date)) ||
-        !/^https?:\/\//i.test(item.url) ||
+        !upstream || upstream.protocol !== 'https:' || upstream.username || upstream.password ||
         !html.includes(`<link rel="canonical" href="https://gnk-asg.hr/kanal/zagreb/clanak/${slug}/">`) ||
         fields.some(key => typeof row[key] !== 'string' || row[key] !== item[key])) {
       throw Error(`Evidencija ne odgovara izvornoj stranici arhive: ${slug}`);
