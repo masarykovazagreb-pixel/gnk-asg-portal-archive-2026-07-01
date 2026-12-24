@@ -3,6 +3,7 @@
  const {city,zone,country}=script.dataset
  const en=new URLSearchParams(location.search).get('lang')==='en'
  const panel=document.querySelector('.am-own')
+ const promo=document.querySelector('.am-edition-promo')
  let mounted=false,attempts=0
  function mount(){
   if(mounted)return
@@ -37,6 +38,7 @@
     },7000)
    }
   }
+  if(promo)local.before(promo)
   async function forecast(){
    const out=local.querySelector('.am-temperatures')
    try{
