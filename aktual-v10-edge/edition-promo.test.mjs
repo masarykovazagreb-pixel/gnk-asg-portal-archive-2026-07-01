@@ -56,6 +56,8 @@ for(const path of [...routes,'/aktual/']){
  assert.equal(cards.length,1,path)
  const card=cards[0][0]
  assert.match(card,/lang="en"/)
+ assert.match(card,/href="https:\/\/gnk-asg\.hr\/aktual\/\?radio=1">Open Aktual Radio<\/a>/)
+ assert.doesNotMatch(card,/\/radio\/player\/|Listen to Aktual Radio/)
  assert.ok(card.includes(guide.url),path)
  assert.equal([...card.matchAll(/<a /g)].length,5,path)
  assert.match(card,/Explore Adria Aktual TV · planned 2027/);assert.match(card,/Registration is not open yet/);assert.match(card,/href="\/aktual\/limited-edition-quiz\/"/)

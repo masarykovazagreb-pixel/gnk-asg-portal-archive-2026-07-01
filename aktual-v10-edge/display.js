@@ -14,14 +14,28 @@ const stationCampaigns=new Map([
  ["/aktual/priopcenja/country-glazba-s-folk-i-country-korijenima-7637a63b3b5b/", "usa-country-roots"],
  ["/aktual/priopcenja/jazz-od-glazbenog-predaha-do-soul-ugodjaja-6c7c4cedab58/", "usa-jazz-soul"],
 ])
-export function stationHeroTarget(a){
+const radioPopupTarget='https://gnk-asg.hr/aktual/?radio=1'
+function formerStationTarget(a){
  const id=stationCampaigns.get(a.url)
  if(!id||a.portal!=='Aktual Radio'||a.type!=='Priopćenje'||a.section!=='Kultura'||!['hr','en'].includes(a.lang)||!Array.isArray(a.sources))return null
  const target='https://gnk-asg.hr/radio/player/?lang='+a.lang+'&station='+id
  return a.sources.includes(target)?target:null
 }
+export function stationHeroTarget(a){return formerStationTarget(a)?radioPopupTarget:null}
+function popupCampaignArticle(a,oldTarget){
+ if(!oldTarget)return a
+ const stationNames=new Map([['synthwave-energy','Synthwave'],['usa-rock','Classic Rock'],['usa-hits','Top Hits'],['lofi-lounge','Lo-Fi'],['usa-country-roots','Country'],['usa-jazz-soul','Jazz']])
+ const name=stationNames.get(stationCampaigns.get(a.url))
+ let body=a.body.split('\n').map(line=>line.trim()===oldTarget?line.replace(oldTarget,radioPopupTarget):line).join('\n')
+ if(a.lang==='hr'){
+  body=body.replace('Poslušajte naš Aktual Radio – otvorite '+name+' izravno na poveznici:','Otvorite naš Aktual Radio i u izborniku odaberite '+name+':')
+  body=body.replace('Otvorite izravnu poveznicu. Ako se reprodukcija ne pokrene automatski u vašem pregledniku, pritisnite gumb za pokretanje radija i prilagodite glasnoću. Dostupnost vanjskog prijenosa može varirati.','Otvorite Aktual Radio, odaberite željenu postaju i sami pokrenite slušanje. Dostupnost vanjskog prijenosa može varirati.')
+  if(name==='Jazz')body=body.replace('Fokus postaje je jazz i soul; možete je otvoriti izravno, bez traženja u popisu drugih postaja.','Fokus postaje je jazz i soul; odaberite je u zajedničkom izborniku postaja.')
+ }
+ return {...a,body,sources:[...new Set(a.sources.map(source=>source===oldTarget?radioPopupTarget:source))]}
+}
 function stationHeroCta(target,en){
- return '<a data-station-hero-cta rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;margin:12px 0;padding:14px 18px;background:#7527ac;color:#fff;border:2px solid #dcb4ff;border-radius:12px;font:700 clamp(19px,4vw,25px)/1.2 system-ui;text-decoration:underline;text-align:center;outline-offset:4px" href="'+e(target)+'">'+(en?'▶ PLAY HERE':'▶ POSLUŠAJTE OVDJE')+'</a>'
+ return '<a data-station-hero-cta rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;margin:12px 0;padding:14px 18px;background:#7527ac;color:#fff;border:2px solid #dcb4ff;border-radius:12px;font:700 clamp(19px,4vw,25px)/1.2 system-ui;text-decoration:underline;text-align:center;outline-offset:4px" href="'+e(target)+'">'+(en?'OPEN RADIO':'OTVORI RADIO')+'</a>'
 }
 export function links(list){
  return list.map(a=>`<li style="margin:12px 0"><a lang="${e(a.lang)}" style="color:inherit" href="${e(a.url)}">${a.urgent?'🔴 ':a.featured?'★ ':''}${e(a.title)}</a> · ${e(a.type)} / ${e(a.section)}</li>`).join('')
@@ -30,8 +44,9 @@ export function block(list){
  return list.length?`<section style="background:#131722;color:#f8f6f1;padding:20px 6%;font:17px/1.5 system-ui"><h2>Aktual Media</h2><div data-am-related style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:12px 0">${list.slice(0,20).map(a=>`<a lang="${e(a.lang)}" href="${e(a.url)}" style="color:inherit;background:#202737;border-radius:12px;overflow:hidden;text-decoration:none"><img loading="lazy" src="${e(a.images[0].path)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><small style="display:block;padding:12px 14px 0;color:#ffabb2">Aktual Media · ${e(a.type)} · ${e(a.section)}</small><strong style="display:block;padding:6px 14px 16px;line-height:1.3">${e(a.title)}</strong></a>`).join('')}</div><a href="/aktual/arhiva/" style="color:#ffabb2">Arhiva →</a></section>`:''
 }
 export function article(a,list){
- a={...a,brand:branding(a)}
- const stationTarget=stationHeroTarget(a)
+ const oldStationTarget=formerStationTarget(a)
+ const stationTarget=oldStationTarget?radioPopupTarget:null
+ a={...popupCampaignArticle(a,oldStationTarget),brand:branding(a)}
  const radioPromo=!stationTarget&&isRadioPromo(a)
  const url=host+a.url,c=editions[a.country],edition=host+root+'?country='+encodeURIComponent(a.country)+(a.lang==='en'&&c.lang!=='en'?'&lang=en':'')
  const articleHome=a.home==='gnk-aktual'?root:root+a.home
