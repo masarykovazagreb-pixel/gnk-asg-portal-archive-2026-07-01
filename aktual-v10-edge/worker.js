@@ -85,6 +85,14 @@ async function serve(request,env){
     if(row&&english(JSON.parse(row)))return enPage(JSON.parse(row),await press().list())
     return new Response(null,{status:404})
   }
+  if(p==='limited-edition-quiz/') {
+    const form=await asset('/limited-edition-quiz.html','text/html;charset=utf-8','no-store')
+    const h=new Headers(form.headers)
+    h.set('x-robots-tag','noindex, nofollow')
+    h.set('referrer-policy','no-referrer')
+    h.set('content-security-policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+    return new Response(form.body,{status:form.status,headers:h})
+  }
   if(p==='izdanja.json')return asset('/izdanja.json','application/json')
   if(p.startsWith('komentari/')&&p.endsWith('/slika-1/')){
     const prior=oldPhotos.find(a=>a.url===path.slice(0,-8))
@@ -264,3 +272,4 @@ async function serve(request,env){
   return new Response(null,{status:404})
 }
 export default {async fetch(req,env){const response=await serve(req,env);return req.method==='HEAD'?new Response(null,response):response}}
+
