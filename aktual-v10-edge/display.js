@@ -5,6 +5,24 @@ import {english,oldPhotos} from './world.js'
 import {branding} from './branding.js'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
+// Only the six approved own station campaign records may render this hero CTA.
+const stationCampaigns=new Map([
+ ["/aktual/priopcenja/synthwave-za-vecer-uz-retro-elektroniku-9013683f42f7/", "synthwave-energy"],
+ ["/aktual/priopcenja/classic-rock-gitaristicki-zvuk-na-aktual-radiju-fcf469921fdf/", "usa-rock"],
+ ["/aktual/priopcenja/top-hits-pop-izbor-za-svakodnevne-trenutke-2d47121f79c0/", "usa-hits"],
+ ["/aktual/priopcenja/lo-fi-za-mirniji-ritam-rada-i-odmora-6fd200af86eb/", "lofi-lounge"],
+ ["/aktual/priopcenja/country-glazba-s-folk-i-country-korijenima-7637a63b3b5b/", "usa-country-roots"],
+ ["/aktual/priopcenja/jazz-od-glazbenog-predaha-do-soul-ugodjaja-6c7c4cedab58/", "usa-jazz-soul"],
+])
+export function stationHeroTarget(a){
+ const id=stationCampaigns.get(a.url)
+ if(!id||a.portal!=='Aktual Radio'||a.type!=='Priopćenje'||a.section!=='Kultura'||!['hr','en'].includes(a.lang)||!Array.isArray(a.sources))return null
+ const target='https://gnk-asg.hr/radio/player/?lang='+a.lang+'&station='+id
+ return a.sources.includes(target)?target:null
+}
+function stationHeroCta(target,en){
+ return '<a data-station-hero-cta rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;margin:12px 0;padding:14px 18px;background:#7527ac;color:#fff;border:2px solid #dcb4ff;border-radius:12px;font:700 clamp(19px,4vw,25px)/1.2 system-ui;text-decoration:underline;text-align:center;outline-offset:4px" href="'+e(target)+'">'+(en?'▶ PLAY HERE':'▶ POSLUŠAJTE OVDJE')+'</a>'
+}
 export function links(list){
  return list.map(a=>`<li style="margin:12px 0"><a lang="${e(a.lang)}" style="color:inherit" href="${e(a.url)}">${a.urgent?'🔴 ':a.featured?'★ ':''}${e(a.title)}</a> · ${e(a.type)} / ${e(a.section)}</li>`).join('')
 }
@@ -13,7 +31,8 @@ export function block(list){
 }
 export function article(a,list){
  a={...a,brand:branding(a)}
- const radioPromo=isRadioPromo(a)
+ const stationTarget=stationHeroTarget(a)
+ const radioPromo=!stationTarget&&isRadioPromo(a)
  const url=host+a.url,c=editions[a.country],edition=host+root+'?country='+encodeURIComponent(a.country)+(a.lang==='en'&&c.lang!=='en'?'&lang=en':'')
  const articleHome=a.home==='gnk-aktual'?root:root+a.home
  const articleHomeLabel=a.home==='gnk-aktual'?'Aktual Media':a.portal
@@ -27,7 +46,7 @@ export function article(a,list){
 <nav><a href="${e(articleHome)}">${e(articleHomeLabel)}</a> / <a href="${e(edition)}">${e(c.name)}</a> / <a href="/aktual/${a.route}">${e(a.section)}</a></nav>
 <article>${english(a)?'<a href="'+a.url+'en/" lang="en">English brief ↗</a>':''}<h1>${e(a.title)}</h1><h2>${e(a.subtitle)}</h2><b>${a.type}</b> · ${e(a.author)} · <time datetime="${a.date}">${new Date(a.date).toLocaleString('hr-HR',{timeZone:'Europe/Zagreb'})} Zagreb</time>
 ${a.ai?'<aside>Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.</aside>':''}
-${a.images.map((i,n)=>`<figure><a href="${radioPromo&&n===0?promoTarget:a.url+'slika-'+(n+1)+'/'}"${radioPromo&&n===0?(a.lang==='en'?' aria-label="Click here to listen"':' aria-label="Klikni ovdje i slušaj radio"'):''}><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a><figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">Slika ${n+1} ↗</a></figcaption>${radioPromo&&n===0?renderRadioPromoCta(a.lang==='en'):''}</figure>`).join('')}
+${a.images.map((i,n)=>`<figure><a href="${radioPromo&&n===0?promoTarget:a.url+'slika-'+(n+1)+'/'}"${radioPromo&&n===0?(a.lang==='en'?' aria-label="Click here to listen"':' aria-label="Klikni ovdje i slušaj radio"'):''}><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a>${stationTarget&&n===0?stationHeroCta(stationTarget,a.lang==='en'):''}<figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">Slika ${n+1} ↗</a></figcaption>${radioPromo&&n===0?renderRadioPromoCta(a.lang==='en'):''}</figure>`).join('')}
 ${renderBodyLinks(a.body,e)}
 ${a.sources.length?'<h3>Izvori</h3>'+a.sources.map(s=>'<a rel="noopener noreferrer" href="'+e(s)+'">'+e(new URL(s).hostname)+'</a>').join(' · '):''}
 ${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">Arhiva</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
