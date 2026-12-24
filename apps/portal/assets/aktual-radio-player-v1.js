@@ -8,7 +8,9 @@
 (() => {
   'use strict';
 
-  const isEn = () => (document.documentElement.lang || '').toLowerCase().startsWith('en') || /\/en\//.test(location.pathname) || new URLSearchParams(location.search).get('lang') === 'en';
+  const isSr = () => location.pathname.replace(/\/$/, '') === '/radio/player' && new URLSearchParams(location.search).get('lang') === 'sr';
+  const isEn = () => !isSr() && ((document.documentElement.lang || '').toLowerCase().startsWith('en') || /\/en\//.test(location.pathname) || new URLSearchParams(location.search).get('lang') === 'en');
+  const localize = (en, hr, sr = hr) => isSr() ? sr : isEn() ? en : hr;
 
   // Third-party public audio streams; track metadata is not asserted unless supplied by the stream.
   // The first station is the one that opens by default.
@@ -20,6 +22,7 @@
       nameEn: 'AKTUAL MEDIA Synthwave & Retro Tech',
       taglineHr: 'Elektronski retro synth i dinamični cyber ritmovi',
       taglineEn: 'Electronic retro synth and dynamic cyber beats',
+      taglineSr: 'Elektronski retro-sint i dinamični sajber ritmovi',
       streamUrl: 'https://ice1.somafm.com/beatblender-128-mp3',
       fallbackStream: 'https://ice2.somafm.com/lush-128-mp3',
       genre: 'Synthwave / Retrowave / Cyberpunk',
@@ -32,6 +35,7 @@
       nameEn: 'AKTUAL MEDIA RADIO USA · Rock',
       taglineHr: 'Američki rock — album rock i klasici sa Zapadne obale',
       taglineEn: 'American rock — album rock and West Coast classics',
+      taglineSr: 'Američki rok – albumski rok i klasici sa zapadne obale',
       streamUrl: 'https://ice5.somafm.com/seventies-128-mp3', // SomaFM Left Coast 70s
       fallbackStream: 'https://ice6.somafm.com/seventies-128-mp3',
       genre: 'USA Rock / Classic Rock',
@@ -44,6 +48,7 @@
       nameEn: 'AKTUAL MEDIA USA Top Hits',
       taglineHr: 'Američki pop i moderni groove hitovi',
       taglineEn: 'American pop and modern groove hits',
+      taglineSr: 'Američki pop i moderni gruv hitovi',
       streamUrl: 'https://stream.zeno.fm/f3wvbbqmdg8uv', // Free public icecast MP3 stream
       fallbackStream: 'https://ice1.somafm.com/groovesalad-128-mp3',
       genre: 'USA Pop / Indie',
@@ -56,6 +61,7 @@
       nameEn: 'AKTUAL MEDIA Lo-Fi Chill & Business Lounge',
       taglineHr: 'Opuštajući ritmovi za fokus, rad i analitiku',
       taglineEn: 'Relaxing lo-fi beats for focus, trading and work',
+      taglineSr: 'Opuštajući ritmovi za fokus, rad i analitiku',
       streamUrl: 'https://ice2.somafm.com/defcon-128-mp3',
       fallbackStream: 'https://ice4.somafm.com/secretagent-128-mp3',
       genre: 'Lo-Fi / Chillhop / Ambient',
@@ -68,6 +74,7 @@
       nameEn: 'AKTUAL MEDIA RADIO USA · Country & Americana',
       taglineHr: 'Američki country, roots i americana zvuk',
       taglineEn: 'American country, roots, and americana sound',
+      taglineSr: 'Američki kantri, roots i americana zvuk',
       streamUrl: 'https://ice1.somafm.com/bootliquor-128-mp3',
       fallbackStream: 'https://ice1.somafm.com/folkfwd-128-mp3',
       genre: 'USA Country / Americana / Roots',
@@ -80,6 +87,7 @@
       nameEn: 'AKTUAL MEDIA RADIO USA · Jazz & Soul Lounge',
       taglineHr: 'Američki jazz, soul i lounge klasici',
       taglineEn: 'American jazz, soul, and lounge classics',
+      taglineSr: 'Američki džez, soul i lounge klasici',
       streamUrl: 'https://ice1.somafm.com/sonicuniverse-128-mp3',
       fallbackStream: 'https://ice1.somafm.com/7soul-128-mp3',
       genre: 'USA Jazz / Soul / Lounge',
@@ -236,7 +244,7 @@
     }
 
     stationName(st = this.currentStation) { return isEn() ? st.nameEn : st.nameHr; }
-    stationTagline(st = this.currentStation) { return isEn() ? st.taglineEn : st.taglineHr; }
+    stationTagline(st = this.currentStation) { return localize(st.taglineEn, st.taglineHr, st.taglineSr); }
 
     initPersistentBridge() {
       if (!this.channel) return;
@@ -355,7 +363,7 @@
       if (err && err.name === 'NotAllowedError') {
         // Browser autoplay policy: wait for a click on PLAY in this window.
         this.isPlaying = false;
-        this.setBanner(isEn() ? '▶ Press PLAY to start the radio in this window.' : '▶ Pritisnite PLAY za početak radija u ovom prozoru.');
+        this.setBanner(localize('▶ Press PLAY to start the radio in this window.', '▶ Pritisnite PLAY za početak radija u ovom prozoru.', '▶ Pritisnite POKRENI RADIO da biste slušali u ovom prozoru.'));
         this.updateUI();
         this.broadcastState();
         return;
@@ -365,7 +373,6 @@
     }
 
     handleStationFailure() {
-      const en = isEn();
       const failed = this.currentStation;
       this.failedInRow += 1;
       if (this.failedInRow >= STATIONS.length) {
@@ -374,12 +381,12 @@
         this.audio.removeAttribute('src');
         this.isPlaying = false;
         this.failedInRow = 0;
-        this.setBanner(en ? 'Streams are temporarily unavailable. Please try again shortly.' : 'Streamovi trenutačno nisu dostupni. Pokušajte ponovno za koju minutu.');
+        this.setBanner(localize('Streams are temporarily unavailable. Please try again shortly.', 'Streamovi trenutačno nisu dostupni. Pokušajte ponovno za koju minutu.', 'Prenosi trenutno nisu dostupni. Pokušajte ponovo za nekoliko minuta.'));
         this.updateUI();
         this.broadcastState();
         return;
       }
-      this.setBanner(en ? `${failed.label} is unavailable right now — switching to the next station.` : `${failed.label} trenutačno nije dostupan — prebacujem na sljedeću stanicu.`);
+      this.setBanner(localize(`${failed.label} is unavailable right now — switching to the next station.`, `${failed.label} trenutačno nije dostupan — prebacujem na sljedeću stanicu.`, `${failed.label} trenutno nije dostupan – prelazim na sledeću stanicu.`));
       this.currentStationIndex = (this.currentStationIndex + 1) % STATIONS.length;
       this.startStream(this.currentStation.streamUrl);
       this.updateUI();
@@ -452,11 +459,14 @@
     }
 
     announceTrack() {
-      const en = isEn();
-      this.setBanner(`🎧 <strong>${esc(this.stationName())}</strong> — ${esc(this.currentStation.genre)}. ${en ? 'Live track metadata is not supplied by this stream.' : 'Stream ne isporučuje pouzdane podatke o trenutačnoj pjesmi.'}`);
+      this.setBanner(`🎧 <strong>${esc(this.stationName())}</strong> — ${esc(this.currentStation.genre)}. ${localize('Live track metadata is not supplied by this stream.', 'Stream ne isporučuje pouzdane podatke o trenutačnoj pjesmi.', 'Prenos ne dostavlja pouzdane podatke o pesmi koja se emituje.')}`);
     }
 
     playCommercialAnnouncement() {
+      if (isSr()) {
+        this.setBanner('📢 <strong>[AKTUAL RADIO]:</strong> Slušajte postojeće muzičke kanale i čitajte vesti iz Srbije na Aktual Media.', false);
+        return;
+      }
       const en = isEn();
       const promo = PROMOS[Math.floor(Math.random() * PROMOS.length)];
       this.setBanner(`📢 <strong>[RADIO AKTUAL PROMO]:</strong> ${esc(en ? promo.en : promo.hr)}`, false);
@@ -596,19 +606,18 @@
       const trackName = document.getElementById('radioTrackName');
       const trackArtist = document.getElementById('radioTrackArtist');
       const stationSelect = document.getElementById('radioStationSelect');
-      const en = isEn();
 
       if (playBtn) {
         playBtn.innerHTML = this.isPlaying
-          ? (en ? '❚❚ PAUSE' : '❚❚ PAUZA')
-          : (en ? '▶ START RADIO' : '▶ POKRENI RADIO');
+          ? localize('❚❚ PAUSE', '❚❚ PAUZA')
+          : localize('▶ START RADIO', '▶ POKRENI RADIO');
         playBtn.classList.toggle('is-playing', this.isPlaying);
       }
 
       if (statusLabel) {
         statusLabel.innerHTML = this.isPlaying
-          ? `<span class="radio-live-dot"></span> ${en ? 'ON AIR · STREAMING LIVE' : 'UŽIVO U ETERU · PRIJENOS'}`
-          : `○ ${en ? 'RADIO STANDBY' : 'RADIO U PRIPRAVNOSTI'}`;
+          ? `<span class="radio-live-dot"></span> ${localize('ON AIR · STREAMING LIVE', 'UŽIVO U ETERU · PRIJENOS', 'UŽIVO U ETRU · PRENOS')}`
+          : `○ ${localize('RADIO STANDBY', 'RADIO U PRIPRAVNOSTI', 'RADIO SPREMAN')}`;
         statusLabel.className = this.isPlaying ? 'radio-status live' : 'radio-status';
       }
 
@@ -617,8 +626,8 @@
       if (stationTag) stationTag.textContent = this.stationTagline(st);
       if (stationSelect && String(stationSelect.value) !== String(this.currentStationIndex)) stationSelect.value = String(this.currentStationIndex);
 
-      if (trackName) trackName.textContent = en ? 'Live audio stream' : 'Audio stream uživo';
-      if (trackArtist) trackArtist.textContent = en ? 'Track metadata unavailable' : 'Podaci o pjesmi nisu dostupni';
+      if (trackName) trackName.textContent = localize('Live audio stream', 'Audio stream uživo', 'Audio prenos uživo');
+      if (trackArtist) trackArtist.textContent = localize('Track metadata unavailable', 'Podaci o pjesmi nisu dostupni', 'Podaci o pesmi nisu dostupni');
       this.renderStationChips();
     }
 

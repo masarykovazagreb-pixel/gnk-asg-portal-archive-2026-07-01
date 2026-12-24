@@ -1,0 +1,54 @@
+name: Aktual Radio Serbian player candidate CI
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'apps/portal/assets/aktual-radio-player-v1.js'
+      - 'apps/portal/assets/aktual-media-radio-install-v1.js'
+      - 'apps/portal/radio/player/index.html'
+      - 'apps/portal/scripts/test-aktual-radio-serbian-v1.mjs'
+      - 'apps/portal/scripts/test-aktual-radio-serbian-browser-v1.mjs'
+      - '.github/workflows/check-aktual-radio-serbian-v1.yml'
+permissions:
+  contents: read
+jobs:
+  player-locale-check:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm exact candidate and base
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          RADIO_TEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git cat-file -e "$RADIO_TEST_BASE_SHA^{commit}"
+      - name: Validate code and isolated DOM with original station and locale parity
+        env:
+          RADIO_TEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node --check apps/portal/assets/aktual-radio-player-v1.js
+          node --check apps/portal/assets/aktual-media-radio-install-v1.js
+          node apps/portal/scripts/test-aktual-radio-serbian-v1.mjs
+      - name: Prepare temporary read-only browser fixture tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/radio-browser-test" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.0
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -x "$CHROME"
+          echo "RADIO_CHROME_BIN=$CHROME" >> "$GITHUB_ENV"
+          echo "RADIO_PLAYWRIGHT_MODULE=$RUNNER_TEMP/radio-browser-test/node_modules/playwright-core/index.mjs" >> "$GITHUB_ENV"
+      - name: Render player in isolated Chromium, with all audio and external requests blocked
+        env:
+          RADIO_TEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node apps/portal/scripts/test-aktual-radio-serbian-browser-v1.mjs
