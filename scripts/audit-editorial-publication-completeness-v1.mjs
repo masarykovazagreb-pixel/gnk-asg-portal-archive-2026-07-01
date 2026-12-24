@@ -2,6 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isProtectedEditorialRoute as protectedPath } from './lib/editorial-route-protection-v1.mjs';
+import { summarizeAuditFailures, fullAuditReport } from './lib/editorial-audit-report-v1.mjs';
+
+const reportArg = process.argv.indexOf('--report-file');
+const reportFile = reportArg === -1 ? null : process.argv[reportArg + 1];
+if (reportArg !== -1 && (!reportFile || reportFile.startsWith('--'))) throw new Error('--report-file requires a JSON destination.');
 
 const PORTAL = 'apps/portal';
 const SITE = 'https://gnk-asg.hr';
@@ -560,9 +565,16 @@ const summary = {
   imageManifestEntries: imageManifest.items?.length || 0,
   uniqueEditorialImages: uniqueManifestImages.size,
   errors: failures.length,
-  warnings: warnings.length,
+  failureBreakdown: summarizeAuditFailures(failures),
+  warningCount: warnings.length,
+  omittedFailures: Math.max(0, failures.length - 250),
+  omittedWarnings: Math.max(0, warnings.length - 100),
   failures: failures.slice(0, 250),
   warnings: warnings.slice(0, 100),
 };
 console.log(JSON.stringify(summary, null, 2));
+if (reportFile) {
+  // Refuse to overwrite any existing file (including repository resources).
+  fs.writeFileSync(reportFile, JSON.stringify(fullAuditReport(summary, failures, warnings), null, 2) + '\n', { flag: 'wx' });
+}
 if (failures.length) process.exitCode = 1;
