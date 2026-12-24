@@ -31,9 +31,14 @@ const icons=['biznis','moda','politika','svijet','putovanja','tehnologija','ljub
 const previous=archive.map((a,i)=>({...a,type:'Komentar',front:true,route:['obrazovanje','glazba','biznis','kultura','putovanja','okolis','biznis','putovanja','biznis','obrazovanje','biznis'][i],images:a.images||(covers[a.slug]?[covers[a.slug]]:[{path:'/aktual/nermin-photos/'+icons[i%icons.length]+'-800.webp'}])}))
 export const oldPhotos=previous.filter(a=>Object.hasOwn(covers,a.slug)).map(a=>({...a,portal:'Aktual Media',ai:true,body:a.paragraphs.join(' '),keywords:a.section,description:a.paragraphs[0].slice(0,160),tags:['#'+a.section.replaceAll(' ','')]}))
 const WORLD_EN_CANONICALS=new Set(['/aktual/priopcenja/gnk-asg-and-gnk-dinamo-ltd-reach-across-200-countries-and-territories-ba6b455e7c05/'])
+// Published edition articles with permanent URLs, without promoting them to the main homepage.
+const EDITION_ONLY_CANONICALS=new Map([
+ ['njemacka','/aktual/vijesti/die-ezb-hebt-die-leitzinsen-an-was-sich-am-23-dezember-andert-9b5385680755/'],
+ ['nauru','/aktual/vijesti/naoero-s-high-seas-treaty-date-what-changes-on-27-december-4e7ca5569d43/']
+])
 export function selectDesk(list,country,en=false,editionFanout=false){
  const global=en||!regional.has(country)
- const local=[...list,...previous].filter(a=>a.front&&a.country===country&&(!en||a.lang==='en'))
+ const local=[...list,...previous].filter(a=>a.country===country&&(!en||a.lang==='en')&&(a.front||(editionFanout&&a.url===EDITION_ONLY_CANONICALS.get(country))))
  const world=global?list.filter(a=>a.front&&english(a)).map(a=>({...a,title:english(a)[0],section:english(a)[1],type:kinds[a.type],url:a.url+'en/',lang:'en'})):[]
  const selected=editionFanout?list.find(a=>a.front&&a.lang==='en'&&WORLD_EN_CANONICALS.has(a.url)):null
  const rows=selected?[{...selected,featured:true},...[...local,...world].filter(a=>a.url!==selected.url)]:[...local,...world]
