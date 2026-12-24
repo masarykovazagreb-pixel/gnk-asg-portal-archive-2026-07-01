@@ -1,3 +1,4 @@
+import {articlePromo} from './edition-promo.js'
 import {isRadioPromo,promoTarget,renderRadioPromoCta} from './radio-app.mjs'
 import {english,oldPhotos} from './world.js'
 import {branding} from './branding.js'
@@ -28,7 +29,7 @@ ${a.ai?'<aside>Tekst je izradila umjetna inteligencija na temelju navedenih izvo
 ${a.images.map((i,n)=>`<figure><a href="${radioPromo&&n===0?promoTarget:a.url+'slika-'+(n+1)+'/'}"${radioPromo&&n===0?(a.lang==='en'?' aria-label="Click here to listen"':' aria-label="Klikni ovdje i slušaj radio"'):''}><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a><figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">Slika ${n+1} ↗</a></figcaption>${radioPromo&&n===0?renderRadioPromoCta(a.lang==='en'):''}</figure>`).join('')}
 ${a.body.split(/\n+/).map(t=>'<p>'+e(t)+'</p>').join('')}
 ${a.sources.length?'<h3>Izvori</h3>'+a.sources.map(s=>'<a rel="noopener noreferrer" href="'+e(s)+'">'+e(new URL(s).hostname)+'</a>').join(' · '):''}
-<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">Arhiva</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
+${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">Arhiva</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
 export async function expand(response,p,list){
  if(!response.ok)return response
