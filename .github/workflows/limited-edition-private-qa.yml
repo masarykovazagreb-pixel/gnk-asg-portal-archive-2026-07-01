@@ -12,9 +12,15 @@ permissions:
   contents: read
 jobs:
   synthetic:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/limited-edition-quiz-private-mailto-20261224'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: '65c9eaf2a124f276c80260a93f629c1f4b24f683'
+          persist-credentials: false
+      - name: Verify exact permitted release candidate checkout
+        run: test "$(git rev-parse HEAD)" = '65c9eaf2a124f276c80260a93f629c1f4b24f683'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -27,6 +33,9 @@ jobs:
       - name: Explicit temporary open gate
         working-directory: aktual-v10-edge/qa/limited-edition
         run: node test-open-gate.mjs
+      - name: Exact candidate quiz route contract
+        working-directory: aktual-v10-edge/qa/limited-edition
+        run: node test-route-contract.mjs
       - name: Local-only D1 atomic quota
         working-directory: aktual-v10-edge/qa/limited-edition
         run: node test-d1.mjs
