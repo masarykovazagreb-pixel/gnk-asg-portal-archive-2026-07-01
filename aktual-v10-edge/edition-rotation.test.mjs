@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {registerHooks} from 'node:module'
 import {MARKETS,START,EXPIRES,TV,RADIO,route,eligible,selectRotation,renderRotation} from './edition-rotation.js'
+import {prepareGlobalRotation,selectGlobalRotation} from './global-edition-rotation.js'
 const day=86400000
 const pages=JSON.parse(await readFile(new URL('./pages.json',import.meta.url)))
 const editions=JSON.parse(await readFile(new URL('./assets/izdanja.json',import.meta.url)))
@@ -88,6 +89,8 @@ globalThis.HTMLRewriter=class{
  transform(r){const handlers=this.handlers;const stream=new TransformStream();(async()=>{let html=await r.text();for(const [selector,h] of handlers){if(!['head','body'].includes(selector))continue;h.element({append(t){html=html.replace('</'+selector+'>',()=>t+'</'+selector+'>')}})};const w=stream.writable.getWriter();await w.write(new TextEncoder().encode(html));await w.close()})().catch(err=>stream.writable.abort(err));return new Response(stream.readable,{status:r.status,headers:r.headers})}
 }
 const {default:worker}=await import('./worker.js')
+const plan=prepareGlobalRotation(editions,pages)
+assert.ok(plan)
 const routes=Object.keys(pages).filter(x=>x.startsWith('/aktual/?country='))
 assert.equal(routes.length,201)
 let calls=0,assetStatus=200,visible=rows
@@ -101,11 +104,11 @@ for(const path of [...routes,'/aktual/']){
  assert.equal(calls-before,1,path)
  const slug=new URL(path,'https://gnk-asg.hr').searchParams.get('country')
  const cards=[...html.matchAll(/<aside class="am-global-rotation"[\s\S]*?<\/aside>/g)]
- assert.equal(cards.length,MARKETS.includes(slug)?1:0,path)
+ assert.equal(cards.length,Object.hasOwn(editions,slug)?1:0,path)
  assert.equal((html.match(/<aside class="am-edition-promo"/g)||[]).length,1,path)
  assert.match(html,/<main>Existing body<\/main>/)
  if(cards.length){
-  const x=select(slug,0,{existingPromo:true})
+  const x=selectGlobalRotation({plan,target:slug,now:START,rows,existingPromo:true})
   assert.match(cards[0][0],new RegExp('data-target="'+slug+'"'))
   assert.ok(cards[0][0].includes('href="'+x.href+'"'))
   assert.doesNotMatch(cards[0][0],/limited-edition|radioaktual|three-adria-aktual-tv/)
@@ -118,11 +121,11 @@ let [,html]=await request('/aktual/?country=egipat&lang=en')
 assert.match(html,/<aside class="am-global-rotation" lang="en" dir="ltr"/)
 visible=[tvRow]
 ;[,html]=await request('/aktual/?country=hrvatska')
-assert.match(html,/data-creative="owned-sad-tv"/)
+assert.match(html,/data-creative="owned-US-tv"/)
 assert.doesNotMatch(html,/am-edition-promo/)
 visible=[]
 ;[,html]=await request('/aktual/?country=hrvatska')
-assert.match(html,/data-creative="owned-sad-edition"/)
+assert.match(html,/data-creative="owned-US-edition"/)
 Date.now=()=>EXPIRES
 ;[,html]=await request('/aktual/?country=hrvatska')
 assert.doesNotMatch(html,/am-global-rotation/)
@@ -132,4 +135,4 @@ assert.equal(head.status,200);assert.equal(headBody,'')
 assetStatus=404
 const [invalid,invalidBody]=await request('/aktual/?country=hrvatska')
 assert.equal(invalid.status,404);assert.doesNotMatch(invalidBody,/am-global-rotation/)
-console.log('PASS 202/202 central + edition worker.fetch routes; 8 pilot only; prior gift, desk, HEAD, absent data and error status preserved')
+console.log('PASS 202/202 central + edition worker.fetch routes; all 201 edition keys, central unchanged; prior gift, desk, HEAD, absent data and error status preserved')
