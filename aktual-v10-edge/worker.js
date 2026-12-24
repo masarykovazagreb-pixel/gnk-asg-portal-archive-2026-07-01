@@ -1,3 +1,4 @@
+import {renderApprovedLimitedEditionMailto} from './limited-edition-entry.js'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
@@ -86,6 +87,8 @@ async function serve(request,env){
     return new Response(null,{status:404})
   }
   if(p==='limited-edition-quiz/') {
+    const approved=await renderApprovedLimitedEditionMailto(env)
+    if(approved)return approved
     const form=await asset('/limited-edition-quiz.html','text/html;charset=utf-8','no-store')
     const h=new Headers(form.headers)
     h.set('x-robots-tag','noindex, nofollow')
