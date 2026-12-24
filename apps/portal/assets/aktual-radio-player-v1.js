@@ -677,6 +677,11 @@
     radio.updateUI();
     radio.updateVolumeUI();
     renderWeeklyChannels();
+    // Explicit station link only; browser policies may require Start Radio.
+    const request = new URLSearchParams(location.search);
+    if (request.get('autoplay') === '1' && stationIndexById(request.get('station') || '') >= 0) {
+      radio.play();
+    }
   }
 
   document.readyState === 'loading'
