@@ -43,7 +43,8 @@ assert.equal(Object.keys(editions).length,201)
 let calls=0
 let visible=[...rows,guide]
 let assetStatus=200
-const env={PRESS:{getByName(){return {async list(){calls++;return visible}}}},ASSETS:{async fetch(req){return new Response('<html><head><title>Fixture</title></head><body><main>Existing body</main></body></html>',{status:assetStatus})}}}
+const quizHtml=await readFile(new URL('./assets/limited-edition-quiz.html',import.meta.url),'utf8')
+const env={PRESS:{getByName(){return {async list(){calls++;return visible}}}},ASSETS:{async fetch(req){if(new URL(req.url).pathname==='/limited-edition-quiz.html')return new Response(quizHtml,{status:assetStatus});return new Response('<html><head><title>Fixture</title></head><body><main>Existing body</main></body></html>',{status:assetStatus})}}}
 Date.now=()=>now
 async function request(path,method='GET'){const res=await worker.fetch(new Request('https://gnk-asg.hr'+path,{method}),env);return [res,await res.text()]}
 for(const path of [...routes,'/aktual/']){
@@ -56,8 +57,8 @@ for(const path of [...routes,'/aktual/']){
  const card=cards[0][0]
  assert.match(card,/lang="en"/)
  assert.ok(card.includes(guide.url),path)
- assert.equal([...card.matchAll(/<a /g)].length,3,path)
- assert.match(card,/Registration is not open yet/)
+ assert.equal([...card.matchAll(/<a /g)].length,4,path)
+ assert.match(card,/Registration is not open yet/);assert.match(card,/href="\/aktual\/limited-edition-quiz\/"/)
  assert.match(card,/<img loading="lazy"/);assert.doesNotMatch(card,/<form|<input|<script/)
  assert.match(html,/<main>Existing body<\/main>/)
  assert.match(html,/desk-v3\.css/)
@@ -80,4 +81,9 @@ assetStatus=404
 const [res,invalid]=await request('/aktual/?country=hrvatska')
 assert.equal(res.status,404)
 assert.doesNotMatch(invalid,/am-edition-promo/)
+assetStatus=200
+const [qr,qh]=await request('/aktual/limited-edition-quiz/')
+assert.equal(qr.status,200);assert.match(qh,/Not quite. Try again!/);assert.match(qh,/application.showModal/);assert.match(qh,/readonly value="test@example.invalid"/);assert.match(qh,/Registration not yet open/);assert.doesNotMatch(qh,/fetch\(|localStorage|mailto:/);assert.equal(qr.headers.get('x-robots-tag'),'noindex, nofollow');assert.match(qr.headers.get('content-security-policy'),/connect-src 'none'/)
+const [post]=await request('/aktual/limited-edition-quiz/','POST');assert.equal(post.status,405)
 console.log('PASS 202/202 central + edition worker.fetch routes with simulated CF bindings; expiry, absence, fallbacks and unrelated pages checked')
+
