@@ -17,10 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'e7527d2fea59d871b036ef1bd54eb1366f359b31'
+          ref: '04ea29fab76df1d00211b8009f9862cb106b0e05'
           persist-credentials: false
       - name: Verify exact permitted release candidate checkout
-        run: test "$(git rev-parse HEAD)" = 'e7527d2fea59d871b036ef1bd54eb1366f359b31'
+        run: test "$(git rev-parse HEAD)" = '04ea29fab76df1d00211b8009f9862cb106b0e05'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
