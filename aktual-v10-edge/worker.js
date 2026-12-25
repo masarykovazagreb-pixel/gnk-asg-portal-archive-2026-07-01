@@ -1,3 +1,4 @@
+import {editionFeed,patchEditionPage,patchRssClient,rssChunk,oldRssChunk} from './edition-rss.mjs'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
@@ -43,6 +44,11 @@ const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
 const source='d055b2b7fe15b4e390c185122217e8814073edc0'
 const headers={'x-aktual-source':source,'x-content-type-options':'nosniff'}
 const json=(data,status=200)=>Response.json(data,{status,headers:{...headers,'cache-control':'no-store'}})
+function rewritten(response,text){
+  const h=new Headers(response.headers)
+  for(const k of ['content-length','content-encoding','etag','last-modified'])h.delete(k)
+  return new Response(text,{status:response.status,headers:h})
+}
 async function sampledSyncHealth(env){
   const country='hrvatska', windowMs=10*60*1000;
   const empty=()=>json({status:'unknown',scope:'single-edition-sample',country,reason:'sample-unavailable',networkStatus:'unverified'});
@@ -172,6 +178,15 @@ async function serve(request,env){
   if(/^editorial-media\/[a-f0-9]{64}\.webp$/.test(p))return asset('/'+p,'image/webp','public,max-age=31536000,immutable')
   if(p==='api/komentari')return json(cards(slug))
   if(p.startsWith('komentari/'))return render(path,headers)
+  const rssEdition=p.match(/^api\/rss\/([^/]{1,180})$/)
+  if(rssEdition&&rssEdition[1]!=='central'){
+    let country
+    try{country=decodeURIComponent(rssEdition[1])}catch{return new Response(null,{status:404})}
+    const mode=q.get('lang')||'local'
+    if(!['local','en'].includes(mode)||!Object.hasOwn(editionsLive,country))return new Response(null,{status:404})
+    const xml=editionFeed(country,mode,await press().list(),editionsLive)
+    return new Response(xml,{headers:{...headers,'content-type':'application/rss+xml; charset=utf-8','cache-control':'public,max-age=120'}})
+  }
   if(['sitemap.xml','news-sitemap.xml','api/rss/central','image-sitemap.xml'].includes(p))return expand(p==='image-sitemap.xml'?await asset('/'+p,'application/xml; charset=utf-8'):await syndicate(asset,p,headers),p,await press().list())
   const category=Object.values(sections).includes(p)
   if(['drustvo','ostalo'].includes(p)){
@@ -228,6 +243,16 @@ async function serve(request,env){
   if(path===manifestPath)return new Response(JSON.stringify(radioManifest),{headers:{...headers,'content-type':'application/manifest+json; charset=utf-8','cache-control':'max-age=300'}})
 
   if(['sitemap.xml','news-sitemap.xml','image-sitemap.xml'].includes(p))return asset('/'+p,'application/xml; charset=utf-8')
+  if(p==='_next/static/chunks/'+rssChunk){
+    const upstream=await asset('/_next/static/chunks/'+oldRssChunk,'application/javascript','public,max-age=31536000,immutable')
+    if(!upstream.ok)return upstream
+    const original=await upstream.text(),patched=patchRssClient(original)
+    const result=rewritten(upstream,patched??original)
+    // Fail closed on the rewrite, not on the entire portal hydration. Source
+    // drift is observable and never cached under this versioned route.
+    if(patched===null){result.headers.set('cache-control','no-store');result.headers.set('x-aktual-rss-client','unmodified-fallback')}
+    return result
+  }
   if(p.startsWith('_next/static/'))return asset('/'+p,null,'public,max-age=31536000,immutable')
   if(p==='robots.txt'||/^(deploy\/[^/]+\.png|nermin-photos\/.+\.(webp|jpg|svg|png)|[\w-]+\.svg)$/.test(p))return asset('/'+p)
   let key=path
@@ -238,9 +263,12 @@ async function serve(request,env){
     }
   }
   if(Object.hasOwn(pages,key)){
-    const response=await asset(pages[key],'text/html; charset=utf-8')
+    let response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
     const edition=key.startsWith(root+'?country=')
+    // Locale correction only for known local editions with matching metadata.
+    // Root navigation uses the new chunk, but retains its central feed.
+    if(!p)response=rewritten(response,patchEditionPage(await response.text(),edition?slug:null,q.get('lang')||'local',editionsLive))
     const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'
     const country=edition?slug:({'kanal/beograd':'srbija','kanal/sarajevo':'bih','kanal/budapest':'madjarska','kanal/ljubljana':'slovenija','kanal/roma':'italija','kanal/bucuresti':'rumunjska','kanal/sofia':'bugarska','kanal/new-york':'sad','kanal/paris':'francuska','kanal/sao-paulo':'brazil','kanal/sydney':'australija','kanal/beijing':'kina','kanal/tokyo':'japan','kanal/jakarta':'indonezija','kanal/nairobi':'kenija'})[p]||'hrvatska'
     const local=Object.hasOwn(capitals,country)?country:'hrvatska'
