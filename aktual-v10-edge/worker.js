@@ -11,6 +11,7 @@ import pages from './pages.json'
 import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
+import {renderRotation} from './edition-rotation.js'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 async function countryLive(u,env){
@@ -248,12 +249,14 @@ async function serve(request,env){
     const rows=enabled?await press().list():[]
     const desk=enabled?selectDesk(rows,local,q.get('lang')==='en',edition):[]
     const promotionalNotice=(key===root||edition&&Object.hasOwn(editionsLive,slug))?editionPromo(false,rows):''
+    const rotationNotice=edition?renderRotation({target:slug,lang:q.get('lang'),rows,editions:editionsLive,pages,existingPromo:!!promotionalNotice}):''
     if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
     const {city,tz}=cityInfo(local)
     return new HTMLRewriter().on('head',{element(el){
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
     }}).on('body',{element(el){
       if(promotionalNotice)el.append(promotionalNotice,{html:true})
+      if(rotationNotice)el.append(rotationNotice,{html:true})
       if(enabled)el.append(rail(desk),{html:true})
       if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a>　·　<a href="/aktual/izvori-uzivo/">Izvori uživo</a></nav>',{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
