@@ -1,7 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Limited Edition 2027 — Holiday Bottle Quiz</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#17342e;font:16px/1.55 system-ui}main{max-width:740px;margin:auto;padding:clamp(12px,4vw,24px)}header,section{padding:clamp(16px,4vw,24px);border-radius:18px;margin:0 0 18px}header{background:#123a2e;color:white;border:2px solid #d5af59}header h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:8px 0}header small{color:#ffe5a2;letter-spacing:.08em}header img{display:block;width:min(100%,420px);height:auto;margin:16px auto 0;border-radius:12px}section{background:white;border:1px solid #d5dacd}h2{font-size:clamp(23px,5vw,30px);line-height:1.2}.badge{display:inline-block;background:#ffe5a2;color:#12382d;padding:5px 12px;border-radius:20px;font-weight:700}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}button,.fallback-choice{font:700 18px system-ui;min-height:60px;border:1px solid #d5af59;background:#173f34;color:white;text-align:center;border-radius:12px;padding:12px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%}button:focus-visible,a:focus-visible{outline:3px solid #a32336;outline-offset:3px}.close{background:#a32336;min-height:48px}.native-choice{display:none}.feedback{display:none;margin:0 auto;width:min(90vw,520px);max-height:85dvh;overflow:auto;padding:22px;border:2px solid #d5af59;border-radius:16px;background:white;color:#17342e}.feedback:target{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:10;box-shadow:0 0 0 100vmax #071d19bd}.fallback-close{display:inline-block;color:#164d3c;font-weight:700;margin:8px 0}.native-close{display:none}.feedback::backdrop{background:#071d19bd}
-@supports selector(:popover-open){.fallback-choice,.fallback-close{display:none}.native-choice,.native-close{display:flex}.feedback:target{display:none}.feedback:popover-open{display:block;position:fixed;inset:0;transform:none;margin:auto;box-shadow:0 10px 40px #071d1955}}
+/* Limited Edition 2027: visual-only enhancement. The quiz remains closed trivia. */
+:root{color-scheme:light;--ink:#172b30;--muted:#546867;--gold:#e5c77d;--green:#123f35;--plum:#502355;--paper:#fffdf9;}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 9% 0%,#e0f0e5 0,transparent 58%),radial-gradient(ellipse at 100% 20%,#f0e2f3 0,transparent 50%),#f7f3e8;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:100%;max-width:780px;margin:auto;padding:clamp(12px,4vw,36px)}
+header,section{margin:0 0 16px;padding:clamp(17px,4.8vw,32px);border-radius:24px}
+header{position:relative;overflow:hidden;isolation:isolate;color:#fffdfa;border:1px solid #d5b568;background:radial-gradient(circle at 90% 8%,#ad85443d 0,transparent 34%),radial-gradient(circle at 88% 110%,#4c6a5677 0,transparent 48%),linear-gradient(125deg,#2c163a 0%,#26323a 45%,#103e32 100%);box-shadow:0 14px 36px #26323924}
+header::before,header::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #f5d89445;border-radius:50%;width:180px;height:180px}
+header::before{right:-62px;top:-86px}header::after{right:-25px;top:-111px;width:240px;height:240px}
+header small{display:block;color:#f4dca1;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+header h1{max-width:590px;margin:12px 0 10px;font-size:clamp(32px,8vw,58px);letter-spacing:-.04em;line-height:1.04;font-weight:820}
+header p:not(.badge){margin:12px 0 0;color:#e8f4eb;font-size:clamp(16px,3.8vw,19px)}
+.badge{display:inline-flex;align-items:center;margin:2px 0 0;padding:7px 12px;border:1px solid #f4d18c;border-radius:999px;background:#ffe5a2;color:#25332a;font-size:13px;font-weight:800;line-height:1.4}
+section{background:var(--paper);border:1px solid #e4e6db;box-shadow:0 6px 24px #2632390b}
+#quiz{border-top:4px solid #c5a35b}
+h2{font-size:clamp(22px,5.6vw,32px);line-height:1.22;letter-spacing:-.026em;margin:0 0 10px}
+section p,.feedback p{margin:0 0 16px;color:var(--muted)}
+section p:last-child,.feedback p:last-child{margin-bottom:0}
+main>section:last-child{border-left:4px solid #b0914d;background:#fff9e8;padding-block:16px}
+main>section:last-child strong{display:block;color:#4e3b18;font-size:15px;margin-bottom:6px}
+main>section:last-child p{color:#5d523a;font-size:14px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button,.fallback-choice{appearance:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 8px;border:1px solid #d9e3da;border-radius:15px;background:#edf5ee;color:#153a31;text-align:center;text-decoration:none;font:800 clamp(16px,4vw,20px)/1.25 system-ui;cursor:pointer;box-shadow:0 3px 0 #dce5dc;transition:background .12s,border-color .12s,box-shadow .12s}
+button:hover,.fallback-choice:hover{border-color:#9abcac;background:#deeee1;box-shadow:0 3px 0 #b8d2c1}
+button:active,.fallback-choice:active{box-shadow:0 1px 0 #b8d2c1}
+button:focus-visible,a:focus-visible{outline:3px solid #713b80;outline-offset:3px}
+.close{background:#502355;color:white;border:1px solid #502355;box-shadow:none;min-height:52px;margin-top:8px;font-size:17px}
+.close:hover,.close:active{background:#3d1545;border-color:#3d1545;box-shadow:none}
+.native-choice{display:none}
+.feedback{display:none;margin:0 auto;width:min(calc(100vw - 32px),530px);max-height:85vh;max-height:85dvh;overflow:auto;padding:clamp(20px,5vw,32px);border:2px solid #c5a35b;border-radius:24px;background:var(--paper);color:var(--ink)}
+.feedback h2{color:#173e32}
+#correct{border-top:6px solid #217c59}
+#incorrect{border-top:6px solid #9a6a22}
+.feedback:target{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:10;box-shadow:0 0 0 100vmax #161522c9}
+.fallback-close{display:inline-block;color:#502355;font-weight:800;margin:8px 0}
+.native-close{display:none}
+.feedback::backdrop{background:#181429ba}
+@supports selector(:popover-open){.fallback-choice,.fallback-close{display:none}.native-choice,.native-close{display:flex}.feedback:target{display:none}.feedback:popover-open{display:block;position:fixed;inset:0;transform:none;margin:auto;box-shadow:0 24px 72px #0e111c66}}
+@media(max-width:360px){header,section{border-radius:18px;padding:16px}header h1{font-size:32px}.badge{font-size:12px;padding:6px 10px}.choices{gap:9px}button,.fallback-choice{min-height:58px}.feedback{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){button,.fallback-choice{transition:none}}
+@media(forced-colors:active){header,section,button,.fallback-choice,.feedback{border:2px solid CanvasText}.badge{border:1px solid CanvasText}button:focus-visible,a:focus-visible{outline-color:Highlight}}
 </style></head><body><main><header><small>GNK ASG · AKTUAL MEDIA</small><h1>Limited Edition 2027</h1><p class="badge">Holiday trivia · applications not open</p><p>How well do you know our planned gift pack?</p></header>
 <section id="quiz" tabindex="-1"><h2>How many beverage bottles are planned for each Limited Edition 2027 gift pack?</h2><p>Choose one answer to see the result immediately.</p><div class="choices" role="group" aria-label="Bottle count answer choices">
 <button class="native-choice" type="button" popovertarget="incorrect">A · 6 bottles</button><a class="fallback-choice" href="#incorrect">A · 6 bottles</a>
