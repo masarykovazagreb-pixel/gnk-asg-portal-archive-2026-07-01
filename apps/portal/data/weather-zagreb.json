@@ -2,43 +2,43 @@
   "city": "Zagreb",
   "lat": 45.815,
   "lon": 15.9819,
-  "updated_at": "2026-12-25T19:43:42.963Z",
+  "updated_at": "2026-12-25T23:52:42.004Z",
   "source": "open-meteo.com",
   "state": "live",
   "current": {
-    "temperature_c": 7.3,
-    "feels_like_c": 3.9,
-    "humidity_pct": 73,
-    "wind_kmh": 11.7,
+    "temperature_c": 5.3,
+    "feels_like_c": 2.3,
+    "humidity_pct": 76,
+    "wind_kmh": 7.4,
     "is_day": false,
-    "weather_code": 1,
-    "condition_hr": "Pretežno vedro",
-    "condition_en": "Mainly clear"
+    "weather_code": 0,
+    "condition_hr": "Vedro",
+    "condition_en": "Clear sky"
   },
   "forecast": [
     {
-      "date": "2026-12-25",
-      "max_c": 8.8,
-      "min_c": 1.5,
-      "weather_code": 61,
-      "condition_hr": "Slaba kiša",
-      "condition_en": "Slight rain"
-    },
-    {
       "date": "2026-12-26",
-      "max_c": 7.7,
-      "min_c": 1.2,
-      "weather_code": 45,
-      "condition_hr": "Magla",
-      "condition_en": "Fog"
+      "max_c": 7.9,
+      "min_c": 1.8,
+      "weather_code": 3,
+      "condition_hr": "Oblačno",
+      "condition_en": "Overcast"
     },
     {
       "date": "2026-12-27",
       "max_c": 2.1,
-      "min_c": -0.4,
+      "min_c": -0.3,
       "weather_code": 61,
       "condition_hr": "Slaba kiša",
       "condition_en": "Slight rain"
+    },
+    {
+      "date": "2026-12-28",
+      "max_c": 7.1,
+      "min_c": 0.7,
+      "weather_code": 45,
+      "condition_hr": "Magla",
+      "condition_en": "Fog"
     }
   ]
 }
