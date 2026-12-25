@@ -1,18 +1,18 @@
 {
   "ok": true,
   "status": "refreshed",
-  "updated_at": "2026-12-25T02:45:29+01:00",
+  "updated_at": "2026-12-25T11:21:35+01:00",
   "engine": "single_publication_engine_v14_github_actions",
   "cadence": "six times daily at 01:37, 05:37, 09:37, 13:37, 17:37 and 21:37 UTC; watchdog recovery if stale",
   "timezone": "Europe/Zagreb",
   "scheduled_interval_hours": 4,
   "max_items_per_source": 6,
   "feeds_configured": 84,
-  "feeds_http_ok": 73,
-  "feeds_usable": 50,
-  "feeds_empty": 23,
-  "feeds_failed": 11,
-  "current_cycle_validated_items": 1334,
+  "feeds_http_ok": 71,
+  "feeds_usable": 49,
+  "feeds_empty": 22,
+  "feeds_failed": 13,
+  "current_cycle_validated_items": 1335,
   "current_cycle_distinct_sources": 49,
   "source_diversity_floor": 6,
   "public_items_target": 300,
@@ -55,14 +55,14 @@
       "source": "MarketWatch",
       "ok": true,
       "usable": true,
-      "items": 8,
+      "items": 9,
       "error": null
     },
     {
       "source": "The New York Times Business",
       "ok": true,
       "usable": true,
-      "items": 45,
+      "items": 44,
       "error": null
     },
     {
@@ -76,7 +76,7 @@
       "source": "The Independent Business",
       "ok": true,
       "usable": true,
-      "items": 4,
+      "items": 2,
       "error": null
     },
     {
@@ -174,7 +174,7 @@
       "source": "Decrypt",
       "ok": true,
       "usable": true,
-      "items": 37,
+      "items": 36,
       "error": null
     },
     {
@@ -202,7 +202,7 @@
       "source": "The Hindu BusinessLine",
       "ok": true,
       "usable": true,
-      "items": 52,
+      "items": 55,
       "error": null
     },
     {
@@ -237,14 +237,14 @@
       "source": "The Japan Times",
       "ok": true,
       "usable": true,
-      "items": 30,
+      "items": 29,
       "error": null
     },
     {
       "source": "Channel News Asia",
       "ok": true,
       "usable": true,
-      "items": 10,
+      "items": 9,
       "error": null
     },
     {
@@ -293,7 +293,7 @@
       "source": "BBC News",
       "ok": true,
       "usable": true,
-      "items": 24,
+      "items": 25,
       "error": null
     },
     {
@@ -321,7 +321,7 @@
       "source": "The New York Times World",
       "ok": true,
       "usable": true,
-      "items": 47,
+      "items": 48,
       "error": null
     },
     {
@@ -354,17 +354,17 @@
     },
     {
       "source": "Index.hr",
-      "ok": true,
+      "ok": false,
       "usable": false,
       "items": 0,
-      "error": null
+      "error": "HTTP 500"
     },
     {
       "source": "Index.hr Novac",
-      "ok": true,
+      "ok": false,
       "usable": false,
       "items": 0,
-      "error": null
+      "error": "HTTP 500"
     },
     {
       "source": "Poslovni dnevnik",
@@ -404,8 +404,8 @@
     {
       "source": "NASA Breaking News",
       "ok": true,
-      "usable": true,
-      "items": 1,
+      "usable": false,
+      "items": 0,
       "error": null
     },
     {
@@ -475,7 +475,7 @@
       "source": "The New York Times Arts",
       "ok": true,
       "usable": true,
-      "items": 33,
+      "items": 35,
       "error": null
     },
     {
@@ -545,14 +545,14 @@
       "source": "BBC Sport",
       "ok": true,
       "usable": true,
-      "items": 68,
+      "items": 71,
       "error": null
     },
     {
       "source": "The Guardian Sport",
       "ok": true,
       "usable": true,
-      "items": 27,
+      "items": 28,
       "error": null
     },
     {
