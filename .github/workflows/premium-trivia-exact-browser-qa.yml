@@ -1,0 +1,99 @@
+name: Premium bottle trivia exact browser QA
+on:
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    paths:
+      - '.github/workflows/premium-trivia-exact-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'qa/premium-trivia-browser-only-20261225'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'aee87a988704a321b74372289f5624beb994f1db'
+          persist-credentials: false
+      - name: Verify candidate exact SHA and asset bytes
+        run: |
+          test "$(git rev-parse HEAD)" = 'aee87a988704a321b74372289f5624beb994f1db'
+          printf '%s  %s\n' '284457c07588fc7ff990a969c06f52b71c966d229702e1f4c15dd668db1ebffb' 'aktual-v10-edge/assets/limited-edition-quiz.html' | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install existing locked dependencies
+        working-directory: aktual-v10-edge
+        run: npm ci
+      - name: Install local Chromium
+        working-directory: aktual-v10-edge
+        run: npx playwright-core install --with-deps chromium
+      - name: Exact closed trivia browser contract (no network or mail)
+        working-directory: aktual-v10-edge
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import {chromium} from 'playwright-core'
+          const html=fs.readFileSync('assets/limited-edition-quiz.html','utf8')
+          const csp="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+          const browser=await chromium.launch({headless:true})
+          const url='https://trivia-fixture.invalid/aktual/limited-edition-quiz/'
+          try {
+            for(const [width,height] of [[375,812],[320,568],[1280,900]]){
+              const context=await browser.newContext({viewport:{width,height},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'})
+              let requests=[]
+              await context.route('**/*',async r=>{
+                requests.push(r.request().url())
+                if(r.request().url()===url&&r.request().resourceType()==='document')return r.fulfill({status:200,headers:{'content-type':'text/html;charset=utf-8','content-security-policy':csp,'cache-control':'no-store'},body:html})
+                return r.abort()
+              })
+              const page=await context.newPage()
+              const response=await page.goto(url,{waitUntil:'networkidle'})
+              assert.equal(response.headers()['content-security-policy'],csp)
+              assert.equal(await page.locator('form,input,script,iframe,audio,video,img').count(),0)
+              assert.equal(await page.locator('.native-choice:visible').count(),4)
+              assert.equal(await page.locator('.fallback-choice:visible').count(),0)
+              assert.ok(await page.getByText('Registration is not open.',{exact:true}).isVisible())
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+              assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.native-choice')].every(el=>el.getBoundingClientRect().height>=44&&el.getBoundingClientRect().width>=44)),true,'44px touch targets')
+              await page.screenshot({path:'quiz-'+width+'.png',fullPage:true})
+              const initial=requests.length
+              for(const [label,panel] of [['A · 6 bottles','incorrect'],['B · 8 bottles','correct'],['C · 10 bottles','incorrect'],['D · 12 bottles','incorrect']]){
+                const button=page.getByRole('button',{name:label,exact:true})
+                await button.focus()
+                await page.keyboard.press('Enter')
+                const dialog=page.locator('#'+panel)
+                assert.equal(await dialog.evaluate(el=>el.matches(':popover-open')),true,label)
+                assert.equal(await dialog.isVisible(),true)
+                assert.equal(await dialog.getAttribute('role'),'dialog')
+                assert.equal(await dialog.evaluate(el=>el.contains(document.activeElement)),true,'focus moves into popup')
+                assert.equal(await dialog.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1}),true,'popup fits viewport')
+                if(panel==='correct'){assert.match(await dialog.innerText(),/four 225 ml bottles and four 500 ml bottles/);assert.match(await dialog.innerText(),/does not reserve a gift/);await page.screenshot({path:'correct-'+width+'.png'})}
+                else assert.match(await dialog.innerText(),/Not quite!/)
+                await page.keyboard.press('Escape')
+                assert.equal(await dialog.evaluate(el=>el.matches(':popover-open')),false)
+                assert.equal(await button.evaluate(el=>el===document.activeElement),true,'Escape restores choice focus')
+                await button.click()
+                assert.equal(await dialog.evaluate(el=>el.matches(':popover-open')),true)
+                await dialog.locator('.native-close').click()
+                assert.equal(await dialog.evaluate(el=>el.matches(':popover-open')),false)
+              }
+              assert.equal(requests.length,initial,'quiz interactions cause no network requests')
+              assert.ok(requests.every(x=>x.startsWith('https://trivia-fixture.invalid/')),'all requests intercepted locally')
+              console.log('PASS',width+'x'+height,'all four choices, both outcomes, popup visible/fit, keyboard Escape and focus, close, no requests or forms')
+              await context.close()
+            }
+          } finally {await browser.close()}
+          JS
+
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: premium-quiz-screenshots
+          path: |
+            aktual-v10-edge/quiz-*.png
+            aktual-v10-edge/correct-*.png
+          retention-days: 7
