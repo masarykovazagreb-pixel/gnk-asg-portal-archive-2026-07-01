@@ -1,19 +1,19 @@
 {
   "ok": true,
   "status": "refreshed",
-  "updated_at": "2026-12-26T10:48:56+01:00",
+  "updated_at": "2026-12-26T12:58:20+01:00",
   "engine": "single_publication_engine_v14_github_actions",
   "cadence": "six times daily at 01:37, 05:37, 09:37, 13:37, 17:37 and 21:37 UTC; watchdog recovery if stale",
   "timezone": "Europe/Zagreb",
   "scheduled_interval_hours": 4,
   "max_items_per_source": 6,
   "feeds_configured": 84,
-  "feeds_http_ok": 72,
-  "feeds_usable": 48,
+  "feeds_http_ok": 73,
+  "feeds_usable": 49,
   "feeds_empty": 24,
-  "feeds_failed": 12,
-  "current_cycle_validated_items": 1304,
-  "current_cycle_distinct_sources": 48,
+  "feeds_failed": 11,
+  "current_cycle_validated_items": 1323,
+  "current_cycle_distinct_sources": 49,
   "source_diversity_floor": 6,
   "public_items_target": 300,
   "public_items_written": 300,
@@ -62,7 +62,7 @@
       "source": "The New York Times Business",
       "ok": true,
       "usable": true,
-      "items": 45,
+      "items": 44,
       "error": null
     },
     {
@@ -293,7 +293,7 @@
       "source": "BBC News",
       "ok": true,
       "usable": true,
-      "items": 24,
+      "items": 25,
       "error": null
     },
     {
@@ -312,10 +312,10 @@
     },
     {
       "source": "France 24",
-      "ok": false,
-      "usable": false,
-      "items": 0,
-      "error": "HTTP 403"
+      "ok": true,
+      "usable": true,
+      "items": 24,
+      "error": null
     },
     {
       "source": "The New York Times World",
@@ -370,14 +370,14 @@
       "source": "Poslovni dnevnik",
       "ok": true,
       "usable": true,
-      "items": 13,
+      "items": 14,
       "error": null
     },
     {
       "source": "tportal",
       "ok": true,
       "usable": true,
-      "items": 19,
+      "items": 20,
       "error": null
     },
     {
@@ -545,7 +545,7 @@
       "source": "BBC Sport",
       "ok": true,
       "usable": true,
-      "items": 65,
+      "items": 63,
       "error": null
     },
     {
@@ -601,7 +601,7 @@
       "source": "The Guardian Climate Crisis",
       "ok": true,
       "usable": true,
-      "items": 13,
+      "items": 12,
       "error": null
     },
     {
