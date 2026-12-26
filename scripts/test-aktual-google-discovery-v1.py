@@ -271,5 +271,95 @@ class PerformanceTests(unittest.TestCase):
         self.assertIsNone(result["impressionsPercent"])
 
 
+
+class EditorialStudyTests(unittest.TestCase):
+    def row(self, i, verdict="PASS", words=400, age=30, **extra):
+        return {"url": d.ORIGIN + f"/aktual/analize/study-{i}/",
+                "publishedAt": (NOW - dt.timedelta(hours=age)).isoformat(),
+                "live": {"technicalReady": True, "editorial": {
+                    "language": "hr", "kind": "analize", "section": "gospodarstvo",
+                    "wordCount": words, "titleCharacters": 52, "externalHostCount": 2,
+                    "termPresence": {"GNK ASG": True}, "bodyFingerprint": f"{i:064x}"}},
+                "googleIndex": {"verdict": verdict}, **extra}
+
+    def report(self, rows, observed=NOW):
+        return {"property": d.PROPERTY, "observedAt": observed.isoformat(),
+                "articles": rows, "cohort": [{"url": r["url"], "publishedAt": r["publishedAt"]} for r in rows]}
+
+    def test_extracts_only_semantic_article_body(self):
+        html = """<html lang="hr"><head><title>GNK ASG – naslov</title></head>
+        <body><nav><p>not content</p></nav><article><header><p>ignore header</p></header>
+        <p>Prva rečenica <a href="https://example.com/a">izvor</a>.</p>
+        <h2>Drugi naslov</h2><p>Nermin Sefić</p>
+        <aside><p>promo promo</p></aside><p hidden>hidden</p>
+        <footer><p>links</p></footer></article><article><p>short</p></article></body></html>"""
+        parser = d.ArticleContent()
+        parser.feed(html)
+        data = parser.measures(URL)
+        self.assertEqual(data["wordCount"], 7)
+        self.assertEqual(data["language"], "hr")
+        self.assertTrue(data["termPresence"]["Nermin Sefić"])
+        self.assertEqual(data["externalHostCount"], 1)
+        self.assertNotIn("Prva", json.dumps(data))
+
+    def test_no_article_is_unknown_not_zero_words(self):
+        parser = d.ArticleContent()
+        parser.feed("<body><p>site navigation</p></body>")
+        self.assertIsNone(parser.measures(URL))
+
+    def test_section_must_be_unambiguous(self):
+        self.assertEqual(d.content_section([{"@type": "AnalysisNewsArticle", "articleSection": "Ekonomija"}]), "ekonomija")
+        self.assertIsNone(d.content_section([{"@type": "Article", "articleSection": "Ekonomija"},
+                                            {"@type": "Article", "articleSection": "Sport"}]))
+
+    def test_unknown_not_failure_and_small_cell_suppressed(self):
+        rows = [self.row(1), self.row(2, "FAIL"), self.row(3, None)]
+        result = d.editorial_study([self.report(rows)])
+        cell = next(x for x in result["cells"] if x["factor"] == "wordCount")
+        self.assertEqual((cell["pass"], cell["nonpass"], cell["unknown"]), (1, 1, 1))
+        self.assertIsNone(cell["passPercent"])
+
+    def test_rates_only_for_ten_known_and_dedup(self):
+        rows = [self.row(i, "PASS" if i < 8 else "NEUTRAL") for i in range(10)]
+        rows.append(self.row(11, "PARTIAL"))
+        result = d.editorial_study([self.report(rows), self.report(rows)])
+        cell = next(x for x in result["cells"] if x["factor"] == "wordCount")
+        self.assertEqual(result["uniqueUrlAgeObservations"], 11)
+        self.assertEqual((cell["known"], cell["unknown"], cell["passPercent"]), (10, 1, 80.0))
+        self.assertEqual(sum(result["observedPublicationsByLocalDateLowerBound"].values()), 11)
+
+    def test_latest_observation_within_same_band(self):
+        earlier = self.row(1, "FAIL")
+        later = self.row(1, "PASS")
+        result = d.editorial_study([self.report([earlier]), self.report([later], NOW + dt.timedelta(hours=1))])
+        cell = next(x for x in result["cells"] if x["factor"] == "wordCount")
+        self.assertEqual((cell["pass"], cell["nonpass"]), (1, 0))
+
+    def test_bands_language_section_are_not_pooled(self):
+        rows = [self.row(1), self.row(2, age=5), self.row(3)]
+        rows[2]["live"]["editorial"]["section"] = "sport"
+        result = d.editorial_study([self.report(rows)])
+        self.assertEqual(len([x for x in result["cells"] if x["factor"] == "wordCount"]), 3)
+
+    def test_no_auth_and_technical_failures(self):
+        rows = [self.row(1, None), self.row(2)]
+        rows[1]["live"]["technicalReady"] = False
+        result = d.editorial_study([self.report(rows)])
+        self.assertEqual(result["skipped"]["notTechnicalReady"], 1)
+        self.assertTrue(all(x["known"] == 0 and x["passPercent"] is None for x in result["cells"]))
+
+    def test_conflicting_dates_excluded(self):
+        a, b = self.row(1), self.row(1, age=35)
+        result = d.editorial_study([self.report([a]), self.report([b], NOW + dt.timedelta(hours=1))])
+        self.assertFalse(result["cells"])
+        self.assertEqual(result["skipped"]["conflictingPublicationDate"], 1)
+
+    def test_exact_duplicate_fingerprint_counts_groups_not_copies(self):
+        rows = [self.row(1), self.row(2)]
+        rows[1]["live"]["editorial"]["bodyFingerprint"] = rows[0]["live"]["editorial"]["bodyFingerprint"]
+        result = d.editorial_study([self.report(rows)])
+        self.assertEqual(result["exactDuplicateBodyGroupsObserved"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

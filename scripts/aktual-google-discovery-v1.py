@@ -5,6 +5,8 @@ No publishing, scheduled jobs, Indexing API misuse, or ranking claims.
 import argparse
 import datetime as dt
 import json
+import hashlib
+from collections import Counter, defaultdict
 import math
 import os
 import re
@@ -211,12 +213,212 @@ def structured_types(value):
     return set(x for x in value_types if isinstance(x, str)) | structured_types(value.get("@graph", []))
 
 
+# Deliberately only measure semantic article text. Raw text is never persisted.
+WORD = re.compile(r"[^\W_]+(?:[-’'][^\W_]+)*", re.UNICODE)
+EDITORIAL_TERMS = {
+    "GNK ASG": r"(?i)\bgnk[- ]+asg\b",
+    "Aktual Media": r"(?i)\baktual[ ]+media\b",
+    "Nermin Sefić": r"(?i)\bnermin[ ]+sefi[cć]\b",
+    "GNK Dinamo Ltd": r"(?i)\bgnk[ ]+dinamo[ ]+ltd\b",
+}
+VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+OMIT = set("nav aside footer script style template noscript figure form button svg header".split())
+TEXT_TAGS = set("p li blockquote h2 h3 h4".split())
+
+
+class ArticleContent(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.articles = []
+        self.language = None
+        self.title_parts = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "html":
+            lang = (values.get("lang") or "").lower().strip()
+            self.language = lang if re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})*", lang) else None
+        parent = self.stack[-1] if self.stack else (None, None, False, False)
+        _, article, omitted, has_text = parent
+        if tag == "article" and article is None:
+            article = {"parts": [], "domains": set()}
+            self.articles.append(article)
+        omitted = (omitted or tag in OMIT or "hidden" in values
+                   or (values.get("aria-hidden") or "").lower() == "true"
+                   or bool(re.search(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)", values.get("style") or "", re.I)))
+        has_text = has_text or tag in TEXT_TAGS
+        if tag == "a" and article is not None and not omitted and has_text:
+            try:
+                link = urllib.parse.urlsplit(values.get("href") or "")
+                host = (link.hostname or "").lower()
+                if link.scheme in ("https", "http") and host and host != "gnk-asg.hr" and not host.endswith(".gnk-asg.hr"):
+                    article["domains"].add(host)
+            except ValueError:
+                pass
+        if tag not in VOID:
+            self.stack.append((tag, article, omitted, has_text))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data):
+        if not self.stack:
+            return
+        tag, article, omitted, has_text = self.stack[-1]
+        if tag == "title":
+            self.title_parts.append(data)
+        if article is not None and not omitted and has_text:
+            article["parts"].append(data)
+
+    def measures(self, url):
+        # If several article elements exist, use the longest one; no main/body
+        # fallback that could silently count the entire portal or related cards.
+        if not self.articles:
+            return None
+        article = max(self.articles, key=lambda a: len(WORD.findall(" ".join(a["parts"]))))
+        text = " ".join(article["parts"])
+        words = WORD.findall(text)
+        if not words:
+            return None
+        title = " ".join(" ".join(self.title_parts).split())
+        return {"language": self.language,
+                "kind": urllib.parse.urlsplit(url).path.split("/")[2],
+                "wordCount": len(words), "titleCharacters": len(title) if title else None,
+                "externalHostCount": len(article["domains"]),
+                "termPresence": {k: bool(re.search(v, text + " " + title)) for k, v in EDITORIAL_TERMS.items()},
+                "bodyFingerprint": hashlib.sha256(" ".join(w.casefold() for w in words).encode()).hexdigest()}
+
+
+def content_section(schemas):
+    # Only use a single unambiguous publisher-supplied articleSection string.
+    def visit(value):
+        if isinstance(value, list):
+            for item in value:
+                yield from visit(item)
+        elif isinstance(value, dict):
+            kinds = value.get("@type", [])
+            if isinstance(kinds, str):
+                kinds = [kinds]
+            if isinstance(kinds, list) and any(k in ("NewsArticle", "Article", "OpinionNewsArticle", "AnalysisNewsArticle", "BlogPosting") for k in kinds):
+                section = value.get("articleSection")
+                if isinstance(section, str) and 0 < len(section.strip()) <= 80:
+                    yield section.strip().casefold()
+            yield from visit(value.get("@graph", []))
+    sections = set(visit(schemas))
+    return next(iter(sections)) if len(sections) == 1 else None
+
+
+def length_band(n):
+    return "<300" if n < 300 else "300-699" if n < 700 else "700-1199" if n < 1200 else "1200+"
+
+
+def count_band(n):
+    return "1-5" if n <= 5 else "6-15" if n <= 15 else "16-30" if n <= 30 else "31+"
+
+
+def editorial_study(snapshots):
+    """Offline observational cohorts. Never treat missing index verdicts as failures."""
+    latest, publications, conflicting = {}, {}, set()
+    for snapshot in snapshots:
+        if not isinstance(snapshot, dict) or snapshot.get("property") not in (PROPERTY, ORIGIN + "/"):
+            raise Rejection("Expected a private discovery report for the owned property")
+        if not isinstance(snapshot.get("articles"), list) or not isinstance(snapshot.get("cohort"), list):
+            raise Rejection("Discovery report has no article/cohort arrays")
+        observed = parse_date(snapshot.get("observedAt"))
+        for row in snapshot["cohort"] + snapshot["articles"]:
+            if not isinstance(row, dict) or not public_article(row.get("url")):
+                raise Rejection("Invalid study article URL")
+            at = parse_date(row.get("publishedAt"))
+            url = row["url"]
+            if at > observed:
+                raise Rejection("Future publication in study")
+            if url in publications and not same_second(publications[url].isoformat(), at.isoformat()):
+                conflicting.add(url)
+            publications[url] = at
+        for row in snapshot["articles"]:
+            url, at = row["url"], parse_date(row["publishedAt"])
+            age = (observed - at).total_seconds() / 3600
+            if age >= 168:
+                continue
+            band = "0-24h" if age < 24 else "24-72h" if age < 72 else "72-168h"
+            key = (url, band)
+            if key not in latest or observed > latest[key][0]:
+                latest[key] = (observed, row)
+    tz = ZoneInfo("Europe/Zagreb")
+    daily = Counter(at.astimezone(tz).date().isoformat() for url, at in publications.items() if url not in conflicting)
+    groups = defaultdict(Counter)
+    skipped = Counter()
+    seen_fingerprints = defaultdict(set)
+    for (url, band), (_, row) in latest.items():
+        if url in conflicting:
+            skipped["conflictingPublicationDate"] += 1
+            continue
+        live = row.get("live") or {}
+        content = live.get("editorial") or {}
+        words = content.get("wordCount")
+        lang, kind = content.get("language"), content.get("kind")
+        if not isinstance(words, int) or isinstance(words, bool) or words <= 0 or not lang or not kind:
+            skipped["contentUnavailable"] += 1
+            continue
+        fingerprint = content.get("bodyFingerprint")
+        if isinstance(fingerprint, str) and re.fullmatch(r"[a-f0-9]{64}", fingerprint):
+            seen_fingerprints[fingerprint].add(url)
+        if not live.get("technicalReady"):
+            skipped["notTechnicalReady"] += 1
+            continue
+        verdict = (row.get("googleIndex") or {}).get("verdict")
+        outcome = "pass" if verdict == "PASS" else "nonpass" if verdict in ("FAIL", "NEUTRAL") else "unknown"
+        base = (band, lang, kind, content.get("section") or "unknown")
+        factors = {"wordCount": length_band(words)}
+        title = content.get("titleCharacters")
+        if isinstance(title, int) and title > 0:
+            factors["titleCharacters"] = "<45" if title < 45 else "45-69" if title < 70 else "70+"
+        links = content.get("externalHostCount")
+        if isinstance(links, int) and links >= 0:
+            factors["externalLinkedHosts"] = "0" if links == 0 else "1" if links == 1 else "2+"
+        for term, present in (content.get("termPresence") or {}).items():
+            if term in EDITORIAL_TERMS and isinstance(present, bool):
+                factors["term:" + term] = "present" if present else "absent"
+        # This is a lower bound from captured cohorts, not actual full-day output.
+        day = publications[url].astimezone(tz).date().isoformat()
+        factors["observedDailyPublicationsLowerBound"] = count_band(daily[day])
+        for factor, value in factors.items():
+            groups[(*base, factor, value)][outcome] += 1
+    cells = []
+    for (band, lang, kind, topic, factor, value), count in sorted(groups.items()):
+        known = count["pass"] + count["nonpass"]
+        cells.append({"ageBand": band, "language": lang, "kind": kind, "section": topic,
+                      "factor": factor, "bucket": value, "pass": count["pass"], "nonpass": count["nonpass"],
+                      "unknown": count["unknown"], "known": known,
+                      "passPercent": round(100 * count["pass"] / known, 1) if known >= 10 else None})
+    return {"mode": "editorial-observational-study", "snapshotCount": len(snapshots),
+            "uniqueUrlAgeObservations": len(latest), "skipped": dict(skipped),
+            "observedPublicationsByLocalDateLowerBound": dict(sorted(daily.items())),
+            "exactDuplicateBodyGroupsObserved": sum(len(urls) > 1 for urls in seen_fingerprints.values()),
+            "minimumKnownPerCell": 10, "cells": cells,
+            "limitations": ["Latest available observation per URL and age band; not exact time of indexing.",
+                            "PASS is Google's inspection verdict, not a rank or guarantee; unknown excluded.",
+                            "Counts from sampled cohorts, incomplete capture; no causal conclusions.",
+                            "Technical-ready pages only; text/link features are HTML proxies, not quality scores.",
+                            "Compare like age, language, section and type; small cells suppressed."]}
+
+
 def page_check(url, http=request):
     _, headers, raw = http(url, max_bytes=5_000_000)
     if "text/html" not in headers.get("content-type", ""):
         raise Rejection("Article did not return HTML")
     parser = PageSignals()
-    parser.feed(raw.decode("utf-8", errors="replace"))
+    html = raw.decode("utf-8", errors="replace")
+    parser.feed(html)
+    content = ArticleContent()
+    content.feed(html)
+    editorial = content.measures(url)
+    if editorial is not None:
+        editorial["section"] = content_section(parser.schemas)
     robots = " ".join(parser.robots + [headers.get("x-robots-tag", "")])
     signals = {"selfCanonical": parser.canonicals == [url],
             "noindexDetected": bool(re.search(r"\b(?:noindex|none)\b", robots, re.I)),
@@ -227,6 +429,7 @@ def page_check(url, http=request):
     signals["technicalReady"] = (signals["selfCanonical"] and not signals["noindexDetected"]
                                  and signals["titlePresent"] and signals["h1Present"]
                                  and signals["articleSchema"] and not signals["invalidJsonLd"])
+    signals["editorial"] = editorial
     return signals
 
 
@@ -549,7 +752,21 @@ def main():
     parser.add_argument("--limit", type=int, choices=range(1, 51), default=20, metavar="1..50")
     parser.add_argument("--submit-missing", action="store_true", help="Register only missing valid sitemap URLs using authorized Google API")
     parser.add_argument("--performance-only", action="store_true", help="Read finalized Google search performance; no submission or URL inspection")
+    parser.add_argument("--editorial-study", nargs="+", metavar="PRIVATE_REPORT", help="Offline matched content cohorts from prior private discovery JSON reports; no network")
     args = parser.parse_args()
+    if args.editorial_study:
+        if args.performance_only or args.submit_missing or args.cohort:
+            parser.error("--editorial-study is a separate offline mode")
+        try:
+            snapshots = []
+            for path in args.editorial_study:
+                with open(path, encoding="utf-8") as file:
+                    snapshots.append(json.load(file))
+            print(json.dumps(editorial_study(snapshots), ensure_ascii=False, indent=2))
+            return 0
+        except (Rejection, OSError, ValueError, TypeError) as err:
+            print("Editorial study failed: " + (str(err) if isinstance(err, Rejection) else type(err).__name__), file=sys.stderr)
+            return 2
     token = os.environ.get("GSC_ACCESS_TOKEN")
     if (args.submit_missing or args.performance_only) and not token:
         parser.error("Google API mode requires an authorized GSC_ACCESS_TOKEN")

@@ -135,3 +135,79 @@ Official references:
 
 No hidden priority/ranking tags, deprecated sitemap pings, simulated searches,
 manufactured backlinks, quota avoidance, or claims of guaranteed placement.
+
+## Editorial evidence rather than a guessed ranking formula (26 December)
+
+The existing discovery run now records aggregate article features from the
+longest semantic HTML article element, excluding navigation, headers, footers,
+sidebars, hidden attributes and scripts: approximate body word count,
+title character count, HTML language, URL section/type, unambiguous schema
+articleSection, distinct external linked host count, four brand-term presence
+flags and normalized exact-text fingerprint. No article text or linked URLs
+are stored by the feature extractor. An external link is not proof of an
+independent or trustworthy source. CSS/JS-rendered content, malformed HTML and
+alternate templates may make the proxy incomplete; missing content stays unknown.
+
+Run offline over previously saved **private** discovery snapshots:
+
+```sh
+python scripts/aktual-google-discovery-v1.py --editorial-study private-audit-1.json private-audit-2.json
+```
+
+This never calls Google or changes a site. It compares eligible technical-ready
+pages within the same age band (0–24, 24–72, 72–168h), language, URL type and
+publisher-supplied section. Each URL contributes at most the latest observation
+in an age band. The cells compare word-count ranges (<300, 300–699, 700–1199,
+1200+), title lengths, linked-host counts, named-entity term presence and a
+daily-publication-count proxy. The daily count is only the lower bound of
+distinct publications captured across the supplied cohort reports (Europe/Zagreb
+local dates), not the portal's true output. Do not compare it as actual full-day
+frequency without verified complete publication logs. For every cell display
+PASS, FAIL/NEUTRAL and unknown separately; suppress PASS percentages below ten
+known outcomes. Exact body duplicate groups are a separate signal, not proof of
+plagiarism or near-duplicate detection. Do not combine incompatible cells,
+equate the inspection verdict with SERP placement, infer an exact indexing
+timestamp, or treat a correlation as causal. Ten is a preliminary display
+threshold, not a significance test; require larger repeated cohorts before
+changing editorial strategy. The previous report versions did not contain these
+features; fresh private captures are required.
+
+External research is a source of hypotheses, not a fixed rule. Google explicitly
+rejects a preferred word count and freshness-by-volume shortcuts. An Ahrefs
+observational study of 174,048 pages cited in AI Overviews found a near-zero
+length/citation-position association (reported Spearman 0.04); its sample was
+already-cited pages, not an experiment on all potential sources or indexing
+speed. Use measured reader value and topic coverage, not arbitrary padding.
+For initial editorial experiments choose concise factual briefs when warranted,
+more detailed analysis with unique evidence when warranted, and compare within
+the same publication type. No keyword density targets or repetitive copy.
+
+### Entity and AI-search evidence — editor handoff
+
+For Nermin Sefić, GNK ASG and Aktual Media: prioritize verified public career,
+authorship, business and project facts. Maintain a consistent name, organization
+identifiers and official public entity pages. Link primary records and actual
+independent reporting with accurate dates and transparent publisher affiliation;
+clearly distinguish company statements from outside reporting. A current example
+is Poslovni dnevnik's export overview, which names GNK ASG and describes 2024
+export revenue, but spells the person's surname differently. Confirm identity
+with a primary record and request a correction through the source's ordinary
+editorial channel, rather than silently presenting the article as accurate
+personal identification. Aktual's own report on the discussion with Poslovne
+novine is not independent reporting by Poslovne novine; link the actual Sarajevo
+article only once located and verified. Do not claim that a third-party model
+has been trained or that ranking/reputation will be controlled. Never invent
+endorsements, hide relevant verified facts, impersonate independent media, use
+fake reviews, or mass-publish near-identical reputation articles. Habibi/editor:
+publish original sourced stories on /aktual first under the existing workflow;
+review and approve translations and platform excerpts. Keep evidence/source
+provenance and genuine corrections, not artificial date resets.
+
+References:
+- https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://ahrefs.com/blog/short-vs-long-content-in-ai-overviews/
+- https://www.poslovni.hr/hrvatska/na-tron-se-vratila-ina-a-prava-zvijezda-postaje-dok-ing-4503546
+
+37 offline unit tests (10 new for editorial cohorts). No live indexing improvement
+or production rollout is established by these tests.
