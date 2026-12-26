@@ -1,3 +1,4 @@
+import {archiveGroups} from './article-topics.mjs'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
@@ -158,8 +159,9 @@ async function serve(request,env){
   if(p==='arhiva/'){
     const page=await asset('/arhiva.html','text/html;charset=utf-8')
     const escape=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-    const links=[...await press().list(),...archiveStories].sort((a,b)=>b.date.localeCompare(a.date)).map(a=>'<li><a href="'+escape(a.url)+'">'+escape(a.title)+'</a></li>').join('')
-    return new Response((await page.text()).replace('<!--NEW-->',()=>'<details open><summary>Urednički tekstovi · '+archiveStories.length+'</summary><ul>'+links+'</ul></details>'),{headers:{...headers,'content-type':'text/html;charset=utf-8'}})
+    if(!page.ok)return page
+    const groups=archiveGroups([...await press().list(),...archiveStories],escape)
+    return new Response((await page.text()).replace('<!--NEW-->',()=>groups),{headers:{...headers,'content-type':'text/html;charset=utf-8'}})
   }
   if(p==='api/health')return sampledSyncHealth(env)
   if(p==='api/geoip'){
