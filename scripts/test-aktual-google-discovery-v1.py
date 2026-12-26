@@ -153,5 +153,123 @@ class DiscoveryTests(unittest.TestCase):
             with self.assertRaises(d.Rejection):
                 d.read_sitemap(d.NEWS,NOW,lambda *a,**kw:(200,{"content-type":ctype},body))
 
+
+class PerformanceTests(unittest.TestCase):
+    def mock_performance(self, *, gaps=(), missing_surfaces=(), error_at=None,
+                         missing_current=False, different_aggregation=False):
+        calls = []
+        last = dt.date(2026, 12, 23)
+        def http(url, method="GET", token=None, data=None, max_bytes=0):
+            calls.append((url, method, bool(token), data))
+            self.assertTrue(url.endswith("/searchAnalytics/query"))
+            self.assertEqual(method, "POST")
+            self.assertTrue(token)
+            self.assertEqual(data["dataState"], "final")
+            if error_at == len(calls):
+                raise d.Rejection("HTTP 429")
+            search_type = data["type"]
+            dims = data["dimensions"]
+            if dims == ["date"]:
+                rows = [] if search_type in missing_surfaces else [
+                    {"keys": [(last-dt.timedelta(days=i)).isoformat()],
+                     "clicks":1,"impressions":10,"ctr":0.1, **({} if search_type=="googleNews" else {"position":20})}
+                    for i in range(14) if i not in gaps]
+                return 200, {}, json.dumps({"rows":rows,"responseAggregationType":"byProperty"}).encode()
+            current = data["endDate"] == last.isoformat()
+            if dims == ["page"]:
+                rows = [
+                    {"keys":[URL],"clicks":4,"impressions":20,"ctr":.2,"position":15},
+                    {"keys":[OTHER],"clicks":0,"impressions":5,"ctr":0,"position":38},
+                ]
+            elif dims == ["device"]:
+                rows = [{"keys":["MOBILE"],"clicks":2,"impressions":10,"ctr":0.2,"position":8}]
+            elif missing_current and current:
+                rows = []
+            else:
+                clicks, impressions = (10,100) if current else (15, 80)
+                rows = [{"clicks":clicks,"impressions":impressions,"ctr":clicks/impressions,
+                         **({} if search_type=="googleNews" else {"position":12 if current else 18})}]
+            aggregate = "byProperty" if current and different_aggregation else "byPage"
+            return 200, {}, json.dumps({"rows":rows,"responseAggregationType":aggregate}).encode()
+        return http, calls
+
+    def test_exact_windows_and_read_only_queries(self):
+        http,calls=self.mock_performance()
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        self.assertNotIn("error",report)
+        windows=report["surfaces"]["web"]["periods"]
+        self.assertEqual(windows["previous"],{"start":"2026-12-10","end":"2026-12-16"})
+        self.assertEqual(windows["current"],{"start":"2026-12-17","end":"2026-12-23"})
+        self.assertEqual(set(report["surfaces"]),{"web","image","news","googleNews"})
+        self.assertEqual(len(calls),26)
+        self.assertEqual(report["aktualDevicesHR"]["current"][0]["keys"],["MOBILE"])
+        self.assertTrue(all(c[1]=="POST" and c[0].endswith("/searchAnalytics/query") for c in calls))
+        self.assertEqual(report["surfaces"]["web"]["segments"]["aktual"]["delta"]["impressions"],20)
+        self.assertEqual(report["surfaces"]["web"]["segments"]["aktual"]["delta"]["averagePositionChange"],-6)
+        self.assertEqual(report["surfaces"]["web"]["segments"]["aktual"]["delta"]["ctrPercentagePoints"],-8.75)
+
+    def test_does_not_make_up_news_position(self):
+        http,_=self.mock_performance()
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        news=report["surfaces"]["googleNews"]["segments"]["aktual"]
+        self.assertNotIn("position",news["current"])
+        self.assertNotIn("averagePositionChange",news["delta"])
+
+    def test_missing_dates_not_zero_or_comparable(self):
+        http,calls=self.mock_performance(gaps=(2,),missing_surfaces=("news","googleNews"))
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        self.assertFalse(report["surfaces"]["web"]["periods"]["available"])
+        self.assertFalse(report["surfaces"]["news"]["periods"]["available"])
+        self.assertEqual(report["brandQueriesHR"],{})
+        self.assertEqual(len(calls),4)
+
+    def test_no_returned_row_is_unknown_not_zero(self):
+        http,_=self.mock_performance(missing_current=True)
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        actual=report["surfaces"]["web"]["segments"]["aktual"]
+        self.assertIsNone(actual["current"])
+        self.assertFalse(actual["delta"]["comparable"])
+
+    def test_query_page_counts_are_not_serp_rank(self):
+        http,calls=self.mock_performance()
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        pages=report["brandQueriesHR"]["GNK ASG"]["current"]
+        self.assertEqual(pages["returnedPageCount"],2)
+        self.assertEqual(pages["pagesWithAveragePositionAtMost30"],1)
+        self.assertIn("not a live SERP",report["limits"])
+        query_call=next(c[3] for c in calls if c[3]["dimensions"]==["page"])
+        filters=query_call["dimensionFilterGroups"][0]["filters"]
+        self.assertIn(d.filter_value("country","HRV","equals"),filters)
+        self.assertIn(d.filter_value("query",d.BRAND_QUERIES["GNK ASG"]),filters)
+
+    def test_no_operator_for_prefix_property(self):
+        http,_=self.mock_performance()
+        report=d.performance_report(d.ORIGIN+"/","mock-token",NOW,http)
+        self.assertNotIn("operatorHost",report["surfaces"]["web"]["segments"])
+
+    def test_stops_after_quota_error(self):
+        http,calls=self.mock_performance(error_at=3)
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        self.assertEqual(len(calls),3)
+        self.assertEqual(report["error"],"HTTP 429")
+
+    def test_no_auth_no_request(self):
+        http,calls=self.mock_performance()
+        with self.assertRaises(d.Rejection):
+            d.performance_report(d.PROPERTY,None,NOW,http)
+        self.assertEqual(calls,[])
+
+    def test_inconsistent_aggregation_not_compared(self):
+        http,_=self.mock_performance(different_aggregation=True)
+        report=d.performance_report(d.PROPERTY,"mock-token",NOW,http)
+        self.assertIn("aggregation changed",report["error"])
+
+    def test_zero_baseline_no_percent_growth_claim(self):
+        result=d.performance_delta({"clicks":0,"impressions":0,"ctr":0},
+                                   {"clicks":1,"impressions":10,"ctr":.1})
+        self.assertIsNone(result["clicksPercent"])
+        self.assertIsNone(result["impressionsPercent"])
+
+
 if __name__ == "__main__":
     unittest.main()

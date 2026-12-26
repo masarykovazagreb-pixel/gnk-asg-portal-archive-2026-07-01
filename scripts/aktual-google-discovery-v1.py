@@ -5,6 +5,7 @@ No publishing, scheduled jobs, Indexing API misuse, or ranking claims.
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -14,6 +15,7 @@ import urllib.request
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
 
 ORIGIN = "https://gnk-asg.hr"
 PROPERTY = "sc-domain:gnk-asg.hr"
@@ -80,7 +82,7 @@ def public_article(url):
     return (parsed.scheme == "https" and parsed.netloc == "gnk-asg.hr"
             and parsed.path.startswith("/aktual/") and not parsed.query and not parsed.fragment
             and len(parsed.path.split("/")) >= 4
-            and not re.search(r"/(?:api|admin|deploy|slike|objave-slike|editorial-media)(?:/|$)", parsed.path, re.I)
+            and not re.search(r"/(?:api|admin|deploy|slike|objave-slike|editorial-media)(/|$)", parsed.path, re.I)
             and "%" not in parsed.path and "\\" not in parsed.path
             and not any(x in (".", "..") for x in parsed.path.split("/")))
 
@@ -357,17 +359,207 @@ def run(token, property_, submit, cohort, limit, now, http=request):
     return report
 
 
+
+# Search analytics is a separate, optional read-only pass. It must not be used
+# as a live SERP position checker or as a claim about a hidden ranking algorithm.
+CANONICAL_REGEX = r"^https://gnk-asg\.hr(/|$)"
+AKTUAL_REGEX = r"^https://gnk-asg\.hr/aktual(/|$)"
+OPERATOR_REGEX = r"^https://operator\.gnk-asg\.hr(/|$)"
+BRAND_QUERIES = {
+    "GNK ASG": r"(?i)^gnk[- ]+asg$",
+    "Aktual Media": r"(?i)^aktual[ ]+media$",
+    "Nermin Sefić": r"(?i)^nermin[ ]+sefi[cć]$",
+    "GNK Dinamo Ltd": r"(?i)^gnk[ ]+dinamo[ ]+ltd\.?$",
+}
+
+
+def filter_value(dimension, expression, operator="includingRegex"):
+    return {"dimension": dimension, "operator": operator, "expression": expression}
+
+
+def analytics_query(property_, token, search_type, start, end, http, filters=(), dimensions=(), row_limit=100):
+    endpoint = GSC + urllib.parse.quote(property_, safe="") + "/searchAnalytics/query"
+    body = {"startDate": start.isoformat(), "endDate": end.isoformat(), "type": search_type,
+            "dataState": "final", "aggregationType": "auto",
+            "dimensions": list(dimensions), "rowLimit": row_limit}
+    if filters:
+        body["dimensionFilterGroups"] = [{"groupType": "and", "filters": list(filters)}]
+    result = google_json(endpoint, token, http, "POST", body)
+    rows = result.get("rows", [])
+    if not isinstance(rows, list) or len(rows) > row_limit:
+        raise Rejection("Unexpected Search Analytics rows")
+    parsed = []
+    for row in rows:
+        if not isinstance(row, dict):
+            raise Rejection("Invalid Search Analytics row")
+        keys = row.get("keys", [])
+        if not isinstance(keys, list) or len(keys) != len(dimensions) or not all(isinstance(k, str) for k in keys):
+            raise Rejection("Unexpected Search Analytics dimensions")
+        metrics = {}
+        for key in ("clicks", "impressions", "ctr", "position"):
+            val = row.get(key)
+            if val is None and key == "position":
+                continue  # Some Google surfaces do not provide average position.
+            if (isinstance(val, bool) or not isinstance(val, (int, float))
+                    or not math.isfinite(val) or val < 0 or (key == "ctr" and val > 1)):
+                raise Rejection("Invalid Search Analytics metric")
+            metrics[key] = val
+        parsed.append({"keys": keys, **metrics})
+    return {"rows": parsed, "responseAggregationType": result.get("responseAggregationType"),
+            "rowLimitReached": len(parsed) == row_limit}
+
+
+def finalized_windows(property_, token, search_type, now, http):
+    # GSC reporting dates are in America/Los_Angeles, not the operator's timezone.
+    today = now.astimezone(ZoneInfo("America/Los_Angeles")).date()
+    start, end = today - dt.timedelta(days=30), today - dt.timedelta(days=1)
+    result = analytics_query(property_, token, search_type, start, end, http,
+                             dimensions=("date",), row_limit=40)
+    dates = set()
+    for row in result["rows"]:
+        try:
+            date = dt.date.fromisoformat(row["keys"][0])
+        except ValueError:
+            raise Rejection("Invalid Search Analytics date") from None
+        if not start <= date <= end or date in dates:
+            raise Rejection("Unexpected or duplicate Search Analytics date")
+        dates.add(date)
+    if not dates:
+        return {"available": False, "reason": "No finalized date rows returned"}
+    last = max(dates)
+    expected = {last - dt.timedelta(days=i) for i in range(14)}
+    info = {"latestFinalDate": last.isoformat(), "dateRowsReturned": len(dates),
+            "latestDateAgeDays": (today - last).days}
+    if not expected.issubset(dates):
+        return {**info, "available": False, "reason": "Missing date rows in latest 14-day interval; do not treat as zero"}
+    return {**info, "available": True,
+            "previous": {"start": (last - dt.timedelta(days=13)).isoformat(), "end": (last - dt.timedelta(days=7)).isoformat()},
+            "current": {"start": (last - dt.timedelta(days=6)).isoformat(), "end": last.isoformat()}}
+
+
+def analytics_period(property_, token, search_type, interval, http, filters, dimensions=(), row_limit=100):
+    return analytics_query(property_, token, search_type, dt.date.fromisoformat(interval["start"]),
+                           dt.date.fromisoformat(interval["end"]), http, filters, dimensions, row_limit)
+
+
+def aggregate_metrics(result):
+    if not result["rows"]:
+        return None  # No returned data is not evidence that the metric is zero.
+    if len(result["rows"]) != 1:
+        raise Rejection("Expected a single aggregate Search Analytics row")
+    return {k: v for k, v in result["rows"][0].items() if k != "keys"}
+
+
+def performance_delta(previous, current):
+    if previous is None or current is None:
+        return {"comparable": False, "reason": "A filtered period has no returned row"}
+    delta = {"comparable": True}
+    for key in ("clicks", "impressions"):
+        delta[key] = current[key] - previous[key]
+        delta[key + "Percent"] = round(100 * delta[key] / previous[key], 2) if previous[key] else None
+    delta["ctrPercentagePoints"] = round(100 * (current["ctr"] - previous["ctr"]), 3)
+    if "position" in previous and "position" in current:
+        delta["averagePositionChange"] = round(current["position"] - previous["position"], 3)
+    # These are descriptive patterns and investigation priorities, not causes.
+    if delta["impressions"] >= 0 and delta["clicks"] < 0 and delta["ctrPercentagePoints"] < 0:
+        delta["reviewPriority"] = "Review title/snippet relevance and search-result composition"
+    elif delta["impressions"] < 0:
+        delta["reviewPriority"] = "Check demand, affected queries/pages, indexing and technical access"
+    else:
+        delta["reviewPriority"] = "Continue monitoring; no causal attribution from comparison alone"
+    return delta
+
+
+def compare_aggregate(property_, token, search_type, windows, http, filters):
+    results = {period: analytics_period(property_, token, search_type, windows[period], http, filters)
+               for period in ("previous", "current")}
+    prev, current = (aggregate_metrics(results[p]) for p in ("previous", "current"))
+    if (prev is not None and current is not None
+            and results["previous"]["responseAggregationType"] != results["current"]["responseAggregationType"]):
+        raise Rejection("Search Analytics aggregation changed between periods")
+    return {"previous": prev, "current": current,
+            "aggregation": results["current"]["responseAggregationType"],
+            "delta": performance_delta(prev, current)}
+
+
+def brand_pages(result):
+    seen = set()
+    for row in result["rows"]:
+        page = row["keys"][0]
+        if page in seen or not re.match(CANONICAL_REGEX, page):
+            raise Rejection("Unexpected or duplicate brand page")
+        seen.add(page)
+    return {"returnedPageCount": len(result["rows"]),
+            "pagesWithAveragePositionAtMost30": sum(row.get("position", float("inf")) <= 30
+                                                    and row["impressions"] > 0 for row in result["rows"]),
+            "rowLimitReached": result["rowLimitReached"], "pages": result["rows"]}
+
+
+def performance_report(property_, token, now, http=request):
+    if not token:
+        raise Rejection("Performance comparison requires authorized Search Console access")
+    if property_ not in (PROPERTY, ORIGIN + "/"):
+        raise Rejection("Unapproved Search Console property")
+    report = {"observedAt": now.isoformat(), "property": property_, "dataState": "final",
+              "reportingTimezone": "America/Los_Angeles", "surfaces": {}, "brandQueriesHR": {},
+              "limits": "API rows may be omitted; average position is not a live SERP or count of simultaneous top-30 results; page-filtered aggregates can count several URLs from the same search"}
+    try:
+        # Distinguish the canonical domain, Aktual portal and possible operator
+        # visibility; never sum these overlapping page-filtered aggregates.
+        for search_type in ("web", "image", "news", "googleNews"):
+            windows = finalized_windows(property_, token, search_type, now, http)
+            surface = {"periods": windows, "segments": {}}
+            report["surfaces"][search_type] = surface
+            if not windows["available"]:
+                continue
+            segments = {"aktual": AKTUAL_REGEX}
+            if search_type == "web":
+                segments["canonicalHost"] = CANONICAL_REGEX
+                if property_ == PROPERTY:
+                    segments["operatorHost"] = OPERATOR_REGEX
+            for name, regex in segments.items():
+                surface["segments"][name] = compare_aggregate(
+                    property_, token, search_type, windows, http, [filter_value("page", regex)])
+            if search_type == "web":
+                # Query the main editorial priorities before optional search surfaces.
+                for name, query in BRAND_QUERIES.items():
+                    filters = [filter_value("page", CANONICAL_REGEX),
+                               filter_value("query", query),
+                               filter_value("country", "HRV", "equals")]
+                    report["brandQueriesHR"][name] = {
+                        p: brand_pages(analytics_period(property_, token, "web", windows[p], http, filters, ("page",)))
+                        for p in ("previous", "current")}
+                filters = [filter_value("page", AKTUAL_REGEX),
+                           filter_value("country", "HRV", "equals")]
+                devices = {}
+                for period in ("previous", "current"):
+                    response = analytics_period(property_, token, "web", windows[period], http, filters, ("device",))
+                    devices[period] = response["rows"]
+                report["aktualDevicesHR"] = devices
+    except Rejection as err:
+        # Stop on the first API failure rather than retrying or inferring unseen values.
+        report["error"] = str(err)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--property", choices=[PROPERTY, ORIGIN + "/"], default=PROPERTY)
     parser.add_argument("--cohort", help="Private prior audit report or JSON array of {url,publishedAt} from verified publication records")
     parser.add_argument("--limit", type=int, choices=range(1, 51), default=20, metavar="1..50")
     parser.add_argument("--submit-missing", action="store_true", help="Register only missing valid sitemap URLs using authorized Google API")
+    parser.add_argument("--performance-only", action="store_true", help="Read finalized Google search performance; no submission or URL inspection")
     args = parser.parse_args()
     token = os.environ.get("GSC_ACCESS_TOKEN")
-    if args.submit_missing and not token:
-        parser.error("--submit-missing requires an authorized GSC_ACCESS_TOKEN")
+    if (args.submit_missing or args.performance_only) and not token:
+        parser.error("Google API mode requires an authorized GSC_ACCESS_TOKEN")
+    if args.performance_only and (args.submit_missing or args.cohort):
+        parser.error("--performance-only is separate from discovery/submission modes")
     try:
+        if args.performance_only:
+            report = performance_report(args.property, token, dt.datetime.now(dt.timezone.utc))
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 2 if "error" in report or not report["surfaces"].get("web", {}).get("periods", {}).get("available") else 0
         cohort = []
         if args.cohort:
             with open(args.cohort, encoding="utf-8") as file:

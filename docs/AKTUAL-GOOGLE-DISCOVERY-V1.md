@@ -57,6 +57,46 @@ observations after entries leave the News sitemap. The sample is bounded and
 round-robin across age bands; it is not a full-domain census. Preserve historic
 observations independently so later checks do not overwrite prior evidence.
 
+## Search performance feedback loop
+
+The same tool has a separate read-only mode for the official Search Analytics API,
+using an already authorized `GSC_ACCESS_TOKEN` (read-only scope sufficient):
+
+    python3 scripts/aktual-google-discovery-v1.py --performance-only
+
+This mode sends no sitemap submissions and no URL Inspection requests. It uses
+finalized Google reporting dates (Pacific Time) and compares two non-overlapping
+seven-day periods anchored to the last returned date. The tool refuses to infer
+zeros for missing date rows or missing filtered results. It limits the full run
+to 26 read requests and stops on the first API error. A `sc-domain` property can
+compare the canonical domain against operator.gnk-asg.hr; URL-prefix properties
+cannot measure the operator host. Treat Aktual and canonical-host totals as
+overlapping, not additive. Each search surface (web, image, News tab, Google
+News) gets its own finalized-date check and period; compare only like surfaces.
+
+For Croatia the tool retrieves page-level returns for the exact branded query
+families GNK ASG (including hyphen variant), Aktual Media, Nermin Sefić and
+GNK Dinamo Ltd. It also records Aktual's device splits in Croatia. It reports the
+number of returned pages whose **average** Google position is at most 30, which
+is not the count of simultaneously visible links in a live SERP. The API can omit
+rows or limit them, so results are a bounded observation, not an exhaustive rank
+census. Positions for Google News results are omitted when not returned by Google.
+
+Use changes in impressions, clicks, CTR and average position to prioritize
+diagnostics: if impressions hold/increase while clicks and CTR fall, inspect
+title/snippet relevance; falling impressions warrant demand, page-level indexing
+and access investigation. These are hypotheses, not causal claims. Confirm
+comparable pages/queries, country, device and time windows; never automatically
+stuff keywords, rewrite unrelated news, or claim a ranking improvement from
+one aggregate change. Review the report privately with the existing weekly SEO
+monitor rather than running this expensive read pass hourly. All reports must
+remain private; only implementation/test status belongs in public issue #645.
+
+Official references:
+- https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
+- https://developers.google.com/search/docs/ranking/ranking-systems-guide
+
 ## Integration and measurements
 
 1. Confirm production exact SHA and actual sitemap responses. The existing V10
