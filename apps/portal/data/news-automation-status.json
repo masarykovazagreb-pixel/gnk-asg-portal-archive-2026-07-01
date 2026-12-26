@@ -1,18 +1,18 @@
 {
   "ok": true,
   "status": "refreshed",
-  "updated_at": "2026-12-26T02:43:40+01:00",
+  "updated_at": "2026-12-26T10:48:56+01:00",
   "engine": "single_publication_engine_v14_github_actions",
   "cadence": "six times daily at 01:37, 05:37, 09:37, 13:37, 17:37 and 21:37 UTC; watchdog recovery if stale",
   "timezone": "Europe/Zagreb",
   "scheduled_interval_hours": 4,
   "max_items_per_source": 6,
   "feeds_configured": 84,
-  "feeds_http_ok": 73,
+  "feeds_http_ok": 72,
   "feeds_usable": 48,
-  "feeds_empty": 25,
-  "feeds_failed": 11,
-  "current_cycle_validated_items": 1333,
+  "feeds_empty": 24,
+  "feeds_failed": 12,
+  "current_cycle_validated_items": 1304,
   "current_cycle_distinct_sources": 48,
   "source_diversity_floor": 6,
   "public_items_target": 300,
@@ -62,7 +62,7 @@
       "source": "The New York Times Business",
       "ok": true,
       "usable": true,
-      "items": 44,
+      "items": 45,
       "error": null
     },
     {
@@ -75,8 +75,8 @@
     {
       "source": "The Independent Business",
       "ok": true,
-      "usable": false,
-      "items": 0,
+      "usable": true,
+      "items": 1,
       "error": null
     },
     {
@@ -160,7 +160,7 @@
       "source": "CoinDesk",
       "ok": true,
       "usable": true,
-      "items": 13,
+      "items": 14,
       "error": null
     },
     {
@@ -244,7 +244,7 @@
       "source": "Channel News Asia",
       "ok": true,
       "usable": true,
-      "items": 15,
+      "items": 9,
       "error": null
     },
     {
@@ -293,7 +293,7 @@
       "source": "BBC News",
       "ok": true,
       "usable": true,
-      "items": 22,
+      "items": 24,
       "error": null
     },
     {
@@ -312,16 +312,16 @@
     },
     {
       "source": "France 24",
-      "ok": true,
-      "usable": true,
-      "items": 24,
-      "error": null
+      "ok": false,
+      "usable": false,
+      "items": 0,
+      "error": "HTTP 403"
     },
     {
       "source": "The New York Times World",
       "ok": true,
       "usable": true,
-      "items": 46,
+      "items": 47,
       "error": null
     },
     {
@@ -370,14 +370,14 @@
       "source": "Poslovni dnevnik",
       "ok": true,
       "usable": true,
-      "items": 16,
+      "items": 13,
       "error": null
     },
     {
       "source": "tportal",
       "ok": true,
       "usable": true,
-      "items": 20,
+      "items": 19,
       "error": null
     },
     {
@@ -503,7 +503,7 @@
       "source": "The Guardian Family",
       "ok": true,
       "usable": true,
-      "items": 18,
+      "items": 17,
       "error": null
     },
     {
@@ -545,14 +545,14 @@
       "source": "BBC Sport",
       "ok": true,
       "usable": true,
-      "items": 69,
+      "items": 65,
       "error": null
     },
     {
       "source": "The Guardian Sport",
       "ok": true,
       "usable": true,
-      "items": 28,
+      "items": 27,
       "error": null
     },
     {
