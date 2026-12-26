@@ -1,3 +1,4 @@
+import {articleDescription,relatedStories,topicOf} from './article-topics.mjs'
 import {renderBodyLinks} from './body-links.js'
 import {articlePromo} from './edition-promo.js'
 import {isRadioPromo,promoTarget,renderRadioPromoCta} from './radio-app.mjs'
@@ -59,25 +60,26 @@ export function block(list){
 export function article(a,list){
  const oldStationTarget=formerStationTarget(a)
  const stationTarget=oldStationTarget?radioPopupTarget:null
- a={...popupBusArticle(popupCampaignArticle(a,oldStationTarget)),brand:branding(a)}
+ a={...popupBusArticle(popupCampaignArticle(a,oldStationTarget)),brand:branding(a),description:articleDescription(a)}
  const radioPromo=!stationTarget&&isRadioPromo(a)
  const url=host+a.url,c=editions[a.country],edition=host+root+'?country='+encodeURIComponent(a.country)+(a.lang==='en'&&c.lang!=='en'?'&lang=en':'')
  const articleHome=a.home==='gnk-aktual'?root:root+a.home
  const articleHomeLabel=a.home==='gnk-aktual'?'Aktual Media':a.portal
  const image=a.images.map(i=>host+i.path),title=a.seo+' | '+a.portal
- const schema={'@context':'https://schema.org','@type':({Vijest:'NewsArticle',Komentar:'OpinionNewsArticle',Analiza:'AnalysisNewsArticle'})[a.type]||'Article',headline:a.title,description:a.description,mainEntityOfPage:url,author:{'@type':a.author==='Aktual Media'?'Organization':'Person',name:a.author},publisher:{'@type':'Organization',name:'Aktual Media',url:host+root},datePublished:a.date,dateModified:a.date,articleSection:a.section,inLanguage:a.lang,contentLocation:{'@type':'Country',name:c.en},image,keywords:[a.section,...a.brand.topics,...a.keywords.split(",")],citation:a.sources}
+ const schema={'@context':'https://schema.org','@type':({Vijest:'NewsArticle',Komentar:'OpinionNewsArticle',Analiza:'AnalysisNewsArticle'})[a.type]||'Article','@id':url+'#article',url,headline:a.title,description:a.description,mainEntityOfPage:url,author:{'@type':a.author==='Aktual Media'?'Organization':'Person',name:a.author},publisher:{'@type':'Organization',name:'Aktual Media',url:host+root},datePublished:a.date,dateModified:a.date,articleSection:a.section,inLanguage:a.lang,contentLocation:{'@type':'Country',name:c.en},image,keywords:a.brand.terms,citation:a.sources}
+ if(a.author==='Aktual Media')schema.author.url=host+root
  const trail={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[[articleHomeLabel,host+articleHome],[c.name,edition],[a.title,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
- const tags=Object.entries({'og:type':'article','og:title':title,'og:url':url,'og:description':a.description,'og:image':image[0],'og:image:alt':a.images[0].alt,'article:published_time':a.date,'article:modified_time':a.date,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':a.description,'twitter:image':image[0],description:a.description,author:a.author}).map(([k,v])=>`<meta ${/^(og|article):/.test(k)?'property':'name'}="${k}" content="${e(v)}">`).join('')
- const related=list.filter(x=>x.url!==a.url&&x.lang===a.lang&&x.country===a.country).sort((x,y)=>Number(y.section===a.section)-Number(x.section===a.section)).slice(0,3)
- return new Response(`<!doctype html><html lang="${e(a.lang)}" dir="auto"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="${e(a.lang)}" href="${url}">${english(a)?'<link rel="alternate" hreflang="en" href="'+url+'en/">':''}${identity(a)}${tags}${a.brand.tags.map(t=>'<meta property="article:tag" content="'+e(t)+'">').join('')}<script type="application/ld+json">${JSON.stringify([schema,trail]).replaceAll('<','\\u003c')}</script>
-<style>body{margin:auto;max-width:760px;padding:4vw;background:#10141c;color:#f5f4ed;font:17px/1.6 system-ui;overflow-wrap:anywhere;border-top:6px solid #ff4556}a,b{color:#ffa5a9}h1{font:700 clamp(32px,5vw,56px)/1.07 system-ui;letter-spacing:-.03em}p{font:21px/1.62 Georgia,serif}figure{margin:24px 0}img{width:100%;border-radius:8px}aside,figcaption,footer{font-size:15px;color:#cbd2df}aside{padding:12px;border-left:3px solid #ff4556;background:#202632}</style>
+ const tags=Object.entries({'og:type':'article','og:title':title,'og:url':url,'og:description':a.description,'og:image':image[0],'og:image:alt':a.images[0].alt,'article:section':a.section,'article:published_time':a.date,'article:modified_time':a.date,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':a.description,'twitter:image':image[0],'twitter:image:alt':a.images[0].alt,description:a.description,author:a.author}).map(([k,v])=>`<meta ${/^(og|article):/.test(k)?'property':'name'}="${k}" content="${e(v)}">`).join('')
+ const related=relatedStories(a,list)
+ return new Response(`<!doctype html><html lang="${e(a.lang)}" dir="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title><link rel="alternate" type="application/rss+xml" href="/aktual/api/rss/central" title="Aktual Media"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="${e(a.lang)}" href="${url}">${english(a)?'<link rel="alternate" hreflang="en" href="'+url+'en/">':''}${identity(a)}${tags}${a.brand.subject.map(t=>'<meta property="article:tag" content="'+e(t)+'">').join('')}<script type="application/ld+json">${JSON.stringify([schema,trail]).replaceAll('<','\\u003c')}</script>
+<style>body{margin:auto;max-width:760px;padding:4vw;background:#10141c;color:#f5f4ed;font:17px/1.6 system-ui;overflow-wrap:anywhere;border-top:6px solid #ff4556}a,b{color:#ffa5a9}h1{font:700 clamp(32px,5vw,56px)/1.07 system-ui;letter-spacing:-.03em}p{font:21px/1.62 Georgia,serif}figure{margin:24px 0}img{width:100%;border-radius:8px}aside,figcaption,footer{font-size:15px;color:#cbd2df}aside{padding:12px;border-left:3px solid #ff4556;background:#202632}</style></head><body>
 <nav><a href="${e(articleHome)}">${e(articleHomeLabel)}</a> / <a href="${e(edition)}">${e(c.name)}</a> / <a href="/aktual/${a.route}">${e(a.section)}</a></nav>
 <article>${english(a)?'<a href="'+a.url+'en/" lang="en">English brief ↗</a>':''}<h1>${e(a.title)}</h1><h2>${e(a.subtitle)}</h2><b>${a.type}</b> · ${e(a.author)} · <time datetime="${a.date}">${new Date(a.date).toLocaleString('hr-HR',{timeZone:'Europe/Zagreb'})} Zagreb</time>
 ${a.ai?'<aside>Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.</aside>':''}
 ${a.images.map((i,n)=>`<figure><a href="${radioPromo&&n===0?promoTarget:a.url+'slika-'+(n+1)+'/'}"${radioPromo&&n===0?(a.lang==='en'?' aria-label="Click here to listen"':' aria-label="Klikni ovdje i slušaj radio"'):''}><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a>${stationTarget&&n===0?stationHeroCta(stationTarget,a.lang==='en'):''}<figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">Slika ${n+1} ↗</a></figcaption>${radioPromo&&n===0?renderRadioPromoCta(a.lang==='en'):''}</figure>`).join('')}
 ${renderBodyLinks(a.body,e)}
 ${a.sources.length?'<h3>Izvori</h3>'+a.sources.map(s=>'<a rel="noopener noreferrer" href="'+e(s)+'">'+e(new URL(s).hostname)+'</a>').join(' · '):''}
-${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">Arhiva</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
+${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}${related.length?'':'<a href="/aktual/arhiva/">Arhiva</a>'}</body></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
 export async function expand(response,p,list){
  if(!response.ok)return response
@@ -104,7 +106,7 @@ export async function expand(response,p,list){
 
 function identity(a){
  const c=editions[a.country]
- const terms=[...new Set([...a.brand.keywords,c.name])]
+ const terms=a.brand.terms
  return `<meta name="publisher" content="Aktual Media"><meta name="application-name" content="Aktual Media"><meta name="language" content="${e(a.lang)}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta property="og:site_name" content="${e(a.portal)}"><meta name="geo.region" content="${e(c.code)}"><meta name="geo.placename" content="${e(c.name)}"><meta name="keywords" content="${e(terms.join(', '))}">`
 }
 export function photoPage(a,n){
@@ -126,7 +128,9 @@ export function photoPage(a,n){
 }
 
 function footer(a){
- return `<div style="border-top:1px solid #485263;margin:28px 0;padding-top:16px"><strong>${e(a.brand.subject.join(' '))}</strong>
+ const topic=topicOf(a.title)
+ return `<div data-nosnippet style="border-top:1px solid #485263;margin:28px 0;padding-top:16px"><strong>${e(a.brand.subject.join(' '))}</strong>
+ ${topic?'<p style="font:inherit"><a href="/aktual/arhiva/#tema-'+topic.id+'">'+(a.lang==='en'?'Archive':'Arhiva')+' · '+e(topic.label)+'</a></p>':''}
  <nav aria-label="Aktual Media" style="margin:14px 0"><a href="/aktual/">Aktual Media</a> · <a href="/aktual/radioaktual">Aktual Radio</a> · <a href="/aktual/nermin-sefic">Nermin Sefić</a><br><a href="/aktual/gnk-asg">GNK ASG · Zagreb, Hrvatska</a> · <a href="/aktual/gnk-dinamo">GNK Dinamo Ltd · Boulder, USA</a></nav>
  <small>${e(a.brand.identity.join(' '))}</small></div>`
 }
