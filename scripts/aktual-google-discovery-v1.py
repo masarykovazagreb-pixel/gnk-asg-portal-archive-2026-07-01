@@ -11,12 +11,14 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 ORIGIN = "https://gnk-asg.hr"
 PROPERTY = "sc-domain:gnk-asg.hr"
 NEWS = ORIGIN + "/aktual/news-sitemap.xml"
+RSS = ORIGIN + "/aktual/api/rss/central"
 SITEMAPS = (ORIGIN + "/aktual/sitemap.xml", NEWS, ORIGIN + "/aktual/image-sitemap.xml")
 GSC = "https://www.googleapis.com/webmasters/v3/sites/"
 INSPECT = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
@@ -118,7 +120,47 @@ def read_sitemap(url, now, http=request):
                     or not language.strip() or age < dt.timedelta(0) or age > dt.timedelta(days=2)):
                 raise Rejection("Invalid, stale or future-dated News sitemap entry")
             cohort.append({"url": loc, "publishedAt": at})
-    return {"url": url, "urlCount": len(rows)}, cohort
+    return {"url": url, "urlCount": len(rows)}, cohort, seen
+
+
+def same_second(a, b):
+    # RSS publishes RFC 822 second precision; News XML may retain milliseconds.
+    return parse_date(a).replace(microsecond=0) == parse_date(b).replace(microsecond=0)
+
+
+def read_rss(now, http=request):
+    _, headers, raw = http(RSS, max_bytes=10_000_000)
+    if not any(x in headers.get("content-type", "").lower() for x in ("xml", "rss")):
+        raise Rejection("RSS did not return XML")
+    try:
+        xml = raw.decode("utf-8-sig")
+        if re.search(r"<!\s*(?:DOCTYPE|ENTITY)", xml, re.I):
+            raise Rejection("RSS contains forbidden DTD/entity declaration")
+        root = ET.fromstring(xml)
+    except (UnicodeError, ET.ParseError):
+        raise Rejection("Malformed RSS XML") from None
+    if root.tag != "rss" or root.find("channel") is None:
+        raise Rejection("Expected RSS 2.0 channel")
+    items = root.findall("channel/item")
+    if len(items) > 1000:
+        raise Rejection("Unexpected RSS size")
+    found, ignored = {}, 0
+    for item in items:
+        url = item.findtext("link", default="")
+        try:
+            date = parsedate_to_datetime(item.findtext("pubDate", default=""))
+            if date.tzinfo is None or date > now or not public_article(url):
+                raise ValueError()
+            date = date.astimezone(dt.timezone.utc)
+        except (ValueError, TypeError, AttributeError, OverflowError):
+            ignored += 1
+            continue
+        if url in found and found[url] != date:
+            raise Rejection("RSS contains conflicting publication dates")
+        found[url] = date
+    recent = [{"url": url, "publishedAt": at.isoformat()} for url, at in found.items() if now - at <= dt.timedelta(days=14)]
+    return {"url": RSS, "itemCount": len(items), "validUnique": len(found), "ignoredItems": ignored,
+            "fresh48h": sum(now - at <= dt.timedelta(days=2) for at in found.values())}, recent
 
 
 class PageSignals(HTMLParser):
@@ -222,7 +264,7 @@ def run(token, property_, submit, cohort, limit, now, http=request):
             enrolled = {x["path"]: x for x in rows}
         except Rejection as err:
             report["errors"].append({"stage": "Google sitemap registry", "error": str(err)})
-    candidates = {}
+    candidates, sitemap_urls = {}, {}
     for row in cohort:
         if not isinstance(row, dict) or not public_article(row.get("url")):
             raise Rejection("Cohort contains an invalid article URL")
@@ -235,9 +277,10 @@ def run(token, property_, submit, cohort, limit, now, http=request):
     for sitemap in SITEMAPS:
         item = {"url": sitemap}
         try:
-            result, fresh = read_sitemap(sitemap, now, http)
+            result, fresh, seen = read_sitemap(sitemap, now, http)
+            sitemap_urls[sitemap] = seen
             item.update(result)
-            if any(x["url"] in candidates and parse_date(candidates[x["url"]]["publishedAt"]) != parse_date(x["publishedAt"]) for x in fresh):
+            if any(x["url"] in candidates and not same_second(candidates[x["url"]]["publishedAt"], x["publishedAt"]) for x in fresh):
                 raise Rejection("Cohort publication date conflicts with News sitemap")
             candidates.update({x["url"]: x for x in fresh})
             if enrolled is not None:
@@ -250,6 +293,18 @@ def run(token, property_, submit, cohort, limit, now, http=request):
         except Rejection as err:
             item["error"] = str(err)
         report["sitemaps"].append(item)
+    # The News feed can legitimately be empty when editors publish analyses,
+    # commentary and press releases. The existing public RSS supplies these too.
+    try:
+        report["rss"], recent = read_rss(now, http)
+        for row in recent:
+            previous = candidates.get(row["url"])
+            if previous and not same_second(previous["publishedAt"], row["publishedAt"]):
+                raise Rejection("RSS publication timestamp conflicts with cohort or News XML")
+        for row in recent:
+            candidates.setdefault(row["url"], row)
+    except Rejection as err:
+        report["rss"] = {"url": RSS, "error": str(err)}
     # No write until the registry and all live sitemap checks have completed.
     if submit and enrolled is not None and not any("error" in x for x in report["sitemaps"]):
         for item in report["sitemaps"]:
@@ -281,6 +336,9 @@ def run(token, property_, submit, cohort, limit, now, http=request):
             if not band or len(report["articles"]) >= limit:
                 continue
             row = band.pop(0)
+            for k, sitemap in (("listedInArticleSitemap", SITEMAPS[0]), ("listedInNewsSitemap", NEWS),
+                               ("listedInImageSitemap", SITEMAPS[2])):
+                row[k] = row["url"] in sitemap_urls[sitemap] if sitemap in sitemap_urls else None
             try:
                 row["live"] = page_check(row["url"], http)
             except Rejection as err:
@@ -320,7 +378,7 @@ def main():
                 raise Rejection("Cohort must be an array or a prior audit report")
         report = run(token, args.property, args.submit_missing, cohort, args.limit, dt.datetime.now(dt.timezone.utc))
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 2 if (report["errors"] or any("error" in x for x in report["sitemaps"])
+        return 2 if (report["errors"] or "error" in report["rss"] or any("error" in x for x in report["sitemaps"])
                      or any("liveError" in x or "inspectionError" in x or not x.get("live", {}).get("technicalReady") for x in report["articles"])) else 0
     except (Rejection, OSError, ValueError) as err:
         print("Discovery audit failed: " + (str(err) if isinstance(err, Rejection) else type(err).__name__), file=sys.stderr)

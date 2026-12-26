@@ -9,7 +9,10 @@ third-party model, paid service, or new public route.
 
 `scripts/aktual-google-discovery-v1.py` validates the currently published XML sitemaps
 (article, News and image) against their expected origin, format, duplicate-URL limits
-and, for News, the rolling 48-hour original-publication window. It samples recent
+and, for News, the rolling 48-hour original-publication window. It also reads the
+existing central RSS as a discovery source for analyses, comments and press releases.
+The audit records membership in the article, News and image sitemaps per sampled
+URL. It samples recent
 articles and checks returned HTML, self-canonical, noindex, title, H1 and article
 JSON-LD. These are technical indicators, not a Google ranking score. It records
 Google's actual URL Inspection verdict, coverage, crawl and canonical fields
@@ -20,7 +23,8 @@ With an authorized webmasters token and explicit `--submit-missing`, the tool
 checks Google's existing sitemap registry and registers only previously absent,
 nonempty, validated sitemap URLs. It does not resubmit already registered XML,
 and does not send article URLs to Google's restricted Indexing API. Any sitemap
-validation failure inhibits all submissions. No production site files are modified.
+validation failure inhibits all submissions. No production site files are modified. RSS is used only as a public discovery input
+for this audit, not automatically submitted as a sitemap.
 
 ## Run locally or under the existing authorized operator
 
@@ -70,6 +74,16 @@ observations independently so later checks do not overwrite prior evidence.
    impressions, clicks and average positions by country/device. Do not equate
    crawl with indexing or index with ranking. A no-token run has no Google
    inspection evidence. Stop API calls on quota/auth/transient errors.
+
+## Public observation (26 December 2026)
+
+The live News sitemap returned an empty urlset. The public central RSS returned
+111 unique entries, of which 52 were published in the preceding 48 hours (30
+analyses, seven comments, 15 press releases). A current analysis had a self
+canonical, index/follow robots, one H1 and AnalysisNewsArticle JSON-LD. This is
+why the pilot now consumes RSS as well as News sitemap data. Do not recategorize
+comments or promotional announcements as news for search visibility. The findings
+are public technical observations, not Google indexing or ranking evidence.
 
 Official references:
 - https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap

@@ -19,7 +19,7 @@ def xml(rows, news=False):
         items.append(f"<url><loc>{loc}</loc>{meta}</url>")
     return ('<urlset xmlns="' + d.NS["s"] + '" xmlns:news="' + d.NS["n"] + '">' + "".join(items) + "</urlset>").encode()
 
-def mock(registered=(), news_rows=None, error_at=None, noindex=False):
+def mock(registered=(), news_rows=None, error_at=None, noindex=False, rss_rows=()):
     calls = []
     def http(url, method="GET", token=None, data=None, max_bytes=0):
         calls.append((url, method, bool(token), data))
@@ -31,6 +31,10 @@ def mock(registered=(), news_rows=None, error_at=None, noindex=False):
             if method == "PUT":
                 return 204, {}, b""
             return 200, {}, json.dumps({"sitemap":[{"path": x, "errors": "0"} for x in registered]}).encode()
+        if url == d.RSS:
+            from email.utils import format_datetime
+            items = "".join(f"<item><link>{loc}</link><pubDate>{format_datetime(d.parse_date(at))}</pubDate></item>" for loc, at in rss_rows)
+            return 200, {"content-type": "application/rss+xml"}, ("<rss version=\"2.0\"><channel>" + items + "</channel></rss>").encode()
         if url in d.SITEMAPS:
             rows = news_rows if (url == d.NEWS and news_rows is not None) else [(URL, PAST)]
             return 200, {"content-type": "application/xml"}, xml(rows, url == d.NEWS)
@@ -38,7 +42,7 @@ def mock(registered=(), news_rows=None, error_at=None, noindex=False):
         # page response handled by wrapper below
     def wrapped(url, **opts):
         result = http(url, **opts)
-        if url not in d.SITEMAPS and not url.startswith(d.GSC) and url != d.INSPECT:
+        if url not in d.SITEMAPS and not url.startswith(d.GSC) and url not in (d.INSPECT,d.RSS):
             html = f'<html><head><title>Test</title><link rel="canonical" href="{url}"><script type="application/ld+json">{{"@type":"NewsArticle"}}</script></head><body><h1>Test</h1></body></html>'
             return *result, html.encode()
         return result
@@ -94,6 +98,26 @@ class DiscoveryTests(unittest.TestCase):
         report, calls = self.run_mock(submit=True, registered=(d.SITEMAPS[0], d.SITEMAPS[2]), news_rows=[])
         self.assertEqual(report["sitemaps"][1]["submissionSkipped"], "empty sitemap")
         self.assertFalse(any(c[1] == "PUT" for c in calls))
+
+    def test_empty_news_still_discovers_analyses_from_rss(self):
+        analysis = d.ORIGIN + "/aktual/analize/new-analysis/"
+        report, calls = self.run_mock(news_rows=[], rss_rows=[(analysis, PAST)])
+        self.assertEqual(report["rss"]["fresh48h"], 1)
+        self.assertEqual(report["candidateCount"], 1)
+        self.assertEqual(report["articles"][0]["url"], analysis)
+        self.assertFalse(report["articles"][0]["listedInNewsSitemap"])
+        self.assertEqual(report["inspectedCount"], 1)
+
+    def test_news_milliseconds_and_rss_seconds_deduplicate(self):
+        report, _ = self.run_mock(news_rows=[(URL, PAST.replace("+00:00", ".123+00:00"))], rss_rows=[(URL, PAST)])
+        self.assertNotIn("error", report["rss"])
+        self.assertEqual(report["candidateCount"], 1)
+        self.assertTrue(report["articles"][0]["listedInArticleSitemap"])
+
+    def test_rss_external_and_future_links_ignored(self):
+        report, _ = self.run_mock(news_rows=[], rss_rows=[("https://example.com/evil",PAST),(URL,(NOW+dt.timedelta(days=1)).isoformat())])
+        self.assertEqual(report["rss"]["ignoredItems"],2)
+        self.assertEqual(report["candidateCount"],0)
 
     def test_quota_stops_inspection_not_public_check(self):
         report, calls = self.run_mock(error_at=d.INSPECT, cohort=[{"url":OTHER,"publishedAt":(NOW-dt.timedelta(days=3)).isoformat()}])
