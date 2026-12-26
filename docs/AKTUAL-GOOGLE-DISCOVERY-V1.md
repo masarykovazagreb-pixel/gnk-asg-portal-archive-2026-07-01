@@ -211,3 +211,29 @@ References:
 
 37 offline unit tests (10 new for editorial cohorts). No live indexing improvement
 or production rollout is established by these tests.
+
+### Entity profile audit: 26 December follow-up
+
+`python3 scripts/aktual-google-discovery-v1.py --entity-only` makes just three
+public GET requests, to the existing Nermin Sefić, GNK ASG and GNK DINAMO
+profiles. It is separate from article inspection, sitemap submission and
+Search Analytics. It checks canonical, noindex, title/H1, favicon, structured
+data parsing and compatible declarations of all three already-established
+JSON-LD IDs. Repeated compatible declarations are permitted; conflicting
+identity fields are flagged. It separately flags the observed legacy
+relationship descriptions in body copy and the structured relationship claim,
+and notes the presence of the specific Colorado entity ID and direct FY2025
+filing link. These are review signals, not an ownership or financial verdict,
+not proof that the linked document is accurate, and not a ranking score.
+It ignores script/hydration strings in the body-copy check and does not
+evaluate CSS visibility. Do not edit the renderer or legal facts automatically.
+
+46 offline unit tests passed (9 new for entity profiles). Against the exact
+V10 source snapshot `db30e0a69420fd906f452fc3ce432c4f3e9c0d8b` (assets
+pages/2, 3 and 4), all 3 passed the limited technical checks, and 2 require
+editorial review. The GNK ASG profile explicitly includes the US entity in
+JSON-LD `subOrganization`; both company profiles also show legacy parent
+wording and stray non-HR text. The Colorado identifier and FY2025 filing link
+were absent in the supplied profile snapshots. Reconcile with verified
+registry evidence, preserve the current canonical IDs, and check the actual
+server response after any approved release. Snapshot replay is not a live check.

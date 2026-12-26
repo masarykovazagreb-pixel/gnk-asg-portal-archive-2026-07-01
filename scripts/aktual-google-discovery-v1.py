@@ -433,6 +433,153 @@ def page_check(url, http=request):
     return signals
 
 
+# Entity profiles are separate from NewsArticle validation.  The expected IDs
+# are the existing public V10 graph identities; do not generate new identities.
+PROFILE_IDS = {
+    ORIGIN + "/aktual/nermin-sefic": ("#person", "Person", "Nermin Sefić"),
+    ORIGIN + "/aktual/gnk-asg": ("#org", "Organization", "GNK ASG d.o.o."),
+    ORIGIN + "/aktual/gnk-dinamo": ("#org", "Organization", "GNK Dinamo Ltd"),
+}
+COLORADO_ENTITY = "20238180649"
+COLORADO_FILING = "20261442447"
+
+
+class ProfileSignals(PageSignals):
+    """HTML evidence only. No script/hydration strings counted as page copy."""
+    def __init__(self):
+        super().__init__()
+        self.skips = []
+        self.words, self.links, self.icons = [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        values = dict(attrs)
+        if tag in {"head", "script", "style", "template", "noscript", "svg"}:
+            self.skips.append(tag)
+        if tag == "link" and "icon" in (values.get("rel") or "").lower().split():
+            self.icons.append(values.get("href"))
+        if tag == "a" and not self.skips and values.get("href"):
+            self.links.append(values["href"])
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if not self.skips:
+            self.words.append(data)
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if self.skips and self.skips[-1] == tag:
+            self.skips.pop()
+
+
+def graph_nodes(value):
+    if isinstance(value, list):
+        for child in value:
+            yield from graph_nodes(child)
+    elif isinstance(value, dict):
+        if isinstance(value.get("@id"), str) and value.get("@type"):
+            yield value
+        yield from graph_nodes(value.get("@graph", []))
+
+
+def identity_matches(nodes, url, suffix, kind, expected_name):
+    matching = [n for n in nodes if n["@id"] == url + suffix]
+    # JSON-LD permits multiple compatible declarations of a single @id.
+    # Require consistent core fields, not a single physical declaration.
+    def normalized(name):
+        return " ".join(name.casefold().split()).rstrip(".") if isinstance(name, str) else None
+    return bool(matching) and all(
+        kind in (n["@type"] if isinstance(n["@type"], list) else [n["@type"]])
+        and normalized(n.get("name")) == normalized(expected_name)
+        and n.get("url") == url for n in matching)
+
+
+def legacy_relation_claim(nodes):
+    """Flag the exact observed relationship claim, not a verdict on legal ownership."""
+    for node in nodes:
+        if node["@id"] == ORIGIN + "/aktual/gnk-asg#org":
+            relations, target = node.get("subOrganization", []), "gnk dinamo ltd"
+        elif node["@id"] == ORIGIN + "/aktual/gnk-dinamo#org":
+            relations, target = node.get("parentOrganization", []), "gnk asg d.o.o"
+        else:
+            continue
+        if not isinstance(relations, list):
+            relations = [relations]
+        for relation in relations:
+            if not isinstance(relation, dict):
+                continue
+            name = relation.get("name")
+            if isinstance(name, str) and " ".join(name.casefold().split()).rstrip(".") == target:
+                return True
+            target_id = (ORIGIN + "/aktual/gnk-dinamo#org" if target == "gnk dinamo ltd"
+                         else ORIGIN + "/aktual/gnk-asg#org")
+            if relation.get("@id") == target_id:
+                return True
+    return False
+
+
+def official_filing_link(link):
+    try:
+        u = urllib.parse.urlsplit(link)
+        q = urllib.parse.parse_qs(u.query)
+        return (u.scheme == "https" and u.netloc == "www.coloradosos.gov"
+                and u.path == "/biz/ViewImage.do"
+                and q.get("masterFileId") == [COLORADO_ENTITY]
+                and q.get("fileId") == [COLORADO_FILING])
+    except ValueError:
+        return False
+
+
+def profile_report(http=request):
+    """Three fixed, public GET requests. No credentials, ranking or factual verdicts."""
+    report = {"mode": "entity-profile-audit", "googleAuthorized": False,
+              "profiles": [], "limitations": [
+                  "HTML link, graph and phrase checks are not verification of ownership, financial figures or Google indexing.",
+                  "Known wording flags need editorial review; a missing flag is not proof of factual accuracy.",
+                  "No script hydration or CSS rendering evaluation; source HTML checks only."]}
+    for url, (suffix, kind, expected_name) in PROFILE_IDS.items():
+        row = {"url": url}
+        report["profiles"].append(row)
+        try:
+            status, headers, raw = http(url, max_bytes=5_000_000)
+            if status != 200 or "text/html" not in headers.get("content-type", "").lower():
+                raise Rejection("Profile did not return HTTP 200 HTML")
+            parser = ProfileSignals()
+            parser.feed(raw.decode("utf-8", errors="replace"))
+            parser.close()
+            nodes = list(graph_nodes(parser.schemas))
+            row["expectedIdentity"] = url + suffix
+            row["identityConsistent"] = identity_matches(nodes, url, suffix, kind, expected_name)
+            row["allProfileIdentitiesConsistent"] = all(identity_matches(nodes, p, *v)
+                                                         for p, v in PROFILE_IDS.items())
+            text = " ".join(" ".join(parser.words).split())
+            row["reviewFlags"] = [flag for flag, pattern in {
+                "legacy_sister_company_wording": r"sestrinske tvrtke uključuju GNK DINAMO",
+                "legacy_parent_company_wording": r"matičn\w* tvrtk\w* GNK ASG",
+                "stray_non_hr_text": "整个"
+            }.items() if re.search(pattern, text, re.I)]
+            if legacy_relation_claim(nodes):
+                row["reviewFlags"].append("structured_legacy_relationship_claim")
+            row["coloradoEntityIdInCopy"] = bool(re.search(r"(?<!\d)" + COLORADO_ENTITY + r"(?!\d)", text))
+            row["official2025FilingLinked"] = any(official_filing_link(link) for link in parser.links)
+            row["selfCanonical"] = parser.canonicals == [url]
+            row["noindexDetected"] = bool(re.search(r"\b(?:noindex|none)\b",
+                " ".join(parser.robots + [headers.get("x-robots-tag", "")]), re.I))
+            row["faviconPresent"] = any(parser.icons)
+            row["technicalReady"] = (row["selfCanonical"] and not row["noindexDetected"]
+                and parser.title and parser.h1 and None not in parser.schemas
+                and row["identityConsistent"] and row["allProfileIdentitiesConsistent"]
+                and row["faviconPresent"])
+            row["editorialReviewRequired"] = bool(row["reviewFlags"]) or (
+                url.endswith("/gnk-dinamo") and not (
+                    row["coloradoEntityIdInCopy"] and row["official2025FilingLinked"]))
+        except Rejection as err:
+            row["error"] = str(err)
+    report["technicalReadyCount"] = sum(x.get("technicalReady", False) for x in report["profiles"])
+    report["editorialReviewCount"] = sum(x.get("editorialReviewRequired", False) for x in report["profiles"])
+    return report
+
+
 def google_json(url, token, http, method="GET", data=None):
     _, _, body = http(url, method=method, token=token, data=data)
     try:
@@ -753,7 +900,14 @@ def main():
     parser.add_argument("--submit-missing", action="store_true", help="Register only missing valid sitemap URLs using authorized Google API")
     parser.add_argument("--performance-only", action="store_true", help="Read finalized Google search performance; no submission or URL inspection")
     parser.add_argument("--editorial-study", nargs="+", metavar="PRIVATE_REPORT", help="Offline matched content cohorts from prior private discovery JSON reports; no network")
+    parser.add_argument("--entity-only", action="store_true", help="Read three public entity profiles; verify identity, canonical and source-link signals")
     args = parser.parse_args()
+    if args.entity_only:
+        if args.editorial_study or args.performance_only or args.submit_missing or args.cohort:
+            parser.error("--entity-only is a separate read-only mode")
+        report = profile_report()
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 2 if report["technicalReadyCount"] != len(PROFILE_IDS) or report["editorialReviewCount"] else 0
     if args.editorial_study:
         if args.performance_only or args.submit_missing or args.cohort:
             parser.error("--editorial-study is a separate offline mode")

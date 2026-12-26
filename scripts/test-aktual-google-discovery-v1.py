@@ -361,5 +361,80 @@ class EditorialStudyTests(unittest.TestCase):
         self.assertEqual(result["exactDuplicateBodyGroupsObserved"], 1)
 
 
+class ProfileTests(unittest.TestCase):
+    def run_profiles(self, *, copy=None, filing=None, change=None, headers=None, status=200):
+        calls = []
+        graph = [{"@id": url + suffix, "@type": kind, "name": name, "url": url}
+                 for url, (suffix, kind, name) in d.PROFILE_IDS.items()]
+        if change:
+            change(graph)
+        document = ("https://www.coloradosos.gov/biz/ViewImage.do?masterFileId="
+                    + d.COLORADO_ENTITY + "&amp;fileId=" + d.COLORADO_FILING)
+        def http(url, **opts):
+            calls.append((url, opts))
+            content = (copy if copy is not None else
+                       f'Colorado Entity ID {d.COLORADO_ENTITY}')
+            href = document if filing is None else filing
+            html = (f'<html><head><title>Profile</title><link rel="canonical" href="{url}">'
+                    '<link rel="icon" href="/favicon.svg">'
+                    f'<script type="application/ld+json">{json.dumps({"@graph": graph})}</script>'
+                    '</head><body><h1>Profile</h1>'
+                    f'<p>{content}</p><a href="{href}">Registry</a></body></html>')
+            return status, headers or {"content-type": "text/html"}, html.encode()
+        return d.profile_report(http), calls
+
+    def test_profile_only_gets_known_urls_no_credentials(self):
+        report, calls = self.run_profiles()
+        self.assertEqual(report["technicalReadyCount"], 3)
+        self.assertEqual(report["editorialReviewCount"], 0)
+        self.assertEqual([x[0] for x in calls], list(d.PROFILE_IDS))
+        self.assertTrue(all(x[1] == {"max_bytes": 5_000_000} for x in calls))
+        self.assertFalse(report["googleAuthorized"])
+
+    def test_legacy_phrase_flags_separate_from_technical_readiness(self):
+        report, _ = self.run_profiles(copy="Sestrinske tvrtke uključuju GNK DINAMO; s matičnom tvrtkom GNK ASG. 整个")
+        self.assertEqual(report["technicalReadyCount"], 3)
+        self.assertEqual(report["editorialReviewCount"], 3)
+        self.assertEqual(len(report["profiles"][0]["reviewFlags"]), 3)
+
+    def test_hydration_is_not_visible_copy_or_source_link(self):
+        report, _ = self.run_profiles(copy='<script>matična tvrtka GNK ASG 20238180649</script>')
+        self.assertFalse(report["profiles"][0]["reviewFlags"])
+        self.assertFalse(report["profiles"][-1]["coloradoEntityIdInCopy"])
+        self.assertTrue(report["profiles"][-1]["editorialReviewRequired"])
+
+    def test_fraudulent_filing_lookalike_not_accepted(self):
+        report, _ = self.run_profiles(filing="https://www.coloradosos.gov.example.org/biz/ViewImage.do?masterFileId=20238180649&amp;fileId=20261442447")
+        self.assertFalse(report["profiles"][-1]["official2025FilingLinked"])
+        self.assertEqual(report["editorialReviewCount"], 1)
+
+    def test_graph_identity_cross_profile_drift(self):
+        report, _ = self.run_profiles(change=lambda graph: graph[1].update(name="Different Organization"))
+        self.assertEqual(report["technicalReadyCount"], 0)
+        self.assertFalse(report["profiles"][0]["allProfileIdentitiesConsistent"])
+
+    def test_compatible_repeated_identity_is_consistent(self):
+        report, _ = self.run_profiles(change=lambda graph: graph.append(dict(graph[0])))
+        self.assertEqual(report["technicalReadyCount"], 3)
+
+    def test_conflicting_repeat_is_not_consistent(self):
+        report, _ = self.run_profiles(change=lambda graph: graph.append({**graph[0], "url": "https://example.org"}))
+        self.assertEqual(report["technicalReadyCount"], 0)
+
+    def test_machine_readable_relationship_claim_needs_review(self):
+        report, _ = self.run_profiles(change=lambda graph: graph[1].update(
+            subOrganization=[{"@type": "Organization", "name": "GNK DINAMO Ltd."}]))
+        self.assertEqual(report["technicalReadyCount"], 3)
+        self.assertEqual(report["editorialReviewCount"], 3)
+        self.assertIn("structured_legacy_relationship_claim", report["profiles"][0]["reviewFlags"])
+
+    def test_noindex_and_non_200_fail(self):
+        report, _ = self.run_profiles(headers={"content-type":"text/html","x-robots-tag":"noindex"})
+        self.assertEqual(report["technicalReadyCount"], 0)
+        report, _ = self.run_profiles(status=302)
+        self.assertEqual(report["technicalReadyCount"], 0)
+        self.assertTrue(all("error" in x for x in report["profiles"]))
+
+
 if __name__ == "__main__":
     unittest.main()
