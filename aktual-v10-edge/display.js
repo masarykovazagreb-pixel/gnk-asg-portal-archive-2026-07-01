@@ -4,6 +4,7 @@ import {articlePromo} from './edition-promo.js'
 import {isRadioPromo,promoTarget,renderRadioPromoCta} from './radio-app.mjs'
 import {english,oldPhotos} from './world.js'
 import {branding} from './branding.js'
+import {renderRssItems,insertRssItems} from './rss-feed.mjs'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
 // Only the six approved own station campaign records may render this hero CTA.
@@ -84,9 +85,8 @@ ${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}$
 export async function expand(response,p,list){
  if(!response.ok)return response
  const rss=p==='api/rss/central',news=p==='news-sitemap.xml',images=p==='image-sitemap.xml'
- const entries=list.filter(a=>!news||(a.type==='Vijest'&&Date.parse(a.date)>Date.now()-172800000)).slice(0,news?950:rss?100:49000).map(a=>{
+ const entries=rss?renderRssItems(list,host):list.filter(a=>!news||(a.type==='Vijest'&&Date.parse(a.date)>Date.now()-172800000)).slice(0,news?950:49000).map(a=>{
  const url=host+a.url
- if(rss)return `<item><title>${e(a.title)}</title><media:thumbnail url="${host}${e(a.images[0].path)}"/><link>${url}</link><guid>${url}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate></item>`
  const photos=news?'':a.images.map((img,n)=>`<url><loc>${url}slika-${n+1}/</loc><lastmod>${a.date}</lastmod>${images?'<image:image><image:loc>'+host+img.path+'</image:loc></image:image>':''}</url>`).join('')
  return `<url><loc>${url}</loc><lastmod>${a.date}</lastmod>${images?a.images.map(i=>'<image:image><image:loc>'+host+i.path+'</image:loc></image:image>').join(''):news?`<news:news><news:publication><news:name>Aktual Media</news:name><news:language>${e(a.lang)}</news:language></news:publication><news:publication_date>${a.date}</news:publication_date><news:title>${e(a.title)}</news:title></news:news>`:''}</url>`+photos+(!images&&!news&&english(a)?'<url><loc>'+url+'en/</loc><lastmod>'+a.date+'</lastmod></url>':'')
  }).join('')
@@ -100,7 +100,7 @@ export async function expand(response,p,list){
   const categories=['drustvo','ostalo'].map(route=>host+root+route).filter(url=>!xml.includes('<loc>'+url+'</loc>'))
   xml=xml.replace('</urlset>',()=>categories.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>')
  }
- xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+legacy+'</urlset>')
+ xml=rss?insertRssItems(xml,entries):xml.replace('</urlset>',()=>entries+legacy+'</urlset>')
  const h=new Headers(response.headers);h.delete('content-length');h.delete('etag');h.delete('content-encoding');h.set('cache-control','no-store');return new Response(xml,{headers:h})
 }
 
