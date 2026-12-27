@@ -1,4 +1,5 @@
 import {archiveGroups} from './article-topics.mjs'
+import {officialSourceNav} from './official-source-nav.mjs'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
@@ -38,7 +39,7 @@ async function countryLive(u,env){
   }
   const opts=Object.entries(editionsLive).map(([k,v])=>'<option value="'+liveEscape(k)+'"'+(k===slug?' selected':'')+'>'+liveEscape(v.name)+'</option>').join('')
   const status=!known?'Nepoznato izdanje.':listing.length?'Prikazane su poveznice iz zadnjeg raspoloživog ciklusa.':'Svježe lokalne poveznice trenutačno nisu dostupne. Stari unosi nisu prikazani.'
-  return new Response('<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Izvori uživo po državama | GNK Aktual</title><style>body{background:#131722;color:#fff;font:1rem/1.5 system-ui;max-width:60rem;margin:auto;padding:1rem}a{color:#f4c778}select,button{padding:.5rem}li{margin:.75rem 0}small{color:#ddd}</style></head><body><nav><a href="/aktual/">Aktual</a> · <a href="/gnk-aktual/novosti/rss-izvori/">GNK RSS imenik</a> · <a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media izvori</a></nav><h1>Izvori uživo po državama</h1><p>Naslovi i izravne poveznice na izdavače, bez preslika članaka i fotografija. Google News agregati označeni su nazivom izvora.</p><form method="get" action="/aktual/izvori-uzivo/"><label for="country">Izdanje države</label> <select id="country" name="country">'+opts+'</select> <button type="submit">Prikaži</button></form><h2>'+liveEscape(edition.name)+'</h2><p role="status">'+status+'</p>'+(listing.length?'<ul>'+listing.join('')+'</ul>':'')+'</body></html>',{status:known?200:404,headers:{...headers,'content-type':'text/html;charset=utf-8','x-robots-tag':'noindex, follow','cache-control':'no-store'}})
+  return new Response('<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Izvori uživo po državama | GNK Aktual</title><style>body{background:#131722;color:#fff;font:1rem/1.5 system-ui;max-width:60rem;margin:auto;padding:1rem}a{color:#f4c778}select,button{padding:.5rem}li{margin:.75rem 0}small{color:#ddd}</style></head><body><nav><a href="/aktual/">Aktual</a> · <a href="/gnk-aktual/novosti/rss-izvori/">GNK RSS imenik</a> · <a href="/aktual/api/rss/central">RSS Aktual Media</a></nav><h1>Izvori uživo po državama</h1><p>Naslovi i izravne poveznice na izdavače, bez preslika članaka i fotografija. Google News agregati označeni su nazivom izvora.</p><form method="get" action="/aktual/izvori-uzivo/"><label for="country">Izdanje države</label> <select id="country" name="country">'+opts+'</select> <button type="submit">Prikaži</button></form><h2>'+liveEscape(edition.name)+'</h2><p role="status">'+status+'</p>'+(listing.length?'<ul>'+listing.join('')+'</ul>':'')+'</body></html>',{status:known?200:404,headers:{...headers,'content-type':'text/html;charset=utf-8','x-robots-tag':'noindex, follow','cache-control':'no-store'}})
 }
 const root='/aktual/', origin='https://aktual-media-gnk-asg-nlcc.zai-ai.site'
 const source='d055b2b7fe15b4e390c185122217e8814073edc0'
@@ -257,7 +258,7 @@ async function serve(request,env){
     }}).on('body',{element(el){
       if(promotionalNotice)el.append(promotionalNotice,{html:true})
       if(enabled)el.append(rail(desk),{html:true})
-      if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a>　·　<a href="/aktual/izvori-uzivo/">Izvori uživo</a></nav>',{html:true})
+      if(!p)el.append(officialSourceNav(),{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
     }}).on('a[href]',{element(el){
       const href=el.getAttribute('href')

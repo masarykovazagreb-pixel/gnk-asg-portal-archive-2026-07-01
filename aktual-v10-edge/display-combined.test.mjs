@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {readFileSync} from 'node:fs'
+import {officialSourceNav} from './official-source-nav.mjs'
 const root=new URL('./',import.meta.url)
 const host='https://gnk-asg.hr'
 // Renderer-only test; the real Durable Object/Cloudflare platform and persistence
@@ -39,4 +40,16 @@ test('actual central RSS expansion contains escaped description, one old item, v
  assert(xml.includes('<guid isPermaLink="true">'+host+row(1).url+'</guid>'))
  assert(xml.includes('<item><title>Legacy</title></item>'))
  assert.equal(res.headers.get('etag'),null)
+})
+
+test('official discovery navigation uses only same-origin confirmed routes',()=>{
+ const nav=officialSourceNav()
+ const paths=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+ assert.deepEqual(paths,['/aktual/api/rss/central','/gnk-aktual/novosti/rss-izvori/','/aktual/izvori-uzivo/'])
+ assert(paths.every(path=>new URL(path,host).origin===host))
+ assert.doesNotMatch(nav,/pages\.dev|netlify\.app/)
+ const worker=readFileSync(new URL('worker.js',root),'utf8')
+ assert.match(worker,/if\(!p\)el\.append\(officialSourceNav\(\),\{html:true\}\)/)
+ assert.doesNotMatch(worker,/aktual-media\.pages\.dev\/aktual\/izvori\//)
+ assert.match(worker,/<a href="\/aktual\/api\/rss\/central">RSS Aktual Media<\/a>/)
 })
