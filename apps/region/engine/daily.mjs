@@ -18,7 +18,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWithdrawnItem } from './withdrawals.mjs';
 import { fetchText, hash6, isCorrupt, ISO_DAY, parseDate, slugify, themeFor, truncate } from './lib.mjs';
-import { looksLikeFeed, parseFeed } from './feed.mjs';
+import { clearMalformedImage, looksLikeFeed, parseFeed } from './feed.mjs';
 import { buildChannel, CHANNELS } from './build.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -146,6 +146,7 @@ export async function runChannel(channel, { dry = false, report = {} } = {}) {
      na 420 ostavljalo stranice bez zapisa (region-audit) i sitemap bez njih.
      Vidi scripts/region/recover-items-from-pages-v1.mjs. */
   const merged = [...added, ...data.items]
+    .map(clearMalformedImage)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
     .slice(0, MAX_ITEMS);
 
