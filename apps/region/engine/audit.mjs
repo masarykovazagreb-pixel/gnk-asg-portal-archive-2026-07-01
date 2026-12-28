@@ -10,6 +10,7 @@
  *
  *   node apps/region/engine/audit.mjs
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +40,17 @@ for (const channel of readdirSync(SITE).filter((d) => statSync(join(SITE, d)).is
   const dataFile = join(DATA, `${channel}.json`);
   const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : { items: [] };
   const slugs = new Set((data.items || []).map((i) => i.slug));
+  // Zagreb retains a separately validated historical archive. Include it only
+  // after checking each record against its canonical published page.
+  const archiveFile = join(DATA, 'archive', 'zagreb.json');
+  if (channel === 'zagreb' && existsSync(archiveFile)) {
+    execFileSync(process.execPath, [
+      join(ROOT, 'scripts', 'region', 'recover-items-from-pages-v1.mjs'),
+      '--check-zagreb-archive'
+    ], { stdio: 'pipe' });
+    const archive = JSON.parse(readFileSync(archiveFile, 'utf8'));
+    for (const item of archive.items) slugs.add(item.slug);
+  }
 
   for (const page of pages) {
     const rel = `/${relative(root, page).replace(/\\/g, '/')}`;
