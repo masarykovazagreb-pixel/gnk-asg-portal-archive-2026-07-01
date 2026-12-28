@@ -4,17 +4,19 @@
   "lang": "ja",
   "city": "Tokio",
   "country": "Japan",
-  "updatedAt": "2026-12-12T12:03:53.755Z",
+  "updatedAt": "2026-12-28T23:26:20.587Z",
   "sources": [
     {
       "id": "nhk",
       "name": "NHK",
       "url": "https://www.nhk.or.jp/rss/news/cat0.xml",
-      "ok": true,
-      "fetched": 7,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-12T12:03:48.396Z"
+      "errors": [
+        "https://www.nhk.or.jp/rss/news/cat0.xml: HTTP 403"
+      ],
+      "checkedAt": "2026-12-28T23:26:15.404Z"
     },
     {
       "id": "asahi",
@@ -24,7 +26,7 @@
       "fetched": 40,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T12:03:49.353Z"
+      "checkedAt": "2026-12-28T23:26:15.616Z"
     },
     {
       "id": "mainichi",
@@ -34,7 +36,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T12:03:49.729Z"
+      "checkedAt": "2026-12-28T23:26:15.935Z"
     },
     {
       "id": "itmedia",
@@ -44,7 +46,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T12:03:50.165Z"
+      "checkedAt": "2026-12-28T23:26:16.340Z"
     },
     {
       "id": "japantimes",
@@ -54,7 +56,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T12:03:50.586Z"
+      "checkedAt": "2026-12-28T23:26:17.030Z"
     },
     {
       "id": "kyodo",
@@ -66,7 +68,7 @@
       "errors": [
         "https://english.kyodonews.net/rss/news.xml: HTTP 404"
       ],
-      "checkedAt": "2026-12-12T12:03:51.883Z"
+      "checkedAt": "2026-12-28T23:26:18.236Z"
     },
     {
       "id": "tokyoweekender",
@@ -76,7 +78,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-12T12:03:52.723Z"
+      "checkedAt": "2026-12-28T23:26:19.050Z"
     },
     {
       "id": "nikkei",
@@ -88,10 +90,406 @@
       "errors": [
         "https://www.nikkei.com/rss/: HTTP 404"
       ],
-      "checkedAt": "2026-12-12T12:03:53.754Z"
+      "checkedAt": "2026-12-28T23:26:20.586Z"
     }
   ],
   "items": [
+    {
+      "slug": "tokio-2026-12-28-mainichi-osvrt-db1695",
+      "title": "最高裁に声届くか 同性カップルが願う「ささやかな生活の保障」",
+      "summary": "",
+      "date": "2026-12-28T23:15:13.000Z",
+      "url": "https://mainichi.jp/articles/20261225/k00/00m/310/453000c",
+      "source": "mainichi",
+      "sourceName": "Mainichi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "最高裁に声届くか 同性カップルが願う「ささやかな生活の保障」",
+      "addedAt": "2026-12-28T23:26:15.935Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-mainichi-osvrt-aaa749",
+      "title": "冬ごもり特選集:高市氏に漂う孤立感、重鎮懸念 党「関係希薄」官邸「会えない」",
+      "summary": "",
+      "date": "2026-12-28T23:00:15.000Z",
+      "url": "https://mainichi.jp/articles/20261224/k00/00m/010/381000c",
+      "source": "mainichi",
+      "sourceName": "Mainichi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "冬ごもり特選集:高市氏に漂う孤立感、重鎮懸念 党「関係希薄」官邸「会えない」",
+      "addedAt": "2026-12-28T23:26:15.935Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-mainichi-osvrt-ce8da9",
+      "title": "日大藤沢・中村龍剛が自負する父譲りのハート 全国高校サッカー",
+      "summary": "",
+      "date": "2026-12-28T23:00:12.000Z",
+      "url": "https://mainichi.jp/articles/20261228/k00/00m/050/003000c",
+      "source": "mainichi",
+      "sourceName": "Mainichi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "日大藤沢・中村龍剛が自負する父譲りのハート 全国高校サッカー",
+      "addedAt": "2026-12-28T23:26:15.935Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-asahi-osvrt-83756e",
+      "title": "犬型ロボットは「ペット」じゃない 川崎重工がめざす意外な役割",
+      "summary": "",
+      "date": "2026-12-28T23:00:00.000Z",
+      "url": "https://www.asahi.com/articles/ASVDV4GNGVDVULFA02PM.html?ref=rss",
+      "source": "asahi",
+      "sourceName": "Asahi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "犬型ロボットは「ペット」じゃない 川崎重工がめざす意外な役割",
+      "addedAt": "2026-12-28T23:26:15.616Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-asahi-100-856383",
+      "title": "北海道のごみ焼却施設の爆発火災 被害額100億円、過去最大規模か",
+      "summary": "",
+      "date": "2026-12-28T23:00:00.000Z",
+      "url": "https://www.asahi.com/articles/ASVDX25ZRVDXUTIL00HM.html?ref=rss",
+      "source": "asahi",
+      "sourceName": "Asahi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "北海道のごみ焼却施設の爆発火災 被害額100億円、過去最大規模か",
+      "addedAt": "2026-12-28T23:26:15.616Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-japantimes-x-league-efforts-to-improve-competitiveness-1724cc",
+      "title": "X League efforts to improve competitiveness and professionalism may put teams at risk",
+      "summary": "With just the title game remaining for this season, most in the sport have turned toward 2027, and there is little optimism that things will improve.",
+      "date": "2026-12-28T22:59:00.000Z",
+      "url": "https://www.japantimes.co.jp/sports/2026/12/29/more-sports/xpremier-new-rules-backfire/",
+      "source": "japantimes",
+      "sourceName": "The Japan Times (English)",
+      "categories": [
+        "MORE SPORTS"
+      ],
+      "author": "",
+      "theme": "sport",
+      "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/29/581329.jpg",
+      "imageAlt": "X League efforts to improve competitiveness and professionalism may put teams at risk",
+      "addedAt": "2026-12-28T23:26:17.030Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-japantimes-trump-s-cuba-strikes-test-u-s-primacy-and-3de04e",
+      "title": "Trump’s Cuba strikes test U.S. primacy and split the hemisphere",
+      "summary": "Defense experts questioned the U.S. leader's claim that Havana's fledgling drone program posed a serious danger to the United States.",
+      "date": "2026-12-28T22:50:00.000Z",
+      "url": "https://www.japantimes.co.jp/news/2026/12/29/world/trump-cuba-strikes-news-analysis/",
+      "source": "japantimes",
+      "sourceName": "The Japan Times (English)",
+      "categories": [
+        "WORLD"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/29/581548.JPG",
+      "imageAlt": "Trump’s Cuba strikes test U.S. primacy and split the hemisphere",
+      "addedAt": "2026-12-28T23:26:17.031Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-mainichi-100-2-84e82a",
+      "title": "「強い時の雰囲気に…」東福岡、花園100勝目も春冬2冠も狙う",
+      "summary": "",
+      "date": "2026-12-28T22:45:11.000Z",
+      "url": "https://mainichi.jp/articles/20261224/k00/00m/310/078000c",
+      "source": "mainichi",
+      "sourceName": "Mainichi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "「強い時の雰囲気に…」東福岡、花園100勝目も春冬2冠も狙う",
+      "addedAt": "2026-12-28T23:26:15.935Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-asahi-osvrt-4ba087",
+      "title": "プーチン氏、フィンランドへのミサイル侵入認める 技術的原因と釈明",
+      "summary": "",
+      "date": "2026-12-28T22:45:00.000Z",
+      "url": "https://www.asahi.com/articles/ASVDX7FTRVDXUHBI001M.html?ref=rss",
+      "source": "asahi",
+      "sourceName": "Asahi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "プーチン氏、フィンランドへのミサイル侵入認める 技術的原因と釈明",
+      "addedAt": "2026-12-28T23:26:15.616Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-mainichi-3-485041",
+      "title": "経済プラス:過去最大の為替介入に3度の利上げ なのに続く円安、打つ手は？",
+      "summary": "",
+      "date": "2026-12-28T22:30:16.000Z",
+      "url": "https://mainichi.jp/articles/20261228/k00/00m/020/342000c",
+      "source": "mainichi",
+      "sourceName": "Mainichi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "",
+      "imageAlt": "経済プラス:過去最大の為替介入に3度の利上げ なのに続く円安、打つ手は？",
+      "addedAt": "2026-12-28T23:26:15.935Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-itmedia-itmedia-ai-2027-5cbb9f",
+      "title": "[ITmedia ビジネスオンライン] 【話題】企業不正・残業規制緩和・AI普及――注目ニュースから「2027年の働き方」を予想すると……",
+      "summary": "企業不正の相次ぐ発覚、労働時間規制の緩和に向けた動き、生成AIの職場への浸透ーー。2026年の働き方をめぐる3つの注目ニュースを振り返り、企業や働く人が直面する共通の課題と、2027年以降の職場のあり方を考える。",
+      "date": "2026-12-28T22:29:00.000Z",
+      "url": "https://www.itmedia.co.jp/business/articles/2612/29/news002.html",
+      "source": "itmedia",
+      "sourceName": "ITmedia",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "[ITmedia ビジネスオンライン] 【話題】企業不正・残業規制緩和・AI普及――注目ニュースから「2027年の働き方」を予想すると……",
+      "addedAt": "2026-12-28T23:26:16.341Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-asahi-100-4a6e36",
+      "title": "「公契約条例」制定、100自治体超える 公共工事・委託報酬に下限",
+      "summary": "",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.asahi.com/articles/ASVDQ0VCJVDQULFA029M.html?ref=rss",
+      "source": "asahi",
+      "sourceName": "Asahi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "「公契約条例」制定、100自治体超える 公共工事・委託報酬に下限",
+      "addedAt": "2026-12-28T23:26:15.616Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-asahi-osvrt-13d446",
+      "title": "自治体リードで適正報酬 広がる公契約条例 金額はどう決まる？",
+      "summary": "",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.asahi.com/articles/ASVDV2SLKVDVULFA005M.html?ref=rss",
+      "source": "asahi",
+      "sourceName": "Asahi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "自治体リードで適正報酬 広がる公契約条例 金額はどう決まる？",
+      "addedAt": "2026-12-28T23:26:15.616Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-asahi-3-2b6ff1",
+      "title": "防水扉故障、国交省の複数部署が把握も3年半放置 三重の駐車場水没",
+      "summary": "",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.asahi.com/articles/ASVDX2S6TVDXONFB001M.html?ref=rss",
+      "source": "asahi",
+      "sourceName": "Asahi Shimbun",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "防水扉故障、国交省の複数部署が把握も3年半放置 三重の駐車場水没",
+      "addedAt": "2026-12-28T23:26:15.616Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-itmedia-itmedia-meta-ai-muse-367b04",
+      "title": "[ITmedia ビジネスオンライン] 脱・三日坊主！ MetaのAIエージェント「Muse」にカレンダー・メールを連携して「新年の目標設定」をする方法",
+      "summary": "新年に目標を立てても、すぐに忘れてしまい長続きしません。目標設定や進捗管理を無理なく続けられる方法はありますか？",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.itmedia.co.jp/business/articles/2612/29/news015.html",
+      "source": "itmedia",
+      "sourceName": "ITmedia",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "[ITmedia ビジネスオンライン] 脱・三日坊主！ MetaのAIエージェント「Muse」にカレンダー・メールを連携して「新年の目標設定」をする方法",
+      "addedAt": "2026-12-28T23:26:16.341Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-itmedia-itmedia-9-dmarc-11-4851ec",
+      "title": "[ITmedia エンタープライズ] 攻撃者の独自ドメイン、9割前後が「DMARC認証成功」 フィッシング月次報告11カ月分で見えた変化",
+      "summary": "フィッシング対策協議会の月次報告書を2026年1～11月分で比べると、報告件数は月20万件超から5万件台まで増減した。かたられるブランドやメールの送信手口はどう変わり、同協議会は事業者に何を求め続けているのか。",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news026.html",
+      "source": "itmedia",
+      "sourceName": "ITmedia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "[ITmedia エンタープライズ] 攻撃者の独自ドメイン、9割前後が「DMARC認証成功」 フィッシング月次報告11カ月分で見えた変化",
+      "addedAt": "2026-12-28T23:26:16.341Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-itmedia-itmedia-cdb60d",
+      "title": "[ITmedia ビジネスオンライン] 慕われる“雑談おじさん”を切り捨てた企業の末路 ギスギス職場を救う「見えない貢献」の正体",
+      "summary": "かつて日本の職場には、仕事をしているのかいないのか分からないけれど、なぜか周囲に慕われる「潤滑油」のような先輩や上司がいました。今、こうした人々の「目に見えない貢献」が、再び脚光を浴びています。",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.itmedia.co.jp/business/articles/2612/29/news007.html",
+      "source": "itmedia",
+      "sourceName": "ITmedia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "[ITmedia ビジネスオンライン] 慕われる“雑談おじさん”を切り捨てた企業の末路 ギスギス職場を救う「見えない貢献」の正体",
+      "addedAt": "2026-12-28T23:26:16.341Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-itmedia-itmedia-2026-cx-ai-f292b2",
+      "title": "[ITmedia ビジネスオンライン] 【2026年ヒット記事・CX編】AIで激変するマーケティング、現場でいま何が？",
+      "summary": "ITmedia ビジネスオンラインのCXに関する専門コーナー「CX Experts」のヒット記事をまとめて紹介する。",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.itmedia.co.jp/business/articles/2612/29/news013.html",
+      "source": "itmedia",
+      "sourceName": "ITmedia",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "[ITmedia ビジネスオンライン] 【2026年ヒット記事・CX編】AIで激変するマーケティング、現場でいま何が？",
+      "addedAt": "2026-12-28T23:26:16.341Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-japantimes-climate-change-in-2026-a-sobering-reality-747369",
+      "title": "Climate change in 2026: A sobering reality in Japan and abroad",
+      "summary": "From heat waves to landslides, 2026 was not short on climate-linked disasters. But some countermeasures leave room for optimism.",
+      "date": "2026-12-28T22:00:00.000Z",
+      "url": "https://www.japantimes.co.jp/environment/2026/12/29/climate-change/climate-change-reality-2026/",
+      "source": "japantimes",
+      "sourceName": "The Japan Times (English)",
+      "categories": [
+        "ENVIRONMENT"
+      ],
+      "author": "",
+      "theme": "potres",
+      "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/28/581405.jpg",
+      "imageAlt": "Climate change in 2026: A sobering reality in Japan and abroad",
+      "addedAt": "2026-12-28T23:26:17.031Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-japantimes-the-japanese-cultural-figures-we-lost-in-f3e2d7",
+      "title": "The Japanese cultural figures we lost in 2026",
+      "summary": "A year of farewells to the voices, talents and creative minds that left their mark on Japanese culture.",
+      "date": "2026-12-28T20:35:00.000Z",
+      "url": "https://www.japantimes.co.jp/culture/2026/12/29/entertainment-news/obituary-japan-deaths-2026/",
+      "source": "japantimes",
+      "sourceName": "The Japan Times (English)",
+      "categories": [
+        "CULTURE"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/29/581046.jpg",
+      "imageAlt": "The Japanese cultural figures we lost in 2026",
+      "addedAt": "2026-12-28T23:26:17.031Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-japantimes-trump-calls-taiwan-part-of-china-in-social-63a09b",
+      "title": "Trump calls Taiwan part of China in social media post",
+      "summary": "The U.S. president's statement was seemingly at odds with longstanding American policy regarding the island and Beijing.",
+      "date": "2026-12-28T09:22:00.000Z",
+      "url": "https://www.japantimes.co.jp/news/2026/12/28/asia-pacific/politics/trump-taiwan-china-chips/",
+      "source": "japantimes",
+      "sourceName": "The Japan Times (English)",
+      "categories": [
+        "ASIA PACIFIC"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/29/581538.jpg",
+      "imageAlt": "Trump calls Taiwan part of China in social media post",
+      "addedAt": "2026-12-28T23:26:17.031Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-tokyoweekender-japan-s-first-sauna-train-opens-at-the-foot-b70e0e",
+      "title": "Japan’s First Sauna Train Opens at the Foot of Mount Fuji",
+      "summary": "At the northern foot of Mount Fuji, the small railway station of Shimoyoshida is best known among travelers as the starting point for the climb to Chureito Pagoda. The station itself is rather charming. Redesigned in 2009 by industrial designer Eiji Mitooka, its old station building has a painted ceiling and wooden benches whose contours […] The post Japan’s First Sauna Train Opens at the Foot of Mount Fuji appeared first on Tokyo Weekender .",
+      "date": "2026-12-28T09:00:40.000Z",
+      "url": "https://www.tokyoweekender.com/health-and-beauty/saden-japans-first-sauna-train/",
+      "source": "tokyoweekender",
+      "sourceName": "Tokyo Weekender (English)",
+      "categories": [
+        "Travel",
+        "Health & Beauty"
+      ],
+      "author": "Wakaba Oto",
+      "theme": "rat",
+      "image": "",
+      "imageAlt": "Japan’s First Sauna Train Opens at the Foot of Mount Fuji",
+      "addedAt": "2026-12-28T23:26:19.051Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-tokyoweekender-introducing-the-bucket-list-2027-our-annual-10bad0",
+      "title": "Introducing The Bucket List 2027: Our Annual Japan Travel Issue",
+      "summary": "Once again, we’re closing out the year with an issue of The Bucket List: an annual special issue devoted to travel in Japan. Every year, when we release this issue, we do so with the hope that we’ll encourage our readers to discover a different side of the country — one slightly (or quite far) […] The post Introducing The Bucket List 2027: Our Annual Japan Travel Issue appeared first on Tokyo Weekender .",
+      "date": "2026-12-28T08:08:12.000Z",
+      "url": "https://www.tokyoweekender.com/travel/introducing-the-bucket-list-2027/",
+      "source": "tokyoweekender",
+      "sourceName": "Tokyo Weekender (English)",
+      "categories": [
+        "Travel"
+      ],
+      "author": "Callie Beusman",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Introducing The Bucket List 2027: Our Annual Japan Travel Issue",
+      "addedAt": "2026-12-28T23:26:19.051Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-tokyoweekender-taiwanese-whisky-maker-kavalan-celebrates-f102b5",
+      "title": "Taiwanese Whisky Maker Kavalan Celebrates Its New Highball at Azabudai Hills",
+      "summary": "In Yilan County on Taiwan’s northeastern coast, the Kavalan Distillery makes single malt whisky shaped by heat, humidity and pure snowmelt water from the Snow Mountain Range. Founded in 2005 and named after the historical name for Yilan, Kavalan has spent the past two decades proving that Taiwan’s subtropical environment can produce single malts with […] The post Taiwanese Whisky Maker Kavalan Celebrates Its New Highball at Azabudai Hills appeared first on Tokyo Weekender .",
+      "date": "2026-12-28T03:30:37.000Z",
+      "url": "https://www.tokyoweekender.com/tw-collabs/taiwanese-whisky-maker-kavalan-new-highball-azabudai-hills/",
+      "source": "tokyoweekender",
+      "sourceName": "Tokyo Weekender (English)",
+      "categories": [
+        "Food & Drink",
+        "TW Collabs"
+      ],
+      "author": "Weekender Editor",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Taiwanese Whisky Maker Kavalan Celebrates Its New Highball at Azabudai Hills",
+      "addedAt": "2026-12-28T23:26:19.051Z"
+    },
+    {
+      "slug": "tokio-2026-12-28-tokyoweekender-a-weekend-of-good-food-and-country-living-fddac8",
+      "title": "A Weekend of Good Food and Country Living in Saitama",
+      "summary": "It takes some effort to grind dried mandarin peel into a fine powder. The peel, one of seven ingredients in the traditional spice mix we are making this morning, comes from locally grown Fukure mikan, considered one of Japan’s oldest citrus fruits. Inside a former farmhouse, we grind and mix the spices by hand, adjusting […] The post A Weekend of Good Food and Country Living in Saitama appeared first on Tokyo Weekender .",
+      "date": "2026-12-28T02:56:54.000Z",
+      "url": "https://www.tokyoweekender.com/tw-collabs/ogawa-higashichichibu-saitama-washi-sake-organic-farming/",
+      "source": "tokyoweekender",
+      "sourceName": "Tokyo Weekender (English)",
+      "categories": [
+        "Travel",
+        "TW Collabs"
+      ],
+      "author": "Wakaba Oto",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "A Weekend of Good Food and Country Living in Saitama",
+      "addedAt": "2026-12-28T23:26:19.051Z"
+    },
     {
       "slug": "tokio-2026-12-12-nhk-osvrt-9d6b46",
       "title": "セルビア 防衛産業工場で大規模な爆発 死傷者多数か",
