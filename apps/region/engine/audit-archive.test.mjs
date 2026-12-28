@@ -84,9 +84,9 @@ test('unregistered articles remain audit errors', () => {
 test('archive records still require sitemap entries', () => {
   const f = fixture();
   try {
-    f.put('apps/portal/kanal/zagreb/sitemap.xml', '<urlset></urlset>');
+    f.put('apps/portal/kanal/zagreb/sitemap.xml', '<urlset><loc>https://gnk-asg.hr/kanal/zagreb/</loc></urlset>');
     const result = f.audit();
     assert.notEqual(result.status, 0);
-    assert.ok(JSON.parse(result.stdout).errors.some(e => e.includes('sitemap je prazan')));
+    assert.ok(JSON.parse(result.stdout).errors.some(e => e.includes('sitemap ne sadrži ' + slug)));
   } finally { f.cleanup(); }
 });
