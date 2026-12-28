@@ -18,7 +18,7 @@
 <main class="rp-shell">
   <div class="rp-brand">
     <strong>AKTUAL MEDIA RADIO</strong>
-    <a href="/gnk-aktual/" target="_blank" rel="noopener">AKTUAL MEDIA ↗</a>
+    <a id="radioEditionLink" href="/gnk-aktual/" target="_blank" rel="noopener" data-sr="AKTUAL MEDIA – Srbija ↗">AKTUAL MEDIA ↗</a>
   </div>
   <section class="rp-card" aria-labelledby="radioStationTitle">
     <div class="rp-status"><span class="radio-status" id="radioStatusLabel">○ RADIO U PRIPRAVNOSTI</span></div>
@@ -26,13 +26,13 @@
     <p id="radioStationTag" class="rp-tag">Elektronski retro synth i dinamični cyber ritmovi</p>
     <div class="rp-chips" id="radioStationChips" aria-label="Stanice"></div>
     <div class="rp-transport">
-      <button id="radioVolDown" type="button" class="btn-vol-adj" aria-label="Tiše" data-en-aria="Volume down" title="Tiše">−</button>
+      <button id="radioVolDown" type="button" class="btn-vol-adj" aria-label="Tiše" data-en-aria="Volume down" data-sr-aria="Tiše" title="Tiše">−</button>
       <button type="button" id="radioPlayBtn" class="btn-radio-play">▶ POKRENI RADIO</button>
-      <button id="radioVolUp" type="button" class="btn-vol-adj" aria-label="Glasnije" data-en-aria="Volume up" title="Glasnije">+</button>
+      <button id="radioVolUp" type="button" class="btn-vol-adj" aria-label="Glasnije" data-en-aria="Volume up" data-sr-aria="Glasnije" title="Glasnije">+</button>
     </div>
     <div class="rp-volume">
       <span id="radioVolIcon" aria-hidden="true">🔊</span>
-      <input id="radioVolSlider" type="range" min="0" max="1" step=".05" value=".8" aria-label="Glasnoća" data-en-aria="Volume">
+      <input id="radioVolSlider" type="range" min="0" max="1" step=".05" value=".8" aria-label="Glasnoća" data-en-aria="Volume" data-sr-aria="Jačina zvuka">
       <span id="radioVolValue" class="rp-volval">80%</span>
     </div>
     <div class="rp-now">
@@ -41,9 +41,9 @@
     </div>
     <div id="radioAnnounceBanner" aria-live="polite"></div>
     <details class="rp-more">
-      <summary data-en="All streams and promo">Svi streamovi i najave</summary>
+      <summary data-en="All streams and promo" data-sr="Svi prenosi i najave">Svi streamovi i najave</summary>
       <div class="rp-controls">
-        <label for="radioStationSelect" data-en="Stream">Stream</label>
+        <label for="radioStationSelect" data-en="Stream" data-sr="Prenos">Stream</label>
         <select id="radioStationSelect" class="radio-select">
           <option value="0">AKTUAL MEDIA Synthwave &amp; Retro Tech</option>
           <option value="1">AKTUAL MEDIA RADIO USA · Rock</option>
@@ -52,22 +52,22 @@
           <option value="4">AKTUAL MEDIA RADIO USA · Country &amp; Americana</option>
           <option value="5">AKTUAL MEDIA RADIO USA · Jazz &amp; Soul Lounge</option>
         </select>
-        <button type="button" id="radioNextBtn" class="btn-radio-next">⏭ Info / promo</button>
+        <button type="button" id="radioNextBtn" class="btn-radio-next" data-sr="⏭ Info / najava">⏭ Info / promo</button>
       </div>
     </details>
     <div class="rp-install-wrap">
-      <button type="button" id="radioInstallBtn" class="rp-install" data-en="⬇ INSTALL / PIN AKTUAL MEDIA RADIO">⬇ INSTALIRAJ / PRIKVAČI AKTUAL MEDIA RADIO</button>
+      <button type="button" id="radioInstallBtn" class="rp-install" data-en="⬇ INSTALL / PIN AKTUAL MEDIA RADIO" data-sr="⬇ INSTALIRAJ / ZAKAČI AKTUAL MEDIA RADIO">⬇ INSTALIRAJ / PRIKVAČI AKTUAL MEDIA RADIO</button>
       <p id="radioInstallHelp" class="rp-help"></p>
     </div>
   </section>
   <p class="rp-group">AKTUAL MEDIA · GNK ASG · GNK DINAMO Ltd. Group</p>
 </main>
-<script src="/assets/aktual-radio-player-v1.js?v=20261012-radio-v3" defer></script>
-<script src="/assets/aktual-media-radio-install-v1.js?v=20261012-radio-v3" defer></script>
+<script src="/assets/aktual-radio-player-v1.js?v=20261224-radio-sr-v1" defer></script>
+<script src="/assets/aktual-media-radio-install-v1.js?v=20261224-radio-sr-v1" defer></script>
 <script src="/assets/am-refresh-v1.js?v=2026-11-09" data-am-netday="2026-11-09" defer></script><section class="am-author" aria-label="Nermin Sefić" data-am-author="v1" data-am-lang="hr">
   <img src="/assets/people/nermin-sefic/nermin-sefic-01-official-desk-portrait.webp" alt="Nermin Sefić, direktor GNK ASG d.o.o. i glavni urednik AKTUAL MEDIA" width="72" height="72" loading="lazy" decoding="async">
   <div>
-    <span class="am-author-k">Urednik ovog weba</span>
+    <span class="am-author-k" data-sr="Urednik ovog veb-sajta">Urednik ovog weba</span>
     <b>Nermin Sefić</b>
     <p>direktor GNK ASG d.o.o. i glavni urednik AKTUAL MEDIA · <a href="mailto:info@gnk-asg.hr">info@gnk-asg.hr</a></p>
     <nav>
@@ -80,13 +80,13 @@
 <section class="am-impressum" aria-label="Izdavač i kontakt" data-am-impressum="v1">
   <h2 class="am-impressum-h">Izdavač i kontakt</h2>
   <ul class="am-impressum-list">
-    <li><b>Nositelj:</b> GNK ASG d.o.o.</li>
+    <li><b data-sr="Nosilac:">Nositelj:</b> GNK ASG d.o.o.</li>
     <li><b>Osnivač:</b> GNK DINAMO Ltd, SAD</li>
     <li><b>Izdavač:</b> AKTUAL MEDIA d.o.o.</li>
     <li><b>Direktor i glavni urednik:</b> <a href="https://gnk-asg.hr/nermin-sefic/">Nermin Sefić — direktor i glavni urednik</a></li>
     <li><b>Kontakt:</b> <a href="mailto:info@gnk-asg.hr">info@gnk-asg.hr</a></li>
   </ul>
-  <p class="am-impressum-note">Sadržaj se objavljuje po istoj uredničkoj politici na svakom webu mreže; svaki preuzeti tekst nosi izvor i poveznicu na matičnu objavu.</p>
+  <p class="am-impressum-note" data-sr="Sadržaj se objavljuje prema istoj uredničkoj politici na svakom veb-sajtu mreže; svaki preuzeti tekst navodi izvor i poveznicu ka matičnoj objavi.">Sadržaj se objavljuje po istoj uredničkoj politici na svakom webu mreže; svaki preuzeti tekst nosi izvor i poveznicu na matičnu objavu.</p>
   <p class="am-impressum-links"><a href="https://gnk-asg.hr/mreza/">Mreža →</a></p>
 </section>
 </body>
