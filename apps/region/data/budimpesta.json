@@ -4,17 +4,23 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-29T04:13:39.907Z",
+  "updatedAt": "2026-12-29T08:37:01.466Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": true,
-      "fetched": 50,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-29T04:13:36.490Z"
+      "errors": [
+        "https://telex.hu/rss: HTTP 403",
+        "https://telex.hu/rss/belfold: HTTP 403",
+        "https://telex.hu/rss/kulfold: HTTP 403",
+        "https://telex.hu/rss/gazdasag: HTTP 403",
+        "https://telex.hu/rss/sport: HTTP 403"
+      ],
+      "checkedAt": "2026-12-29T08:36:57.646Z"
     },
     {
       "id": "444",
@@ -24,7 +30,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T04:13:36.529Z"
+      "checkedAt": "2026-12-29T08:36:57.722Z"
     },
     {
       "id": "hvg",
@@ -34,7 +40,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T04:13:36.685Z"
+      "checkedAt": "2026-12-29T08:36:57.980Z"
     },
     {
       "id": "portfolio",
@@ -44,7 +50,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T04:13:37.237Z"
+      "checkedAt": "2026-12-29T08:36:58.726Z"
     },
     {
       "id": "index",
@@ -56,7 +62,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-29T04:13:38.771Z"
+      "checkedAt": "2026-12-29T08:37:00.287Z"
     },
     {
       "id": "24hu",
@@ -66,7 +72,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T04:13:38.786Z"
+      "checkedAt": "2026-12-29T08:37:00.339Z"
     },
     {
       "id": "mandiner",
@@ -78,10 +84,434 @@
       "errors": [
         "https://mandiner.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-29T04:13:39.906Z"
+      "checkedAt": "2026-12-29T08:37:01.466Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-lezarjak-a-balaton-part-beepiteset-784-645aa6",
+      "title": "Lezárják a Balaton-part beépítését, 784 telken nem adható ki új építési engedély - Itt vannak a részletek",
+      "summary": "Régi ígéretét váltotta be a Tisza-kormány a hétfő este megjelent építésügyi törvények módosításáról szóló csomaggal, amely több ponton szigorítja a Balaton-part beépítésének szabályait. A kormány a rendeletben 784 parti telekre, összesen 620 hektárnyi területre rendelt el változtatási tilalmat - ezeken nem adható ki új építési engedély beépítésre vagy a beépítettség növelésére. Az érintett tulajdonosok a tilalomért nem kaphatnak kártalanítást, a vízparti ingatlanokon pedig erősödik az önkormányzatok és az állam elővásárlási joga.",
+      "date": "2026-12-29T08:31:00.000Z",
+      "url": "https://www.portfolio.hu/ingatlan/20261229/lezarjak-a-balaton-part-beepiteset-784-telken-nem-adhato-ki-uj-epitesi-engedely-itt-vannak-a-reszletek-886061",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Ingatlan"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/a/_/z/a-zamardi-partszakasz-reszlete-a-balaton-deli-partjan-880145.jpg",
+      "imageAlt": "Lezárják a Balaton-part beépítését, 784 telken nem adható ki új építési engedély - Itt vannak a részletek",
+      "addedAt": "2026-12-29T08:36:58.726Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-januartol-juhasz-hajnalka-a-kdnp-uj-035d66",
+      "title": "Januártól Juhász Hajnalka a KDNP új frakcióvezetője",
+      "summary": "Rétvári Bencét váltja a poszton.",
+      "date": "2026-12-29T08:30:41.000Z",
+      "url": "https://hvg.hu/itthon/20261229_juhasz-hajnalka-kdnp-uj-frakciovezeto-januartol",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "belpolitika",
+        "KDNP",
+        "Juhász Hajnalka"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/260865e1-23fa-4ba1-8e8e-4f8d064fcbe6.jpg",
+      "imageAlt": "Januártól Juhász Hajnalka a KDNP új frakcióvezetője",
+      "addedAt": "2026-12-29T08:36:57.981Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-tisza-kormany-juniusig-racs-mogott-maradhat-def0ff",
+      "title": "Tisza-kormány: júniusig rács mögött maradhat Stofa György, jelentéséről dönthet a végrehajtási vizsgálóbizottság",
+      "summary": "2027. június 9-ig meghosszabbította a moszkvai bíróság az MNB-ügyben gyanúsított Stofa György letartóztatását – számolt be az MTI. Itthon ma a végrehajtási visszaéléseket feltáró parlamenti vizsgálóbizottság jelentésének megvitatása és elfogadása lesz napirenden. Kormányzati hírek percről percre.",
+      "date": "2026-12-29T08:26:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20261229/tisza-kormany-juniusig-racs-mogott-maradhat-stofa-gyorgy-jelenteserol-donthet-a-vegrehajtasi-vizsgalobizottsag-886051",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-849309392-880141.jpg",
+      "imageAlt": "Tisza-kormány: júniusig rács mögött maradhat Stofa György, jelentéséről dönthet a végrehajtási vizsgálóbizottság",
+      "addedAt": "2026-12-29T08:36:58.726Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-milliardos-tamogatast-kellett-visszafizetni-cb5a2d",
+      "title": "Milliárdos támogatást kellett visszafizetni az almacentrum után, a Debreceni Egyetem állta a számlát",
+      "summary": "A Debreceni Egyetemnek kellett rendeznie a Szabolcsi Alma Centrum 1,35 milliárd forintos uniós támogatásának visszafizetését, miután korábbi szabálytalanságok miatt a teljes összeget visszakövetelték a cégtől – írta a 24.hu.",
+      "date": "2026-12-29T08:26:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20261229/milliardos-tamogatast-kellett-visszafizetni-az-almacentrum-utan-a-debreceni-egyetem-allta-a-szamlat-886059",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-1242878744-880147.jpg",
+      "imageAlt": "Milliárdos támogatást kellett visszafizetni az almacentrum után, a Debreceni Egyetem állta a számlát",
+      "addedAt": "2026-12-29T08:36:58.727Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-trump-venezuelai-es-irani-keruloutakon-b24931",
+      "title": "Trump venezuelai és iráni kerülőutakon jutott el a legközelebbi célpontjáig",
+      "summary": "December 28-án az USA megtámadta Kubát. Hogyan jutott el Washington a több évtizedes gazdasági szorítástól a nyílt katonai akcióig? The post Trump venezuelai és iráni kerülőutakon jutott el a legközelebbi célpontjáig first appeared on 24.hu .",
+      "date": "2026-12-29T08:22:46.000Z",
+      "url": "https://24.hu/kulfold/2026/12/29/usa-megtamadta-kubat-hogyan-jutottunk-eddig-24extra/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "blokád",
+        "donald trump",
+        "háború"
+      ],
+      "author": "Ambrus Zsombor",
+      "theme": "sigurnost",
+      "image": "https://s.24.hu/app/uploads/2026/12/gettyimages-2312016989-masolat-1024x576.jpg",
+      "imageAlt": "Trump venezuelai és iráni kerülőutakon jutott el a legközelebbi célpontjáig",
+      "addedAt": "2026-12-29T08:37:00.339Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-erosen-kezdte-a-napot-a-magyar-tozsde-b8675b",
+      "title": "Erősen kezdte a napot a magyar tőzsde",
+      "summary": "Eséssel indult a hét az amerikai tőzsdéken, kedd reggelre azonban javult a hangulat, miután Kuba egyelőre nem vágott vissza a hétfői amerikai légicsapásokra . A chiprészvények vezetésével emelkedtek reggel az ázsiai tőzsdék, Európában pedig enyhe emelkedéssel indult a kereskedés, a magyar tőzsde erősen kezdte a napot.",
+      "date": "2026-12-29T08:20:00.000Z",
+      "url": "https://www.portfolio.hu/befektetes/20261229/erosen-kezdte-a-napot-a-magyar-tozsde-886033",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Befektetés"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-165999267-tozsde-technikai-elemzes-grafikon-arfolyam-eses-zuhanas-reszveny-reszv-877812.jpg",
+      "imageAlt": "Erősen kezdte a napot a magyar tőzsde",
+      "addedAt": "2026-12-29T08:36:58.727Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-fokozott-ereju-orosz-tamadasokra-szamit-80aac8",
+      "title": "Fokozott erejű orosz támadásokra számít Ukrajna az év utolsó napjaiban",
+      "summary": "Az ukrán hadsereg szerint Moszkva kihasználja, hogy az év végi ünnepi időszakban a nyugati közvélemény kevésbé figyel a háborúra. Az oroszok már keddre virradóan több mint 160 drónnal hajtottak végre támadást.",
+      "date": "2026-12-29T08:16:43.000Z",
+      "url": "https://hvg.hu/vilag/20261229_orosz-tamadas-ukrajna-ev-utolso-napjai",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Világ",
+        "háború",
+        "légitámadás",
+        "dróntámadás"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "rat",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/a3fdc2fa-2737-48ee-92bc-f63e97a88f05.jpg",
+      "imageAlt": "Fokozott erejű orosz támadásokra számít Ukrajna az év utolsó napjaiban",
+      "addedAt": "2026-12-29T08:36:57.981Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-kreko-peter-vezeti-a-kozmedia-uj-8a4267",
+      "title": "Krekó Péter vezeti a közmédia új tényellenőrző szerkesztőségét",
+      "summary": "Kert Attila, a közmédia megválasztott vezetője szerint a Political Capital igazgatója az orosz háborús propaganda megjelenését vizsgáló belső munkában is részt vesz majd.",
+      "date": "2026-12-29T08:13:07.000Z",
+      "url": "https://444.hu/2026/12/29/kreko-peter-vezeti-a-kozmedia-uj-tenyellenorzo-szerkesztoseget?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "tényellenőrzés",
+        "Kert Attila",
+        "közmédia",
+        "Magyar Rádió és Televízió"
+      ],
+      "author": "Benics Márk",
+      "theme": "sigurnost",
+      "image": "https://assets.4cdn.hu/kraken/8DQRFh7J325AzwYqs.jpeg",
+      "imageAlt": "Krekó Péter vezeti a közmédia új tényellenőrző szerkesztőségét",
+      "addedAt": "2026-12-29T08:36:57.723Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-trump-ha-nem-adnak-megfelelo-valaszokat-1f8a2c",
+      "title": "Trump: Ha nem adnak megfelelő válaszokat, akkor még nincs vége",
+      "summary": "Kubának üzent az amerikai elnök, és arról beszélt, tárgyalni fognak a szigetországgal. The post Trump: Ha nem adnak megfelelő válaszokat, akkor még nincs vége first appeared on 24.hu .",
+      "date": "2026-12-29T08:04:35.000Z",
+      "url": "https://24.hu/kulfold/2026/12/29/trump-kuba-targyalas-sajtotajekoztato/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "kuba",
+        "amerikai egyesült államok",
+        "donald trump"
+      ],
+      "author": "Ürmös Dániel",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/donald-trump-e1798530140896-1024x577.jpg",
+      "imageAlt": "Trump: Ha nem adnak megfelelő válaszokat, akkor még nincs vége",
+      "addedAt": "2026-12-29T08:37:00.339Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-lesokkolta-a-vilagot-trump-tamadasa-egy-487bcf",
+      "title": "Lesokkolta a világot Trump támadása, egy egész ország készül háborúra - Híreink a Kuba elleni támadásról kedden",
+      "summary": "Tegnap megtámadta az Egyesült Államok Kubát: bár a csapás egyszeri incidensnek tűnt, Donald Trump amerikai elnök jelezte, hogy további katonai akciót is indíthat a karibi állam ellen. Kuba közben háborúra készül: az ország vezetése készültségbe helyezte a hadsereget, próbálnak katonai és diplomáciai fronton is erőt demonstrálni. A nemzetközi közösség elítélte az amerikai támadást, a hamarosan demokrata többségű Kongresszus pedig Trump felelősségre vonására készül. Cikkünk folyamatosan frissül a kubai támadás következményeivel.",
+      "date": "2026-12-29T08:04:00.000Z",
+      "url": "https://www.portfolio.hu/global/20261229/lesokkolta-a-vilagot-trump-tamadasa-egy-egesz-orszag-keszul-haborura-hireink-a-kuba-elleni-tamadasrol-kedden-886035",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/k/u/b/kuba-tamadas-trump-usa-880131.jpg",
+      "imageAlt": "Lesokkolta a világot Trump támadása, egy egész ország készül háborúra - Híreink a Kuba elleni támadásról kedden",
+      "addedAt": "2026-12-29T08:36:58.727Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-kibertamadas-miatt-napok-ota-elerhetetlen-a-bdfe08",
+      "title": "Kibertámadás miatt napok óta elérhetetlen a világ egyik legrangosabb tudományos folyóirata",
+      "summary": "Elérhetetlen minden tudományos publikáció és adat, miután hackerek mentek neki a Springer Nature rendszereinek.",
+      "date": "2026-12-29T08:03:00.000Z",
+      "url": "https://hvg.hu/tudomany/20261229_springer-nature-tudomanyos-folyoirat-kibertamadas-leallas",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Tech",
+        "tech",
+        "Nature",
+        "tudományos folyóirat"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "sigurnost",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/fa1a3bb9-48b0-426c-a84b-c2f4887ab3dd.jpg",
+      "imageAlt": "Kibertámadás miatt napok óta elérhetetlen a világ egyik legrangosabb tudományos folyóirata",
+      "addedAt": "2026-12-29T08:36:57.981Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-megbuntettek-egy-mercedes-sofort-az-auto-c454a0",
+      "title": "Megbüntettek egy Mercedes-sofőrt az autó gyári világítása miatt",
+      "summary": "Az autó hűtőrácsában világító apró Mercedes-csillagokat kifogásolták.",
+      "date": "2026-12-29T07:59:00.000Z",
+      "url": "https://hvg.hu/cegauto/20261229_megbuntettek-egy-mercedes-sofort-az-auto-gyari-vilagitasa-miatt",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Autó",
+        "vállalkozás",
+        "Mercedes-Benz"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/70929bdd-0e8f-49fe-97db-5f233591d13f.jpg",
+      "imageAlt": "Megbüntettek egy Mercedes-sofőrt az autó gyári világítása miatt",
+      "addedAt": "2026-12-29T08:36:57.981Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-kihirdettek-a-balaton-beepitesenek-megalljt-6e09d7",
+      "title": "Kihirdették a Balaton beépítésének megálljt parancsoló rendeletet",
+      "summary": "„Sikerült a valaha tett legnagyobb lépés a Balaton-part beépítés elleni védelme érdekében\" – fogalmazott Forsthoffer Ágnes, a Tisza balatonfüredi képviselője. The post Kihirdették a Balaton beépítésének megálljt parancsoló rendeletet first appeared on 24.hu .",
+      "date": "2026-12-29T07:54:48.000Z",
+      "url": "https://24.hu/belfold/2026/12/29/balaton-beepites-tisza-kormany/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "forsthoffer ágnes",
+        "vitézy dávid",
+        "balaton"
+      ],
+      "author": "Dienes Gábriel",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-1098136399-1024x576.jpg",
+      "imageAlt": "Kihirdették a Balaton beépítésének megálljt parancsoló rendeletet",
+      "addedAt": "2026-12-29T08:37:00.339Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-megjelent-a-rendelet-ujevtol-ujra-itt-az-527894",
+      "title": "Megjelent a rendelet: újévtől újra itt az állami hátszelű lakástakarék",
+      "summary": "Január 1-jétől hivatalosan is igényelhető az évi legfeljebb 120 ezer forintos állami támogatás a Wekerle Plusz lakástakarék keretein belül.",
+      "date": "2026-12-29T07:53:41.000Z",
+      "url": "https://hvg.hu/gazdasag/20261229_wekerle-plusz-lakastakarek-megtakaritas-allami-tamogatas-ingatlan-vasarlas-epites-felujitas",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Gazdaság",
+        "ingatlan",
+        "lakástakarék",
+        "Wekerle Plusz"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/c2a05e97-d98f-4bfc-87bd-f358b80e9d44.jpg",
+      "imageAlt": "Megjelent a rendelet: újévtől újra itt az állami hátszelű lakástakarék",
+      "addedAt": "2026-12-29T08:36:57.981Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-politikai-beallitottsagtol-is-fugg-a-vezeto-017cd8",
+      "title": "Politikai beállítottságtól is függ a vezető amerikai lapok véleménye a Kuba elleni támadásról",
+      "summary": "Trump katonai akciója törvényellenes és fegyelmezetlen. Nemes cél egy „szabad” Kuba melletti elköteleződés. Egy kommunista diktatúra lebombázása könnyebb, mint szabadságot biztosítani az ott élő népnek.",
+      "date": "2026-12-29T07:50:14.000Z",
+      "url": "https://hvg.hu/360/20261229_lapszemle-usa-kuba-katonai-akcio-trump",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "hvg360",
+        "lapszemle",
+        "Kuba",
+        "USA"
+      ],
+      "author": "szerzo@hvg.hu (hvg360)",
+      "theme": "politika",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/0d194916-7d73-4de7-8ce6-dcdb7e08a6da.jpg",
+      "imageAlt": "Politikai beállítottságtól is függ a vezető amerikai lapok véleménye a Kuba elleni támadásról",
+      "addedAt": "2026-12-29T08:36:57.981Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-juniusig-meghosszabbitottak-stofa-gyorgy-765964",
+      "title": "Júniusig meghosszabbították Stofa György előzetes letartóztatását Moszkvában",
+      "summary": "Az orosz bíróság szerint elegendő ok van feltételezni, hogy az MNB-ügyben érintett Stofa szabadlábon tartózkodva elrejtőzne az előzetes nyomozást folytató szervek és a bíróság elől.",
+      "date": "2026-12-29T07:34:10.000Z",
+      "url": "https://444.hu/2026/12/29/juniusig-meghosszabbitottak-stofa-gyorgy-elozetes-letartoztatasat-moszkvaban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "előzetes letartóztatás",
+        "mnb-ügy",
+        "oroszország",
+        "matolcsy ádám"
+      ],
+      "author": "Benics Márk",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8PF49ajT07nTHF9Ns.png",
+      "imageAlt": "Júniusig meghosszabbították Stofa György előzetes letartóztatását Moszkvában",
+      "addedAt": "2026-12-29T08:36:57.723Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-kevesebb-nyugdijas-kap-jovore-nagyon-f693f1",
+      "title": "Kevesebb nyugdíjas kap jövőre nagyon keveset, mégis maradhat a nyugdíjas szegénység",
+      "summary": "A kisnyugdíjasoknak nagy segítség lesz az év eleji plusz emelés, ám azzal, hogy a minimálnyugdíj 120 ezer forintra emelkedik, még nem oldódnak meg az anyagi gondjaik. The post Kevesebb nyugdíjas kap jövőre nagyon keveset, mégis maradhat a nyugdíjas szegénység first appeared on 24.hu .",
+      "date": "2026-12-29T07:30:31.000Z",
+      "url": "https://24.hu/fn/gazdasag/2026/12/29/nyugdij-nyugdijasok-kisnyugdijak-szegenyseg-24extra/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Gazdaság",
+        "kisnyugdíjak",
+        "minimálnyugdíj",
+        "nyugdíj"
+      ],
+      "author": "Tamásné Szabó Zsuzsanna",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-0840784125-1024x576.jpg",
+      "imageAlt": "Kevesebb nyugdíjas kap jövőre nagyon keveset, mégis maradhat a nyugdíjas szegénység",
+      "addedAt": "2026-12-29T08:37:00.339Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-magyar-peternek-volt-terereje-cser-393e5e",
+      "title": "Magyar Péternek volt térereje: Cser-Palkovicsnak üzent egy kommentben",
+      "summary": "A bérleti szerződés megszűnésére hivatkozva december 31-ével bezárták volna a Fehér Palota üzletházban működő postát.",
+      "date": "2026-12-29T07:16:28.000Z",
+      "url": "https://444.hu/2026/12/29/magyar-peternek-volt-terereje-cser-palkovicsnak-uzent-egy-kommentben?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "magyar péter",
+        "magyar posta",
+        "cser-palkovics andrás",
+        "kapitány istván"
+      ],
+      "author": "Benics Márk",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8Qy2HUW1JsJA1fw17Is.jpeg",
+      "imageAlt": "Magyar Péternek volt térereje: Cser-Palkovicsnak üzent egy kommentben",
+      "addedAt": "2026-12-29T08:36:57.723Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-stofa-gyorgy-nyarig-letartoztatasban-marad-f7f331",
+      "title": "Stofa György nyárig letartóztatásban marad Moszkvában",
+      "summary": "Matolcsy Ádám korábbi üzlettársát a magyar hatóságok által az MNB-ügy kapcsán kiadott nemzetközi elfogatóparancs alapján fogták el az orosz fővárosban. The post Stofa György nyárig letartóztatásban marad Moszkvában first appeared on 24.hu .",
+      "date": "2026-12-29T07:12:39.000Z",
+      "url": "https://24.hu/kulfold/2026/12/29/stofa-letartoztatas-oroszorszag-mnb-breaking/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "stofa györgy",
+        "matolcsy ádám",
+        "oroszország"
+      ],
+      "author": "Dienes Gábriel",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/24_sgy_00-1024x576-1-768x432-1.jpg",
+      "imageAlt": "Stofa György nyárig letartóztatásban marad Moszkvában",
+      "addedAt": "2026-12-29T08:37:00.339Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-ugy-volt-hogy-bezarnak-egy-fehervari-3ae57c",
+      "title": "Úgy volt, hogy bezárnak egy fehérvári postafiókot, de aztán érkezett egy komment Magyar Pétertől",
+      "summary": "A székesfehérvári polgármester bejegyzésére a miniszterelnök és a gazdasági és energetikai miniszter is igyekezett megnyugtató választ adni. The post Úgy volt, hogy bezárnak egy fehérvári postafiókot, de aztán érkezett egy komment Magyar Pétertől first appeared on 24.hu .",
+      "date": "2026-12-29T06:54:10.000Z",
+      "url": "https://24.hu/belfold/2026/12/29/postabezaras-szekesfehervar-cser-palkovics-magyar-peter-kapitany/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "postabezárás",
+        "székesfehérvár",
+        "cser-palkovics andrás"
+      ],
+      "author": "Ürmös Dániel",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2026/12/magyar-peter-6-e1798527232425-1024x577.jpg",
+      "imageAlt": "Úgy volt, hogy bezárnak egy fehérvári postafiókot, de aztán érkezett egy komment Magyar Pétertől",
+      "addedAt": "2026-12-29T08:37:00.339Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-itt-senki-sem-adja-meg-magat-az-amerikai-ec2cb3",
+      "title": "„Itt senki sem adja meg magát” – az amerikai nagykövetség előtt tüntetett a kubai elnök",
+      "summary": "Több ezren vonultak a havannai amerikai nagykövetség elé az USA támadása miatt, Miguel Díaz-Canel elnök egy televíziós beszédben pedig azt is mondta, hogy Washington „el akarja törölni” országát.",
+      "date": "2026-12-29T06:48:42.000Z",
+      "url": "https://444.hu/2026/12/29/itt-senki-sem-adja-meg-magat-az-amerikai-nagykovetseg-elott-tuntetett-a-kubai-elnok?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "Egyesült Államok",
+        "Miguel Díaz-Canel",
+        "ensz",
+        "Donald Trump"
+      ],
+      "author": "Benics Márk",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8Qy0WkBzjFsWyOeGs.jpeg",
+      "imageAlt": "„Itt senki sem adja meg magát” – az amerikai nagykövetség előtt tüntetett a kubai elnök",
+      "addedAt": "2026-12-29T08:36:57.723Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-a-beketanacs-alapitoja-ujabb-orszagot-e37813",
+      "title": "A Béketanács alapítója újabb országot bombázott",
+      "summary": "Amerikai támadás Kuba ellen, orosz mozgolódás, eltűnt vacsorák és slop mindenhol: itt a 444 napindító hírlevele.",
+      "date": "2026-12-29T06:37:12.000Z",
+      "url": "https://444.hu/2026/12/29/a-beketanacs-alapitoja-ujabb-orszagot-bombazott?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "hírlevél",
+        "444 hírlevél",
+        "reggel 4",
+        "reggel 4"
+      ],
+      "author": "Horváth Bence",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8FXl2pp9IPi7fINEs.jpeg",
+      "imageAlt": "A Béketanács alapítója újabb országot bombázott",
+      "addedAt": "2026-12-29T08:36:57.723Z"
+    },
     {
       "slug": "budimpesta-2026-12-29-telex-az-elso-nevetogazas-partik-resztvevoi-1ab358",
       "title": "Az első nevetőgázas partik résztvevői szavakat sem nagyon találták rá, hogy mit éltek át",
