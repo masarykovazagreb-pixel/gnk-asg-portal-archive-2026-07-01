@@ -143,9 +143,10 @@ export class Press extends DurableObject{
   const images=files.map((f,n)=>({path:root+'slike/'+id+'-'+n+'.webp',alt:string(f.caption||title,200),credit:f.credit?string(f.credit,200):''}))
   const blobs=files.map(f=>photo(f.photo))
   const subtitle=d.subtitle?string(d.subtitle,500):''
+  const description=string(d.description||(subtitle||body).slice(0,160),320)
   const tags=[...new Set(['#NerminSefic','#GNKASG','#AktualMedia','#'+section,...string(d.tags||'#AktualMedia',500).split(/[ ,]+/).filter(Boolean).map(t=>'#'+t.replace(/[^\p{L}\p{N}_]/gu,''))])]
   const author=ai?'Aktual Media':string(d.author||'Nermin Sefić',120)
-  const meta={url,title,lang,country,portal,type,section,route:sections[section],home:portals[portal],date:new Date(at).toISOString(),images,featured:!!d.featured,urgent:!!d.urgent,front:d.front!==false,release,ai}
+  const meta={url,title,description,lang,country,portal,type,section,route:sections[section],home:portals[portal],date:new Date(at).toISOString(),images,featured:!!d.featured,urgent:!!d.urgent,front:d.front!==false,release,ai}
   let englishBrief
   if(d.englishBrief){
    check(lang==='hr'&&country==='hrvatska'&&Array.isArray(d.englishBrief)&&d.englishBrief.length===4&&sources.length>0&&ai,'Provjerite engleski sažetak')
@@ -155,7 +156,7 @@ export class Press extends DurableObject{
   }
   const aiGovernance=ai?{role:'deployer',usedAI:true,publicInterest:true,disclosure:{visible:true,text:'Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.'},...(agent&&d.aiGovernance?d.aiGovernance:{})}:null
   check(JSON.stringify(aiGovernance).length<5000)
-  const detail={...meta,englishBrief,aiGovernance,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180),description:string(d.description||(subtitle||body).slice(0,160),320)}
+  const detail={...meta,englishBrief,aiGovernance,subtitle,body,author,sources,tags,keywords:string(d.keywords||title,500),seo:string(d.seo||title,180)}
   check(!old.some(a=>norm(a.title)===norm(title)||a.url===url||norm(a.paragraphs.join(' '))===norm(body)),'Duplikat')
   check(!this.db.exec('SELECT id FROM posts WHERE headline=? OR digest=?',norm(title),digest).toArray().length,'Duplikat naslova ili teksta')
   const next=await this.ctx.storage.getAlarm()
