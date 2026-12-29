@@ -1,5 +1,26 @@
 (()=>{
  const script=document.currentScript
+ // One position directly below the existing/common masthead, even for
+ // query city pages. Separate from weather and the dynamic news desk.
+ const positionCityNav=()=>{
+  const nav=document.querySelector('[data-am-city-nav]')
+  const header=document.querySelector('[data-am-shared-masthead],.pl-header')
+  if(nav&&header&&header.nextElementSibling!==nav)header.after(nav)
+  // Query-city SSR snapshots carry a generic station badge. Use the exact
+  // active city already supplied by the existing navigation, not a feed guess.
+  if(script.dataset.layoutOnly==='1'&&nav&&header){
+   const active=nav.querySelector('[aria-current="page"]')
+   const badge=header.querySelector('.pl-country-badge .name')
+   if(active&&badge)badge.textContent=active.textContent
+  }
+ }
+ const scheduleCityNav=()=>{
+  if(document.readyState==='complete')positionCityNav()
+  else window.addEventListener('load',positionCityNav,{once:true})
+  setTimeout(positionCityNav,2200)
+ }
+ scheduleCityNav()
+ if(script.dataset.layoutOnly==='1')return
  const {city,zone,country}=script.dataset
  const en=new URLSearchParams(location.search).get('lang')==='en'
  const panel=document.querySelector('.am-own')
@@ -39,8 +60,7 @@
    }
   }
   if(promo)local.before(promo)
-  const cityNav=document.querySelector('[data-am-city-nav]')
-  if(cityNav)local.after(cityNav)
+  positionCityNav()
   async function forecast(){
    const out=local.querySelector('.am-temperatures')
    try{
