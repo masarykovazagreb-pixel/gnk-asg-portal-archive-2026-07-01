@@ -1,19 +1,19 @@
 {
   "ok": true,
   "status": "refreshed",
-  "updated_at": "2026-12-29T18:31:40+01:00",
+  "updated_at": "2026-12-29T23:44:18+01:00",
   "engine": "single_publication_engine_v14_github_actions",
   "cadence": "six times daily at 01:37, 05:37, 09:37, 13:37, 17:37 and 21:37 UTC; watchdog recovery if stale",
   "timezone": "Europe/Zagreb",
   "scheduled_interval_hours": 4,
   "max_items_per_source": 6,
   "feeds_configured": 84,
-  "feeds_http_ok": 73,
-  "feeds_usable": 48,
-  "feeds_empty": 25,
-  "feeds_failed": 11,
-  "current_cycle_validated_items": 1338,
-  "current_cycle_distinct_sources": 48,
+  "feeds_http_ok": 72,
+  "feeds_usable": 49,
+  "feeds_empty": 23,
+  "feeds_failed": 12,
+  "current_cycle_validated_items": 1347,
+  "current_cycle_distinct_sources": 49,
   "source_diversity_floor": 6,
   "public_items_target": 300,
   "public_items_written": 300,
@@ -62,7 +62,7 @@
       "source": "The New York Times Business",
       "ok": true,
       "usable": true,
-      "items": 42,
+      "items": 40,
       "error": null
     },
     {
@@ -118,7 +118,7 @@
       "source": "Ars Technica",
       "ok": true,
       "usable": true,
-      "items": 7,
+      "items": 9,
       "error": null
     },
     {
@@ -181,7 +181,7 @@
       "source": "The Block",
       "ok": true,
       "usable": true,
-      "items": 19,
+      "items": 20,
       "error": null
     },
     {
@@ -244,7 +244,7 @@
       "source": "Channel News Asia",
       "ok": true,
       "usable": true,
-      "items": 5,
+      "items": 10,
       "error": null
     },
     {
@@ -273,7 +273,7 @@
       "ok": false,
       "usable": false,
       "items": 0,
-      "error": "HTTP 404"
+      "error": "HTTP 403"
     },
     {
       "source": "Agencia Brasil",
@@ -293,7 +293,7 @@
       "source": "BBC News",
       "ok": true,
       "usable": true,
-      "items": 27,
+      "items": 28,
       "error": null
     },
     {
@@ -321,7 +321,7 @@
       "source": "The New York Times World",
       "ok": true,
       "usable": true,
-      "items": 47,
+      "items": 49,
       "error": null
     },
     {
@@ -370,7 +370,7 @@
       "source": "Poslovni dnevnik",
       "ok": true,
       "usable": true,
-      "items": 17,
+      "items": 16,
       "error": null
     },
     {
@@ -397,16 +397,16 @@
     {
       "source": "Netokracija",
       "ok": true,
-      "usable": false,
-      "items": 0,
+      "usable": true,
+      "items": 10,
       "error": null
     },
     {
       "source": "NASA Breaking News",
-      "ok": true,
+      "ok": false,
       "usable": false,
       "items": 0,
-      "error": null
+      "error": "HTTP 429"
     },
     {
       "source": "ESA News",
@@ -503,7 +503,7 @@
       "source": "The Guardian Family",
       "ok": true,
       "usable": true,
-      "items": 17,
+      "items": 16,
       "error": null
     },
     {
@@ -545,14 +545,14 @@
       "source": "BBC Sport",
       "ok": true,
       "usable": true,
-      "items": 83,
+      "items": 67,
       "error": null
     },
     {
       "source": "The Guardian Sport",
       "ok": true,
       "usable": true,
-      "items": 27,
+      "items": 28,
       "error": null
     },
     {
