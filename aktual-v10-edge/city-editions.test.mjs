@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {cityLinks,cityNav,renderBanjaLuka,banjaLukaRoute} from './city-editions.mjs'
+const pages=JSON.parse(process.env.CITY_PAGES||'{"\/aktual\/?city=sarajevo":"/pages/242.html","\/aktual\/?city=zagreb":"/pages/238.html","\/aktual\/kanal/sarajevo":"/pages/22.html","\/aktual\/kanal/tokyo":"/pages/35.html","\/aktual\/?country=bih":"/pages/39.html"}')
+const rs='/aktual/analize/republika-srpska-u-novembru-zabiljezila-33-339-turistickih-dolazaka-i-85-d7e91d5d4fd0/'
+const row={url:rs,front:true,portal:'Aktual Media',country:'bih',lang:'bs',type:'Analiza',title:'RS turizam <test>',date:'2026-12-28T10:23:15Z',images:[{path:'/aktual/slike/'+'a'.repeat(64)+'-0.webp'}]}
+const now=Date.parse('2026-12-29T09:00:00Z')
+test('city links use existing query / channel routes once per city',()=>{
+ const links=cityLinks(pages)
+ assert.equal(links.filter(x=>x.key==='sarajevo').length,1)
+ assert.equal(links.find(x=>x.key==='sarajevo').href,'/aktual/?city=sarajevo')
+ assert.equal(links.find(x=>x.key==='banja-luka').href,banjaLukaRoute)
+ assert.equal(links.find(x=>x.key==='tokyo').href,'/aktual/kanal/tokyo')
+ assert.ok(!links.some(x=>x.href.includes('?country=')))
+})
+test('nav marks only exact city active, including equivalent channel route',()=>{
+ assert.equal((cityNav(pages,banjaLukaRoute).match(/aria-current="page"/g)||[]).length,1)
+ assert.match(cityNav(pages,banjaLukaRoute),/<a href="\/aktual\/\?city=banja-luka" aria-current="page">Banja Luka<\/a>/)
+ assert.match(cityNav(pages,'/aktual/kanal/sarajevo'),/<a href="\/aktual\/\?city=sarajevo" aria-current="page">Sarajevo<\/a>/)
+ assert.ok(!cityNav(pages,'/aktual/?country=bih').includes('aria-current'))
+})
+test('local empty city list and regional labeled, duplicate / nonowned / future excluded',async()=>{
+ const rows=[row,{...row},{...row,url:'https://example.test/x',title:'EXTERNAL'},{...row,url:'/aktual/analize/banja-luka-budzet-1e5674235b24/',title:'BUDGET'},{...row,url:'/aktual/analize/robna-razmjena-republike-srpske-dosegla-6-45-milijardi-eura-uvoz-raste-b-1bec15458642/',date:'2027-01-01',title:'FUTURE'},{...row,url:'/aktual/analize/instant-placanja-u-bih-345-896-transakcija-u-novembru-ali-hoce-li-firme-820759dd7ded/',portal:'Other',title:'OTHER'}]
+ const r=renderBanjaLuka(rows,pages,{'x-source':'baseline'},now)
+ const html=await r.text()
+ assert.equal(r.status,200);assert.equal(r.headers.get('x-source'),'baseline')
+ assert.match(html,/<html lang="bs">/);assert.match(html,/<h1>Banja Luka<\/h1>/)
+ assert.match(html,/<link rel="canonical" href="https:\/\/gnk-asg.hr\/aktual\/\?city=banja-luka">/)
+ assert.match(html,/<meta name="robots" content="noindex,follow">/)
+ assert.match(html,/<link rel="stylesheet" href="\/aktual\/desk-v3.css">/)
+ assert.match(html,/Trenutno nema potvrđenih vlastitih gradskih priloga/)
+ assert.match(html,/podaci se ne odnose posebno na Banju Luku/)
+ assert.equal((html.match(/RS turizam &lt;test&gt;/g)||[]).length,1)
+ assert.doesNotMatch(html,/EXTERNAL|BUDGET|FUTURE|OTHER|<test>/)
+})
+test('no rows are not misrepresented as fresh local news',async()=>{
+ const html=await renderBanjaLuka([],pages,{},now).text()
+ assert.match(html,/Nema dostupnih potvrđenih regionalnih priloga/)
+ assert.match(html,/Otvori izdanje BiH/)
+})
