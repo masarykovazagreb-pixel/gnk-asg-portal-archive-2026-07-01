@@ -20,7 +20,8 @@ async function load(src){
  './edition-promo.js':{editionPromo:()=>''}};
  const main=new vm.SourceTextModule(src,{context,identifier:'worker.js'});
  const city=new vm.SourceTextModule(module,{context,identifier:'city-editions.mjs'});
- await main.link(async x=>x==='./city-editions.mjs'?city:new vm.SyntheticModule(Object.keys(mocks[x]),function(){for(const [k,v] of Object.entries(mocks[x]))this.setExport(k,v)},{context,identifier:x}));
+ const rss=new vm.SourceTextModule(read('./city-rss.mjs'),{context,identifier:'city-rss.mjs'});
+ await main.link(async x=>x==='./city-editions.mjs'?city:x==='./city-rss.mjs'?rss:new vm.SyntheticModule(Object.keys(mocks[x]),function(){for(const [k,v] of Object.entries(mocks[x]))this.setExport(k,v)},{context,identifier:x}));
  await main.evaluate();return main.namespace.default;
 }
 const old=await load(original),next=await load(patched)

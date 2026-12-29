@@ -1,3 +1,4 @@
+import {readCityItems,citySourcesHtml,cityRss} from './city-rss.mjs'
 import {manifestPath,radioManifest,ui as radioInstallUi} from './radio-app.mjs'
 import {oldPhotos,selectDesk,rail,mix,answer,forecast,cityInfo,english,enPage} from './world.js'
 import capitals from './capitals.json'
@@ -79,6 +80,10 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(p==='api/rss/city/banja-luka'){
+    const items=await readCityItems(env)
+    return new Response(cityRss(items),{status:items.length?200:503,headers:{...headers,'content-type':'application/rss+xml; charset=utf-8','cache-control':'no-store'}})
+  }
   if(p==='desk-v3.css'||p==='desk-v3.js')return asset('/'+p,p.endsWith('css')?'text/css':'application/javascript')
   if(p==='api/vrijeme')return Object.hasOwn(capitals,q.get('country'))?forecast(q.get('country')):json({error:'Unknown edition'},404)
   if(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/en\/$/.test(p)){
@@ -238,7 +243,11 @@ async function serve(request,env){
       if(q.has(k)){key=root+'?'+k+'='+(q.get(k)||'1');break}
     }
   }
-  if(key===banjaLukaRoute)return renderBanjaLuka(await press().list().catch(()=>[]),pages,headers)
+  if(key===banjaLukaRoute){
+    const [rows,items]=await Promise.all([press().list().catch(()=>[]),readCityItems(env)])
+    const page=renderBanjaLuka(rows,pages,headers)
+    return new Response((await page.text()).replace('</main>',()=>citySourcesHtml(items)+'</main>'),{status:page.status,headers:page.headers})
+  }
   if(Object.hasOwn(pages,key)){
     const response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
