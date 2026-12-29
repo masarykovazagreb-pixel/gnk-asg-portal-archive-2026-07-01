@@ -40,7 +40,8 @@ const ONLY = arg('--channel', '');
 // to keep each bounded source/build cycle within the Actions minute budget.
 const BATCH = arg('--batch', '');
 const MAX_AGE_DAYS = Number(arg('--days', '21'));
-const MAX_ITEMS = Number(arg('--max-items', '5000'));
+// Legacy --max-items must never truncate published archive records.
+if (flag('--max-items')) console.warn('Archive retention: --max-items is deprecated.');
 
 const readJSON = (path, fallback) => {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
@@ -146,8 +147,11 @@ export async function runChannel(channel, { dry = false, report = {} } = {}) {
      na 420 ostavljalo stranice bez zapisa (region-audit) i sitemap bez njih.
      Vidi scripts/region/recover-items-from-pages-v1.mjs. */
   const merged = [...added, ...data.items]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, MAX_ITEMS);
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const retained = new Set(merged.map((item) => item.slug));
+  if (data.items.some((item) => !retained.has(item.slug))) {
+    throw new Error('Archive retention violation');
+  }
 
   const next = {
     version: 1,
