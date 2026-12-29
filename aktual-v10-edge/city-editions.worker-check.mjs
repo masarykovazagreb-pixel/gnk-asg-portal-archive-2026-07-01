@@ -24,13 +24,13 @@ async function load(src){
  await main.evaluate();return main.namespace.default;
 }
 const old=await load(original),next=await load(patched)
-let fetched=[];
-const fixture=(fail=false)=>({PRESS:{getByName:()=>({list:async()=>{if(fail)throw Error('offline');return [row]}})},ASSETS:{fetch:async r=>{const p=new URL(r.url).pathname;fetched.push(p);return new Response(p==='/pages/0.html'?home:p==='/pages/242.html'?sarajevo:'fixture',{status:200})}}})
+let fetched=[], syncCalls=[];
+const fixture=(fail=false)=>({PRESS:{getByName:()=>({list:async()=>{if(fail)throw Error('offline');return [row]}})},SYNC:{fetch:async u=>{syncCalls.push(u);const now=Date.now();return Response.json({country:'bih',sourcesOk:1,lastRun:now,lastSuccess:now,stats:[{language:'bs',ok:true,lastSuccess:now}],items:[{country:'bih',city:'banja-luka',cityScope:'national',image:null,sourceId:'https://www.akta.ba/rss',sourceUrl:'https://www.akta.ba',language:'bs',category:'biznis',link:'https://www.akta.ba/123',date:new Date(now).toISOString(),title:'PRIVATE TITLE'}]})}},ASSETS:{fetch:async r=>{const p=new URL(r.url).pathname;fetched.push(p);return new Response(p==='/pages/0.html'?home:p==='/pages/242.html'?sarajevo:'fixture',{status:200})}}})
 const request=(worker,path,method='GET',env=fixture())=>worker.fetch(new Request('https://gnk-asg.hr'+path,{method}),env)
 assert.equal((await request(old,'/aktual/?city=banja-luka')).status,404)
 const city=await request(next,'/aktual/?city=banja-luka'), html=await city.text()
 assert.equal(city.status,200);assert.equal(city.headers.get('x-aktual-source'),'d055b2b7fe15b4e390c185122217e8814073edc0')
-assert.match(html,/<h1>Banja Luka<\/h1>/);assert.match(html,/RS turizam/);assert.match(html,/podaci se ne odnose posebno na Banju Luku/);assert.match(html,/https:\/\/gnk-asg.hr\/aktual\/\?city=banja-luka/)
+assert.match(html,/<h1>Banja Luka<\/h1>/);assert.match(html,/RS turizam/);assert.match(html,/Lokalni izvori · Banja Luka/);assert.match(html,/Lokalne poveznice čekaju potvrdu opsega i prava izvora/);assert.doesNotMatch(html,/PRIVATE TITLE|https:\/\/www.akta.ba\/123/);assert.equal(syncCalls[0],'https://gnk-asg.hr/aktual/api/sync/news/bih');assert.match(html,/podaci se ne odnose posebno na Banju Luku/);assert.match(html,/https:\/\/gnk-asg.hr\/aktual\/\?city=banja-luka/)
 const head=await request(next,'/aktual/?city=banja-luka','HEAD');assert.equal(head.status,200);assert.equal(await head.text(),'')
 assert.equal((await request(next,'/aktual/?city=banja-luka','POST')).status,405);assert.equal((await request(next,'/aktual/?city=unknown')).status,404)
 const noData=await request(next,'/aktual/?city=banja-luka','GET',fixture(true));assert.equal(noData.status,200);assert.match(await noData.text(),/Nema dostupnih potvrđenih regionalnih priloga/)
@@ -44,4 +44,4 @@ assert.equal((await request(next,'/aktual/?city=banja-luka&country=bih')).status
 assert.equal(fetched.at(-1),'/pages/39.html')
 assert.equal((await request(next,'/aktual/desk-v3.css')).status,200)
 assert.ok(fetched.includes('/desk-v3.css'))
-console.log('PASS actual Worker fetch() routing: 12 assertions; baseline 404, candidate GET and HEAD 200, POST 405, unknown 404, fallback on data error, existing Sarajevo/root/BiH/assets unaffected. HTMLRewriter mocked, not a real workerd browser hydration test.');
+console.log('PASS actual Worker fetch() routing and source status; baseline 404, candidate GET and HEAD 200, POST 405, unknown 404, fallback on data error, existing Sarajevo/root/BiH/assets unaffected. HTMLRewriter mocked, not a real workerd browser hydration test.');

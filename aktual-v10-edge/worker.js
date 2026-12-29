@@ -11,7 +11,7 @@ import pages from './pages.json'
 import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
-import {banjaLukaRoute,cityNav,cityNavCSS,renderBanjaLuka} from './city-editions.mjs'
+import {banjaLukaRoute,cityNav,cityNavCSS,renderBanjaLuka,fetchCitySources} from './city-editions.mjs'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 async function countryLive(u,env){
@@ -238,7 +238,10 @@ async function serve(request,env){
       if(q.has(k)){key=root+'?'+k+'='+(q.get(k)||'1');break}
     }
   }
-  if(key===banjaLukaRoute)return renderBanjaLuka(await press().list().catch(()=>[]),pages,headers)
+  if(key===banjaLukaRoute){
+    const [rows,syncData]=await Promise.all([press().list().catch(()=>[]),fetchCitySources(env.SYNC)])
+    return renderBanjaLuka(rows,pages,headers,Date.now(),syncData)
+  }
   if(Object.hasOwn(pages,key)){
     const response=await asset(pages[key],'text/html; charset=utf-8')
     if(response.status!==200)return response
