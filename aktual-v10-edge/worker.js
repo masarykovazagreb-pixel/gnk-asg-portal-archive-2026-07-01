@@ -15,6 +15,7 @@ import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
 import {banjaLukaRoute,cityNav,cityNavCSS,renderBanjaLuka,fetchCitySources} from './city-editions.mjs'
+import {cityRssPath,cityRssResponse} from './city-rss.mjs'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 async function countryLive(u,env){
@@ -87,6 +88,10 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if(p.startsWith('api/rss/city/')){
+    if(path!==cityRssPath)return new Response(null,{status:404})
+    return cityRssResponse(env.SYNC,headers)
+  }
   if(p==='desk-v3.css'||p==='desk-v3.js')return asset('/'+p,p.endsWith('css')?'text/css':'application/javascript')
   if(p==='api/vrijeme')return Object.hasOwn(capitals,q.get('country'))?forecast(q.get('country')):json({error:'Unknown edition'},404)
   if(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/en\/$/.test(p)){
