@@ -14,7 +14,7 @@ import pages from './pages.json'
 import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
-import {banjaLukaRoute,cityNav,cityNavCSS,renderBanjaLuka,fetchCitySources} from './city-editions.mjs'
+import {banjaLukaRoute,cityNav,cityNavCSS,cityChromeCSS,cityMasthead,renderBanjaLuka,fetchCitySources} from './city-editions.mjs'
 import {cityRssPath,cityRssResponse} from './city-rss.mjs'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
@@ -283,6 +283,8 @@ async function serve(request,env){
     // Root navigation uses the new chunk, but retains its central feed.
     if(!p)response=rewritten(response,patchEditionPage(await response.text(),edition?slug:null,q.get('lang')||'local',editionsLive))
     const cityNavigation=key===root||edition||key.startsWith(root+'?city=')||p.startsWith('kanal/')
+    const cityQuery=key.startsWith(root+'?city=')
+    const legacyChannel=p.startsWith('kanal/')
     const show=edition||key===root||category||p==='gnk-aktual'||p==='radioaktual'
     const country=edition?slug:({'kanal/beograd':'srbija','kanal/sarajevo':'bih','kanal/budapest':'madjarska','kanal/ljubljana':'slovenija','kanal/roma':'italija','kanal/bucuresti':'rumunjska','kanal/sofia':'bugarska','kanal/new-york':'sad','kanal/paris':'francuska','kanal/sao-paulo':'brazil','kanal/sydney':'australija','kanal/beijing':'kina','kanal/tokyo':'japan','kanal/jakarta':'indonezija','kanal/nairobi':'kenija'})[p]||'hrvatska'
     const local=Object.hasOwn(capitals,country)?country:'hrvatska'
@@ -293,11 +295,13 @@ async function serve(request,env){
     if(category)desk.sort((a,b)=>Number(b.topics.includes(p))-Number(a.topics.includes(p)))
     const {city,tz}=cityInfo(local)
     return new HTMLRewriter().on('head',{element(el){
-      if(cityNavigation)el.append('<style>'+cityNavCSS+'</style>',{html:true})
+      if(cityNavigation)el.append('<style>'+cityNavCSS+(legacyChannel?cityChromeCSS:'')+'</style>',{html:true})
+      if(cityQuery)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-layout-only="1"></script>',{html:true})
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
     }}).on('body',{element(el){
       if(promotionalNotice)el.append(promotionalNotice,{html:true})
       if(enabled)el.append(rail(desk),{html:true})
+      if(legacyChannel)el.prepend(cityMasthead(p.slice('kanal/'.length)),{html:true})
       if(cityNavigation)el.append(cityNav(pages,key),{html:true})
       if(!p)el.append(officialSourceNav(),{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
