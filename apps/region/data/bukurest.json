@@ -4,20 +4,19 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-29T23:04:44.701Z",
+  "updatedAt": "2026-12-29T23:32:18.641Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
-      "url": "https://www.agerpres.ro/rss",
-      "ok": false,
-      "fetched": 0,
+      "url": "https://www.agerpres.ro/rss/",
+      "ok": true,
+      "fetched": 20,
       "corrupt": 0,
       "errors": [
-        "https://www.agerpres.ro/rss: This operation was aborted",
-        "https://www.agerpres.ro/rss/: This operation was aborted"
+        "https://www.agerpres.ro/rss: HTTP 408"
       ],
-      "checkedAt": "2026-12-29T23:04:37.794Z"
+      "checkedAt": "2026-12-29T23:32:12.157Z"
     },
     {
       "id": "hotnews",
@@ -27,7 +26,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:04:38.346Z"
+      "checkedAt": "2026-12-29T23:32:12.451Z"
     },
     {
       "id": "zf",
@@ -37,7 +36,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:04:39.659Z"
+      "checkedAt": "2026-12-29T23:32:14.282Z"
     },
     {
       "id": "profit",
@@ -47,7 +46,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:04:39.971Z"
+      "checkedAt": "2026-12-29T23:32:14.498Z"
     },
     {
       "id": "digi24",
@@ -57,7 +56,7 @@
       "fetched": 205,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:04:42.656Z"
+      "checkedAt": "2026-12-29T23:32:16.930Z"
     },
     {
       "id": "g4media",
@@ -67,7 +66,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:04:43.932Z"
+      "checkedAt": "2026-12-29T23:32:18.207Z"
     },
     {
       "id": "newsro",
@@ -77,10 +76,115 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:04:44.699Z"
+      "checkedAt": "2026-12-29T23:32:18.639Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-29-agerpres-incendiu-intr-un-bloc-de-locuinte-din-332422",
+      "title": "Incendiu într-un bloc de locuințe din municipiul Botoșani; o persoană a fost găsită moartă",
+      "summary": "",
+      "date": "2026-12-29T23:32:12.158Z",
+      "url": "https://agerpres.ro/social/2026/12/29/incendiu-intr-un-bloc-de-locuinte-din-municipiul-botosani-o-persoana-a-fost-gasita-moarta--1626304",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Incendiu într-un bloc de locuințe din municipiul Botoșani; o persoană a fost găsită moartă",
+      "addedAt": "2026-12-29T23:32:12.158Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-agerpres-washingtonul-redeschide-majoritatea-234b68",
+      "title": "Washingtonul redeschide majoritatea spațiului aerian cubanez pentru companiile americane",
+      "summary": "",
+      "date": "2026-12-29T23:32:12.157Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/30/washingtonul-redeschide-majoritatea-spatiului-aerian-cubanez-pentru-companiile-americane--1626309",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Washingtonul redeschide majoritatea spațiului aerian cubanez pentru companiile americane",
+      "addedAt": "2026-12-29T23:32:12.157Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-agerpres-legea-bugetului-pe-2027-publicata-in-e823bd",
+      "title": "Legea bugetului pe 2027 - publicată în Monitorul Oficial",
+      "summary": "",
+      "date": "2026-12-29T23:32:12.157Z",
+      "url": "https://agerpres.ro/politic/2026/12/29/legea-bugetului-pe-2027---publicata-in-monitorul-oficial--1626308",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Legea bugetului pe 2027 - publicată în Monitorul Oficial",
+      "addedAt": "2026-12-29T23:32:12.157Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-agerpres-video-ucraina-zelenski-avertizeaza-asupra-4b47d8",
+      "title": "VIDEO #Ucraina: Zelenski avertizează asupra unui 'atac masiv' rusesc înainte de armistițiul de Anul Nou",
+      "summary": "",
+      "date": "2026-12-29T23:32:12.157Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/29/video-ucraina-zelenski-avertizeaza-asupra-unui-atac-masiv-rusesc-inainte-de-armistitiul-de-anul-nou--1626307",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "VIDEO #Ucraina: Zelenski avertizează asupra unui 'atac masiv' rusesc înainte de armistițiul de Anul Nou",
+      "addedAt": "2026-12-29T23:32:12.157Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-agerpres-vance-nu-a-participat-in-mod-semnificativ-864bcd",
+      "title": "Vance nu a participat în mod semnificativ la planurile de atacare a Cubei, potrivit presei",
+      "summary": "",
+      "date": "2026-12-29T23:32:12.157Z",
+      "url": "https://agerpres.ro/politic-extern/2026/12/29/vance-nu-a-participat-in-mod-semnificativ-la-planurile-de-atacare-a-cubei-potrivit-presei--1626306",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Vance nu a participat în mod semnificativ la planurile de atacare a Cubei, potrivit presei",
+      "addedAt": "2026-12-29T23:32:12.157Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-agerpres-polo-masculin-romania-turcia-16-12-in-meci-f9ee0e",
+      "title": "Polo masculin: România - Turcia 16-12, în meci amical",
+      "summary": "",
+      "date": "2026-12-29T23:32:12.157Z",
+      "url": "https://agerpres.ro/sport/2026/12/29/polo-masculin-romania---turcia-16-12-in-meci-amical--1626305",
+      "source": "agerpres",
+      "sourceName": "Agerpres",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Polo masculin: România - Turcia 16-12, în meci amical",
+      "addedAt": "2026-12-29T23:32:12.157Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-newsro-analiza-atacul-american-in-cuba-scoate-la-908c34",
+      "title": "ANALIZĂ: Atacul american în Cuba scoate la iveală rivalitatea dintre Marco Rubio şi J. D. Vance",
+      "summary": "Atacurile americane în Cuba dezvăluie divergenţele dintre Marco Rubio şi J. D. Vance, doi potenţiali pretendenţi la succesiunea lui Donald Trump în alegerile prezidenţiale americane din 2028, relatează AFP.",
+      "date": "2026-12-29T23:10:04.000Z",
+      "url": "https://www.news.ro/externe/analiza-atacul-american-in-cuba-scoate-la-iveala-rivalitatea-dintre-marco-rubio-si-j-d-vance-1922401030042026120123100503",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "ANALIZĂ: Atacul american în Cuba scoate la iveală rivalitatea dintre Marco Rubio şi J. D. Vance",
+      "addedAt": "2026-12-29T23:32:18.639Z"
+    },
     {
       "slug": "bukurest-2026-12-29-newsro-atacurile-americane-in-cuba-deturneaza-9aa0c8",
       "title": "Atacurile americane în Cuba deturnează atenţia de la Războiul din Ucraina, se teme Andrii Sîbiga. Kievul nu condamnă atacul american la Havana, după ce Díaz-Canel i-a urat…",
@@ -146,6 +250,23 @@
       "image": "",
       "imageAlt": "Premier League: Manchester City se încurcă la Liverpool, 0-0 cu Everton",
       "addedAt": "2026-12-29T23:04:44.699Z"
+    },
+    {
+      "slug": "bukurest-2026-12-29-zf-comertul-alimentar-in-2026-care-au-fost-e872fd",
+      "title": "Comerţul alimentar în 2026. Care au fost evenimentele care au marcat o piaţă de 30-35 mld. euro: Într-o eră a prudenţei, consumul a intrat în teritoriu negativ, în timp ce România…",
+      "summary": "",
+      "date": "2026-12-29T22:07:00.000Z",
+      "url": "https://www.zf.ro/companii/retail-agrobusiness/comertul-alimentar-2026-au-evenimentele-au-marcat-piata-30-35-mld-euro-intr-era-prudentei-consumul-intrat-teritoriu-negativ-timp-romania-ramas-campioana-capitolul-inflatie-23320957",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Retail&Agrobusiness"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21335/23320957/9/25120488-l.jpg?width=700",
+      "imageAlt": "Comerţul alimentar în 2026. Care au fost evenimentele care au marcat o piaţă de 30-35 mld. euro: Într-o eră a prudenţei, consumul a intrat în teritoriu negativ, în timp ce România ",
+      "addedAt": "2026-12-29T23:32:14.282Z"
     },
     {
       "slug": "bukurest-2026-12-29-zf-comertul-alimentar-in-2026-care-au-fost-12a3eb",
