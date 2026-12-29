@@ -4,23 +4,17 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-29T08:37:01.466Z",
+  "updatedAt": "2026-12-29T14:56:45.571Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 50,
       "corrupt": 0,
-      "errors": [
-        "https://telex.hu/rss: HTTP 403",
-        "https://telex.hu/rss/belfold: HTTP 403",
-        "https://telex.hu/rss/kulfold: HTTP 403",
-        "https://telex.hu/rss/gazdasag: HTTP 403",
-        "https://telex.hu/rss/sport: HTTP 403"
-      ],
-      "checkedAt": "2026-12-29T08:36:57.646Z"
+      "errors": [],
+      "checkedAt": "2026-12-29T14:56:40.784Z"
     },
     {
       "id": "444",
@@ -30,7 +24,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T08:36:57.722Z"
+      "checkedAt": "2026-12-29T14:56:41.064Z"
     },
     {
       "id": "hvg",
@@ -40,7 +34,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T08:36:57.980Z"
+      "checkedAt": "2026-12-29T14:56:41.453Z"
     },
     {
       "id": "portfolio",
@@ -50,7 +44,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T08:36:58.726Z"
+      "checkedAt": "2026-12-29T14:56:42.139Z"
     },
     {
       "id": "index",
@@ -62,7 +56,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-29T08:37:00.287Z"
+      "checkedAt": "2026-12-29T14:56:44.080Z"
     },
     {
       "id": "24hu",
@@ -72,7 +66,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T08:37:00.339Z"
+      "checkedAt": "2026-12-29T14:56:44.307Z"
     },
     {
       "id": "mandiner",
@@ -84,10 +78,536 @@
       "errors": [
         "https://mandiner.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-29T08:37:01.466Z"
+      "checkedAt": "2026-12-29T14:56:45.570Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-29-telex-tiz-ev-utan-ujranyithat-a-planetarium-ab56fb",
+      "title": "Tíz év után újranyithat a Planetárium",
+      "summary": "Vitézy Dávid azt ígéri, 2027-ben újra látogatható lesz az épület, ami egy évtizede áll elhanyagolva a Népligetben.",
+      "date": "2026-12-29T14:55:39.000Z",
+      "url": "https://telex.hu/belfold/2026/12/29/planetarium-felujitas-vitezy-david-csillagaszat",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Belföld"
+      ],
+      "author": "Háberman Dávid",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261229/1798555913-temp-7ta0fonjjhp2cagaanh_cimlap-normal.jpg",
+      "imageAlt": "Tíz év után újranyithat a Planetárium",
+      "addedAt": "2026-12-29T14:56:40.784Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-telex-az-elektromos-autokhoz-es-a-csipgyartashoz-dc8474",
+      "title": "Az elektromos autókhoz és a csipgyártáshoz is jól jönne az amerikaiaknak a kubai kobalt – na de ezért katonai támadást indítani?",
+      "summary": "Kubának hétszer annyi kobaltja van, mint az Egyesült Államoknak, és Trump-közeli körök már hónapokkal a légicsapás előtt szemet vetettek a bányászatra. Az amerikai akció mögötti kobaltteória népszerű, de a helyzet nem ennyire egyértelmű, sőt.",
+      "date": "2026-12-29T14:54:43.000Z",
+      "url": "https://telex.hu/techtud/2026/12/29/egyesult-allamok-kuba-tamadas-kobalt-elektromos-autok-nikkel",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Techtud"
+      ],
+      "author": "Nagy Nikoletta",
+      "theme": "energija",
+      "image": "https://assets.telex.hu/images/20261229/1798550559-temp-7f5fgjm9bt1f1kfnoen_cimlap-normal.jpg",
+      "imageAlt": "Az elektromos autókhoz és a csipgyártáshoz is jól jönne az amerikaiaknak a kubai kobalt – na de ezért katonai támadást indítani?",
+      "addedAt": "2026-12-29T14:56:40.785Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-terkepre-tettek-hol-szabad-es-tilos-a8d895",
+      "title": "Térképre tették, hol szabad és tilos tűzijátékozni Budapesten",
+      "summary": "A főváros védett és fokozottan védett övezeteiben szilveszterkor is tilos tűzijátékozni, az engedélyezett övezetekben pedig december 31-én 20 órától január 1-jén hajnal 2 óráig használhatók a pirotechnikai eszközök – országosan négy órával tovább, reggel hatig. Petárdázni egész évben tilos.",
+      "date": "2026-12-29T14:53:29.000Z",
+      "url": "https://hvg.hu/elet/20261229_terkepre-tettek-hogy-hol-szabad-es-hol-tilos-tuzijatekozni-budapesten",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Élet+Stílus",
+        "életmód",
+        "tűzijáték",
+        "szilveszter"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/2971b302-aec2-48ec-bac6-685b50f83dfe.jpg",
+      "imageAlt": "Térképre tették, hol szabad és tilos tűzijátékozni Budapesten",
+      "addedAt": "2026-12-29T14:56:41.453Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-telex-betortek-az-ibusz-informatikai-rendszerebe-047eb6",
+      "title": "Betörtek az IBUSZ informatikai rendszerébe, az utazók személyes adataihoz is hozzáfértek",
+      "summary": "A támadás december 24-én történt, a cég még a weboldalát is leállította.",
+      "date": "2026-12-29T14:52:52.000Z",
+      "url": "https://telex.hu/techtud/2026/12/29/betortek-az-ibusz-informatikai-rendszerebe-az-utazok-szemelyes-adataihoz-is-hozzafertek",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Techtud"
+      ],
+      "author": "Bakró-Nagy Ferenc",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261229/1798555644-temp-rsu4ac1oa7pkddoeinh_cimlap-normal.jpg",
+      "imageAlt": "Betörtek az IBUSZ informatikai rendszerébe, az utazók személyes adataihoz is hozzáfértek",
+      "addedAt": "2026-12-29T14:56:40.785Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-komoly-gond-akadt-az-urben-karacsony-ota-dfb6d5",
+      "title": "Komoly gond akadt az űrben karácsony óta küzdenek a meghibásodással, újra ki kellett menniük az űrhajósoknak",
+      "summary": "Néhány napon belül már harmadszor kellett űrsétát tenniük a Nemzetközi Űrállomás (ISS) űrhajósainak a hűtőrendszer meghibásodása miatt - közölte kedden a NASA amerikai űrkutatási hivatal.",
+      "date": "2026-12-29T14:48:00.000Z",
+      "url": "https://www.portfolio.hu/global/20261229/komoly-gond-akadt-az-urben-karacsony-ota-kuzdenek-a-meghibasodassal-ujra-ki-kellett-menniuk-az-urhajosoknak-886127",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-2264073899-nemzetkozi-urallomas-iss-urallomas-urkutatas-vilagur-ur-uripar-f-841950.jpg",
+      "imageAlt": "Komoly gond akadt az űrben karácsony óta küzdenek a meghibásodással, újra ki kellett menniük az űrhajósoknak",
+      "addedAt": "2026-12-29T14:56:42.139Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-tamadas-erte-az-ibusz-informatikai-f7884a",
+      "title": "Támadás érte az IBUSZ informatikai rendszerét, az ügyfelek személyes adataihoz is hozzáfértek",
+      "summary": "A támadás december 24-én történt, a cég informatikai szakemberei dolgoznak az esemény teljes körű feltárásán.",
+      "date": "2026-12-29T14:40:33.000Z",
+      "url": "https://hvg.hu/itthon/20261229_ibusz-informatikai-rendszer-tamadas-szemelyes-adatok",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "tech",
+        "IBUSZ",
+        "informatikai rendszer"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/c9d17b41-56da-4f88-a975-153f980edc84.jpg",
+      "imageAlt": "Támadás érte az IBUSZ informatikai rendszerét, az ügyfelek személyes adataihoz is hozzáfértek",
+      "addedAt": "2026-12-29T14:56:41.453Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-szenteste-feltortek-az-ibusz-informatikai-40b711",
+      "title": "Szenteste feltörték az IBUSZ informatikai rendszerét, ügyfelek személyes adatai kerültek illetéktelen kézbe",
+      "summary": "Az iroda tájékoztatása szerint még dolgoznak az illetéktelen behatolás teljes körű feltárásán, továbbá hangsúlyozták, hogy az eddig azonosított eltulajdonított adatok bankkártyaszámokat nem tartalmaztak. The post Szenteste feltörték az IBUSZ informatikai rendszerét, ügyfelek személyes adatai kerültek illetéktelen kézbe first appeared on 24.hu .",
+      "date": "2026-12-29T14:40:22.000Z",
+      "url": "https://24.hu/belfold/2026/12/29/ibusz-fltortek-ugyfelek-szemelyes-adatok/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "ibusz iroda",
+        "hekkertámadás",
+        "ügyfélkör"
+      ],
+      "author": "Rugli Tamás",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/974387228_2207724523465135_7552095099250900077_n-e1798555123311-1024x576.jpg",
+      "imageAlt": "Szenteste feltörték az IBUSZ informatikai rendszerét, ügyfelek személyes adatai kerültek illetéktelen kézbe",
+      "addedAt": "2026-12-29T14:56:44.307Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-tortenelmi-csucson-a-magyar-telekom-bb6878",
+      "title": "Történelmi csúcson a Magyar Telekom",
+      "summary": "Eséssel indult a hét az amerikai tőzsdéken, kedd reggelre azonban javult a hangulat, miután Kuba egyelőre nem vágott vissza a hétfői amerikai légicsapásokra . A chiprészvények vezetésével emelkedtek reggel az ázsiai tőzsdék, Európában pedig enyhe emelkedéssel telik a kereskedés, a magyar tőzsde erősen teljesít, az OTP ismét 40 000 forint fölé emelkedett, a Telekom pedig november után először ért el új történelmi csúcsot.",
+      "date": "2026-12-29T14:35:00.000Z",
+      "url": "https://www.portfolio.hu/befektetes/20261229/tortenelmi-csucson-a-magyar-telekom-886033",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Befektetés"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-165999267-tozsde-technikai-elemzes-grafikon-arfolyam-eses-zuhanas-reszveny-reszv-877812.jpg",
+      "imageAlt": "Történelmi csúcson a Magyar Telekom",
+      "addedAt": "2026-12-29T14:56:42.139Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-telex-terjed-az-orszagban-a-madarinfluenza-most-2a268f",
+      "title": "Terjed az országban a madárinfluenza, most egy mezőtúri pulykatelepen bukkant fel a vírus",
+      "summary": "Korábban Borsod-Abaúj-Zemplén és Somogy megyékben jelöltek ki védőkörzeteket.",
+      "date": "2026-12-29T14:34:10.000Z",
+      "url": "https://telex.hu/gazdasag/2026/12/29/terjed-az-orszagban-a-madarinfluenza-most-egy-mezoturi-pulykatelepen-bukkant-fel-a-virus",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "Pál Tamás",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261229/1798554782-temp-21qm9kab558l8aikhoj_cimlap-normal.jpg",
+      "imageAlt": "Terjed az országban a madárinfluenza, most egy mezőtúri pulykatelepen bukkant fel a vírus",
+      "addedAt": "2026-12-29T14:56:40.785Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-telex-kapitany-istvan-beszelt-a-postaval-hirtelen-a69b93",
+      "title": "Kapitány István beszélt a Postával, hirtelen mégsem kell bezárni a székesfehérvári postahivatalt",
+      "summary": "Az ingatlan bérleti szerződése az év végén lejárt volna, az egyeztetéseket követően azonban a meghosszabbításáról döntöttek.",
+      "date": "2026-12-29T14:32:18.000Z",
+      "url": "https://telex.hu/belfold/2026/12/29/szekesfehervar-posta-bezaras-cser-palkovics-andras-kapitany-istvan-ingatlan-berleti-szerzodes",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Belföld"
+      ],
+      "author": "Bakró-Nagy Ferenc",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261229/1798554700-temp-u98c0o6sig9rfpmkhga_cimlap-normal.jpg",
+      "imageAlt": "Kapitány István beszélt a Postával, hirtelen mégsem kell bezárni a székesfehérvári postahivatalt",
+      "addedAt": "2026-12-29T14:56:40.785Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-egymas-utan-fuggesztettek-fel-az-online-895a4e",
+      "title": "Egymás után függesztették fel az online rendszereiket a bankok Hollandiában",
+      "summary": "Három holland bank is korlátozta egyes online szolgáltatásait kiberbiztonsági fenyegetések miatt kedden - írta a Reuters. Ugyanezen a napon Ázsiában is hasonló nehézségek adódtak: az indiai Bandhan Bank részvényeinek árfolyama kezdett zuhanni, miután a pénzintézet bejelentette, hogy kiberbiztonsági incidenst észlelt.",
+      "date": "2026-12-29T14:30:00.000Z",
+      "url": "https://www.portfolio.hu/bank/20261229/egymas-utan-fuggesztettek-fel-az-online-rendszereiket-a-bankok-hollandiaban-886125",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Bank"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-840644112-amszterdam-hollandia-vroskp-plet-kerkpr-vros-turizmus-utazs-k-829862.jpg",
+      "imageAlt": "Egymás után függesztették fel az online rendszereiket a bankok Hollandiában",
+      "addedAt": "2026-12-29T14:56:42.140Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-eloztek-az-ittas-debreceni-szaguldasukat-a-a696a7",
+      "title": "Élőzték az ittas debreceni száguldásukat a tinik, 300 méter után fának csapódtak, a rendőrség most közzétette a videót",
+      "summary": "A hajdú-bihari rendőrök maradandó fogyatékosságot okozó, ittas állapotban elkövetett járművezetés bűntette miatt javasolnak vádemelést.",
+      "date": "2026-12-29T14:29:47.000Z",
+      "url": "https://444.hu/2026/12/29/eloztek-az-ittas-debreceni-szaguldasukat-a-tinik-300-meter-utan-fanak-csapodtak-a-rendorseg-most-kozzetette-a-videot?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "debrecen",
+        "közúti baleset",
+        "jogosítvány nélküli vezetés",
+        "ittas vezetés"
+      ],
+      "author": "Rovó Attila",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8QyVcf5lgasKBe9Xs.png",
+      "imageAlt": "Élőzték az ittas debreceni száguldásukat a tinik, 300 méter után fának csapódtak, a rendőrség most közzétette a videót",
+      "addedAt": "2026-12-29T14:56:41.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-nem-kizart-hogy-rubio-figyelmeztette-a-9a4fd8",
+      "title": "„Nem kizárt, hogy Rubio figyelmeztette a havannai vezetést a támadás előtt” – mi a helyzet Kubában az amerikai csapás után?",
+      "summary": "A Latin-Amerika-szakértő nem számít komolyabb katonai válaszra Kuba részéről, ugyanakkor a karibi sziget gazdasága egyre nagyobb bajban van, a lakosság elszegényedése folytatódik, sőt, a kommunista politikai mozgósítás is egyre nagyobb akadályokba ütközik. The post „Nem kizárt, hogy Rubio figyelmeztette a havannai vezetést a támadás előtt” – mi a helyzet Kubában az amerikai csapás után? first appeared on 24.hu .",
+      "date": "2026-12-29T14:26:29.000Z",
+      "url": "https://24.hu/kulfold/2026/12/29/usa-tamadas-kubai-helyzet-gazdasag-politika-rezsimvalsag-elemzes-24extra/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "kuba",
+        "amerikai támadás",
+        "usa"
+      ],
+      "author": "Szegő Iván Miklós",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2026/12/gettyimages-2288471554-masolat-1024x576.jpg",
+      "imageAlt": "„Nem kizárt, hogy Rubio figyelmeztette a havannai vezetést a támadás előtt” – mi a helyzet Kubában az amerikai csapás után?",
+      "addedAt": "2026-12-29T14:56:44.307Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-megindult-a-roham-az-olcsobb-otthonokert-az-0356bb",
+      "title": "Megindult a roham az olcsóbb otthonokért az Egyesült Államokban, de ennek ára van",
+      "summary": "Az egekbe szökő lakásárak, a magas jelzáloghitel-kamatok és a hibrid munkavégzés elterjedése miatt az amerikaiak egyre távolabb költöznek a városközpontoktól a megfizethető otthonok reményében. A távolabbi lakóhelyek miatt folyamatosan nő az ingázási idő, egy átlagos munkavállaló pedig ma már több mint 50 százalékkal messzebb él a munkahelyétől, mint a világjárvány előtt - írta a WSJ .",
+      "date": "2026-12-29T14:25:00.000Z",
+      "url": "https://www.portfolio.hu/ingatlan/20261229/megindult-a-roham-az-olcsobb-otthonokert-az-egyesult-allamokban-de-ennek-ara-van-886121",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Ingatlan"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/a/u/t/autplya-kzlekeds-infrastruktra-forgalom-kzt-autk-t-jrm-logisztika-vros-csom-880203.jpg",
+      "imageAlt": "Megindult a roham az olcsóbb otthonokért az Egyesült Államokban, de ennek ára van",
+      "addedAt": "2026-12-29T14:56:42.140Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-bajcsy-zsilinszky-korhaz-eddig-senkit-nem-8f8c7f",
+      "title": "Bajcsy-Zsilinszky Kórház: Eddig senkit nem hallgattak ki gyanúsítottként a karácsony előtt elhunyt nő halála ügyében",
+      "summary": "Egyelőre tanúként hallgatja ki a rendőrség azokat, akiknek tudomása lehet arról, mi vezethetett a tragédiához a kórházban. The post Bajcsy-Zsilinszky Kórház: Eddig senkit nem hallgattak ki gyanúsítottként a karácsony előtt elhunyt nő halála ügyében first appeared on 24.hu .",
+      "date": "2026-12-29T14:23:38.000Z",
+      "url": "https://24.hu/belfold/2026/12/29/bajcsy-zsilinszky-korhaz-tanukihallgatas-rendorseg/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "bajcsy-zsilinszky kórház",
+        "halál",
+        "rendőrség"
+      ],
+      "author": "Rugli Tamás",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-0514904948-1-e1798554161257-1024x577.jpg",
+      "imageAlt": "Bajcsy-Zsilinszky Kórház: Eddig senkit nem hallgattak ki gyanúsítottként a karácsony előtt elhunyt nő halála ügyében",
+      "addedAt": "2026-12-29T14:56:44.308Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-sulyos-sibalesetet-szenvedett-gabor-zsazsa-7009a0",
+      "title": "Súlyos síbalesetet szenvedett Gábor Zsazsa özvegye Svájcban, agyrázkódást kapott, és két bordája is eltört",
+      "summary": "Az esés után bejelentette, felhagy a síeléssel.",
+      "date": "2026-12-29T14:17:32.000Z",
+      "url": "https://hvg.hu/elet/20261229_frederic-von-anhalt-sibaleset-gabor-zsazsa-ozvegye-korhaz-serules",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Élet+Stílus",
+        "hírességek",
+        "Frederic von Anhalt",
+        "síbaleset"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/b7372d4b-a0ea-4c20-b289-e1f78d680710.jpg",
+      "imageAlt": "Súlyos síbalesetet szenvedett Gábor Zsazsa özvegye Svájcban, agyrázkódást kapott, és két bordája is eltört",
+      "addedAt": "2026-12-29T14:56:41.453Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-telex-a-szekelykedes-onmagaban-keves-hogy-98d67c",
+      "title": "A székelykedés önmagában kevés, hogy érdekelje az erdélyi magyar társasjátékozókat",
+      "summary": "Székelyföldön a medve nem játék, olyannyira nem, hogy van „A medve nem játék” című társasjáték is róla. A társasjátékok székelyesített verzióinak jártunk utána szakértők segítségével.",
+      "date": "2026-12-29T14:17:26.000Z",
+      "url": "https://telex.hu/transtelex/2026/12/29/szekely-erdelyi-magyar-tarsasjatek",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Transtelex"
+      ],
+      "author": "Tamás Zsófia (Transtelex)",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261228/1798463727-temp-l9op3cfe3v151pccpmm_cimlap-normal.jpg",
+      "imageAlt": "A székelykedés önmagában kevés, hogy érdekelje az erdélyi magyar társasjátékozókat",
+      "addedAt": "2026-12-29T14:56:40.785Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-willi-orban-kevesebb-penzert-is-maradna-d73910",
+      "title": "Willi Orbán kevesebb pénzért is maradna Lipcsében?",
+      "summary": "Még nincs új szerződése, de ajánlatokban nincs hiány. The post Willi Orbán kevesebb pénzért is maradna Lipcsében? first appeared on 24.hu .",
+      "date": "2026-12-29T14:16:26.000Z",
+      "url": "https://24.hu/sport/foci/2026/12/29/rb-leipzig-willi-orban-csokkeno-fizetes-uj-szerzodes-targyalas/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Foci",
+        "sport",
+        "foci",
+        "labdarúgás"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/afp__20261129__dpa-pa_261129-99-425834_dpai__v1__highres__scfreiburgvsrbleipzig-e1798552921991-1024x576.jpg",
+      "imageAlt": "Willi Orbán kevesebb pénzért is maradna Lipcsében?",
+      "addedAt": "2026-12-29T14:56:44.308Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-portfolio-kijott-az-airbnb-rangsor-kozel-egymillio-b6e448",
+      "title": "Kijött az Airbnb-rangsor: közel egymillió hirdetéssel tarol Európában ez az ország, csak az Egyesült Államok előzi meg",
+      "summary": "A világon elérhető 8,35 millió Airbnb-hirdetés több mint 43 százaléka Európában található, a kontinens piacát pedig közel egymillió kiadó ingatlannal Franciaország vezeti - írta meg az euronews .",
+      "date": "2026-12-29T14:16:00.000Z",
+      "url": "https://www.portfolio.hu/ingatlan/20261229/kijott-az-airbnb-rangsor-kozel-egymillio-hirdetessel-tarol-europaban-ez-az-orszag-csak-az-egyesult-allamok-elozi-meg-886117",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Ingatlan"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://pcdn.hu/articles/images-xl/e/i/f/eiffel-torony-parizs-franciaorszag-francia-turizmus-utazas-epulet-epiteszet-varos-europa-880201.jpg",
+      "imageAlt": "Kijött az Airbnb-rangsor: közel egymillió hirdetéssel tarol Európában ez az ország, csak az Egyesült Államok előzi meg",
+      "addedAt": "2026-12-29T14:56:42.140Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-tusk-bizonyitekokat-kuld-putyinnak-arrol-b15a71",
+      "title": "Tusk bizonyítékokat küld Putyinnak arról, hogy orosz drón zuhant le Lengyelországban",
+      "summary": "Putyin előtte hazugsággal vádolta a lengyeleket - a Kreml látványopsan máshogy beszél a különböző NATO-államokkal, ezzel is a megosztás lehet a célja.",
+      "date": "2026-12-29T14:12:18.000Z",
+      "url": "https://444.hu/2026/12/29/tusk-bizonyitekokat-kuld-putyinnak-arrol-hogy-orosz-dron-zuhant-le-lengyelorszagban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "légtérsértés",
+        "oroszország",
+        "Donald Tusk",
+        "orosz-ukrán háború"
+      ],
+      "author": "Kolozsi Ádám",
+      "theme": "sigurnost",
+      "image": "https://assets.4cdn.hu/kraken/8O7ua1pE8Az31DCo8s.jpeg",
+      "imageAlt": "Tusk bizonyítékokat küld Putyinnak arról, hogy orosz drón zuhant le Lengyelországban",
+      "addedAt": "2026-12-29T14:56:41.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-a-legicsapasok-elrendelese-a-konnyu-lepes-553386",
+      "title": "A légicsapások elrendelése a könnyű lépés volt, de egyáltalán nem látni, mi jöhet majd ezután",
+      "summary": "Az amerikai kormány rezsimváltást akar Kubában, de nem sok jel utal arra, hogy lennének kidolgozott forgatókönyveik. Ahogy egyelőre meggyőző indokot sem mutattak, ami igazolhatná a hétfői légicsapások jogosságát.",
+      "date": "2026-12-29T14:11:53.000Z",
+      "url": "https://444.hu/2026/12/29/a-legicsapasok-elrendelese-a-konnyu-lepes-volt-de-egyaltalan-nem-latni-mi-johet-majd-ezutan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "Miguel Díaz-Canel",
+        "amerikai légicsapások",
+        "Donroe-elv",
+        "raul castro"
+      ],
+      "author": "Horváth Bence",
+      "theme": "politika",
+      "image": "https://assets.4cdn.hu/kraken/8QyLZe0IYMid29A1Qms.jpeg",
+      "imageAlt": "A légicsapások elrendelése a könnyű lépés volt, de egyáltalán nem látni, mi jöhet majd ezután",
+      "addedAt": "2026-12-29T14:56:41.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-orban-viktor-hianya-leginkabb-a-magyar-717709",
+      "title": "„Orbán Viktor hiánya leginkább a magyar politika stratégiai dimenziójában érzékelhető” – politikai évértékelés Török Gábortól",
+      "summary": "Miben változott meg a politika ebben az évben? Évzáró, évértékelő sorozatunk hatodik része. The post „Orbán Viktor hiánya leginkább a magyar politika stratégiai dimenziójában érzékelhető” – politikai évértékelés Török Gábortól first appeared on 24.hu .",
+      "date": "2026-12-29T14:07:49.000Z",
+      "url": "https://24.hu/belfold/2026/12/29/politikai-evertekeles-torok-gabor/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "2026",
+        "török gábor"
+      ],
+      "author": "24.hu",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-1143558846_kiemelt-1024x576.jpg",
+      "imageAlt": "„Orbán Viktor hiánya leginkább a magyar politika stratégiai dimenziójában érzékelhető” – politikai évértékelés Török Gábortól",
+      "addedAt": "2026-12-29T14:56:44.308Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-24hu-26-tagorszag-megszavazta-az-eu-8f7e4b",
+      "title": "26 tagország megszavazta az EU állásfoglalását a kubai agresszió ügyében – Szlovákia nem",
+      "summary": "A pozsonyi külügyminisztérium kifogásolja, hogy a szöveg nem nevesíti konkrétan az USA-t a nemzetközi jog megsértőjeként. The post 26 tagország megszavazta az EU állásfoglalását a kubai agresszió ügyében – Szlovákia nem first appeared on 24.hu .",
+      "date": "2026-12-29T14:04:59.000Z",
+      "url": "https://24.hu/kulfold/2026/12/29/eu-kuba-szlovakia-amerikai-agresszio/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "kuba",
+        "európai unió",
+        "szlovákia"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/afp__20261228__e3hc8ul__v1__highres__russiaslovakiadiplomacy-e1798553079488-1024x577.jpg",
+      "imageAlt": "26 tagország megszavazta az EU állásfoglalását a kubai agresszió ügyében – Szlovákia nem",
+      "addedAt": "2026-12-29T14:56:44.308Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-kemkedos-funkciot-talaltak-a-claude-ban-az-b0c6bf",
+      "title": "Kémkedős funkciót találtak a Claude-ban, az Anthropic szerint csak egy teszt volt az egész",
+      "summary": "Titkos adatgyűjtést folytatott a Claude alkalmazása, egy kínai fejlesztő buktatta le az Anthropicot.",
+      "date": "2026-12-29T14:03:00.000Z",
+      "url": "https://hvg.hu/tudomany/20261229_anthropic-claude-modul-adatgyujtes-ai",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Tech",
+        "mesterséges intelligencia",
+        "Anthropic",
+        "Claude"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "sigurnost",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/1d78d93f-0aa0-492c-950f-290c1d606bda.jpg",
+      "imageAlt": "Kémkedős funkciót találtak a Claude-ban, az Anthropic szerint csak egy teszt volt az egész",
+      "addedAt": "2026-12-29T14:56:41.453Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-hodok-tettek-tonkre-a-miskolctapolcai-to-3cdb2e",
+      "title": "Hódok tették tönkre a miskolctapolcai tó díszkivilágítását",
+      "summary": "Az állatok kirágtak két fát, és az egyik a tóra telepített fényinstallációra dőlt.",
+      "date": "2026-12-29T13:54:34.000Z",
+      "url": "https://hvg.hu/elet/20261229_miskolctapolca-to-diszkivilagitas-hodok-tonkre-tettek-fak-kiragtak",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Élet+Stílus",
+        "életmód",
+        "Miskolctapolca",
+        "díszkivilágítás"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/f67d9630-40ce-428c-baa6-56c99cbe4788.jpg",
+      "imageAlt": "Hódok tették tönkre a miskolctapolcai tó díszkivilágítását",
+      "addedAt": "2026-12-29T14:56:41.454Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-kirugtak-a-visszaelesek-miatt-kiss-b-7ad64d",
+      "title": "Kirúgták a visszaélések miatt Kiss-B. Atillát az Operettszínház éléről",
+      "summary": "Versenyeztetés nélkül kiosztott pénzek, problémás családi kifizetések és az Orbán János Dénesnek adott százmilliók állnak a háttérben.",
+      "date": "2026-12-29T13:49:34.000Z",
+      "url": "https://444.hu/2026/12/29/kirugtak-a-visszaelesek-miatt-kiss-b-atillat-az-operettszinhaz-elerol?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "Hegyes Lajos",
+        "Kárpát-medencei Tehetséggondozó",
+        "Kiss-B. Atilla",
+        "orbán jános dénes"
+      ],
+      "author": "Kolozsi Ádám",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/7xKERwJo4ehS19GlQs.jpeg",
+      "imageAlt": "Kirúgták a visszaélések miatt Kiss-B. Atillát az Operettszínház éléről",
+      "addedAt": "2026-12-29T14:56:41.065Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-hvg-befejezodott-az-operettszinhaz-atvilagitasa-aa6aae",
+      "title": "Befejeződött az Operettszínház átvilágítása, végleg menesztették Kiss-B. Attila főigazgatót",
+      "summary": "A vizsgálat többek között az intézményi gazdálkodás területén állapított meg problémákat.",
+      "date": "2026-12-29T13:44:58.000Z",
+      "url": "https://hvg.hu/kultura/20261229_operettszinhaz-atvilagitas-kiss-b-attila-foigazgato-vegleg-menesztettek",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Kult",
+        "itthon",
+        "Budapesti Operettszínház",
+        "Kiss-B. Attila"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/ad76e511-cd28-4a02-9ae9-3383c166c9c9.jpg",
+      "imageAlt": "Befejeződött az Operettszínház átvilágítása, végleg menesztették Kiss-B. Attila főigazgatót",
+      "addedAt": "2026-12-29T14:56:41.454Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-29-444-van-meg-hova-fejlodnie-az-77c25e",
+      "title": "Van még hova fejlődnie az influenszerpolitizálásnak nálunk: Japánban egy képviselő melltartós fotózást vállalt, hogy elérje a fiatalokat",
+      "summary": "Sindó Kana Tokió egyik kerületében önkormányzati képviselőnő konzervatív színekben. A nők biztonságát és az állatvédelmet tartja politikájának alappilléreinek.",
+      "date": "2026-12-29T13:39:41.000Z",
+      "url": "https://444.hu/2026/12/29/van-meg-hova-fejlodnie-az-influenszerpolitizalasnak-nalunk-japanban-egy-kepviselo-melltartos-fotozast-vallalt-hogy-elerje-a-fiatalokat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "friday",
+        "állatvédelem",
+        "női jogok",
+        "Japán"
+      ],
+      "author": "Rovó Attila",
+      "theme": "politika",
+      "image": "https://assets.4cdn.hu/kraken/8QyRxo1TBaSaBi8us.png",
+      "imageAlt": "Van még hova fejlődnie az influenszerpolitizálásnak nálunk: Japánban egy képviselő melltartós fotózást vállalt, hogy elérje a fiatalokat",
+      "addedAt": "2026-12-29T14:56:41.065Z"
+    },
     {
       "slug": "budimpesta-2026-12-29-portfolio-lezarjak-a-balaton-part-beepiteset-784-645aa6",
       "title": "Lezárják a Balaton-part beépítését, 784 telken nem adható ki új építési engedély - Itt vannak a részletek",
