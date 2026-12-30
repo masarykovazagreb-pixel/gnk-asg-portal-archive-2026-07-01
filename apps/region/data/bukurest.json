@@ -4,19 +4,20 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2026-12-29T23:32:18.641Z",
+  "updatedAt": "2026-12-30T09:17:54.281Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
-      "url": "https://www.agerpres.ro/rss/",
-      "ok": true,
-      "fetched": 20,
+      "url": "https://www.agerpres.ro/rss",
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.agerpres.ro/rss: HTTP 408"
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: HTTP 500"
       ],
-      "checkedAt": "2026-12-29T23:32:12.157Z"
+      "checkedAt": "2026-12-30T09:17:46.953Z"
     },
     {
       "id": "hotnews",
@@ -26,7 +27,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:32:12.451Z"
+      "checkedAt": "2026-12-30T09:17:47.086Z"
     },
     {
       "id": "zf",
@@ -36,7 +37,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:32:14.282Z"
+      "checkedAt": "2026-12-30T09:17:51.286Z"
     },
     {
       "id": "profit",
@@ -46,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:32:14.498Z"
+      "checkedAt": "2026-12-30T09:17:51.419Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 205,
+      "fetched": 211,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:32:16.930Z"
+      "checkedAt": "2026-12-30T09:17:52.179Z"
     },
     {
       "id": "g4media",
@@ -66,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:32:18.207Z"
+      "checkedAt": "2026-12-30T09:17:53.640Z"
     },
     {
       "id": "newsro",
@@ -76,10 +77,577 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-29T23:32:18.639Z"
+      "checkedAt": "2026-12-30T09:17:54.278Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2026-12-30-g4media-se-destrama-si-ce-a-mai-ramas-din-phoenix-9ae365",
+      "title": "Se destramă și ce a mai rămas din Phoenix după moartea lui Nicolae Covaci. Basistul și violonista părăsesc trupa, cei rămași anunță o „reorganizare”",
+      "summary": "Formația Phoenix Transsylvania a anunţat o reorganizare a trupei în urma plecării a doi membri – basistul Vlady Săteanu şi violonista Lavinia Săteanu, informează Agerpres. „Acest anunţ vine cu mare greutate pe suflet. Şi cu regretul a ‘ce putea fi’. Din motive de consecvenţă, de aport real şi mai ales de prezenţa la evenimente în […] © G4Media.ro .",
+      "date": "2026-12-30T09:16:04.000Z",
+      "url": "https://www.g4media.ro/se-destrama-si-ce-a-mai-ramas-din-phoenix-dupa-moartea-lui-nicolae-covaci-basistul-si-violonista-parasesc-trupa-cei-ramasi-anunta-o-reorganizare.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Ioana Dimitrie",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/Lavinia-si-Vlady-Sateanu.jpg",
+      "imageAlt": "Se destramă și ce a mai rămas din Phoenix după moartea lui Nicolae Covaci. Basistul și violonista părăsesc trupa, cei rămași anunță o „reorganizare”",
+      "addedAt": "2026-12-30T09:17:53.641Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-digi24-alergia-la-frig-afectiunea-care-ne-poate-938cea",
+      "title": "Alergia la frig, afecţiunea care ne poate ţine în casă în sezonul rece. Cum se diagnostichează corect şi cum o tratăm",
+      "summary": "Temperaturile scăzute din timpul iernii ne afectează corpul în moduri la care nici nu ne-am gândi. Dincolo de expunerea mai mare la viroze şi de durerile articulare, aerul rece ne creşte tensiunea arterială, ne irită căile respiratorii şi poate fi un factor declanşator pentru apariţia urticariei la frig. Această alergie se manifestă prin înroşirea pielii, mâncărime, apariția unor leziunilor urticariene și umflarea zonelor expuse frigului.",
+      "date": "2026-12-30T09:15:14.000Z",
+      "url": "https://www.digi24.ro/facem-romania-bine/alergia-la-frig-afectiunea-care-ne-poate-tine-in-casa-in-sezonul-rece-cum-se-diagnosticheaza-corect-si-cum-o-tratam-4099857",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjMwJTJGMzE0OTYwOF8zMTQ5/NjA4XzI0X0RFQ0VNQlJJRV9kcl8tRmVs/aWNpYS1CYW5hcmVzY3VfTWVkTGlmZS1U/aW1pc29hcmFfLWRlc3ByZS1hbGVyZ2lh/LWxhLWZyaWcuanBnJmhhc2g9N2Y3Nzc3/OGQxMzIzMDI1NGJiZTVmY2EwZDkxZTI3MGM=.jpg",
+      "imageAlt": "Alergia la frig, afecţiunea care ne poate ţine în casă în sezonul rece. Cum se diagnostichează corect şi cum o tratăm",
+      "addedAt": "2026-12-30T09:17:52.180Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-g4media-alergia-la-frig-afectiunea-care-ne-poate-b18eaa",
+      "title": "Alergia la frig, afecţiunea care ne poate ţine în casă în sezonul rece. Cum se diagnostichează corect şi cum o tratăm",
+      "summary": "Temperaturile scăzute din timpul iernii ne afectează corpul în moduri la care nici nu ne-am gândi. Dincolo de expunerea mai mare la viroze şi de durerile articulare, aerul rece ne creşte tensiunea arterială, ne irită căile respiratorii şi poate fi un factor declanşator pentru apariţia urticariei la frig. Această alergie se manifestă prin înroşirea pielii, […] © G4Media.ro .",
+      "date": "2026-12-30T09:14:41.000Z",
+      "url": "https://www.g4media.ro/alergia-la-frig-afectiunea-care-ne-poate-tine-in-casa-in-sezonul-rece-cum-se-diagnosticheaza-corect-si-cum-o-tratam.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "HealthyLife"
+      ],
+      "author": "Cătălin Nechita",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/24_DECEMBRIE_dr.-Felicia-Banarescu_MedLife-Timisoara_-despre-alergia-la-frig-scaled.jpg",
+      "imageAlt": "Alergia la frig, afecţiunea care ne poate ţine în casă în sezonul rece. Cum se diagnostichează corect şi cum o tratăm",
+      "addedAt": "2026-12-30T09:17:53.641Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-digi24-oamenii-activi-la-55-de-ani-mai-sanatosi-8fb246",
+      "title": "Oamenii activi la 55 de ani, mai sănătoși decât sedentarii de 45. Studiul care arată legătura dintre mișcare, stres și bolile cronice",
+      "summary": "Persoanele care fac cel puțin 3 ore de sport pe săptămână au, în medie, cu 29% mai puține boli cronice decât cele care nu fac sport și declară mai rar un nivel ridicat de stres, arată cele mai noi date din Longevity 100+, programul de cercetare genomică desfășurat de MedLife pe peste 4.000 de participanți și finanțat integral din fonduri proprii.",
+      "date": "2026-12-30T09:14:17.000Z",
+      "url": "https://www.digi24.ro/facem-romania-bine/oamenii-activi-la-55-de-ani-mai-sanatosi-decat-sedentarii-de-45-studiul-care-arata-legatura-dintre-miscare-stres-si-bolile-cronice-4097397",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjI4JTJGMzE0NTkwM18zMTQ1/OTAzX3BvemEtQ29tdW5pY2F0LU1lZExp/ZmUuanBnJmhhc2g9ZDFjNThkM2E2NTMwN2M0ZmI3Yjc4NDAyODBmN2Q0M2Q=.jpg",
+      "imageAlt": "Oamenii activi la 55 de ani, mai sănătoși decât sedentarii de 45. Studiul care arată legătura dintre mișcare, stres și bolile cronice",
+      "addedAt": "2026-12-30T09:17:52.181Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-newsro-dolj-un-barbat-de-41-de-ani-a-fost-retinut-e3c970",
+      "title": "Dolj: Un bărbat de 41 de ani a fost reţinut după ce şi-a bătut soţia, dar şi pe părinţii acesteia / Conflictul a izbucnit în urma consumului de alcool",
+      "summary": "Un bărbat în vârstă de 41 de ani a fost reţinut de poliţiştii din Dolj după ce şi-a agresat soţia şi pe părinţii acesteia, iar anchetatorii au stabilit că scandalul a pornit în urma consumului de băuturi alcoolice.",
+      "date": "2026-12-30T09:10:36.000Z",
+      "url": "https://www.news.ro/eveniment/dolj-un-barbat-de-41-de-ani-a-fost-retinut-dupa-ce-si-a-batut-sotia-dar-si-pe-parintii-acesteia-conflictul-a-izbucnit-in-urma-consumului-de-alcool-1922401030362026121123101684",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Dolj: Un bărbat de 41 de ani a fost reţinut după ce şi-a bătut soţia, dar şi pe părinţii acesteia / Conflictul a izbucnit în urma consumului de alcool",
+      "addedAt": "2026-12-30T09:17:54.279Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-hotnews-soarta-razboiului-se-joaca-pe-doua-harti-49d4ea",
+      "title": "Soarta războiului se joacă pe două hărți: Rusia întâi pretinde că a cucerit, apoi trimite infanteria să obțină ce a declarat Putin",
+      "summary": "În 2026, armata rusă a pierdut cei mai mulți oameni și a ocupat cel mai puțin teritoriu de la începutul războiului încoace. Pe de altă parte, sfârșitul de an aduce pentru Ucraina o premieră greu de imaginat cu ceva vreme în urmă, scrie Armand Goșu, expert în spațiul ex-sovietic. Cum arată bilanțul războiului dincolo de …",
+      "date": "2026-12-30T09:07:41.000Z",
+      "url": "https://hotnews.ro/soarta-razboiului-se-joaca-pe-doua-harti-rusia-intai-pretinde-ca-a-cucerit-apoi-trimite-infanteria-sa-obtina-ce-a-declarat-putin-2444059",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Opinii",
+        "razboi in ucraina",
+        "rusia",
+        "sua"
+      ],
+      "author": "Raluca Ion",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Soarta războiului se joacă pe două hărți: Rusia întâi pretinde că a cucerit, apoi trimite infanteria să obțină ce a declarat Putin",
+      "addedAt": "2026-12-30T09:17:47.086Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-hotnews-primaria-capitalei-anunta-ca-a-depus-63f6c0",
+      "title": "Primăria Capitalei anunță că a depus cererea de finanțare pentru trenul metropolitan: „Vorbim despre 1,5 miliarde de lei”",
+      "summary": "Primăria Municipiului București a anunțat miercuri că a fost depusă cererea de finanțare pentru trenul metropolitan București – Ilfov, proiectul promis de Nicușor Dan în campania electorală pentru primăria Capitalei din 2020. „Vorbim despre 1,5 miliarde de lei. Colegii de la Asociația de Dezvoltare Intercomunitară – TPBI au depus cererea de finanțare pentru prima etapă …",
+      "date": "2026-12-30T09:06:45.000Z",
+      "url": "https://hotnews.ro/primaria-capitalei-anunta-ca-a-depus-cererea-de-finantare-pentru-trenul-metropolitan-vorbim-despre-15-miliarde-de-lei-2445465",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "George Sîrbu",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Primăria Capitalei anunță că a depus cererea de finanțare pentru trenul metropolitan: „Vorbim despre 1,5 miliarde de lei”",
+      "addedAt": "2026-12-30T09:17:47.086Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-g4media-sub-scut-sau-pe-scut-cum-va-iesi-europa-din-d4f7c9",
+      "title": "„Sub scut sau pe scut”. Cum va ieși Europa din război și care va fi locul României",
+      "summary": "Op-ed de Valentin Naumescu[1] : Suntem în cel mai lung și mai insidios aproape-război mondial din istorie, dacă nu numărăm și Războiul Rece. Tocmai pentru că niciuna din marile puteri nu îl dorește cu adevărat pe cel convențional, deși în anumite capitale se mai pronunță din când în când amenințarea, pentru efectul de intimidare a opiniei publice […] © G4Media.ro .",
+      "date": "2026-12-30T09:06:01.000Z",
+      "url": "https://www.g4media.ro/sub-scut-sau-pe-scut-cum-va-iesi-europa-din-razboi-si-care-va-fi-locul-romaniei.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Editoriale"
+      ],
+      "author": "Valentin Naumescu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/Valentin-Naumescu.jpg",
+      "imageAlt": "„Sub scut sau pe scut”. Cum va ieși Europa din război și care va fi locul României",
+      "addedAt": "2026-12-30T09:17:53.641Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-hotnews-fiica-pe-care-clint-eastwood-a-ales-o-9d8aea",
+      "title": "Fiica pe care Clint Eastwood a ales-o pentru ultimul său film a publicat o ultimă fotografie cu el în viață: „Era puternic, blând şi bun”",
+      "summary": "Francesca Eastwood, fiica lui Clint Eastwood şi a actriței Frances Fischer, a publicat pe Instagram una dintre ultimele fotografii pe care i le-a făcut legendarului său tată, relatează revista Variety, citată de News.ro. „Aceasta este ultima fotografie pe care am făcut-o cu aparatul pe film pe care mi l-a dăruit”, a scris Francesca Eastwood în …",
+      "date": "2026-12-30T09:05:39.000Z",
+      "url": "https://hotnews.ro/fiica-pe-care-clint-eastwood-a-ales-o-pentru-ultimul-sau-film-a-publicat-o-ultima-fotografie-cu-el-in-viata-inca-ii-straluceau-ochii-2445407",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "Film",
+        "Magazin",
+        "Clint Eastwood"
+      ],
+      "author": "Sebastian Jucan",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Fiica pe care Clint Eastwood a ales-o pentru ultimul său film a publicat o ultimă fotografie cu el în viață: „Era puternic, blând şi bun”",
+      "addedAt": "2026-12-30T09:17:47.087Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-newsro-barometrul-inscop-aproape-o-treime-dintre-9813fb",
+      "title": "Barometrul INSCOP - Aproape o treime dintre români privesc anul 2027 cu speranţă / Peste un sfert privesc anul viitor cu nesiguranţă",
+      "summary": "Aproape 40% dintre români consideră că modul în care le va evolua viaţa va depinde mai degrabă de propriile decizii şi eforturi, iar o treime privesc anul 2027 cu speranţă, potrivit BAROMETRULUI Informat.ro – INSCOP Research, ediţia a XVI-a, realizat în perioada 8 – 14 decembrie.",
+      "date": "2026-12-30T09:05:28.000Z",
+      "url": "https://www.news.ro/social/barometrul-inscop-aproape-o-treime-dintre-romani-privesc-anul-2027-cu-speranta-peste-un-sfert-privesc-anul-viitor-cu-nesiguranta-1922400530282026121123101608",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Barometrul INSCOP - Aproape o treime dintre români privesc anul 2027 cu speranţă / Peste un sfert privesc anul viitor cu nesiguranţă",
+      "addedAt": "2026-12-30T09:17:54.279Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-g4media-deputatul-pnl-gigel-stirbu-compara-lista-c93d59",
+      "title": "Deputatul PNL Gigel Știrbu compară lista neagră a personalităților publice făcută de partidul extremist AUR cu listele legionarilor: ”Ne obligă să ne amintim de cele mai…",
+      "summary": "Deputatul PNL Gigel Știrbu compară lista neagră a AUR cu listele legionarilor: ”Ne obligă să ne amintim de cele mai întunecate pagini ale istoriei noastre”, scrie parlamentarul într-un mesaj publicat marți, pe Facebook. ”În opinia mea, adunarea vocilor critice într-un singur rechizitoriu politic transmite un mesaj de intimidare: cine ne contestă riscă să fie trecut […] © G4Media.ro .",
+      "date": "2026-12-30T09:04:21.000Z",
+      "url": "https://www.g4media.ro/deputatul-pnl-gigel-stirbu-compara-lista-neagra-a-personalitatilor-publice-facuta-de-partidul-extremist-aur-cu-listele-legionarilor-ne-obliga-sa-ne-amintim-de-cele-mai-intunecate-pagini-ale.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "gigel știrbu aur",
+        "legionari aur"
+      ],
+      "author": "Andreea Pavel",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2024/10/protest-AUR.jpg",
+      "imageAlt": "Deputatul PNL Gigel Știrbu compară lista neagră a personalităților publice făcută de partidul extremist AUR cu listele legionarilor: ”Ne obligă să ne amintim de cele mai întunecate",
+      "addedAt": "2026-12-30T09:17:53.641Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-digi24-cererea-de-finantare-pentru-ruta-de-tren-3852b6",
+      "title": "Cererea de finanțare pentru ruta de tren metropolitan București - Ilfov a fost depusă. Ce traseu va avea în prima etapă",
+      "summary": "Primăria Capitalei a anunțat, pe 30 decembrie, că a fost depusă cererea de finanțare pentru prima etapă a proiectului pentru ruta de tren metropolitan București Nord - Chitila - Scroviștea. Municipalitatea arată că este vorba de o investiție de 1,5 miliarde de lei, finanțată în proporție de 85% din fonduri europene.",
+      "date": "2026-12-30T09:01:29.000Z",
+      "url": "https://www.digi24.ro/stiri/cererea-de-finantare-pentru-ruta-de-tren-metropolitan-bucuresti-ilfov-a-fost-depusa-ce-traseu-va-avea-in-prima-etapa-4099787",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjUl/MkYxMCUyRjIwJTJGMjM5OTMxN18yMzk5/MzE3X0lEMjYzNzgwX0lOUVVBTV9QaG90/b3NfQWxleC1OaWNvZGltXy5qcGcmaGFz/aD04NjUyZmI0YmJmNTk2MWYyNGNkOWI1Y2U2ODViNWUzNg==.jpg",
+      "imageAlt": "Cererea de finanțare pentru ruta de tren metropolitan București - Ilfov a fost depusă. Ce traseu va avea în prima etapă",
+      "addedAt": "2026-12-30T09:17:52.181Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-g4media-sondaj-inscop-cum-vad-romanii-anul-2027-614bd3",
+      "title": "Sondaj INSCOP | Cum văd românii anul 2027: Trei din zece cu speranță, un sfert cu nesiguranță. Votanții AUR și utilizatorii de TikTok privesc cu teamă anul viitor",
+      "summary": "Rezultatele unui sondaj INSCOP dezvăluie cum văd românii anul 2027. Trei din zece îl privesc cu speranță, iar un sfert cu nesiguranță. Teama este indicată într-o proporție cu mult peste media eșantionului de votanții AUR, persoanele între 30 și 44 de ani, cei cu educație primară, locuitorii din mediul rural, utiliatorii TikTok, casnicele/șomerii, potrivit sondajului […] © G4Media.ro .",
+      "date": "2026-12-30T09:00:18.000Z",
+      "url": "https://www.g4media.ro/sondaj-inscop-cum-vad-romanii-anul-2027-trei-din-zece-cu-speranta-un-sfert-cu-nesiguranta-votantii-aur-si-utilizatorii-de-tiktok-privesc-cu-teama-anul-viitor.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole"
+      ],
+      "author": "Ioana Milonean",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/Inscop-perceptie-2027.jpg",
+      "imageAlt": "Sondaj INSCOP | Cum văd românii anul 2027: Trei din zece cu speranță, un sfert cu nesiguranță. Votanții AUR și utilizatorii de TikTok privesc cu teamă anul viitor",
+      "addedAt": "2026-12-30T09:17:53.641Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-g4media-lovitura-pentru-hamilton-si-verstappen-61a8eb",
+      "title": "Lovitură pentru Hamilton și Verstappen – Șeful FIA vrea să taie din salariile „scăpate de sub control” din Formula 1",
+      "summary": "Mohammed Ben Sulayem, președintele FIA, sugerează că forul pe care-l conduce se gândește tot mai serios să introducă un plafon salarial pentru piloții din Formula 1, transmite Racingnews365. Șeful FIA vorbește despre această idee ca fiind o măsură de reducere a costurilor din Formula 1. Max Verstappen, ales pilotul anului 2026 de către șefii echipelor […] © G4Media.ro .",
+      "date": "2026-12-30T08:55:36.000Z",
+      "url": "https://www.g4media.ro/lovitura-pentru-hamilton-si-verstappen-seful-fia-vrea-sa-taie-din-salariile-scapate-de-sub-control-din-formula-1.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "formula 1 2026",
+        "Lewis Hamilton",
+        "Max Verstappen"
+      ],
+      "author": "Adrian Ilincescu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2025/04/profimedia-0978608970.jpg",
+      "imageAlt": "Lovitură pentru Hamilton și Verstappen – Șeful FIA vrea să taie din salariile „scăpate de sub control” din Formula 1",
+      "addedAt": "2026-12-30T09:17:53.642Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-newsro-calarasi-un-adolescent-de-16-ani-a-fost-8cd1fc",
+      "title": "Călăraşi: Un adolescent de 16 ani a fost reţinut, după ce a înjunghiat un băiat de aceeaşi vârstă",
+      "summary": "Un adolescent în vârstă de 16 ani a fost reţinut de procurorii din Călăraşi, după ce a înjunghiat în zona toracelui un băiat de aceeaşi vârstă. Agresorul urmează să fie prezentat instanţei cu propunere de arestare preventivă.",
+      "date": "2026-12-30T08:55:00.000Z",
+      "url": "https://www.news.ro/justitie/calarasi-un-adolescent-de-16-ani-a-fost-retinut-dupa-ce-a-injunghiat-un-baiat-de-aceeasi-varsta-1922405530002026121023101627",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Călăraşi: Un adolescent de 16 ani a fost reţinut, după ce a înjunghiat un băiat de aceeaşi vârstă",
+      "addedAt": "2026-12-30T09:17:54.279Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-digi24-pamantul-a-devenit-argintiu-sclipea-doua-94e7b3",
+      "title": "„Pământul a devenit argintiu. Sclipea!” Două tezaure antice, descoperite în Alba, în aceeași zi, de un bărbat care își testa detectorul",
+      "summary": "Două tezaure antice, din care unul cu peste 260 de monede romane, au fost descoperite, în aceeași zi și în aceeași pădure, la o distanță mică unul de celălalt, de un detectorist autorizat din Alba, care a predat, apoi, artefactele pe care le-a găsit Primăriei de care aparține zona respectivă.",
+      "date": "2026-12-30T08:54:26.000Z",
+      "url": "https://www.digi24.ro/stiri/pamantul-a-devenit-argintiu-sclipea-doua-tezaure-antice-descoperite-in-alba-in-aceeasi-zi-de-un-barbat-care-isi-testa-detectorul-4099779",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjMwJTJGMzE0OTUzMV8zMTQ5/NTMxX21vbmVkZTEwLmpwZyZoYXNoPTFj/ZDRiMWRlNTY3OGI3NDFmY2M5NjA5OTM3YTQ4NTlm.jpg",
+      "imageAlt": "„Pământul a devenit argintiu. Sclipea!” Două tezaure antice, descoperite în Alba, în aceeași zi, de un bărbat care își testa detectorul",
+      "addedAt": "2026-12-30T09:17:52.181Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-hotnews-accesul-contra-cost-la-postarile-lui-trump-c65457",
+      "title": "Accesul contra cost la postările lui Trump de pe rețelele sociale este probabil neconstituțional, a spus un judecător federal din SUA",
+      "summary": "Un judecător american a luat marți o decizie împotriva lui Donald Trump, constatând că accesul contra cost la postările președintelui SUA pe platforma sa de socializare „Truth Social” a încălcat probabil drepturile constituționale ale celor două instituții media care au intentat proces din această cauză. Judecătorul federal Paul Oetken din Manhattan a spus că perceperea …",
+      "date": "2026-12-30T08:53:50.000Z",
+      "url": "https://hotnews.ro/accesul-contra-cost-la-postarile-lui-trump-de-pe-retelele-sociale-este-probabil-neconstitutional-a-spus-un-judecator-federal-din-sua-2445444",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "hnpremium"
+      ],
+      "author": "George Sîrbu",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Accesul contra cost la postările lui Trump de pe rețelele sociale este probabil neconstituțional, a spus un judecător federal din SUA",
+      "addedAt": "2026-12-30T09:17:47.087Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-hotnews-document-inspectia-muncii-a-luat-la-tinta-1e32e9",
+      "title": "DOCUMENT Inspecția Muncii a luat la țintă microîntreprinderile. Ce controale a pregătit pentru 2027 la firme",
+      "summary": "Angajatorii din construcții, HoReCa, comerț, transporturi, servicii auto și curierat se numără printre cei vizați de controalele planificate pentru anul 2027 de Inspecția Muncii. Verificările vor urmări în special identificarea și combaterea muncii nedeclarate și subdeclarate, potrivit programului de acțiuni al inspectorilor de muncă pentru anul viitor. Totodată, microîntreprinderile vor fi incluse într-o acțiune de …",
+      "date": "2026-12-30T08:51:23.000Z",
+      "url": "https://hotnews.ro/document-inspectia-muncii-a-luat-la-tinta-microintreprinderile-ce-controale-a-pregatit-pentru-2027-la-firme-2445450",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Startup Cafe",
+        "Economie"
+      ],
+      "author": "George Sîrbu",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "DOCUMENT Inspecția Muncii a luat la țintă microîntreprinderile. Ce controale a pregătit pentru 2027 la firme",
+      "addedAt": "2026-12-30T09:17:47.087Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-digi24-fiica-lui-clint-eastwood-a-publicat-ultima-b72eaf",
+      "title": "Fiica lui Clint Eastwood a publicat ultima fotografie pe care i-a făcut-o tatălui său: „Nu ne-am luat rămas-bun”",
+      "summary": "Francesca Eastwood, fiica lui Clint Eastwood şi a lui Frances Fischer, a publicat pe Instagram, la scurt timp după moartea tatălui său, una dintre ultimele fotografii pe care le-a făcut cu această legendă a Hollywoodului. Clint Eastwood a murit la vârsta de 96 de ani din cauze naturale, la 22 decembrie.",
+      "date": "2026-12-30T08:49:02.000Z",
+      "url": "https://www.digi24.ro/magazin/timp-liber/showbiz/fiica-lui-clint-eastwood-a-publicat-ultima-fotografie-pe-care-i-a-facut-o-tatalui-sau-nu-ne-am-luat-ramas-bun-4099777",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwNiUyRjA0JTJGMjc2OTY4Nl8yNzY5/Njg2X2NsaW50LmpwZyZoYXNoPWMxZTcw/MTM4MDg4YzUwZDQ0Mjc2ZTM4YmQzNzNmZjg0.jpg",
+      "imageAlt": "Fiica lui Clint Eastwood a publicat ultima fotografie pe care i-a făcut-o tatălui său: „Nu ne-am luat rămas-bun”",
+      "addedAt": "2026-12-30T09:17:52.181Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-profit-romanii-care-fac-revelionul-in-strainatate-920b54",
+      "title": "Românii care fac Revelionul în străinătate au mizat pe Egipt, diverse capitale europene sau destinații exotice",
+      "summary": "Datel centralizate de la membrii Asociației Naționale a Agențiilor de Turism (ANAT) arată românii aleg să petreacă Revelionul într-o gamă foarte variată de destinații externe: de la marile capitale europene și destinațiile însorite din bazinul mediteraneean și Marea Roșie, până la stațiunile de schi din Austria și Bulgaria și vacanțele exotice cu zboruri charter sau directe.",
+      "date": "2026-12-30T08:47:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/romanii-care-fac-revelionul-in-strainatate-au-mizat-pe-egipt-diverse-capitale-europene-sau-destinatii-exotice-23101390?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Povești cu Profit"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33209/23101390/2/pexels-mauricio-krupka-buendia-1141363850-33225695.jpg?width=800",
+      "imageAlt": "Românii care fac Revelionul în străinătate au mizat pe Egipt, diverse capitale europene sau destinații exotice",
+      "addedAt": "2026-12-30T09:17:51.420Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-newsro-bilant-2026-madrigal-667-de-evenimente-e020b6",
+      "title": "Bilanţ 2026 Madrigal - 667 de evenimente, peste 174.000 de spectatori, 88.000 de copii în reţeaua Cantus Mundi şi peste 49 de milioane de vizualizări online",
+      "summary": "Anul 2026 a însemnat pentru Corul Naţional de Cameră „Madrigal - Marin Constantin” şi Programul Naţional Cantus Mundi consolidarea impactului acestora în sfera publică, cu sute de evenimente culturale şi educaţionale în România şi în străinătate, premiere artistice, proiecte de diplomaţie culturală şi iniţiative cu impact social. Prin diversitatea proiectelor sale artistice, culturale şi educaţionale, instituţia a atras peste 174.000 de spectatori şi a generat peste 49 de milioane de vizualizări pe canalele de comunicare online.",
+      "date": "2026-12-30T08:47:00.000Z",
+      "url": "https://www.news.ro/cultura-media/bilant-2026-madrigal-667-de-evenimente-peste-174-000-de-spectatori-88-000-de-copii-in-reteaua-cantus-mundi-si-peste-49-de-milioane-de-vizualizari-online-1922404730002026121023101571",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Bilanţ 2026 Madrigal - 667 de evenimente, peste 174.000 de spectatori, 88.000 de copii în reţeaua Cantus Mundi şi peste 49 de milioane de vizualizări online",
+      "addedAt": "2026-12-30T09:17:54.279Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-newsro-primaria-bucuresti-anunta-ca-s-a-depus-ed6eba",
+      "title": "Primăria Bucureşti anunţă că s-a depus cererea de finanţare pentru prima etapă a proiectului Trenului metropolitan / Ruta vizată / Fiananţare de 1,5 miliarde de lei din fonduri…",
+      "summary": "Primăria Municipiului Bucureşti (PMB) anunţă că Asociaţia de Dezvoltare Intercomunitară - TPBI a depus cererea de finanţare pentru prima etapă a proiectului Trenului metropolitan, respectiv ruta Bucureşti Gara de Nord – Chitila – Scroviştea. Finanţarea se ridică la 1,5 miliarde de lei, investiţia fiind asigurată în proporţie de aproximativ 85% din fonduri europene, restul sumelor provenind de la bugetul de stat şi primării. Lucrările vor dura 48 de luni.",
+      "date": "2026-12-30T08:42:35.000Z",
+      "url": "https://www.news.ro/economic/primaria-bucuresti-anunta-s-depus-cererea-finantare-prima-etapa-proiectului-trenului-metropolitan-ruta-vizata-fianantare-1-5-miliarde-lei-fonduri-europene-bugetul-stat-primarii-1922404230352026121023101584",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Primăria Bucureşti anunţă că s-a depus cererea de finanţare pentru prima etapă a proiectului Trenului metropolitan / Ruta vizată / Fiananţare de 1,5 miliarde de lei din fonduri eur",
+      "addedAt": "2026-12-30T09:17:54.280Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-newsro-investitie-de-15-milioane-de-euro-pentru-665f0a",
+      "title": "Investiţie de 15 milioane de euro, pentru renovarea imobilului care găzduieşte Teatrul ”Tamási Áron” din Sfântu Gheorghe / Termenul de finalizare, octombrie 2029",
+      "summary": "Imobilul care găzduieşte Teatrul „Tamási Áron” din Sfântu Gheorghe, judeţul Covasna, va fi renovat printr-o investiţie în valoare de 15 milioane de euro din Programul Regiunea Centru 2021-2027, informează, miercuri, Agenţia pentru Dezvoltare Regională (ADR) Centru. Proiectul urmăreşte reabilitarea a două corpuri din clădirea teatrului, precum şi adaptarea spaţiilor la cerinţele activităţilor teatrale actuale, alături de modernizarea dotărilor şi instalaţiilor.",
+      "date": "2026-12-30T08:35:24.000Z",
+      "url": "https://www.news.ro/economic/investitie-de-15-milioane-de-euro-pentru-renovarea-imobilului-care-gazduieste-teatrul-tamasi-aron-din-sfantu-gheorghe-termenul-de-finalizare-octombrie-2029-1922403530242026121023101565",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "",
+      "imageAlt": "Investiţie de 15 milioane de euro, pentru renovarea imobilului care găzduieşte Teatrul ”Tamási Áron” din Sfântu Gheorghe / Termenul de finalizare, octombrie 2029",
+      "addedAt": "2026-12-30T09:17:54.280Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-zf-bursa-deschide-in-crestere-ultima-sedinta-5ed178",
+      "title": "Bursa deschide în creştere ultima şedinţă de tranzacţionare din an: Indicele BET, tras în sus de acţiunile Aquila, Transgaz, Romgaz şi Antibiotice Iaşi",
+      "summary": "",
+      "date": "2026-12-30T08:34:51.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/bursa-deschide-in-crestere-ultima-sedinta-de-tranzactionare-din-an-indicele-bet-tras-in-sus-de-actiunile-aquila-transgaz-romgaz-si-antibiotice-iasi-23321901",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10366/23321901/1/grafic-generic-4.jpg?width=700",
+      "imageAlt": "Bursa deschide în creştere ultima şedinţă de tranzacţionare din an: Indicele BET, tras în sus de acţiunile Aquila, Transgaz, Romgaz şi Antibiotice Iaşi",
+      "addedAt": "2026-12-30T09:17:51.287Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-hotnews-ceo-ul-ericsson-transmite-un-mesaj-catre-44-e6667e",
+      "title": "CEO-ul Ericsson transmite un mesaj către 44 de companii de telecomunicații din Europa, spunând „ce ne trebuie” ca să concurăm cu Starlink-ul lui Elon Musk",
+      "summary": "Directorul executiv al gigantului suedez Ericsson, Per Narvinger, spune că grupurile europene de telecomunicații trebuie să-și unească forțele pentru a concura cu Starlink, rețeaua de sateliți operată de SpaceX, condusă de Elon Musk. Per Narvinger a declarat, într-un interviu acordat pe 28 decembrie Financial Times, că natura fragmentată a industriei europene de telecomunicații a lăsat …",
+      "date": "2026-12-30T08:32:13.000Z",
+      "url": "https://hotnews.ro/ceo-ul-ericsson-transmite-un-mesaj-catre-44-de-companii-de-telecomunicatii-din-europa-spunand-ce-ne-trebuie-ca-sa-concuram-cu-starlink-ul-lui-elon-musk-2445384",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Ramona Ciobanu",
+      "theme": "sigurnost",
+      "image": "",
+      "imageAlt": "CEO-ul Ericsson transmite un mesaj către 44 de companii de telecomunicații din Europa, spunând „ce ne trebuie” ca să concurăm cu Starlink-ul lui Elon Musk",
+      "addedAt": "2026-12-30T09:17:47.087Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-digi24-accidentul-cu-15-raniti-din-bacau-a-fost-d0d42c",
+      "title": "Accidentul cu 15 răniţi din Bacău a fost provocat de un șofer fără permis, care conducea o mașină radiată, cu numere false",
+      "summary": "Accidentul rutier de marţi seară de pe DN 2F, soldat cu rănirea a 15 persoane, a fost provocat de un bărbat fără permis, care conducea un autoturism radiat din circulaţie, au anunţat reprezentanţii Inspectoratului de Poliţie Judeţean (IPJ) Bacău.",
+      "date": "2026-12-30T08:25:31.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/accidentul-cu-15-raniti-din-bacau-a-fost-provocat-de-un-sofer-fara-permis-care-conducea-o-masina-radiata-cu-numere-false-4099759",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMiUyRjI5JTJGMzE0OTE4OF8zMTQ5/MTg4XzY1NzU2NzlkLTJlOTktNDk5Ni1h/MDNjLWE4YmZhOTI5ZjliOS5qcGcmaGFz/aD0wZmU0MTgxMDNlMjk2MDA2NGEyMTYxN2ZjZGYwNDE0MQ==.jpg",
+      "imageAlt": "Accidentul cu 15 răniţi din Bacău a fost provocat de un șofer fără permis, care conducea o mașină radiată, cu numere false",
+      "addedAt": "2026-12-30T09:17:52.181Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-profit-tesla-investigata-pentru-manerele-de-pe-usi-ef5c35",
+      "title": "Tesla, investigată pentru mânerele de pe uși. Compania riscă rechemarea a 3,7 milioane de automobile în SUA din cauza problemelor la sistemele de deschidere a portierelor",
+      "summary": "NHTSA, autoritatea americană pentru siguranță rutieră, a extins la 3,7 milioane de automobile investigația privind mânerele electronice ale portierelor Tesla, care pot împiedica accesul în vehicule sau evacuarea pasagerilor în situații de urgență, sporind perspectiva unei rechemări masive în service.",
+      "date": "2026-12-30T08:22:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/auto-transporturi/tesla-investigata-pentru-manerele-de-pe-usi-compania-risca-rechemarea-a-3-7-milioane-de-automobile-in-sua-din-cauza-problemelor-la-sistemele-de-deschidere-a-portierelor-23100984?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Auto/Transporturi"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33217/23100984/2/pexels-miami302-23325521.jpg?width=800",
+      "imageAlt": "Tesla, investigată pentru mânerele de pe uși. Compania riscă rechemarea a 3,7 milioane de automobile în SUA din cauza problemelor la sistemele de deschidere a portierelor",
+      "addedAt": "2026-12-30T09:17:51.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-zf-100-cele-mai-valoroase-companii-din-romania-f14c60",
+      "title": "100 Cele mai valoroase companii din România 2026: 37 - METRO Cash & Carry România",
+      "summary": "METRO, compania care a adus primul format de comerţ modern în România, în urmă cu 30 de ani, ocupă locul 37 în ediţia din acest an a topului celor mai valoroase 100 de companii din România.",
+      "date": "2026-12-30T08:06:00.000Z",
+      "url": "https://www.zf.ro/companii/retail-agrobusiness/100-cele-mai-valoroase-companii-din-romania-2026-37-metro-cash-carry-romania-23318883",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Retail&Agrobusiness"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21335/23318883/1/7-karan-khurana-metro-romania.jpg?width=700",
+      "imageAlt": "100 Cele mai valoroase companii din România 2026: 37 - METRO Cash & Carry România",
+      "addedAt": "2026-12-30T09:17:51.287Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-profit-foto-bancnota-romaneasca-de-100-de-lei-cu-b22107",
+      "title": "FOTO Bancnota românească de 100 de lei cu Eugeniu Carada, votată cea mai bună bancnotă comemorativă din lume",
+      "summary": "Bancnota românească de 100 de lei cu Eugeniu Carada, una aniversară, lansată în toamnă de BNR, a fost votată cea mai bună bancnotă comemorativă a anului",
+      "date": "2026-12-30T07:54:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/financiar/foto-bancnota-romaneasca-de-100-de-lei-cu-eugeniu-carada-votata-cea-mai-buna-bancnota-comemorativa-din-lume-23101373?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Financiar"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33210/23101373/6/revers-coala.jpg?width=800",
+      "imageAlt": "FOTO Bancnota românească de 100 de lei cu Eugeniu Carada, votată cea mai bună bancnotă comemorativă din lume",
+      "addedAt": "2026-12-30T09:17:51.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-zf-bancnota-de-100-de-lei-cu-eugeniu-carada-bc30c8",
+      "title": "Bancnota de 100 de lei cu Eugeniu Carada, fondatorul BNR, a câştigat titlul de cea mai bună bancnotă comemorativă din lume în 2026",
+      "summary": "",
+      "date": "2026-12-30T07:43:00.000Z",
+      "url": "https://www.zf.ro/banci-si-asigurari/bancnota-de-100-de-lei-cu-eugeniu-carada-fondatorul-bnr-a-castigat-titlul-de-cea-mai-buna-bancnota-comemorativa-din-lume-in-2026-23321854",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Bănci și Asigurări"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22466/23321854/1/1798358499430.jpg?width=700",
+      "imageAlt": "Bancnota de 100 de lei cu Eugeniu Carada, fondatorul BNR, a câştigat titlul de cea mai bună bancnotă comemorativă din lume în 2026",
+      "addedAt": "2026-12-30T09:17:51.287Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-profit-atac-cibernetic-de-amploare-la-serviciile-af9f7b",
+      "title": "Atac cibernetic de amploare la serviciile de cadastru din Franța. Peste 35 de milioane de date de identificare ale unor proprietari ar putea să fi fost furate",
+      "summary": "FrenchBreaches, site-ul de alerte cu privire la divulgări de date, a dezvăluit că peste 35 de milioane de date de identificare ale unor proprietari privați ar putea să fi fost furate într-un atac cibernetic împotriva serviciului de consultare a planului cadastral al fiscului.",
+      "date": "2026-12-30T07:38:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/it-c/atac-cibernetic-de-amploare-la-serviciile-de-cadastru-din-franta-peste-35-de-milioane-de-date-de-identificare-ale-unor-proprietari-ar-putea-sa-fi-fost-furate-23100923?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "IT&C"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33216/23100923/1/pexels-pixabay-60504.jpg?width=800",
+      "imageAlt": "Atac cibernetic de amploare la serviciile de cadastru din Franța. Peste 35 de milioane de date de identificare ale unor proprietari ar putea să fi fost furate",
+      "addedAt": "2026-12-30T09:17:51.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-zf-camera-deputatilor-a-adoptat-legea-privind-ee20ff",
+      "title": "Camera Deputaţilor a adoptat legea privind transparenţa salarială: Angajatorii vor fi obligaţi să comunice candidaţilor salariul înainte de interviu şi nu îi vor mai putea întreba…",
+      "summary": "",
+      "date": "2026-12-30T07:31:22.000Z",
+      "url": "https://www.zf.ro/profesii/camera-deputatilor-adoptat-legea-privind-transparenta-salariala-angajatorii-vor-obligati-comunice-candidatilor-salariul-inainte-interviu-ii-vor-putea-intreba-cat-castiga-actualul-loc-munca-23321833",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Profesii"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/25326/23321833/1/florin-manole-m-muncii.jpg?width=700",
+      "imageAlt": "Camera Deputaţilor a adoptat legea privind transparenţa salarială: Angajatorii vor fi obligaţi să comunice candidaţilor salariul înainte de interviu şi nu îi vor mai putea întreba ",
+      "addedAt": "2026-12-30T09:17:51.287Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-profit-romania-tine-lumina-aprinsa-peste-prut-dupa-806b74",
+      "title": "România ține lumina aprinsă peste Prut, după ce mai multe linii de interconectare Ucraina-Republica Moldova au fost scoase din funcțiune de atacurile Rusiei",
+      "summary": "Alimentarea cu energie electrică a Republicii Moldova este menținută în pofida atacurilor rusești asupra infrastructurii energetice din Ucraina, a transmis Ministerul Energiei de la Chișinău.",
+      "date": "2026-12-30T07:15:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/vecini/romania-tine-lumina-aprinsa-peste-prut-dupa-ce-mai-multe-linii-de-interconectare-ucraina-republica-moldova-au-fost-scoase-din-functiune-de-atacurile-rusiei-23101185?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "VECINI"
+      ],
+      "author": "",
+      "theme": "energija",
+      "image": "https://i0.1616.ro/media/2/2621/35706/23101185/1/20180430-112404.jpg?width=800",
+      "imageAlt": "România ține lumina aprinsă peste Prut, după ce mai multe linii de interconectare Ucraina-Republica Moldova au fost scoase din funcțiune de atacurile Rusiei",
+      "addedAt": "2026-12-30T09:17:51.421Z"
+    },
+    {
+      "slug": "bukurest-2026-12-30-zf-cea-mai-importanta-numire-din-businessul-38fe83",
+      "title": "Cea mai importantă numire din businessul românesc în 2027: doi români, un croat şi un olandez aleg candidaţii pentru şefia OMV Petrom, companie de 16 mld. euro, în anul primelor…",
+      "summary": "",
+      "date": "2026-12-30T07:00:00.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/cea-importanta-numire-businessul-romanesc-2027-doi-romani-croat-olandez-aleg-candidatii-sefia-omv-petrom-companie-16-mld-euro-anul-primelor-gaze-neptun-deep-treilea-ceo-ultimii-20-ani-dupa-mariana-23321396",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22467/23321396/1/profimedia-0718463364.jpg?width=700",
+      "imageAlt": "Cea mai importantă numire din businessul românesc în 2027: doi români, un croat şi un olandez aleg candidaţii pentru şefia OMV Petrom, companie de 16 mld. euro, în anul primelor ga",
+      "addedAt": "2026-12-30T09:17:51.287Z"
+    },
     {
       "slug": "bukurest-2026-12-29-agerpres-incendiu-intr-un-bloc-de-locuinte-din-332422",
       "title": "Incendiu într-un bloc de locuințe din municipiul Botoșani; o persoană a fost găsită moartă",
