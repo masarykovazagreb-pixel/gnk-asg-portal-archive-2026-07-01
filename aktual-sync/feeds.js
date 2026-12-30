@@ -10,7 +10,33 @@ function url(raw){
  u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k)
  return u.href}catch{return ''}
 }
-export function parse(text,now){
+// Only the explicitly configured nonstandard formats are normalized.
+export function sourceDate(raw,config={}){
+ const value=clean(raw)
+ if(config.dateFormat==='wp-cyrillic'){
+  const months={'Јан':'Jan','Феб':'Feb','Мар':'Mar','Апр':'Apr','Мау':'May','Мај':'May','Јун':'Jun','Јул':'Jul','Ауг':'Aug','Авг':'Aug','Сеп':'Sep','Оцт':'Oct','Окт':'Oct','Нов':'Nov','Дец':'Dec'}
+  const m=value.match(/^\p{L}{3}, (\d{1,2}) (\p{L}{3}) (\d{4}) (\d{2}:\d{2}:\d{2}) ([+-]\d{4})$/u)
+  if(m&&months[m[2]])return Date.parse(m[1]+' '+months[m[2]]+' '+m[3]+' '+m[4]+' '+m[5])
+ }
+ if(config.dateFormat==='cbbh-local'){
+  const m=value.match(/^(\d{2})\.(\d{2})\.(\d{4}) 00:00:00$/)
+  if(!m)return NaN
+  const target=Date.UTC(+m[3],+m[2]-1,+m[1])
+  const d=new Date(target)
+  if(d.getUTCDate()!==+m[1]||d.getUTCMonth()!==+m[2]-1)return NaN
+  // CBBH supplies a date-only value. Europe/Sarajevo local midnight,
+  // and explicit day precision below, avoid inventing a publication time.
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sarajevo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d)
+  const hour=Number(parts.find(p=>p.type==='hour')?.value),minute=Number(parts.find(p=>p.type==='minute')?.value)
+  return target-(hour*60+minute)*60000
+ }
+ return Date.parse(value)
+}
+export function matchesCity(title,scope){
+ if(scope==='official-city')return true
+ return /banja[\s-]*luk|banjaluk|banjalu[cčć]|бања[\s-]*лук|бањалук|бањалуч/iu.test(title)
+}
+export function parse(text,now,config={}){
  if(/<!ENTITY/i.test(text)||XMLValidator.validate(text)!==true)throw Error('xml')
  const doc=parser.parse(text)
  const channel=doc.rss?.channel??doc.RDF??doc.feed
@@ -18,8 +44,12 @@ export function parse(text,now){
  const items=[]
  for(const raw of array(channel.entry??channel.item)){
   const title=clean(raw.title).slice(0,320)
-  const link=url(array(raw.link).map(a=>a?.['@href']&&(!a['@rel']||a['@rel']==='alternate')?a['@href']:a).find(a=>url(a)))
-  const ts=Date.parse(clean(raw.pubDate??raw.published??raw.date??raw.updated))
+  let link=url(array(raw.link).map(a=>a?.['@href']&&(!a['@rel']||a['@rel']==='alternate')?a['@href']:a).find(a=>url(a)))
+  if(config.httpsUpgrade&&link.startsWith('http:')){
+   const candidate=link.replace(/^http:/,'https:')
+   if(samePublisher(candidate,config.url))link=candidate
+  }
+  const ts=sourceDate(raw.pubDate??raw.published??raw.date??raw.updated,config)
   if(!title||!link||!Number.isFinite(ts)||ts>now+3600000||ts<now-7*86400000)continue
   const files=[...array(raw.thumbnail),...array(raw.content),...array(raw.enclosure)]
   const img=files.find(t=>t?.['@url']&&!/audio|video/.test(t['@type']||''))
@@ -37,17 +67,22 @@ export function merged(state){
   if(!k||titles.has(k)||links.has(item.link))continue
   links.add(item.link);titles.add(k)
   const publicItem=f.linkOnly?{title:item.title,link:item.link,date:item.date,image:null}:item
-  items.push({...publicItem,id:item.link,sourceId:f.url,sourceName:f.name,sourceUrl:new URL(f.url).origin,language:f.language,category:f.category,country:state.country})
+  const cityMetadata=f.cityScope?{cityScope:f.cityScope,city:matchesCity(item.title,f.cityScope)?'banja-luka':null,...(f.datePrecision?{datePrecision:f.datePrecision}:{})}:{}
+  items.push({...publicItem,...cityMetadata,id:item.link,sourceId:f.url,sourceName:f.name,sourceUrl:new URL(f.url).origin,language:f.language,category:f.category,country:state.country})
  }
  return items.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,300)
 }
 async function limited(response){
- const reader=response.body.getReader(),decoder=new TextDecoder()
- let n=0,s=''
+ const reader=response.body.getReader(),chunks=[]
+ let n=0
  while(true){const {done,value}=await reader.read();if(done)break
  if((n+=value.length)>2500000){await reader.cancel();throw Error('size')}
- s+=decoder.decode(value,{stream:true})}
- return s+decoder.decode()
+ chunks.push(value)}
+ const bytes=new Uint8Array(n);let offset=0
+ for(const value of chunks){bytes.set(value,offset);offset+=value.length}
+ const type=response.headers.get('content-type')||''
+ const encoding=bytes[0]===0xff&&bytes[1]===0xfe?'utf-16le':bytes[0]===0xfe&&bytes[1]===0xff?'utf-16be':/charset\s*=\s*utf-16be/i.test(type)?'utf-16be':/charset\s*=\s*utf-16(?:le)?/i.test(type)?'utf-16le':'utf-8'
+ return new TextDecoder(encoding).decode(bytes)
 }
 function samePublisher(link,feed){
  try{const a=new URL(link),b=new URL(feed);return a.protocol==='https:'&&a.hostname===b.hostname&&!a.username&&!a.password&&a.port===b.port}catch{return false}
@@ -70,7 +105,7 @@ export async function refresh(config,prior={},now=Date.now(),limit=15,request=fe
    }
    if(!res.ok){await res.body?.cancel();throw Error('http')}
    const body=await limited(res)
-   let fresh=parse(body,now)
+   let fresh=parse(body,now,config)
    if(config.linkOnly){
     fresh=fresh.filter(t=>samePublisher(t.link,config.url)).map(({title,link,date})=>({title,link,date,image:null}))
     if(!fresh.length)throw Error('no_fresh_entries')

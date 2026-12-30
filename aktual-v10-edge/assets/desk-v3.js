@@ -39,6 +39,8 @@
    }
   }
   if(promo)local.before(promo)
+  const cityNav=document.querySelector('[data-am-city-nav]')
+  if(cityNav)local.after(cityNav)
   async function forecast(){
    const out=local.querySelector('.am-temperatures')
    try{
