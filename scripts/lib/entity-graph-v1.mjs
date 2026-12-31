@@ -18,7 +18,7 @@
  *  - `@id` adrese su apsolutne i iste na svakoj stranici, pa se graf spaja
  *    bez obzira na to s koje je domene stranica otvorena;
  *  - nema izmišljenih podataka: sve što piše dolazi iz javnog korporativnog
- *    profila opisanog na /pojasnjenje-gnk-asg-i-gnk-dinamo-ltd/.
+ *    profila opisanog na /usa/.
  *
  * Test: tests/test-network-entity-v1.mjs.
  */
@@ -28,7 +28,7 @@ export const ORG_ASG = `${SITE}/#gnk-asg`;
 export const ORG_DINAMO = `${SITE}/#gnk-dinamo-ltd`;
 export const ORG_AKTUAL = `${SITE}/gnk-aktual/#aktual-media`;
 export const PERSON = `${SITE}/#nermin-sefic`;
-export const EXPLAINER = `${SITE}/pojasnjenje-gnk-asg-i-gnk-dinamo-ltd/`;
+export const EXPLAINER = `${SITE}/usa/`;
 export const LINKEDIN = 'https://www.linkedin.com/in/nermin-sefic-18573196';
 
 /** Hashtagovi koji stoje na svakoj stranici (vidljivi i u article:tag). */
@@ -56,8 +56,7 @@ const organizationDinamo = () => ({
   /* Zabuna s nogometnim klubom je stvarna; ovdje je jasno razdvojena. */
   disambiguatingDescription:
     'Matično društvo grupe sa sjedištem u Boulderu, Colorado. Nije nogometni klub i ne objavljuje sportski sadržaj.',
-  employee: { '@id': PERSON },
-  subjectOf: { '@type': 'WebPage', url: EXPLAINER, name: 'Pojašnjenje: GNK ASG d.o.o. i GNK DINAMO Ltd.' }
+  employee: { '@id': PERSON }
 });
 
 const organizationAktual = (networkUrls = []) => ({
