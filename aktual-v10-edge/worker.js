@@ -12,6 +12,8 @@ import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
 import {ownedFreshResponse} from './owned-fresh.mjs'
+import {recentOwnLinks} from './recent-own-links.mjs'
+import {cityResponse} from './city-owned.mjs'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 async function countryLive(u,env){
@@ -79,6 +81,7 @@ async function serve(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
   if(path==='/aktual'){u.pathname=root;return Response.redirect(u.href,308)}
   const p=path.slice(root.length), q=u.searchParams
+  if((p===''&&q.get('city')==='banja-luka')||p==='api/rss/city/banja-luka'){const rss=p!=='',valid=rss?[...q].length===0:[...q].length===1;if(!valid)return new Response(null,{status:400});let rows;try{rows=await press().list()}catch{rows=null}return cityResponse(rows,{rss})}
   if(p==='desk-v3.css'||p==='desk-v3.js')return asset('/'+p,p.endsWith('css')?'text/css':'application/javascript')
   if(p==='api/vrijeme')return Object.hasOwn(capitals,q.get('country'))?forecast(q.get('country')):json({error:'Unknown edition'},404)
   if(/^(vijesti|komentari|analize|intervjui|kolumne|priopcenja)\/[a-z0-9-]+-[a-f0-9]{12}\/en\/$/.test(p)){
@@ -261,6 +264,8 @@ async function serve(request,env){
       if(enabled)el.append('<link rel="stylesheet" href="/aktual/desk-v3.css"><script defer src="/aktual/desk-v3.js" data-country="'+local+'" data-zone="'+tz+'" data-city="'+city.replaceAll('"','&quot;')+'"></script>',{html:true})
     }}).on('body',{element(el){
       if(promotionalNotice)el.append(promotionalNotice,{html:true})
+      if(!p&&key===root&&!u.search){const recent=recentOwnLinks(rows);if(recent)el.append(recent,{html:true})}
+      if((!p&&[...q].length===0)||(key===root+'?country=bih'&&q.getAll('country').length===1&&[...q].every(([k])=>k==='country'||k==='lang')&&q.getAll('lang').length<=1))el.append('<nav aria-label="Lokalne vijesti"><a href="/aktual/?city=banja-luka">Banja Luka</a> · <a href="/aktual/api/rss/city/banja-luka">RSS Banja Luka</a></nav>',{html:true})
       if(enabled)el.append(rail(desk),{html:true})
       if(!p)el.append('<nav aria-label="RSS po zemljama" style="text-align:center;padding:12px"><a href="/gnk-aktual/novosti/rss-izvori/">RSS vijesti po zemljama</a>　·　<a href="https://aktual-media.pages.dev/aktual/izvori/">Aktual Media · izvori po državama</a>　·　<a href="/aktual/izvori-uzivo/">Izvori uživo</a></nav>',{html:true})
       if(!p||['gnk-asg','nermin-sefic','gnk-dinamo','radioaktual'].includes(p))el.append('<nav aria-label="Arhiva i fotografije" style="background:#101217;color:#ff9ba4;padding:24px 12px 94px;text-align:center;font:600 16px system-ui"><a href="/aktual/arhiva/">Arhiva Aktual Media</a>　·　<a href="/aktual/nermin-sefic-fotografije/">Nermin Sefić u slikama</a></nav>',{html:true})
