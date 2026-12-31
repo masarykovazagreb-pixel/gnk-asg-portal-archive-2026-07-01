@@ -3,7 +3,8 @@ const reviewed=new Set([
 '/aktual/vijesti/banja-luka-irbrs-raspisala-javni-konkurs-za-direktora-interne-revizije-338c1c0159c3/',
 '/aktual/vijesti/banja-luka-objavila-praznicno-radno-vrijeme-trgovine-2-januara-gradska-u-5472472563dd/',
 '/aktual/vijesti/banja-luka-dvije-novogodisnje-obustave-saobracaja-u-centru-31-decembra-i-72cc70369ff7/',
-'/aktual/vijesti/banja-luka-radovi-na-lausu-do-18-sati-dio-ulice-filipa-kljajica-bez-stru-c5592c80f8fd/'
+'/aktual/vijesti/banja-luka-radovi-na-lausu-do-18-sati-dio-ulice-filipa-kljajica-bez-stru-c5592c80f8fd/',
+'/aktual/vijesti/banja-luka-dezurne-zdravstvene-sluzbe-tokom-januarskih-praznika-decfef35f750/'
 ]);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const xml=x=>esc(x).replace(/&#39;/g,'&apos;');
