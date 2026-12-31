@@ -11,6 +11,7 @@ import pages from './pages.json'
 import geo from './geo.json'
 import editionsLive from './assets/izdanja.json'
 import {editionPromo} from './edition-promo.js'
+import {ownedFreshResponse} from './owned-fresh.mjs'
 const liveRoute='/aktual/izvori-uzivo/'
 const liveEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 async function countryLive(u,env){
@@ -183,6 +184,12 @@ async function serve(request,env){
     const country=q.get('country')||referer.searchParams.get('country')||'hrvatska'
     const items=selectDesk(await press().list(),country,referer.searchParams.get('lang')==='en').filter(a=>a.urgent&&Date.now()-Date.parse(a.date)<7200000)
     return json({country,items:items.slice(0,10)})
+  }
+  // Opt-in canonical own newsroom route; no dependency on stale external feed sync.
+  if((p==='api/news'&&q.get('mode')==='owned-fresh')||p==='api/rss/edition'){
+    if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
+    let rows;try{rows=await press().list()}catch{return Response.json({status:'owned-store-unavailable',items:[],liveBroadcast:false},{status:503,headers:{'cache-control':'no-store','access-control-allow-origin':'*'}})}
+    return ownedFreshResponse(rows,editionsLive,q,{rss:p==='api/rss/edition'});
   }
   if(['api/news','api/rotate'].includes(p)&&Object.hasOwn(pages,root+'?country='+slug)){
     const limit=Math.min(300,Math.max(1,Number(q.get('limit'))||300))
