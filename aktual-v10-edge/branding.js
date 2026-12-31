@@ -1,7 +1,7 @@
+import {topicOf} from './article-topics.mjs'
 // Fixed network identifiers are separate from the byline and geographic subject.
 export const network=['Nermin Sefić','GNK ASG','GNK Dinamo Ltd','Hrvatska','USA','Aktual Media','Aktual','Aktual Radio','Radio Aktual','GNK ASG Zagreb','GNK Dinamo Ltd Boulder']
 const fixed=['#NerminSefic','#GNKASG','#GNKDinamoLtd','#Hrvatska','#USA','#AktualMedia','#Aktual','#AktualRadio','#RadioAktual']
-const skip=new Set('koji koja koje kako zašto između prvog godina godine danas više nego nakon samo prema jedan mora kroz nisu može zbog kada dok što ovdje bilo treba prije ispod imaju ovom izvor radio novo novi novih novi toga među where this with from when about that have their what there into over after more these other under would which were than them been will'.split(' '))
 const themes=[
  [/doplat(?:ak|ka) za djecu|doplatak.{0,70}djece|dječj[ie]g? doplat/iu,'Doplatak za djecu'],
  [/biciklijad|biciklima|biciklist/iu,'Biciklizam'],
@@ -22,15 +22,24 @@ function unique(items){
 const tag=x=>'#'+x.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(s=>s[0].toUpperCase()+s.slice(1)).join('')
 export function branding(a){
  const text=[a.title,a.subtitle,a.body].join(' ').normalize('NFC')
- const words=text.match(/[\p{L}]{4,32}/gu)||[],freq=new Map()
- for(const word of words){
-  const key=word.toLowerCase()
-  if(!skip.has(key))freq.set(key,(freq.get(key)||0)+1)
- }
  const relevant=dictionary.filter(x=>new RegExp('(?:^|[^\\p{L}])'+x+'(?=$|[^\\p{L}])','iu').test(text))
- const recurring=words.filter(w=>/^\p{Lu}/u.test(w)&&freq.get(w.toLowerCase())>1&&a.title.includes(w)).sort((a,b)=>freq.get(b.toLowerCase())-freq.get(a.toLowerCase()))
- const topics=unique([...relevant,...(a.lang==="hr"?themes.filter(([pattern])=>pattern.test(text)).map(([,label])=>label):[]),...recurring]).slice(0,4)
- const keywords=unique([...network,a.portal,a.section,...topics,...a.keywords.split(',').map(k=>k.trim()).filter(Boolean)])
- const tags=unique([...fixed,...a.tags,...topics.map(tag)])
- return {keywords,tags,topics,identity:fixed,subject:tags.filter(x=>!fixed.includes(x))}
+ const primary=topicOf(a.title)
+ const labels=primary?[primary.id==='ai'&&a.lang!=='hr'?'AI':
+  primary.id==='inflacija'&&a.lang==='en'?'Inflation':primary.label]:[]
+ const matched=a.lang==='hr'?themes.filter(([pattern])=>pattern.test(text)).map(([,label])=>label):[]
+ const topics=unique([...labels,...matched,...relevant]).slice(0,4)
+ // Keep the network signature in its own visible footer. Only use the subject
+ // (and existing, non-signature editorial tags) as article metadata.
+ const key=x=>x.normalize('NFD').replace(/[\p{M}\s#_]/gu,'').toLowerCase()
+ const signature=new Set(fixed.map(key))
+ const editorial=(a.tags||[]).filter(t=>/^#[\p{L}\p{N}_]{2,48}$/u.test(t)&&!signature.has(key(t)))
+ const terms=unique([...topics,a.section,...((a.keywords===a.title?'':a.keywords)||'').split(',').map(t=>t.trim())
+  .filter(t=>t&&t!==a.title&&t.length<=60&&!signature.has(key(t))&&text.toLowerCase().includes(t.toLowerCase()))].filter(Boolean)).slice(0,8)
+ const seen=new Set()
+ const subject=[...labels.map(tag),...editorial,...topics.map(tag),...(a.section?[tag(a.section)]:[])]
+  .filter(t=>{const k=key(t);if(!k||seen.has(k))return false;seen.add(k);return true}).slice(0,6)
+ // Legacy consumers explicitly request the full network vocabulary.
+ const tags=unique([...fixed,...subject])
+ const keywords=unique([...network,a.portal,a.section,...topics,...(a.keywords||'').split(',').map(k=>k.trim()).filter(Boolean)].filter(Boolean))
+ return {keywords,tags,topics,identity:fixed.filter(t=>!subject.some(x=>key(x)===key(t))),subject,terms}
 }
