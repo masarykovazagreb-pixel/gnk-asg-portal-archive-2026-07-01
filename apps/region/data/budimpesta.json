@@ -4,23 +4,17 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-31T23:01:17.229Z",
+  "updatedAt": "2026-12-31T23:30:36.452Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 50,
       "corrupt": 0,
-      "errors": [
-        "https://telex.hu/rss: HTTP 403",
-        "https://telex.hu/rss/belfold: HTTP 403",
-        "https://telex.hu/rss/kulfold: HTTP 403",
-        "https://telex.hu/rss/gazdasag: HTTP 403",
-        "https://telex.hu/rss/sport: HTTP 403"
-      ],
-      "checkedAt": "2026-12-31T23:01:09.044Z"
+      "errors": [],
+      "checkedAt": "2026-12-31T23:30:33.028Z"
     },
     {
       "id": "444",
@@ -30,7 +24,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:01:09.262Z"
+      "checkedAt": "2026-12-31T23:30:33.067Z"
     },
     {
       "id": "hvg",
@@ -40,7 +34,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:01:09.615Z"
+      "checkedAt": "2026-12-31T23:30:33.109Z"
     },
     {
       "id": "portfolio",
@@ -50,7 +44,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:01:10.303Z"
+      "checkedAt": "2026-12-31T23:30:33.680Z"
     },
     {
       "id": "index",
@@ -62,7 +56,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-31T23:01:12.076Z"
+      "checkedAt": "2026-12-31T23:30:35.361Z"
     },
     {
       "id": "24hu",
@@ -72,7 +66,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:01:12.315Z"
+      "checkedAt": "2026-12-31T23:30:35.378Z"
     },
     {
       "id": "mandiner",
@@ -84,10 +78,44 @@
       "errors": [
         "https://mandiner.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-31T23:01:17.228Z"
+      "checkedAt": "2026-12-31T23:30:36.451Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-31-telex-baka-andras-magyarorszag-nem-a-valasztasok-28e27a",
+      "title": "Baka András: Magyarország nem a választások győzteseié",
+      "summary": "„Míg 2026 a változás éve volt, 2027 az építkezés és az egymásra találás esztendeje legyen” – mondta újévi köszöntőjében a köztársasági elnök.",
+      "date": "2026-12-31T23:19:17.000Z",
+      "url": "https://telex.hu/belfold/2027/01/01/koztarsasagi-elnok-baka-andras-ujevi-beszed-koszonto",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Belföld"
+      ],
+      "author": "Bakró-Nagy Ferenc",
+      "theme": "politika",
+      "image": "https://assets.telex.hu/images/20270101/1798758264-temp-820e9u66jlfm6clbfkf_cimlap-normal.jpg",
+      "imageAlt": "Baka András: Magyarország nem a választások győzteseié",
+      "addedAt": "2026-12-31T23:30:33.028Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-31-telex-a-gonyui-gyilkossag-gyanusitottjanak-3f0142",
+      "title": "A gönyűi gyilkosság gyanúsítottjának holttestét találhatták meg",
+      "summary": "A személyleírása és ruházata, valamint az abban lévő tárgyak utalnak erre.",
+      "date": "2026-12-31T22:50:43.000Z",
+      "url": "https://telex.hu/belfold/2026/12/31/gyor-emberoles-elkoveto",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Belföld"
+      ],
+      "author": "Bakró-Nagy Ferenc",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "A gönyűi gyilkosság gyanúsítottjának holttestét találhatták meg",
+      "addedAt": "2026-12-31T23:30:33.029Z"
+    },
     {
       "slug": "budimpesta-2026-12-31-portfolio-igy-bucsuzott-a-wall-street-2026-tol-1941-addeff",
       "title": "Így búcsúzott a Wall Street 2026-tól - 1941 óta nem csinált ilyet az S&P 500",
