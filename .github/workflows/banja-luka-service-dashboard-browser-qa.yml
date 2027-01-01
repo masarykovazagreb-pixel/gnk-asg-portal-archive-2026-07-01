@@ -1,0 +1,78 @@
+name: Banja Luka central English link exact browser QA
+on:
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    paths:
+      - '.github/workflows/banja-luka-service-dashboard-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.event.pull_request.head.ref == 'qa/banja-luka-service-dashboard-browser-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '03f1c02ca6462257269f84bc0151b02821b1508e'
+          persist-credentials: false
+      - name: Verify base and reconstruct exact candidate in runner only
+        run: |
+          test "$(git rev-parse HEAD)" = '03f1c02ca6462257269f84bc0151b02821b1508e'
+          test "$(git hash-object aktual-v10-edge/worker.js)" = '4febb981d3e04b1c73fa31535858a9c2fd90970b'
+          test "$(git hash-object aktual-v10-edge/display.js)" = '304c70b7f5076c7fd24935382e163689c784549b'
+          test "$(git hash-object aktual-v10-edge/assets/desk-v3.js)" = '9303dfde1512ffb37c90cc82da0cf6c2acde2d12'
+          cp aktual-v10-edge/worker.js aktual-v10-edge/.qa-worker-base.js
+          printf '%s' 'LS0tIGEvYWt0dWFsLXYxMC1lZGdlL3dvcmtlci5qcworKysgYi9ha3R1YWwtdjEwLWVkZ2Uvd29ya2VyLmpzCkBAIC0yNjUsNyArMjY1LDcgQEAKICAgICB9fSkub24oJ2JvZHknLHtlbGVtZW50KGVsKXsKICAgICAgIGlmKHByb21vdGlvbmFsTm90aWNlKWVsLmFwcGVuZChwcm9tb3Rpb25hbE5vdGljZSx7aHRtbDp0cnVlfSkKICAgICAgIGlmKCFwJiZrZXk9PT1yb290JiYhdS5zZWFyY2gpe2NvbnN0IHJlY2VudD1yZWNlbnRPd25MaW5rcyhyb3dzKTtpZihyZWNlbnQpZWwuYXBwZW5kKHJlY2VudCx7aHRtbDp0cnVlfSl9Ci0gICAgICBpZigoIXAmJlsuLi5xXS5sZW5ndGg9PT0wKXx8KGtleT09PXJvb3QrJz9jb3VudHJ5PWJpaCcmJnEuZ2V0QWxsKCdjb3VudHJ5JykubGVuZ3RoPT09MSYmWy4uLnFdLmV2ZXJ5KChba10pPT5rPT09J2NvdW50cnknfHxrPT09J2xhbmcnKSYmcS5nZXRBbGwoJ2xhbmcnKS5sZW5ndGg8PTEpKWVsLmFwcGVuZCgnPG5hdiBhcmlhLWxhYmVsPSJMb2thbG5lIHZpamVzdGkiIHN0eWxlPSJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7Z2FwOi41cmVtO2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3BhZGRpbmc6LjVyZW0gMXJlbSI+PGEgc3R5bGU9ImRpc3BsYXk6aW5saW5lLWZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7bWluLWhlaWdodDo0NHB4O2JveC1zaXppbmc6Ym9yZGVyLWJveDtwYWRkaW5nOi4zNXJlbSAuN3JlbTttYXgtd2lkdGg6MTAwJTtvdmVyZmxvdy13cmFwOmFueXdoZXJlO2JvcmRlcjoxcHggc29saWQgIzcxODA5NTtib3JkZXItcmFkaXVzOi4zNXJlbSIgaHJlZj0iL2FrdHVhbC8/Y2l0eT1iYW5qYS1sdWthIj5CYW5qYSBMdWthPC9hPjxhIHN0eWxlPSJkaXNwbGF5OmlubGluZS1mbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO21pbi1oZWlnaHQ6NDRweDtib3gtc2l6aW5nOmJvcmRlci1ib3g7cGFkZGluZzouMzVyZW0gLjdyZW07bWF4LXdpZHRoOjEwMCU7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZTtib3JkZXI6MXB4IHNvbGlkICM3MTgwOTU7Ym9yZGVyLXJhZGl1czouMzVyZW0iIGhyZWY9Ii9ha3R1YWwvYXBpL3Jzcy9jaXR5L2JhbmphLWx1a2EiPlJTUyBCYW5qYSBMdWthPC9hPjwvbmF2Picse2h0bWw6dHJ1ZX0pCisgICAgICBpZigoIXAmJlsuLi5xXS5sZW5ndGg9PT0wKXx8KGtleT09PXJvb3QrJz9jb3VudHJ5PWJpaCcmJnEuZ2V0QWxsKCdjb3VudHJ5JykubGVuZ3RoPT09MSYmWy4uLnFdLmV2ZXJ5KChba10pPT5rPT09J2NvdW50cnknfHxrPT09J2xhbmcnKSYmcS5nZXRBbGwoJ2xhbmcnKS5sZW5ndGg8PTEpKWVsLmFwcGVuZCgnPG5hdiBhcmlhLWxhYmVsPSJMb2thbG5lIHZpamVzdGkiIHN0eWxlPSJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7Z2FwOi41cmVtO2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3BhZGRpbmc6LjVyZW0gMXJlbSI+PGEgc3R5bGU9ImRpc3BsYXk6aW5saW5lLWZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7bWluLWhlaWdodDo0NHB4O2JveC1zaXppbmc6Ym9yZGVyLWJveDtwYWRkaW5nOi4zNXJlbSAuN3JlbTttYXgtd2lkdGg6MTAwJTtvdmVyZmxvdy13cmFwOmFueXdoZXJlO2JvcmRlcjoxcHggc29saWQgIzcxODA5NTtib3JkZXItcmFkaXVzOi4zNXJlbSIgaHJlZj0iL2FrdHVhbC8/Y2l0eT1iYW5qYS1sdWthIj5CYW5qYSBMdWthPC9hPjxhIHN0eWxlPSJkaXNwbGF5OmlubGluZS1mbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO21pbi1oZWlnaHQ6NDRweDtib3gtc2l6aW5nOmJvcmRlci1ib3g7cGFkZGluZzouMzVyZW0gLjdyZW07bWF4LXdpZHRoOjEwMCU7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZTtib3JkZXI6MXB4IHNvbGlkICM3MTgwOTU7Ym9yZGVyLXJhZGl1czouMzVyZW0iIGxhbmc9ImVuIiBocmVmPSIvYWt0dWFsLz9jaXR5PWJhbmphLWx1a2EmYW1wO2xhbmc9ZW4iPkJhbmphIEx1a2EgKEVuZ2xpc2gpPC9hPjxhIHN0eWxlPSJkaXNwbGF5OmlubGluZS1mbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO21pbi1oZWlnaHQ6NDRweDtib3gtc2l6aW5nOmJvcmRlci1ib3g7cGFkZGluZzouMzVyZW0gLjdyZW07bWF4LXdpZHRoOjEwMCU7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZTtib3JkZXI6MXB4IHNvbGlkICM3MTgwOTU7Ym9yZGVyLXJhZGl1czouMzVyZW0iIGhyZWY9Ii9ha3R1YWwvYXBpL3Jzcy9jaXR5L2JhbmphLWx1a2EiPlJTUyBCYW5qYSBMdWthPC9hPjwvbmF2Picse2h0bWw6dHJ1ZX0pCiAgICAgICBpZihlbmFibGVkKWVsLmFwcGVuZChyYWlsKGRlc2spLHtodG1sOnRydWV9KQogICAgICAgaWYoIXApZWwuYXBwZW5kKCc8bmF2IGFyaWEtbGFiZWw9IlJTUyBwbyB6ZW1samFtYSIgc3R5bGU9InRleHQtYWxpZ246Y2VudGVyO3BhZGRpbmc6MTJweCI+PGEgaHJlZj0iL2duay1ha3R1YWwvbm92b3N0aS9yc3MtaXp2b3JpLyI+UlNTIHZpamVzdGkgcG8gemVtbGphbWE8L2E+44CAwrfjgIA8YSBocmVmPSJodHRwczovL2FrdHVhbC1tZWRpYS5wYWdlcy5kZXYvYWt0dWFsL2l6dm9yaS8iPkFrdHVhbCBNZWRpYSDCtyBpenZvcmkgcG8gZHLFvmF2YW1hPC9hPuOAgMK344CAPGEgaHJlZj0iL2FrdHVhbC9penZvcmktdXppdm8vIj5JenZvcmkgdcW+aXZvPC9hPjwvbmF2Picse2h0bWw6dHJ1ZX0pCiAgICAgICBpZighcHx8WydnbmstYXNnJywnbmVybWluLXNlZmljJywnZ25rLWRpbmFtbycsJ3JhZGlvYWt0dWFsJ10uaW5jbHVkZXMocCkpZWwuYXBwZW5kKCc8bmF2IGFyaWEtbGFiZWw9IkFyaGl2YSBpIGZvdG9ncmFmaWplIiBzdHlsZT0iYmFja2dyb3VuZDojMTAxMjE3O2NvbG9yOiNmZjliYTQ7cGFkZGluZzoyNHB4IDEycHggOTRweDt0ZXh0LWFsaWduOmNlbnRlcjtmb250OjYwMCAxNnB4IHN5c3RlbS11aSI+PGEgaHJlZj0iL2FrdHVhbC9hcmhpdmEvIj5BcmhpdmEgQWt0dWFsIE1lZGlhPC9hPuOAgMK344CAPGEgaHJlZj0iL2FrdHVhbC9uZXJtaW4tc2VmaWMtZm90b2dyYWZpamUvIj5OZXJtaW4gU2VmacSHIHUgc2xpa2FtYTwvYT48L25hdj4nLHtodG1sOnRydWV9KQo=' | base64 -d > /tmp/worker.patch
+          echo 'dd72dd23c895eb433646602b97a506970c69acc1df64f7b7faf8b600f97daa40  /tmp/worker.patch' | sha256sum -c
+          git apply /tmp/worker.patch
+          test "$(git hash-object aktual-v10-edge/worker.js)" = 'f8498dd73ab269ad2fdbebe0307682f2562b1484'
+          test "$(git diff --name-only)" = 'aktual-v10-edge/worker.js'
+          node --check aktual-v10-edge/worker.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Existing locked dependencies only
+        working-directory: aktual-v10-edge
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Install local Chromium
+        working-directory: aktual-v10-edge
+        run: npx playwright-core install --with-deps chromium
+      - name: Source guard and actual assets in intercepted browser fixtures
+        working-directory: aktual-v10-edge
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import {chromium} from 'playwright-core'
+          import {cityRoute,cityResponse} from './city-owned.mjs'
+          const source=fs.readFileSync('.qa-worker-base.js','utf8'),candidate=fs.readFileSync('worker.js','utf8')
+          const mark='nav aria-label="Lokalne vijesti"'
+          const old=source.split('\n').find(x=>x.includes(mark)),next=candidate.split('\n').find(x=>x.includes(mark))
+          const nav=next.match(/<nav aria-label="Lokalne vijesti".*?<\/nav>/)[0]
+          const extra=nav.match(/<a style="[^"]+" lang="en" href="\/aktual\/\?city=banja-luka&amp;lang=en">Banja Luka \(English\)<\/a>/)[0]
+          assert.equal(candidate.replace(extra,''),source)
+          const render=(line,p,key,query)=>{let buf='';new Function('p','key','q','root','el',line)(p,key,new URLSearchParams(query),'/aktual/',{append:(s,opts)=>{assert.equal(opts.html,true);buf+=s}});return buf}
+          const root='/aktual/',bih=root+'?country=bih'
+          const allowed=[['central',root,''],['BiH',bih,'country=bih'],['BiH EN',bih,'country=bih&lang=en']]
+          for(const [n,k,q] of allowed)assert.equal(render(next,'',k,q).replace(extra,''),render(old,'',k,q))
+          for(const [p,k,q] of [['',root,'radio=1'],['radioaktual',root+'radioaktual',''],['',bih,'country=bih&country=bih'],['',bih,'country=bih&foo=1'],['',bih,'country=bih&lang=en&lang=bs'],['',root+'?country=hrvatska','country=hrvatska'],['',root,'city=banja-luka'],['vijesti',root+'vijesti','']]){assert.equal(render(old,p,k,q),'');assert.equal(render(next,p,k,q),'')}
+          const browser=await chromium.launch({headless:true}),origin='https://city-nav-fixture.invalid',pages=JSON.parse(fs.readFileSync('pages.json','utf8'))
+          try{
+          for(const [name,key,query] of allowed){
+          const raw=fs.readFileSync('assets'+pages[key],'utf8')
+          assert.ok(raw.includes('</body>')&&raw.includes('</head>'))
+          const oldNav=render(old,'',key,query),newNav=render(next,'',key,query)
+          for(const [width,height] of [[320,568],[375,812],[1280,900]])for(const javaScriptEnabled of [true,false]){
+           const c=await browser.newContext({viewport:{width,height},isMobile:width<500,hasTouch:width<500,javaScriptEnabled,serviceWorkers:'block'})
+           let css=0,unexpected=0,mode='before'
+           await c.route('**/*',async r=>{const target=new URL(r.request().url());if(target.origin!==origin){unexpected++;return r.abort()}if(target.pathname==='/aktual/'&&target.searchParams.get('city')==='banja-luka'){const choice=cityRoute(target);assert.ok(choice&&!choice.redirect);const res=cityResponse([],{locale:choice.locale,now:Date.parse('2027-01-01T04:00:00Z')});return r.fulfill({status:res.status,contentType:'text/html;charset=utf-8',body:await res.text()})}if(target.pathname==='/aktual/'&&r.request().resourceType()==='document'){const n=mode==='before'?oldNav:newNav;return r.fulfill({status:200,headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"},body:raw.replace('</head>','<link rel="stylesheet" href="/aktual/desk-v3.css"></head>').replace('</body>',n+'</body>')})}if((target.pathname.startsWith('/aktual/_next/static/')||target.pathname==='/aktual/desk-v3.css')&&target.pathname.endsWith('.css')&&!target.pathname.includes('..')){const p='assets'+target.pathname.slice('/aktual'.length);if(fs.existsSync(p)){css++;return r.fulfill({status:200,contentType:'text/css',body:fs.readFileSync(p,'utf8')})}}return r.abort()})
+           const p=await c.newPage(),read=()=>p.evaluate(()=>{let n=document.querySelector('nav[aria-label="Lokalne vijesti"]'),a=[...n.querySelectorAll('a')];return {heights:a.map(e=>e.getBoundingClientRect().height),fits:a.every(e=>{let b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1}),scroll:document.documentElement.scrollWidth,hrefs:a.map(e=>e.getAttribute('href')),canon:document.querySelector('link[rel=canonical]')?.getAttribute('href')||null}})
+           await p.goto(origin+root+(query?'?'+query:''),{waitUntil:'networkidle'});let before=await read();mode='after';await p.reload({waitUntil:'networkidle'});let after=await read()
+           assert.ok(css>0);assert.deepEqual(after.hrefs,['/aktual/?city=banja-luka','/aktual/?city=banja-luka&lang=en','/aktual/api/rss/city/banja-luka']);assert.ok(after.heights.every(x=>x>=44));assert.ok(after.fits);assert.ok(after.scroll<=Math.max(width,before.scroll));assert.equal(after.canon,before.canon)
+           const n=p.locator('nav[aria-label="Lokalne vijesti"]');await n.getByRole('link',{name:'Banja Luka',exact:true}).focus();await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement?.textContent),'Banja Luka (English)');assert.equal(await p.evaluate(()=>document.activeElement?.matches(':focus-visible')),true);await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement?.textContent),'RSS Banja Luka');await n.getByRole('link',{name:'Banja Luka (English)',exact:true}).click();assert.equal(p.url(),origin+'/aktual/?city=banja-luka&lang=en');assert.equal(await p.locator('html').getAttribute('lang'),'en');assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://gnk-asg.hr/aktual/?city=banja-luka&lang=en');assert.equal(unexpected,0)
+           console.log('PASS',name,width+'x'+height,'JS='+javaScriptEnabled,'old',before.heights,'new',after.heights,'canonical unchanged, EN destination canonical confirmed, keyboard, no increased overflow, source CSS, no external traffic');await c.close()
+          }
+          }
+          }finally{await browser.close()}
+          JS
