@@ -4,17 +4,20 @@
   "lang": "ro",
   "city": "Bukurešt",
   "country": "Rumunjska",
-  "updatedAt": "2027-01-01T12:55:46.800Z",
+  "updatedAt": "2027-01-01T18:15:58.726Z",
   "sources": [
     {
       "id": "agerpres",
       "name": "Agerpres",
       "url": "https://www.agerpres.ro/rss",
-      "ok": true,
-      "fetched": 20,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2027-01-01T12:55:40.398Z"
+      "errors": [
+        "https://www.agerpres.ro/rss: This operation was aborted",
+        "https://www.agerpres.ro/rss/: This operation was aborted"
+      ],
+      "checkedAt": "2027-01-01T18:15:53.176Z"
     },
     {
       "id": "hotnews",
@@ -24,7 +27,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T12:55:40.598Z"
+      "checkedAt": "2027-01-01T18:15:53.215Z"
     },
     {
       "id": "zf",
@@ -34,7 +37,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T12:55:42.258Z"
+      "checkedAt": "2027-01-01T18:15:55.767Z"
     },
     {
       "id": "profit",
@@ -44,17 +47,17 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T12:55:42.581Z"
+      "checkedAt": "2027-01-01T18:15:55.844Z"
     },
     {
       "id": "digi24",
       "name": "Digi24",
       "url": "https://www.digi24.ro/rss",
       "ok": true,
-      "fetched": 172,
+      "fetched": 155,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T12:55:44.844Z"
+      "checkedAt": "2027-01-01T18:15:56.795Z"
     },
     {
       "id": "g4media",
@@ -64,7 +67,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T12:55:46.051Z"
+      "checkedAt": "2027-01-01T18:15:58.451Z"
     },
     {
       "id": "newsro",
@@ -74,10 +77,584 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T12:55:46.798Z"
+      "checkedAt": "2027-01-01T18:15:58.724Z"
     }
   ],
   "items": [
+    {
+      "slug": "bukurest-2027-01-01-g4media-figura-centrala-a-brexitului-politicianul-f36803",
+      "title": "Figură centrală a Brexitului, politicianul britanic Nigel Farage s-ar fi căsătorit cu partenera sa în noaptea de Revelion, organizând o ceremonie surpriză",
+      "summary": "Cunoscut în special ca una dintre figurile centrale ale Brexitului, liderul formaţiunii Reform UK, Nigel Farage, s-a căsătorit cu partenera într-o ceremonie secretă care ar fi avut loc în noaptea de Revelion, relatează dpa. Farage, 62 de ani, s-a căsătorit cu partenera sa Laure Ferrari, de 47 de ani, pe o proprietate din Essex, în […] © G4Media.ro .",
+      "date": "2027-01-01T18:15:01.000Z",
+      "url": "https://www.g4media.ro/figura-centrala-a-brexitului-politicianul-britanic-nigel-farage-s-ar-fi-casatorit-cu-partenera-sa-in-noaptea-de-revelion-organizand-o-ceremonie-surpriza.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "casatorie Nigel Farage",
+        "Laure Ferrari",
+        "nigel farage"
+      ],
+      "author": "Laura Nițulescu",
+      "theme": "drustvo",
+      "image": "https://www.g4media.ro/wp-content/uploads/2027/01/Nigel-Farage-si-partenera-lui.jpg",
+      "imageAlt": "Figură centrală a Brexitului, politicianul britanic Nigel Farage s-ar fi căsătorit cu partenera sa în noaptea de Revelion, organizând o ceremonie surpriză",
+      "addedAt": "2027-01-01T18:15:58.451Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-hotnews-la-doar-sase-luni-de-la-deschidere-d0ce6d",
+      "title": "La doar șase luni de la deschidere, magazinul din București al unui cunoscut om de afaceri s-a închis chiar de pe 1 ianuarie",
+      "summary": "Magazinul „Dor de gusturi românești”, dezvoltat și promovat de omul de afaceri Călin Donca, s-a închis în prima zi a anului. Lansat pe șoseaua Nicolae Titulescu, magazinul a afișat un anunț prin care informează clienții că se va închide începând cu 1 ianuarie 2027, scrie site-ul Economedia. Până la identificarea unor noi locații, comenzile pot …",
+      "date": "2027-01-01T18:14:39.000Z",
+      "url": "https://hotnews.ro/la-doar-sase-luni-de-la-deschidere-magazinul-unui-cunoscut-om-de-afaceri-s-a-inchis-chiar-de-pe-1-ianuarie-2447244",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Dan Duca",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "La doar șase luni de la deschidere, magazinul din București al unui cunoscut om de afaceri s-a închis chiar de pe 1 ianuarie",
+      "addedAt": "2027-01-01T18:15:53.215Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-newsro-20-de-ani-de-ue-kelemen-hunor-spune-ca-9e6780",
+      "title": "20 DE ANI DE UE - Kelemen Hunor spune că maghiarii din Transilvania şi UDMR au jucat un rol semnificativ în procesul aderării României la UE: Ştiam că viitorul maghiarilor poate…",
+      "summary": "Preşedintele UDMR, Kelemen Hunor, afirmă că maghiarii din Transilvania şi UDMR au jucat un rol semnificativ în procesul aderării la UE. ”Ştiam că viitorul maghiarilor poate fi imaginat într-o Europă în care drepturile noastre sunt respectate”, precizează liderul UDMR.",
+      "date": "2027-01-01T18:04:07.000Z",
+      "url": "https://www.news.ro/politic-intern/20-ani-ue-kelemen-hunor-spune-maghiarii-transilvania-udmr-au-jucat-rol-semnificativ-procesul-aderarii-romaniei-ue-stiam-viitorul-maghiarilor-imaginat-intr-europa-drepturile-respectate-1922400401072027012023110227",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "20 DE ANI DE UE - Kelemen Hunor spune că maghiarii din Transilvania şi UDMR au jucat un rol semnificativ în procesul aderării României la UE: Ştiam că viitorul maghiarilor poate fi",
+      "addedAt": "2027-01-01T18:15:58.724Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-g4media-sefa-opozitiei-din-venezuela-apel-la-32e111",
+      "title": "Şefa opoziţiei din Venezuela, apel la manifestaţii pentru organizarea alegerilor în 2027/ În prezent țara e guvernată de Delcy Rodriguez, fosta vicepreşedintă a lui Nicolas Maduro",
+      "summary": "Lidera opoziţiei din Venezuela Maria Corina Machado, laureata premiului Nobel pentru pace din 2025, a lansat vineri un apel la participarea la manifestaţii pentru organizarea de alegeri în 2027 în ţara guvernată de Delcy Rodriguez, fosta vicepreşedintă a lui Nicolas Maduro, capturat de armata americană în urma unei operaţiuni militare din urmă cu un an, […] © G4Media.ro .",
+      "date": "2027-01-01T18:03:58.000Z",
+      "url": "https://www.g4media.ro/sefa-opozitiei-din-venezuela-apel-la-manifestatii-pentru-organizarea-alegerilor-in-2027-in-prezent-tara-e-guvernata-de-delcy-rodriguez-fosta-vicepresedinta-a-lui-nicolas-maduro.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "alegeri generale venezuela",
+        "alegeri venezuela",
+        "Delcy Rodriguez"
+      ],
+      "author": "Redacția",
+      "theme": "politika",
+      "image": "https://www.g4media.ro/wp-content/uploads/2027/01/Corina-Machado-opozitie-Venezuela.jpg",
+      "imageAlt": "Şefa opoziţiei din Venezuela, apel la manifestaţii pentru organizarea alegerilor în 2027/ În prezent țara e guvernată de Delcy Rodriguez, fosta vicepreşedintă a lui Nicolas Maduro",
+      "addedAt": "2027-01-01T18:15:58.451Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-newsro-mures-explozie-urmata-de-incendiu-la-o-casa-3b020a",
+      "title": "Mureş: Explozie, urmată de incendiu, la o casă din Reghin/ Un bărbat, transportat la spital cu arsuri pe faţă",
+      "summary": "O explozie s-a produs, vineri seară, la o casă din municipiul Reghin, judeţul Mureş, deflagraţia fiind urmată de un incendiu. Un bărbat de 51 de ani a fost transportat la spital cu arsuri pe faţă. Pompierii au constatat că explozia a fost cauzată de scurgeri de gaz de la o butelie.",
+      "date": "2027-01-01T18:00:01.000Z",
+      "url": "https://www.news.ro/eveniment/mures-explozie-urmata-de-incendiu-la-o-casa-din-reghin-un-barbat-transportat-la-spital-cu-arsuri-pe-fata-1922400001012027012023110186",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Mureş: Explozie, urmată de incendiu, la o casă din Reghin/ Un bărbat, transportat la spital cu arsuri pe faţă",
+      "addedAt": "2027-01-01T18:15:58.724Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-newsro-lituania-a-preluat-presedintia-consiliului-1ab1fb",
+      "title": "Lituania a preluat preşedinţia Consiliului UE, având printre priorităţi apărarea Europei, sprijinul pentru Ucraina şi extinderea Uniunii Europene. Ce aşteptări au Kievul şi…",
+      "summary": "Lituania, una dintre ţările europene care susţin cel mai ferm Ucraina şi pledează pentru o politică dură faţă de Rusia, a preluat, vineri, 1 ianuarie, de la Irlanda, preşedinţia rotativă a Consiliului Uniunii Europene pentru următoarele şase luni. Consolidarea apărării europene, o atenţie sporită acordată ţărilor de pe flancul estic şi accelerarea procesului de aderare a Ucrainei şi Republicii Moldova se numără printre priorităţile mandatului lituanian. Autorităţile de la Chişinău şi-au propus, de altfel, să închidă provizoriu zece capitole de negociere până la sfârşitul lunii iunie.",
+      "date": "2027-01-01T17:57:45.000Z",
+      "url": "https://www.news.ro/externe/lituania-preluat-presedintia-consiliului-ue-avand-printre-prioritati-apararea-europei-sprijinul-ucraina-extinderea-uniunii-europene-asteptari-au-kievul-chisinaul-mesajul-transmis-romaniei-bulgariei-1922405701452027011923110004",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Lituania a preluat preşedinţia Consiliului UE, având printre priorităţi apărarea Europei, sprijinul pentru Ucraina şi extinderea Uniunii Europene. Ce aşteptări au Kievul şi Chişină",
+      "addedAt": "2027-01-01T18:15:58.725Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-newsro-20-de-ani-de-ue-ministrul-dezvoltarii-0e8799",
+      "title": "20 DE ANI DE UE - Ministrul Dezvoltării: Complementaritatea dintre fondurile europene şi programele naţionale de investiţii este esenţială pentru reducerea decalajelor de…",
+      "summary": "Ministrul Dezvoltării, Alexandru Stoica, declară, la 20 de ani de la aderarea României la Uniunea Europeană, că complementaritatea dintre fondurile europene şi programele naţionale de investiţii este esenţială pentru reducerea decalajelor de dezvoltare dintre regiunile României, dintre mediul urban şi cel rural. ”Avem responsabilitatea de a consolida capacitatea administrativă şi financiară a autorităţilor locale, astfel încât fiecare comunitate, indiferent de dimensiunea sa sau de poziţionarea geografică, să poată valorifica oportunităţile de finanţare oferite de Uniunea Europeană”, mai spune ministrul.",
+      "date": "2027-01-01T17:51:31.000Z",
+      "url": "https://www.news.ro/politic-intern/20-ani-ue-ministrul-dezvoltarii-complementaritatea-dintre-fondurile-europene-programele-nationale-investitii-esentiala-reducerea-decalajelor-dezvoltare-dintre-regiunile-romaniei-dintre-mediul-urban-1922405101312027011923110165",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "20 DE ANI DE UE - Ministrul Dezvoltării: Complementaritatea dintre fondurile europene şi programele naţionale de investiţii este esenţială pentru reducerea decalajelor de dezvoltar",
+      "addedAt": "2027-01-01T18:15:58.725Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-hotnews-esec-la-curtea-suprema-pentru-guvernatorul-65d7e0",
+      "title": "Eșec la Curtea Supremă pentru guvernatorul Californiei. Nu va putea comuta condamnările la moarte",
+      "summary": "Curtea Supremă a Californiei a respins joi cererea guvernatorului Gavin Newsom de a comuta toate pedepsele de condamnare la moarte pronunțate în acest stat american, potrivit unei scrisori care i-a fost adresată de președinta instanței și consultată de agenția France Presse. În noiembrie, Gavin Newsom a anunțat că va comuta toate pedepsele de condamnare la …",
+      "date": "2027-01-01T17:46:26.000Z",
+      "url": "https://hotnews.ro/esec-la-curtea-suprema-pentru-guvernatorul-californiei-nu-va-putea-comuta-condamnarile-la-moarte-2447238",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Viorela Marin",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Eșec la Curtea Supremă pentru guvernatorul Californiei. Nu va putea comuta condamnările la moarte",
+      "addedAt": "2027-01-01T18:15:53.215Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-digi24-val-de-gripa-in-romania-pediatru-copiii-sub-9e5d60",
+      "title": "Val de gripă în România. Pediatru: „Copiii sub 5 ani sunt cei mai expuși complicațiilor severe”. Cum trebuie să procedeze părinții",
+      "summary": "Gripa continuă să se răspândească în România, iar numărul cazurilor grave și al deceselor este în creștere. Până acum, 25 de persoane au murit din cauza bolii, în timp ce și infectările cu COVID-19 sunt tot mai numeroase. Medicul pediatru Mihai Craiu atrage atenția că cei mai vulnerabili sunt copiii sub 5 ani, în special cei sub 2 ani, care pot dezvolta complicații severe. Specialistul explică de ce vaccinarea rămâne importantă, când este necesară evaluarea medicală și de ce părinții nu trebuie să administreze antibiotice fără recomandarea medicului.",
+      "date": "2027-01-01T17:44:46.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/sanatate/val-de-gripa-in-romania-pediatru-copiii-sub-5-ani-sunt-cei-mai-expusi-complicatiilor-severe-cum-trebuie-sa-procedeze-parintii-4102619",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA3dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjEl/MkYxMSUyRjExJTJGMTQxMzQyN18xNDEz/NDI3X2dyaXBhLWNvcGlpLUdldHR5SW1h/Z2VzLTYxMjQwOTU2Mi5qcGcmaGFzaD01/NjEzMDY3YjUwNWM5NThlMmVjNWRiZDliMGQwNmM5ZA==.jpg",
+      "imageAlt": "Val de gripă în România. Pediatru: „Copiii sub 5 ani sunt cei mai expuși complicațiilor severe”. Cum trebuie să procedeze părinții",
+      "addedAt": "2027-01-01T18:15:56.796Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-g4media-comandantii-fortelor-navale-din-ucraina-b2ab73",
+      "title": "Comandanţii forţelor navale din Ucraina,Turcia,România şi Bulgaria, întâlnire pe tema securității la Marea Neagră, pe 7 ianurie",
+      "summary": "O întâlnire de coordonare privind securitatea la Marea Neagră în care vor fi implicaţi comandanţii forţelor navale din Ucraina, Turcia, Bulgaria şi România va avea loc la Istanbul pe 7 ianuarie, a declarat purtătorul de cuvânt al Ministerului turc al Apărării, contraamiralul Zeki Akturk într-un briefing săptămânal, relatează Agerpres, citând agenţia naţională bulgară de ştiri […] © G4Media.ro .",
+      "date": "2027-01-01T17:39:13.000Z",
+      "url": "https://www.g4media.ro/comandantii-fortelor-navale-din-ucrainaturciaromania-si-bulgaria-intalnire-pe-tema-securitatii-la-marea-neagra-pe-7-ianurie.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "marea neagră",
+        "securitate marea neagra"
+      ],
+      "author": "Redacția",
+      "theme": "sigurnost",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/08/dreamstime_xxl_112384286.jpg",
+      "imageAlt": "Comandanţii forţelor navale din Ucraina,Turcia,România şi Bulgaria, întâlnire pe tema securității la Marea Neagră, pe 7 ianurie",
+      "addedAt": "2027-01-01T18:15:58.451Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-zf-fratii-paval-de-la-dedeman-au-castigat-la-23d4ff",
+      "title": "Fraţii Pavăl de la Dedeman au câştigat la bursă 140 mil. euro în doar un an. O singură acţiune a adus 85% din sumă. Care este compania şi ce alte acţiuni au în portofoliu",
+      "summary": "",
+      "date": "2027-01-01T17:36:41.000Z",
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/fratii-paval-de-la-dedeman-au-castigat-la-bursa-140-mil-euro-in-doar-un-an-o-singura-actiune-a-adus-85-din-suma-care-este-compania-si-ce-alte-actiuni-au-in-portofoliu-23324333",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Burse - Fonduri mutuale"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22467/23324333/2/adrian-dragos-paval.jpg?width=700",
+      "imageAlt": "Fraţii Pavăl de la Dedeman au câştigat la bursă 140 mil. euro în doar un an. O singură acţiune a adus 85% din sumă. Care este compania şi ce alte acţiuni au în portofoliu",
+      "addedAt": "2027-01-01T18:15:55.767Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-g4media-mamelodi-sundowns-doua-tragedii-in-sase-2e7844",
+      "title": "Mamelodi Sundowns, două tragedii în șase luni: Fotbalistul Arthur Sales a murit după o accidentare gravă la cap suferită la un antrenament",
+      "summary": "Spitalizat din 19 decembrie, în urma unei lovituri puternice la cap suferite în timpul unui antrenament, atacantul brazilian al echipei Mamelodi Sundowns, Arthur Sales, a murit la vârsta de 24 de ani. Clubul său a făcut anunțul vineri, informează L’Equipe. Mamelodi Sundowns a anunțat vineri decesul atacantului său Arthur Sales, la doar 24 de ani. […] © G4Media.ro .",
+      "date": "2027-01-01T17:30:12.000Z",
+      "url": "https://www.g4media.ro/mamelodi-sundowns-doua-tragedii-in-sase-luni-fotbalistul-arthur-sales-a-murit-dupa-o-accidentare-grava-la-cap-suferita-la-un-antrenament.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "Arthur Sales",
+        "Mamelodi Sundowns"
+      ],
+      "author": "Redacția",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2027/01/profimedia-1160902521-scaled.jpg",
+      "imageAlt": "Mamelodi Sundowns, două tragedii în șase luni: Fotbalistul Arthur Sales a murit după o accidentare gravă la cap suferită la un antrenament",
+      "addedAt": "2027-01-01T18:15:58.452Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-hotnews-interviu-pentru-tari-precum-romania-care-nu-884a52",
+      "title": "INTERVIU. „Pentru țări precum România, care nu sunt superputeri, solidaritatea și sprijinul reciproc vor fi singurele mijloace de supraviețuire”, spune un scriitor francez de…",
+      "summary": "Olivier Norek a petrecut 17 ani în poliția franceză, perioadă care l-a făcut să spună că „a ajuns să nu mai aibă încredere în nimeni”. Azi este un scriitor de succes de romane polițiste, inspirate din experiența sa sau din evenimente istorice. Într-un interviu pentru publicul HotNews, scriitorul abordează subiecte precum experiența sa de polițist, …",
+      "date": "2027-01-01T17:30:09.000Z",
+      "url": "https://hotnews.ro/interviu-pentru-tari-precum-romania-care-nu-sunt-superputeri-solidaritatea-si-sprijinul-reciproc-vor-fi-singurele-mijloace-de-supravietuire-spune-un-scriitor-francez-de-succes-2447174",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Life",
+        "hnpremium",
+        "Olivier Norek"
+      ],
+      "author": "Gabriel Bejan",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "INTERVIU. „Pentru țări precum România, care nu sunt superputeri, solidaritatea și sprijinul reciproc vor fi singurele mijloace de supraviețuire”, spune un scriitor francez de succe",
+      "addedAt": "2027-01-01T18:15:53.216Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-newsro-statul-new-york-impune-reguli-stricte-de-fecbb2",
+      "title": "Statul New York impune reguli stricte de siguranţă marilor companii de inteligenţă artificială, inclusiv OpenAI, Google şi Anthropic",
+      "summary": "O lege care impune unele dintre cele mai stricte norme de siguranţă în domeniul inteligenţei artificiale din Statele Unite a intrat în vigoare vineri în statul New York, obligând marii dezvoltatori de modele AI să raporteze incidentele critice de securitate în termen de 72 de ore de la descoperirea acestora, transmite CNBC.",
+      "date": "2027-01-01T17:25:00.000Z",
+      "url": "https://www.news.ro/economic/statul-new-york-impune-reguli-stricte-de-siguranta-marilor-companii-de-inteligenta-artificiala-inclusiv-openai-google-si-anthropic-1922402501002027011923109967",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Statul New York impune reguli stricte de siguranţă marilor companii de inteligenţă artificială, inclusiv OpenAI, Google şi Anthropic",
+      "addedAt": "2027-01-01T18:15:58.725Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-digi24-cuba-recunoaste-ca-fabrica-drone-in-1d4bc4",
+      "title": "Cuba recunoaşte că fabrica drone în complexul bombardat de SUA, dar susţine că erau „defensive”",
+      "summary": "Un responsabil militar cubanez a recunoscut vineri că Cuba fabrica drone „aeriene” şi „navale” în situl bombardat luni de SUA, dar a precizat că acestea erau strict defensive, cu prilejul unei vizite la faţa locului deschise presei, relatează AFP şi Reuters.",
+      "date": "2027-01-01T17:22:02.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/cuba-recunoaste-ca-fabrica-drone-in-complexul-bombardat-de-sua-dar-sustine-ca-erau-defensive-4102603",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjcl/MkYwMSUyRjAxJTJGMzE1MTU4M18zMTUx/NTgzX2N1YmEtZmFicmljYS1ib21iYXJk/YXRhLXByb2ZpbWVkaWEtMTE2MzI3NTE0/NC5wbmcmaGFzaD03NDg3NmQ2MGUwNjJhZGVlOWNkMTA3ODQ0ODRkNTQxYw==.png",
+      "imageAlt": "Cuba recunoaşte că fabrica drone în complexul bombardat de SUA, dar susţine că erau „defensive”",
+      "addedAt": "2027-01-01T18:15:56.797Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-g4media-cuba-recunoaste-ca-fabrica-drone-in-968ee1",
+      "title": "Cuba recunoaşte că fabrica drone în complexul bombardat de SUA, dar susţine că erau „defensive”",
+      "summary": "Un responsabil militar cubanez a recunoscut vineri că Cuba fabrica drone „aeriene” şi „navale” în situl bombardat luni de SUA, dar a precizat că acestea erau strict defensive, cu prilejul unei vizite la faţa locului deschise presei, relatează Agerpres citând Reuters. „Erau acolo între 20 şi 30 de drone aeriene, la care urma să lucrăm. […] © G4Media.ro .",
+      "date": "2027-01-01T17:21:39.000Z",
+      "url": "https://www.g4media.ro/cuba-recunoaste-ca-fabrica-drone-in-complexul-bombardat-de-sua-dar-sustine-ca-erau-defensive.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Articole",
+        "drone Havana",
+        "havana"
+      ],
+      "author": "Redacția",
+      "theme": "rat",
+      "image": "https://www.g4media.ro/wp-content/uploads/2026/12/Drona-cuba-pentagon.jpeg",
+      "imageAlt": "Cuba recunoaşte că fabrica drone în complexul bombardat de SUA, dar susţine că erau „defensive”",
+      "addedAt": "2027-01-01T18:15:58.452Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-newsro-nu-stiu-ce-se-intampla-atacantul-robinio-e320b4",
+      "title": "„Nu ştiu ce se întâmplă”: atacantul Robinio Vaz, de negăsit de câteva săptămâni",
+      "summary": "Aventura lui Robinio Vaz în Anglia se transformă într-un fiasco. Atacantul francez în vârstă de 19 ani nu a mai fost văzut de antrenorul său din 19 decembrie, ziua înfrângerii echipei Hull City în faţa celor de la Manchester City (1-2), la care a asistat de pe banca de rezerve.",
+      "date": "2027-01-01T17:19:34.000Z",
+      "url": "https://www.news.ro/sport/nu-stiu-ce-se-intampla-atacantul-robinio-vaz-de-negasit-de-cateva-saptamani-1922401901342027011923110045",
+      "source": "newsro",
+      "sourceName": "News.ro",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "„Nu ştiu ce se întâmplă”: atacantul Robinio Vaz, de negăsit de câteva săptămâni",
+      "addedAt": "2027-01-01T18:15:58.725Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-g4media-edi-iordanescu-incepe-anul-cu-o-infrangere-5cbe00",
+      "title": "Edi Iordănescu începe anul cu o înfrângere la Watford: eșec la limită cu QPR acasă",
+      "summary": "Watford a cedat pe teren propriu meciul din etapa a 25-a din Championship cu QPR. Echipa antrenată de Edward Iordănescu a pierdut cu 0-1 pe Vicarage Road și încheie seria de trei meciui consecutive fără eșec. Unicul gol al partidei a venit în minutul 3. Defensiva „Viespilor” a fost total debusolată la o fază care […] © G4Media.ro .",
+      "date": "2027-01-01T17:18:53.000Z",
+      "url": "https://www.g4media.ro/edi-iordanescu-incepe-anul-cu-o-infrangere-la-watford-esec-la-limita-cu-qpr-acasa.html",
+      "source": "g4media",
+      "sourceName": "G4Media",
+      "categories": [
+        "Sportz",
+        "edi iordănescu",
+        "Edward Iordănescu",
+        "watford"
+      ],
+      "author": "Andrei Ciobanu",
+      "theme": "sport",
+      "image": "https://www.g4media.ro/wp-content/uploads/2023/03/edi-iordanescu.jpg",
+      "imageAlt": "Edi Iordănescu începe anul cu o înfrângere la Watford: eșec la limită cu QPR acasă",
+      "addedAt": "2027-01-01T18:15:58.452Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-hotnews-raul-castro-si-miguel-diaz-canel-apel-la-e1995f",
+      "title": "Raul Castro și Miguel Diaz-Canel, apel la unitate în mesajul lor de Anul Nou: „Vom depăși toate obstacolele”",
+      "summary": "Președintele cubanez Miguel Diaz-Canel și predecesorul său Raul Castro au făcut apel la unitatea Cubei în mesajul lor de Anul Nou, la patru zile după primele lovituri americane împotriva insulei din 1961, relatează AFP, conform Agerpres. „Patria sau moartea! Vom învinge mereu”, a proclamat președintele cubanez pe platforma X salutând „unitatea sacră” lăsată moștenire de …",
+      "date": "2027-01-01T17:12:46.000Z",
+      "url": "https://hotnews.ro/raul-castro-si-miguel-diaz-canel-apel-la-unitate-in-mesajul-lor-de-anul-nou-vom-depasi-toate-obstacolele-2447220",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate",
+        "International"
+      ],
+      "author": "Ana Teșcan",
+      "theme": "ai",
+      "image": "",
+      "imageAlt": "Raul Castro și Miguel Diaz-Canel, apel la unitate în mesajul lor de Anul Nou: „Vom depăși toate obstacolele”",
+      "addedAt": "2027-01-01T18:15:53.216Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-digi24-cum-va-arata-lumea-in-2027-previziunile-ab9778",
+      "title": "Cum va arăta lumea în 2027. Previziunile Financial Times: Trump rămâne la putere, Le Pen câștigă în Franța, iar Putin continuă războiul",
+      "summary": "Cum va arăta lumea în 2027? Financial Times a prezentat 20 de previziuni, care acoperă o gamă largă de domenii. Previziunile vizează războiul din Ucraina, politica internațională, economia, tehnologia, sportul și cultura. Pentru anul 2026, 14 dintre cele 20 de previziuni ale FT s-au adeverit.",
+      "date": "2027-01-01T17:12:36.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/cum-va-arata-lumea-in-2027-in-viziunea-financial-times-trump-nu-va-fi-destituit-le-pen-castiga-in-franta-si-putin-isi-vede-de-razboi-4102437",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjcl/MkYwMSUyRjAxJTJGMzE1MTUwOV8zMTUx/NTA5X0ZpbmFuY2lhbC1UaW1lc18tSW1h/Z2luZS1jdS1jYXJhY3Rlci1pbHVzdHJh/dGl2Xy1Gb3RvLVByb2ZpbWVkaWEuanBn/Jmhhc2g9Y2NlMzE5NmEyMmUyMDc0ODYwZTAwMGU1ZTNkYjk1Y2M=.jpg",
+      "imageAlt": "Cum va arăta lumea în 2027. Previziunile Financial Times: Trump rămâne la putere, Le Pen câștigă în Franța, iar Putin continuă războiul",
+      "addedAt": "2027-01-01T18:15:56.797Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-zf-44-de-articole-peste-200-000-de-semne-fara-90989c",
+      "title": "44 de articole, peste 200.000 de semne. Fără AI. Lumea corporatistă a anului 2026 văzută prin lentilele mele",
+      "summary": "",
+      "date": "2027-01-01T17:00:00.000Z",
+      "url": "https://www.zf.ro/opinii/44-de-articole-peste-200-000-de-semne-fara-ai-lumea-corporatista-a-anului-2026-vazuta-prin-lentilele-mele-23324237",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Opinii"
+      ],
+      "author": "",
+      "theme": "ai",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10369/23324237/1/fini-nou-2.jpg?width=700",
+      "imageAlt": "44 de articole, peste 200.000 de semne. Fără AI. Lumea corporatistă a anului 2026 văzută prin lentilele mele",
+      "addedAt": "2027-01-01T18:15:55.767Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-profit-foto-altex-incepe-2027-cu-o-oferta-in-care-8e9818",
+      "title": "FOTO Altex începe 2027 cu o ofertă în care promite că doar astăzi dă TVA înapoi cumpărătorilor de produse electocasnice, sub formă de voucher",
+      "summary": "Retailerul electro-IT Altex, controlat de omul de afaceri Dan Ostahie, începe anul 2027 cu o ofertă inedită, în care promite că doar astăzi, 1 ianuarie, dă TVA înapoi cumpărătorilor de produse electocasnice, sub formă de voucher.",
+      "date": "2027-01-01T17:00:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/foto-altex-incepe-2027-cu-o-oferta-in-care-promite-ca-doar-astazi-da-tva-inapoi-cumparatorilor-de-produse-electocasnice-sub-forma-de-voucher-23109765?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23109765/7/altex.jpg?width=800",
+      "imageAlt": "FOTO Altex începe 2027 cu o ofertă în care promite că doar astăzi dă TVA înapoi cumpărătorilor de produse electocasnice, sub formă de voucher",
+      "addedAt": "2027-01-01T18:15:55.845Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-digi24-taiwanul-este-taiwan-iar-china-este-china-4d6dfa",
+      "title": "„Taiwanul este Taiwan, iar China este China”. Replica președintelui taiwanez după afirmațiile lui Donald Trump despre cipuri",
+      "summary": "Președintele Taiwanului, Lai Ching-te, i-a răspuns lui Donald Trump după ce liderul american a descris insula ca făcând parte din China și a afirmat că aproape toate cipurile sunt fabricate acolo. Lai a respins această interpretare și a subliniat că industria taiwaneză a semiconductorilor este rezultatul a patru decenii de investiții și eforturi comune. Declarațiile lui Trump au stârnit îngrijorare la Taipei, pe fondul tensiunilor dintre Taiwan și Beijing, relatează Reuters.",
+      "date": "2027-01-01T16:57:34.000Z",
+      "url": "https://www.digi24.ro/stiri/externe/mapamond/taiwanul-este-taiwan-iar-china-este-china-replica-presedintelui-taiwanez-dupa-afirmatiile-lui-donald-trump-despre-cipuri-4102589",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwNSUyRjAzJTJGMjcwNTY5OF8yNzA1/Njk4X3Byb2ZpbWVkaWEtMTA5NjA2NDc0/NS5qcGcmaGFzaD1jNjgxMWFhY2Q0ZGFjNWMwMzY3MjFmZDIwOTlmZjA3MA==.jpg",
+      "imageAlt": "„Taiwanul este Taiwan, iar China este China”. Replica președintelui taiwanez după afirmațiile lui Donald Trump despre cipuri",
+      "addedAt": "2027-01-01T18:15:56.797Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-hotnews-bilant-de-revelion-intocmit-de-mai-zeci-de-b16a30",
+      "title": "Bilanț de Revelion întocmit de MAI. Zeci de persoane au ajuns la spital din cauza petardelor",
+      "summary": "Ministerul de Interne transmite vineri un bilanț al evenimentelor care s-au produs de Revelion și anunță că utilizarea necorespunzătoare a articolelor pirotehnice a dus la rănirea a 43 de persoane, în 16 județe și în Capitală. „În pofida avertismentelor repetate și a acțiunilor desfășurate de polițiști, utilizarea necorespunzătoare a articolelor pirotehnice a dus la rănirea …",
+      "date": "2027-01-01T16:54:53.000Z",
+      "url": "https://hotnews.ro/bilant-de-revelion-intocmit-de-mai-zeci-de-persoane-au-ajuns-la-spital-din-cauza-petardelor-2447213",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Actualitate"
+      ],
+      "author": "Viorela Marin",
+      "theme": "politika",
+      "image": "",
+      "imageAlt": "Bilanț de Revelion întocmit de MAI. Zeci de persoane au ajuns la spital din cauza petardelor",
+      "addedAt": "2027-01-01T18:15:53.217Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-digi24-digitalizarea-documentelor-medicale-incepe-1a5661",
+      "title": "Digitalizarea documentelor medicale începe de astăzi. Medicii se tem de blocaje: „Specificațiile au fost trimise târziu”",
+      "summary": "Pacienții ar urma să scape de drumurile între cabinete pentru obținerea documentelor medicale. De la 1 ianuarie, biletele de trimitere, scrisorile medicale și alte documente vor putea fi eliberate în format electronic, prin platforma informatică. Măsura devine obligatorie de la 1 iulie. Medicii avertizează însă că nu au primit toate informațiile necesare pentru implementare și se tem că noul sistem ar putea întâmpina probleme.",
+      "date": "2027-01-01T16:46:30.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/sanatate/digitalizarea-documentelor-medicale-incepe-de-astazi-medicii-se-tem-de-blocaje-specificatiile-au-fost-trimise-tarziu-4102577",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "ai",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjMl/MkYwNiUyRjAyJTJGMTc0MTIwNl8xNzQx/MjA2X1N0ZXRvc2NvcC5qcGcmaGFzaD0z/ODhjOWJiNDlmNDdlYzgxMDE2OWEzODA1NGEwZDEzMw==.jpg",
+      "imageAlt": "Digitalizarea documentelor medicale începe de astăzi. Medicii se tem de blocaje: „Specificațiile au fost trimise târziu”",
+      "addedAt": "2027-01-01T18:15:56.797Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-zf-animax-una-dintre-cele-mai-importante-aeabb8",
+      "title": "Animax, una dintre cele mai importante reţele de magazine destinate animalelor de companie, victima unui atac cibernetic. Atacatorii au putut afla multe date personale despre…",
+      "summary": "",
+      "date": "2027-01-01T16:44:00.000Z",
+      "url": "https://www.zf.ro/business-hi-tech/animax-una-dintre-cele-mai-importante-retele-de-magazine-destinate-animalelor-de-companie-victima-unui-atac-cibernetic-atacatorii-au-putut-afla-multe-date-personale-despre-clienti-23324255",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Hi-Tech"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21332/23324255/2/animax-magazin0.jpg?width=700",
+      "imageAlt": "Animax, una dintre cele mai importante reţele de magazine destinate animalelor de companie, victima unui atac cibernetic. Atacatorii au putut afla multe date personale despre clien",
+      "addedAt": "2027-01-01T18:15:55.768Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-hotnews-cele-doua-regiuni-europene-care-tocmai-au-32c044",
+      "title": "Cele două regiuni europene care tocmai au încetat să existe",
+      "summary": "Odată cu venirea anului 2027, două regiuni ale unei țări europene au încetat să mai existe ca entități administrative independente, iar una nouă le-a luat locul. Țara vizată de schimbări este Danemarca, care are astăzi patru regiuni administrative, comparativ cu cele cinci pe care le avea până în ultima zi a anului 2026. Regiunea Capitalei …",
+      "date": "2027-01-01T16:31:28.000Z",
+      "url": "https://hotnews.ro/cele-doua-regiuni-europene-care-tocmai-au-incetat-sa-existe-2447204",
+      "source": "hotnews",
+      "sourceName": "HotNews",
+      "categories": [
+        "Economie",
+        "hnpremium"
+      ],
+      "author": "Dan Popa",
+      "theme": "drustvo",
+      "image": "",
+      "imageAlt": "Cele două regiuni europene care tocmai au încetat să existe",
+      "addedAt": "2027-01-01T18:15:53.217Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-digi24-mai-prezinta-bilantul-persoanelor-ranite-de-fc7a79",
+      "title": "MAI prezintă bilanțul persoanelor rănite de Revelion din cauza artificiilor. Accidente auto mai puține, însă tot au murit 4 oameni",
+      "summary": "Un număr de 43 de persoane din Bucureşti şi 16 judeţe ale ţării au fost rănite, în noaptea de Anul Nou, din cauza utilizării necorespunzătoare a articolelor pirotehnice, a informat vineri Ministerul Afacerilor Interne.",
+      "date": "2027-01-01T16:30:22.000Z",
+      "url": "https://www.digi24.ro/stiri/actualitate/mai-prezinta-bilantul-persoanelor-ranite-de-revelion-din-cauza-artificiilor-accidente-auto-mai-putine-insa-tot-au-murit-4-oameni-4102573",
+      "source": "digi24",
+      "sourceName": "Digi24",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjcl/MkYwMSUyRjAxJTJGMzE1MTU1NV8zMTUx/NTU1X3BvbGl0aWEtbWFzaW5hLW5vYXB0/ZWEtMi5wbmcmaGFzaD03M2Q2ZjU3OTdhOWQ3ODJmMDk1OGNhMGM4OWQzOGFmZg==.png",
+      "imageAlt": "MAI prezintă bilanțul persoanelor rănite de Revelion din cauza artificiilor. Accidente auto mai puține, însă tot au murit 4 oameni",
+      "addedAt": "2027-01-01T18:15:56.797Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-profit-tranzactie-record-in-sport-fratele-c9dbab",
+      "title": "Tranzacție record în sport. Fratele ginerelui lui Trump, Joshua „Josh” Kushner, a semnat un acord definitiv de cumpărare a echipei de baschet Los Angeles Lakers pentru 12,5…",
+      "summary": "Joshua „Josh” Kushner, fratele lui Jared Kushner (ginerele președintelui Donald Trump) a încheiat, împreună cu fostul director general al Disney, Bob Iger, un acord definitiv de cumpărare a echipei de baschet Los Angeles Lakers, pentru o sumă record în lumea sportului.",
+      "date": "2027-01-01T16:30:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/tranzactie-record-in-sport-fratele-ginerelui-lui-trump-joshua-josh-kushner-a-semnat-un-acord-definitiv-de-cumparare-a-echipei-de-baschet-los-angeles-lakers-pentru-12-5-miliarde-dolari-23109706?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Povești cu Profit"
+      ],
+      "author": "",
+      "theme": "sport",
+      "image": "https://i0.1616.ro/media/2/2621/33209/23109706/2/nba.jpg?width=800",
+      "imageAlt": "Tranzacție record în sport. Fratele ginerelui lui Trump, Joshua „Josh” Kushner, a semnat un acord definitiv de cumpărare a echipei de baschet Los Angeles Lakers pentru 12,5 miliard",
+      "addedAt": "2027-01-01T18:15:55.845Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-zf-2026-un-an-slab-pentru-producatorul-de-063fb4",
+      "title": "2026, un an slab pentru producătorul de maşini electrice BYD. Gigantul chinez a reuşit să vândă aproape acelaşi număr de EV-uri ca în 2025, în timp ce presiunile comerciale…",
+      "summary": "",
+      "date": "2027-01-01T16:05:06.000Z",
+      "url": "https://www.zf.ro/business-international/2026-un-an-slab-pentru-producatorul-de-masini-electrice-byd-gigantul-chinez-a-reusit-sa-vanda-aproape-acelasi-numar-de-ev-uri-ca-in-2025-in-timp-ce-presiunile-comerciale-internationale-cresc-23324213",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Internaţional"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10368/23324213/1/4byd.jpg?width=700",
+      "imageAlt": "2026, un an slab pentru producătorul de maşini electrice BYD. Gigantul chinez a reuşit să vândă aproape acelaşi număr de EV-uri ca în 2025, în timp ce presiunile comerciale interna",
+      "addedAt": "2027-01-01T18:15:55.768Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-profit-ultima-ora-atac-cibernetic-la-animax-248289",
+      "title": "ULTIMA ORĂ Atac cibernetic la Animax",
+      "summary": "Animax, rețea de magazine dedicate animalelor de companie cu peste 130 de unități în toată România, a fost victima unui atac cibernetic.",
+      "date": "2027-01-01T16:00:00.000Z",
+      "url": "https://www.profit.ro/povesti-cu-profit/retail/ultima-ora-atac-cibernetic-la-animax-23109724?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Retail"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33215/23109724/3/1.jpg?width=800",
+      "imageAlt": "ULTIMA ORĂ Atac cibernetic la Animax",
+      "addedAt": "2027-01-01T18:15:55.845Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-profit-netflix-in-ianuarie-3-body-problem-continua-1396e4",
+      "title": "Netflix în ianuarie - 3 Body Problem continuă după trei ani",
+      "summary": "La trei ani distanță de la primul sezon, Netflix va difuza în luna ianuarie al doilea sezon al unui serial cu adevărat așteptat: 3 Body Problem.",
+      "date": "2027-01-01T15:47:00.000Z",
+      "url": "https://www.profit.ro/stiri/life/netflix-in-ianuarie-3-body-problem-continua-dupa-trei-ani-23074908?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Life"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://i0.1616.ro/media/2/2621/33240/23074908/1/3-body-problem.jpg?width=800",
+      "imageAlt": "Netflix în ianuarie - 3 Body Problem continuă după trei ani",
+      "addedAt": "2027-01-01T18:15:55.845Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-profit-amprenta-sovietica-inca-persistenta-in-f3d6c7",
+      "title": "Amprenta sovietică încă persistentă în România la 20 de ani de UE. Rusia continuă să exercite o atracție considerabilă. România și Bulgaria vor pierde împreună încă 3 milioane de…",
+      "summary": "Aderarea la UE a modelat atât România, cât și Bulgaria într-un mod pe care cetățenii lor nu îl anticipaseră. Totuși, în unele domenii au fost puține schimbări, amprenta sovietică fiind încă persistentă, semnalează Politico. Este o analiză dedicată transformărilor în cei 20 de ani de când cele două țări sunt membre UE.",
+      "date": "2027-01-01T15:24:00.000Z",
+      "url": "https://www.profit.ro/stiri/politic/amprenta-sovietica-persistenta-romania-20-ani-ue-rusia-continua-exercite-atractie-considerabila-romania-bulgaria-vor-pierde-impreuna-3-milioane-locuitori-urmatoarele-doua-decenii-analiza-23108683?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
+      "source": "profit",
+      "sourceName": "Profit.ro",
+      "categories": [
+        "Politic"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://i0.1616.ro/media/2/2621/33238/23108683/9/romania-eu.jpg?width=800",
+      "imageAlt": "Amprenta sovietică încă persistentă în România la 20 de ani de UE. Rusia continuă să exercite o atracție considerabilă. România și Bulgaria vor pierde împreună încă 3 milioane de l",
+      "addedAt": "2027-01-01T18:15:55.846Z"
+    },
+    {
+      "slug": "bukurest-2027-01-01-zf-donald-trump-majoreaza-taxele-vamale-pentru-f186fc",
+      "title": "Donald Trump majorează taxele vamale pentru maşinile şi componentele auto din Canada. „Canadei i s-a oferit cel mai generos acord comercial dintre toate ţările partenere ale…",
+      "summary": "",
+      "date": "2027-01-01T14:30:26.000Z",
+      "url": "https://www.zf.ro/business-international/donald-trump-majoreaza-taxele-vamale-pentru-masinile-si-componentele-auto-din-canada-canadei-i-s-a-oferit-cel-mai-generos-acord-comercial-dintre-toate-tarile-partenere-ale-statelor-unite-23324153",
+      "source": "zf",
+      "sourceName": "Ziarul Financiar",
+      "categories": [
+        "Business Internaţional"
+      ],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10368/23324153/1/hepta-9202671.jpg?width=700",
+      "imageAlt": "Donald Trump majorează taxele vamale pentru maşinile şi componentele auto din Canada. „Canadei i s-a oferit cel mai generos acord comercial dintre toate ţările partenere ale Statel",
+      "addedAt": "2027-01-01T18:15:55.768Z"
+    },
     {
       "slug": "bukurest-2027-01-01-agerpres-eu-romania-20-ministrii-de-externe-roman-si-c871e4",
       "title": "EU.România.20/ Miniștrii de externe român și bulgar: Extinderea UE - o investiție strategică în pace, securitate și prosperitate",
@@ -82892,571 +83469,6 @@
       "image": "",
       "imageAlt": "Animals International: Am solicitat în această seară Comisiei Europene suspendarea exporturilor maritime de animale vii din Portul Midia / Dacă un livestock carrier este lovit de o",
       "addedAt": "2026-10-28T21:16:18.016Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-digi24-ordinul-care-ar-fi-dus-la-accidentul-9a260e",
-      "title": "Ordinul care ar fi dus la accidentul feroviar din Spania. Ce dezvăluie înregistrările audio ale mecanicilor de locomotivă",
-      "summary": "Înregistrările audio ale convorbirilor dintre mecanicii celor două trenuri implicate în tragedia feroviară din Spania și centrul de control de la Atocha scot la iveală o serie de erori comise înaintea coliziunii. Mecanicul trenului AVE, care circula în spatele unui tren Iryo rămas blocat pe șine, a primit ordin să își reia deplasarea în regim normal, deși protocolul prevedea o limită de viteză de 40 km/h. Mai mult, cu cinci minute înainte de accident, centrul de control fusese informat că trenul din față era în continuare oprit, însă mecanicul AVE nu a fost avertizat să frâneze.",
-      "date": "2026-10-28T20:37:44.000Z",
-      "url": "https://www.digi24.ro/stiri/externe/ue/ordinul-care-ar-fi-dus-la-tragedia-feroviara-din-spania-ce-dezvaluie-inregistrarile-audio-ale-mecanicilor-de-locomotiva-4013127",
-      "source": "digi24",
-      "sourceName": "Digi24",
-      "categories": [],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMCUyRjI4JTJGMzAzNTU4MV8zMDM1/NTgxX3Byb2ZpbWVkaWEtMTE0NzI3NjI3/NS5qcGcmaGFzaD1lNzBmZGU2NjVjMzA5YWZiNmY1ZTcwNzBjOTNhODk4MA==.jpg",
-      "imageAlt": "Ordinul care ar fi dus la accidentul feroviar din Spania. Ce dezvăluie înregistrările audio ale mecanicilor de locomotivă",
-      "addedAt": "2026-10-28T21:16:16.197Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-digi24-consiliul-de-securitate-al-r-moldova-46b3c1",
-      "title": "Consiliul de Securitate al R. Moldova, convocat după un atac cibernetic în care au fost furate datele personale a 750.000 de cetățeni",
-      "summary": "Consiliul de Securitate al R. Moldova, convocat după un atac cibernetic în care au fost furate datele personale a 750.000 de cetățeni",
-      "date": "2026-10-28T20:37:41.000Z",
-      "url": "https://www.digi24.ro/stiri/externe/moldova/consiliul-de-securitate-al-r-moldova-convocat-dupa-un-atac-cibernetic-in-care-au-fost-furate-datele-personale-a-750-000-de-cetateni-4013145",
-      "source": "digi24",
-      "sourceName": "Digi24",
-      "categories": [],
-      "author": "",
-      "theme": "sigurnost",
-      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOSUyRjI1JTJGMjk3NzQyMF8yOTc3/NDIwX21haWEtc2FuZHUtcHJvZmltZWRp/YS5qcGcmaGFzaD05ODk2OGNiNmY4ODU1NTE3OGNmYzY5MzQ1N2U1ZGRiOQ==.jpg",
-      "imageAlt": "Consiliul de Securitate al R. Moldova, convocat după un atac cibernetic în care au fost furate datele personale a 750.000 de cetățeni",
-      "addedAt": "2026-10-28T21:16:16.197Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-digi24-doi-dintre-suspectii-tentativei-de-sabotaj-aef895",
-      "title": "Doi dintre suspecții tentativei de sabotaj de la Brașov voiau să incendieze o clădire din sudul Germaniei (presă)",
-      "summary": "Poliţia germană a arestat doi cetăţeni belaruşi suspectaţi că ar fi planificat atacuri de sabotaj în sudul Germaniei, a anunţat miercuri Parchetul General din Munchen, revista Der Spiegel relatând că aceştia acţionau în numele Rusiei şi că România îi suspectează, de asemenea, de implicare în incendiul de la CARFIL Braşov, relatează Reuters.",
-      "date": "2026-10-28T20:36:49.000Z",
-      "url": "https://www.digi24.ro/stiri/externe/ue/doi-dintre-suspectii-tentativei-de-sabotaj-de-la-brasov-voiau-sa-incendieze-o-cladire-din-sudul-germaniei-presa-4013131",
-      "source": "digi24",
-      "sourceName": "Digi24",
-      "categories": [],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMCUyRjA1JTJGMjk5ODM1N18yOTk4/MzU3X3Byb2ZpbWVkaWEtMDg1NzkxMjQ4/Ny5qcGcmaGFzaD05OWQzMzc4ZTJjODc3YzNlNGU2Yjg4MGVlZjhjMzI3Mw==.jpg",
-      "imageAlt": "Doi dintre suspecții tentativei de sabotaj de la Brașov voiau să incendieze o clădire din sudul Germaniei (presă)",
-      "addedAt": "2026-10-28T21:16:16.198Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-g4media-craciun-in-bucuresti-6-milioane-de-luminite-a50b28",
-      "title": "Crăciun în București: 6 milioane de luminițe pe principalele bulevarde ale Capitalei / ”Vom avea plase, șiruri de lumini, țurțuri strălucitori…”",
-      "summary": "Primăria Capitalei a anunțat, miercuri, că principalele bulevarde din București vor fi împodobite în această iarnă cu aproximativ 6 milioane de luminițe de Crăciun, relatează Mediafax. „6 milioane de luminițe vor împodobi, în această iarnă, principalele bulevarde ale Capitalei”, a transmis Primăria Municipiului București (PMB), într-o postare pe Facebook. Potrivit instituției, Compania Municipală Iluminat Public […] © G4Media.ro .",
-      "date": "2026-10-28T20:34:33.000Z",
-      "url": "https://www.g4media.ro/craciun-in-bucuresti-6-milioane-de-luminite-pe-principalele-bulevarde-ale-capitalei-vom-avea-plase-siruri-de-lumini-turturi-stralucitori.html",
-      "source": "g4media",
-      "sourceName": "G4Media",
-      "categories": [
-        "București",
-        "Orașul meu",
-        "Crăciun în București",
-        "luminite de craciun"
-      ],
-      "author": "Augustin Majearu",
-      "theme": "drustvo",
-      "image": "https://www.g4media.ro//wp-content/uploads/2023/11/ILUSTRATIE_TARG_CRACIUN_002_INQUAM_Photos_Octav_Ganea.jpg",
-      "imageAlt": "Crăciun în București: 6 milioane de luminițe pe principalele bulevarde ale Capitalei / ”Vom avea plase, șiruri de lumini, țurțuri strălucitori…”",
-      "addedAt": "2026-10-28T21:16:17.249Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-g4media-italienii-isi-pot-personaliza-placutele-de-3ef9f5",
-      "title": "Italienii își pot personaliza plăcuțele de înmatriculare: 600 de euro / Meloni: „O să ne putem lăsa imaginația să zburde” / Vor fi excluse combinațiile jignitoare, ambigue sau…",
-      "summary": "600 sute de euro pentru a alege literele și cifrele de pe propria plăcuță de înmatriculare. Acesta este prețul stabilit de noul Cod rutier pentru a obține plăcuțe de înmatriculare personalizate, o posibilitate pe care legea o prevăzuse deja, dar care nu s-a concretizat niciodată din cauza lipsei normelor de punere în aplicare, anunță Curierul […] © G4Media.ro .",
-      "date": "2026-10-28T20:30:44.000Z",
-      "url": "https://www.g4media.ro/italienii-isi-pot-personaliza-placutele-de-inmatriculare-600-de-euro-meloni-o-sa-ne-putem-lasa-imaginatia-sa-zburde-vor-fi-excluse-combinatiile-jignitoare-ambigue-sau-inselato.html",
-      "source": "g4media",
-      "sourceName": "G4Media",
-      "categories": [
-        "Analize",
-        "cat costa placutele de inmatriculare in italia",
-        "plăcuțe de înmatriculare personalizate"
-      ],
-      "author": "Augustin Majearu",
-      "theme": "drustvo",
-      "image": "https://www.g4media.ro//wp-content/uploads/2026/10/masina-italia-tesla-numar.jpg",
-      "imageAlt": "Italienii își pot personaliza plăcuțele de înmatriculare: 600 de euro / Meloni: „O să ne putem lăsa imaginația să zburde” / Vor fi excluse combinațiile jignitoare, ambigue sau înșe",
-      "addedAt": "2026-10-28T21:16:17.249Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-digi24-transgaz-sistemul-de-transport-al-gazelor-2eb22d",
-      "title": "Transgaz: Sistemul de Transport al gazelor naturale este stabil şi pregătit pentru sezonul rece. Ce grad de umplere au depozitele",
-      "summary": "Transgaz transmite, miercuri seară, că Sistemul Naţional de Transport al gazelor naturale este stabil şi pregătit pentru sezonul rece 2026–2027, iar gradul de umplere a depozitelor este de aproximativ 88% şi cu perspectiva depăşirii unui volum de 2,8 miliarde de metri cubi de gaze naturale înmagazinate până la sfârşitul lunii octombrie.",
-      "date": "2026-10-28T20:28:32.000Z",
-      "url": "https://www.digi24.ro/stiri/economie/consumatori/transgaz-sistemul-de-transport-al-gazelor-naturale-este-stabil-si-pregatit-pentru-sezonul-rece-ce-grad-de-umplere-au-depozitele-4013121",
-      "source": "digi24",
-      "sourceName": "Digi24",
-      "categories": [],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMCUyRjI4JTJGMzAzNTU3N18zMDM1/NTc3X2NvbmR1Y3RlLWdhemUtaW5xdWFt/LXBob3Rvcy1vY3Rhdi1nYW5lYS5qcGcm/aGFzaD00NDYxZWY4YzZlYWQ1NTM5NjcwYTBiN2NjMDdjMjQ3NQ==.jpg",
-      "imageAlt": "Transgaz: Sistemul de Transport al gazelor naturale este stabil şi pregătit pentru sezonul rece. Ce grad de umplere au depozitele",
-      "addedAt": "2026-10-28T21:16:16.198Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-neymar-suspendat-doua-meciuri-dupa-47698c",
-      "title": "Neymar, suspendat două meciuri după eliminarea pentru că a vorbit cu un adversar având mâna la gură",
-      "summary": "Neymar a fost suspendat miercuri două meciuri pentru că şi-a acoperit gura în timp ce se certa cu un adversar în timpul unei partide din campionatul brazilian, relatează AP.",
-      "date": "2026-10-28T20:27:45.000Z",
-      "url": "https://www.news.ro/sport/neymar-suspendat-doua-meciuri-dupa-eliminarea-pentru-ca-a-vorbit-cu-un-adversar-avand-mana-la-gura-1922402728452026102222899329",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "sport",
-      "image": "",
-      "imageAlt": "Neymar, suspendat două meciuri după eliminarea pentru că a vorbit cu un adversar având mâna la gură",
-      "addedAt": "2026-10-28T21:16:18.016Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-maia-sandu-convoaca-consiliul-national-de-77f65b",
-      "title": "Maia Sandu convoacă Consiliul Naţional de Securitate după un atac cibernetic de amploare. Autorităţile au indicii despre „o campanie mai largă, cu implicarea unor actori statali…",
-      "summary": "Preşedinta Republicii Moldova Maia Sandu a convocat o şedinţă a Consiliului Naţional de Securitate în zilele următoare, în cadrul căreia va fi analizat un atac cibernetic de amploare asupra sistemelor informaţionale guvernamentale şi măsurile de răspuns, a anunţat miercuri seara instituţia prezidenţială.",
-      "date": "2026-10-28T20:22:00.000Z",
-      "url": "https://www.news.ro/externe/maia-sandu-convoaca-consiliul-national-securitate-dupa-atac-cibernetic-amploare-autoritatile-au-indicii-campanie-larga-implicarea-unor-actori-statali-straini-potrivit-premierului-vasile-tofan-1922402228002026102222899688",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "sigurnost",
-      "image": "",
-      "imageAlt": "Maia Sandu convoacă Consiliul Naţional de Securitate după un atac cibernetic de amploare. Autorităţile au indicii despre „o campanie mai largă, cu implicarea unor actori statali st",
-      "addedAt": "2026-10-28T21:16:18.016Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-pretul-gazelor-naturale-in-europa-a-atins-2aa375",
-      "title": "Preţul gazelor naturale în Europa a atins 100 de euro/MWh, pentru prima dată de la criza energetică din 2022; Industria şi consumatorii resimt scumpirile",
-      "summary": "Preţul de referinţă al gazelor naturale în Europa a atins miercuri, pentru scurt timp, pragul de 100 de euro pe megawatt-oră (MWh), pentru prima dată din decembrie 2022, pe fondul perturbării livrărilor de gaze naturale lichefiate (GNL) din Orientul Mijlociu şi al nivelului redus al rezervelor europene înaintea iernii, transmite Reuters.",
-      "date": "2026-10-28T20:20:15.000Z",
-      "url": "https://www.news.ro/economic/pretul-gazelor-naturale-in-europa-a-atins-100-de-euro-mwh-pentru-prima-data-de-la-criza-energetica-din-2022-industria-si-consumatorii-resimt-scumpirile-1922402028152026102222899805",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "energija",
-      "image": "",
-      "imageAlt": "Preţul gazelor naturale în Europa a atins 100 de euro/MWh, pentru prima dată de la criza energetică din 2022; Industria şi consumatorii resimt scumpirile",
-      "addedAt": "2026-10-28T21:16:18.016Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-g4media-comisia-europeana-avertizeaza-ca-motorina-a10b68",
-      "title": "Comisia Europeană avertizează că motorina va rămâne scumpă în 2027 și vrea să consolideze rafinăriile din UE",
-      "summary": "Comisia Europeană se așteaptă ca prețurile motorinei să rămână ridicate și în 2027, pe fondul unei piețe globale cu ofertă limitată, și a început discuțiile cu industria de rafinare pentru a crește producția de combustibili în Uniunea Europeană și a reduce dependența de importuri, relatează Reuters. „Așa cum a semnalat Agenția Internațională pentru Energie, ne […] © G4Media.ro .",
-      "date": "2026-10-28T20:15:05.000Z",
-      "url": "https://www.g4media.ro/comisia-europeana-avertizeaza-ca-motorina-va-ramane-scumpa-in-2027-si-vrea-sa-consolideze-rafinariile-din-ue.html",
-      "source": "g4media",
-      "sourceName": "G4Media",
-      "categories": [
-        "Analize",
-        "Comisia Europeana",
-        "motorina scumpa 2027"
-      ],
-      "author": "Ștefan Munteanu",
-      "theme": "sport",
-      "image": "https://www.g4media.ro//wp-content/uploads/2026/03/benzina-motorina-benzinarie-carburant-e1774262872146.jpg",
-      "imageAlt": "Comisia Europeană avertizează că motorina va rămâne scumpă în 2027 și vrea să consolideze rafinăriile din UE",
-      "addedAt": "2026-10-28T21:16:17.250Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-hotnews-la-summitul-rusia-africa-putin-le-spune-f87456",
-      "title": "La summitul Rusia-Africa, Putin le spune liderilor africani că Moscova este un partener mai bun decât Occidentul „colonialist”",
-      "summary": "Președintele rus Vladimir Putin a susținut miercuri că țara sa este un partener mai bun pentru Africa decât Occidentul colonialist care încă mai încearcă să exploateze resursele continentului și se folosește de datoriile țărilor africane pentru a le întârzia dezvoltarea, relatează agențiile Reuters și Agerpres. Liderul de la Kremlin și-a lansat pledoaria în fața liderilor …",
-      "date": "2026-10-28T20:08:00.000Z",
-      "url": "https://hotnews.ro/la-summitul-rusia-africa-putin-le-spune-liderilor-africani-ca-moscova-este-un-partener-mai-bun-decat-occidentul-colonialist-2389264",
-      "source": "hotnews",
-      "sourceName": "HotNews",
-      "categories": [
-        "Actualitate",
-        "International"
-      ],
-      "author": "Viorela Marin",
-      "theme": "politika",
-      "image": "",
-      "imageAlt": "La summitul Rusia-Africa, Putin le spune liderilor africani că Moscova este un partener mai bun decât Occidentul „colonialist”",
-      "addedAt": "2026-10-28T21:16:11.755Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-profit-revolut-anunta-in-romania-o-schimbare-la-ded72f",
-      "title": "Revolut anunță în România o schimbare la card.",
-      "summary": "Revolut transmite clienților un mesaj după ce astăzi au fost semnalate noi probleme printre utilizatorii platformei financiare.",
-      "date": "2026-10-28T20:06:00.000Z",
-      "url": "https://www.profit.ro/povesti-cu-profit/financiar/probleme-temporare-la-revolut-reactia-companiei-22899703?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
-      "source": "profit",
-      "sourceName": "Profit.ro",
-      "categories": [
-        "Financiar"
-      ],
-      "author": "",
-      "theme": "ai",
-      "image": "https://i0.1616.ro/media/2/2621/33210/22899703/6/revolut-photo.jpg?width=800",
-      "imageAlt": "Revolut anunță în România o schimbare la card.",
-      "addedAt": "2026-10-28T21:16:13.684Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-profit-cresterea-exploziva-a-actiunilor-rompetrol-386b06",
-      "title": "Creșterea explozivă a acțiunilor Rompetrol Rafinare „contaminează” și firma de servicii de sondă a grupului",
-      "summary": "Acțiunile Rompetrol Well Services au un salt în limita de 15% pentru o zi de tranzacționare, copiind ședințele cu dinamică similară ale titlurilor companiei care operează rafinăria Petromidia.",
-      "date": "2026-10-28T20:02:00.000Z",
-      "url": "https://www.profit.ro/povesti-cu-profit/financiar/piata-de-capital/cresterea-exploziva-a-actiunilor-rompetrol-rafinare-contamineaza-si-firma-de-servicii-de-sonda-a-grupului-22899663?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
-      "source": "profit",
-      "sourceName": "Profit.ro",
-      "categories": [
-        "Piața de capital"
-      ],
-      "author": "",
-      "theme": "sigurnost",
-      "image": "https://i0.1616.ro/media/2/2621/33213/22899663/2/natural-gas-863229-1280.jpg?width=800",
-      "imageAlt": "Creșterea explozivă a acțiunilor Rompetrol Rafinare „contaminează” și firma de servicii de sondă a grupului",
-      "addedAt": "2026-10-28T21:16:13.685Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-profit-multi-bucuresteni-stau-in-frig-65594d",
-      "title": "Mulți bucureșteni stau în frig. Administrațiile fac economii la întreținere",
-      "summary": "Mulți bucureșteni stau la acest moment, în case, în frig, chiar dacă a început deja livrarea căldurii în sistem centralizat.",
-      "date": "2026-10-28T19:54:00.000Z",
-      "url": "https://www.profit.ro/stiri/social/multi-bucuresteni-stau-in-frig-administratiile-fac-economii-la-intretinere-22899628?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
-      "source": "profit",
-      "sourceName": "Profit.ro",
-      "categories": [
-        "Social"
-      ],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://i0.1616.ro/media/2/2621/33239/22899628/6/calorifer-inghetat.jpg?width=800",
-      "imageAlt": "Mulți bucureșteni stau în frig. Administrațiile fac economii la întreținere",
-      "addedAt": "2026-10-28T21:16:13.685Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-profit-foto-incident-informatic-la-carturesti-ff5946",
-      "title": "FOTO Incident informatic la Cărturești. Mesaj către clienți",
-      "summary": "Lanțul de librării Cărturești este victima unui incident de securitate informatică.",
-      "date": "2026-10-28T19:42:00.000Z",
-      "url": "https://www.profit.ro/povesti-cu-profit/retail/foto-incident-informatic-la-carturesti-mesaj-catre-clienti-22899583?utm_source=Rss&utm_medium=Referral&utm_campaign=Cross",
-      "source": "profit",
-      "sourceName": "Profit.ro",
-      "categories": [
-        "Retail"
-      ],
-      "author": "",
-      "theme": "sigurnost",
-      "image": "https://i0.1616.ro/media/2/2621/33215/22899583/1/509983770-1124154973092245-5318435424796138389-n.jpg?width=800",
-      "imageAlt": "FOTO Incident informatic la Cărturești. Mesaj către clienți",
-      "addedAt": "2026-10-28T21:16:13.685Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-hotnews-primarul-psd-din-slanic-moldova-arestat-b1cb07",
-      "title": "Primarul PSD din Slănic Moldova, arestat preventiv, după ce a fost prins cu mită de procurori",
-      "summary": "Tribunalul Bucureşti a admis miercuri cererea DNA de arestare preventivă a primarul oraşului Slănic Moldova, Benone Moraru (PSD), prins în flagrant de procurori când primea mită în legătură cu derularea unui contract încheiat de administraţia locală cu o societate comercială, informează Agerpres. „Prin încheierea din data de 28.10.2026, pronunţată în dosarul nr. 45634/3/2026 al Tribunalului …",
-      "date": "2026-10-28T19:40:36.000Z",
-      "url": "https://hotnews.ro/primarul-psd-din-slanic-moldova-arestat-preventiv-dupa-ce-a-fost-prins-cu-mita-de-procurori-2389259",
-      "source": "hotnews",
-      "sourceName": "HotNews",
-      "categories": [
-        "Actualitate"
-      ],
-      "author": "Viorela Marin",
-      "theme": "drustvo",
-      "image": "",
-      "imageAlt": "Primarul PSD din Slănic Moldova, arestat preventiv, după ce a fost prins cu mită de procurori",
-      "addedAt": "2026-10-28T21:16:11.756Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-hotnews-una-dintre-cele-mai-cunoscute-retele-de-138a12",
-      "title": "Una dintre cele mai cunoscute rețele de librării din România, victima unui atac cibernetic. Anunț făcut miercuri seara după aproape o săptămână",
-      "summary": "Un atac cibernetic a perturbat activitatea lanțului de librării Cărturești, astfel că nu mai pot făcute, deocamdată, comenzi online. Compania dă asigurări că datele financiare, precum cele ale cardurilor de plată, nu pot fi afectate întrucât nu sunt stocate în sistemul informatic. „Dacă ai încercat să intri pe site sau să folosești serviciile noastre în …",
-      "date": "2026-10-28T19:29:06.000Z",
-      "url": "https://hotnews.ro/una-dintre-cele-mai-cunoscute-retele-de-librarii-din-romania-victima-unui-atac-cibernetic-2389242",
-      "source": "hotnews",
-      "sourceName": "HotNews",
-      "categories": [
-        "Actualitate"
-      ],
-      "author": "Adrian Ilie",
-      "theme": "ai",
-      "image": "",
-      "imageAlt": "Una dintre cele mai cunoscute rețele de librării din România, victima unui atac cibernetic. Anunț făcut miercuri seara după aproape o săptămână",
-      "addedAt": "2026-10-28T21:16:11.756Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-hotnews-un-robot-de-livrari-din-estonia-a-provocat-8e18a3",
-      "title": "Un robot de livrări din Estonia a provocat un accident cu un autobuz și a plecat de la locul faptei",
-      "summary": "Un robot pentru livrări a provocat luni un accident de autobuz la Tallinn, apoi a plecat de la locul faptei, relatează miercuri agenția germană DPA, care preia postul de radio de stat din Estonia. Vehiculul robotizat nu a oprit la un semafor care arăta roşu şi a intrat într-o intersecţie din capitala estoniană, ceea ce …",
-      "date": "2026-10-28T19:20:00.000Z",
-      "url": "https://hotnews.ro/un-robot-de-livrari-din-estonia-a-provocat-un-accident-cu-un-autobuz-apoi-a-fugit-de-la-locul-faptei-2389243",
-      "source": "hotnews",
-      "sourceName": "HotNews",
-      "categories": [
-        "Actualitate",
-        "International"
-      ],
-      "author": "Viorela Marin",
-      "theme": "ai",
-      "image": "",
-      "imageAlt": "Un robot de livrări din Estonia a provocat un accident cu un autobuz și a plecat de la locul faptei",
-      "addedAt": "2026-10-28T21:16:11.756Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-zf-rezerva-federala-a-sua-cea-mai-puternica-fece8c",
-      "title": "Rezerva Federală a SUA, cea mai puternică bancă centrală din lume, a menţinut dobânda în intervalul 3,75%-4%, deşi inflaţia americană accelerează pe fondul scumpirii carburanţilor",
-      "summary": "",
-      "date": "2026-10-28T18:52:34.000Z",
-      "url": "https://www.zf.ro/banci-si-asigurari/rezerva-federala-a-sua-cea-mai-puternica-banca-centrala-din-lume-a-mentinut-dobanda-in-intervalul-3-75-4-desi-inflatia-americana-accelereaza-pe-fondul-scumpirii-carburantilor-23269952",
-      "source": "zf",
-      "sourceName": "Ziarul Financiar",
-      "categories": [
-        "Bănci și Asigurări"
-      ],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22466/23269952/2/hepta-8989043.jpg?width=700",
-      "imageAlt": "Rezerva Federală a SUA, cea mai puternică bancă centrală din lume, a menţinut dobânda în intervalul 3,75%-4%, deşi inflaţia americană accelerează pe fondul scumpirii carburanţilor",
-      "addedAt": "2026-10-28T21:16:13.478Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-zf-cum-arata-o-investitie-de-aproape-1-mld-lei-478be7",
-      "title": "Cum arată o investiţie de aproape 1 mld. lei într-un spital de stat ca afară: Spitalul Agrippa Ionescu şi-a deschis porţile în Baloteşti, lângă Capitală. VIDEO cu interiorul…",
-      "summary": "",
-      "date": "2026-10-28T18:25:00.000Z",
-      "url": "https://www.zf.ro/profesii/cum-arata-o-investitie-de-aproape-1-mld-lei-intr-un-spital-de-stat-ca-afara-spitalul-agrippa-ionescu-si-a-deschis-portile-in-balotesti-langa-capitala-video-cu-interiorul-spitalului-23269941",
-      "source": "zf",
-      "sourceName": "Ziarul Financiar",
-      "categories": [
-        "Profesii"
-      ],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/21336/23269941/2/vlcsnap-2026-10-28-20h25m45s125.png?width=700",
-      "imageAlt": "Cum arată o investiţie de aproape 1 mld. lei într-un spital de stat ca afară: Spitalul Agrippa Ionescu şi-a deschis porţile în Baloteşti, lângă Capitală. VIDEO cu interiorul spital",
-      "addedAt": "2026-10-28T21:16:13.478Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-zf-actionarii-sphera-franchise-group-au-c746de",
-      "title": "Acţionarii Sphera Franchise Group au aprobat dividende cu un randament de 2,8% şi credite de la UniCredit de peste 50 mil. euro. Finanţarea vine cu restricţii privind distribuirea…",
-      "summary": "",
-      "date": "2026-10-28T16:36:18.000Z",
-      "url": "https://www.zf.ro/burse-fonduri-mutuale/actionarii-sphera-franchise-group-au-aprobat-dividende-randament-2-8-credite-unicredit-peste-50-mil-euro-finantarea-vine-restrictii-privind-distribuirea-viitoare-profitului-forma-dividende-23269848",
-      "source": "zf",
-      "sourceName": "Ziarul Financiar",
-      "categories": [
-        "Burse - Fonduri mutuale"
-      ],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/10366/23269848/1/kfc-retail-park-1-002.jpg?width=700",
-      "imageAlt": "Acţionarii Sphera Franchise Group au aprobat dividende cu un randament de 2,8% şi credite de la UniCredit de peste 50 mil. euro. Finanţarea vine cu restricţii privind distribuirea ",
-      "addedAt": "2026-10-28T21:16:13.478Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-psd-dublul-standard-al-usr-nu-se-opreste-e4f07a",
-      "title": "PSD: Dublul standard al USR nu se opreşte niciodată! Doar în companiile din subordinea Ministerului Economiei, USR şi-a pus 32 de persoane în 38 de poziţii din consiliile de…",
-      "summary": "PSD critică miercuri dublul standard al USR care nu se opreşte niciodată, arătând că doar în companiile din subordinea Ministerului Economiei, USR şi-a pus 32 de persoane în 38 de poziţii din consiliile de administraţie ale companiilor de stat, care cumulează venituri de aproximativ 276.000 de lei pe lună.",
-      "date": "2026-10-28T16:12:00.000Z",
-      "url": "https://www.news.ro/politic-intern/psd-dublul-standard-usr-opreste-niciodata-companiile-subordinea-ministerului-economiei-usr-pus-32-persoane-38-pozitii-consiliile-administratie-companiilor-stat-1922401228002026101822898629",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "politika",
-      "image": "",
-      "imageAlt": "PSD: Dublul standard al USR nu se opreşte niciodată! Doar în companiile din subordinea Ministerului Economiei, USR şi-a pus 32 de persoane în 38 de poziţii din consiliile de admini",
-      "addedAt": "2026-10-28T16:14:28.821Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-zf-bogdan-cernescu-bcr-avem-o-economie-care-635dbc",
-      "title": "Bogdan Cernescu, BCR: Avem o economie care întâmpină dificultăţi, zona agriculturii a fost lovită de un cumul de factori, pe de altă parte vedem sectoare reziliente, iar…",
-      "summary": "",
-      "date": "2026-10-28T16:11:11.000Z",
-      "url": "https://www.zf.ro/banci-si-asigurari/bogdan-cernescu-bcr-avem-economie-intampina-dificultati-zona-agriculturii-lovita-cumul-factori-parte-vedem-sectoare-reziliente-iar-constructiile-unul-aceste-sectoare-23269820",
-      "source": "zf",
-      "sourceName": "Ziarul Financiar",
-      "categories": [
-        "Bănci și Asigurări"
-      ],
-      "author": "",
-      "theme": "ekonomija",
-      "image": "https://storage0.dms.mpinteractiv.ro/media/1/1481/22466/23269820/1/bogdan-cernescu.png?width=700",
-      "imageAlt": "Bogdan Cernescu, BCR: Avem o economie care întâmpină dificultăţi, zona agriculturii a fost lovită de un cumul de factori, pe de altă parte vedem sectoare reziliente, iar construcţi",
-      "addedAt": "2026-10-28T16:14:24.455Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-hotnews-adresa-adapostului-pentru-victimele-e55b88",
-      "title": "Adresa adăpostului pentru victimele violenței domestice din Bistrița, deconspirată de autorități",
-      "summary": "Adresa adăpostului public pentru victimele violenţei domestice din municipiul Bistriţa a fost deconspirată chiar de către autorităţi, cu ocazia supunerii atenţiei Consiliului Local a unui proiect privind aprobarea cheltuielilor, acordului de parteneriat, documentaţiei tehnice minime şi indicatorilor tehnico-economici pentru programul „Venus II – Aequilibrium – Măsuri de sprijin integrate pentru victimele violenţei domestice”, informează Agerpres. …",
-      "date": "2026-10-28T16:10:55.000Z",
-      "url": "https://hotnews.ro/adresa-adapostului-pentru-victimele-violentei-domestice-din-bistrita-deconspirata-de-autoritati-2389098",
-      "source": "hotnews",
-      "sourceName": "HotNews",
-      "categories": [
-        "Actualitate"
-      ],
-      "author": "Adrian Ilie",
-      "theme": "drustvo",
-      "image": "",
-      "imageAlt": "Adresa adăpostului pentru victimele violenței domestice din Bistrița, deconspirată de autorități",
-      "addedAt": "2026-10-28T16:14:22.364Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-hotnews-startupcafe-ro-business-checkin-de-la-visul-30145a",
-      "title": "StartupCafe.ro: Business CheckIn. De la visul italian la înghețata cu flori de tei. Cum au construit Mihai și Raluca o afacere cu peste 70 de rețete, la Iași",
-      "summary": "Au descoperit gelato în Italia, iar ideea de a avea propria gelaterie i-a însoțit ani la rând, până când, în 2025, Raluca și Mihai Petrilă (foto) au deschis Cosi Buono, la Iași. El este inginer în industria alimentară, ea este arhitect, iar împreună au construit o afacere în jurul unui produs pe care au vrut …",
-      "date": "2026-10-28T16:10:51.000Z",
-      "url": "https://hotnews.ro/startupcafe-ro-business-checkin-de-la-visul-italian-la-inghetata-cu-flori-de-tei-cum-au-construit-mihai-si-raluca-o-afacere-cu-peste-70-de-retete-la-iasi-2389103",
-      "source": "hotnews",
-      "sourceName": "HotNews",
-      "categories": [
-        "Economie"
-      ],
-      "author": "codruta.predatu@zyxgroup.ro",
-      "theme": "drustvo",
-      "image": "",
-      "imageAlt": "StartupCafe.ro: Business CheckIn. De la visul italian la înghețata cu flori de tei. Cum au construit Mihai și Raluca o afacere cu peste 70 de rețete, la Iași",
-      "addedAt": "2026-10-28T16:14:22.364Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-zelenski-ne-asteptam-ca-intalnirea-02ad23",
-      "title": "Zelenski: Ne aşteptăm ca întâlnirea trilaterală cu SUA şi Rusia să aibă loc în jur de 10 noiembrie. Kremlinul transmite că europenii nu sunt invitaţi",
-      "summary": "Ucraina speră ca întâlnirea trilaterală cu SUA şi Rusia să aibă loc la Abu Dhabi până pe 10 noiembrie, a declarat marţi preşedintele Volodimir Zelenski, aflat în vizită în Ţările de Jos, relatează Ukrainska Pravda.",
-      "date": "2026-10-28T16:10:28.000Z",
-      "url": "https://www.news.ro/externe/zelenski-ne-asteptam-ca-intalnirea-trilaterala-cu-sua-si-rusia-sa-aiba-loc-in-jur-de-10-noiembrie-kremlinul-transmite-ca-europenii-nu-sunt-invitati-1922401028282026101822898483",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "ai",
-      "image": "",
-      "imageAlt": "Zelenski: Ne aşteptăm ca întâlnirea trilaterală cu SUA şi Rusia să aibă loc în jur de 10 noiembrie. Kremlinul transmite că europenii nu sunt invitaţi",
-      "addedAt": "2026-10-28T16:14:28.821Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-digi24-noi-informatii-in-cazul-fabricii-carfil-fa962f",
-      "title": "Noi informații în cazul fabricii Carfil: suspecții ar fi venit în recunoaștere cu câteva zile înainte de tentativa de sabotaj",
-      "summary": "Apar noi informații în cazul tentativei de sabotaj de la platforma industrială a fabricii de armament Carfil din Brașov. Sabotorii ar fi venit înainte cu câteva zile în zonă pentru a supraveghea activitatea și pentru a se decide asupra momentului atacului. Planul ar fi fost pus la punct de mai multă vreme, au afirmat surse Digi24. Între timp, România a cerut extrădarea suspecților, însă va fi o procedură de durată.",
-      "date": "2026-10-28T16:08:43.000Z",
-      "url": "https://www.digi24.ro/stiri/actualitate/noi-informatii-in-cazul-fabricii-carfil-suspectii-ar-fi-venit-in-recunoastere-cu-cateva-zile-inainte-de-tentativa-de-sabotaj-4012711",
-      "source": "digi24",
-      "sourceName": "Digi24",
-      "categories": [],
-      "author": "",
-      "theme": "ai",
-      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYxMCUyRjI2JTJGMzAzMTgzMV8zMDMx/ODMxX1NjcmVlbnNob3QtMjAyNi0xMC0y/Ni0xOTA1MzQucG5nJmhhc2g9ODM4Zjdl/YjJiYmNmYTk5OWZiMDExYjk5ZGI0YWJkZGU=.png",
-      "imageAlt": "Noi informații în cazul fabricii Carfil: suspecții ar fi venit în recunoaștere cu câteva zile înainte de tentativa de sabotaj",
-      "addedAt": "2026-10-28T16:14:27.055Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-ministrul-sanatatii-anunta-un-proiect-in-5ef06d",
-      "title": "Ministrul Sănătăţii anunţă un proiect în valoare de 180 de milioane de lei din fonduri europene nerambursabile, pentru prevenirea adicţiilor, tratarea dependenţelor şi recuperarea…",
-      "summary": "Ministrul Sănătăţii, Alexandru Rogobete, anunţă, miercuri, un proiect în valoare de 180 de milioane de lei din fonduri europene nerambursabile, pentru prevenirea adicţiilor, tratarea dependenţelor şi recuperarea persoanelor afectate. ”Vreau să schimbăm fundamental modul în care sprijinim oamenii care se luptă cu dependenţa”, a transmis Rogobete, precizând că tratamentul medical este esenţial, dar recuperarea nu se termină la externare.",
-      "date": "2026-10-28T16:08:25.000Z",
-      "url": "https://www.news.ro/social/sanatate/ministrul-sanatatii-anunta-un-proiect-in-valoare-de-180-de-milioane-de-lei-din-fonduri-europene-nerambursabile-pentru-prevenirea-adictiilor-tratarea-dependentelor-si-recuperarea-persoanelor-afectate-1922400828252026101822898627",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "drustvo",
-      "image": "",
-      "imageAlt": "Ministrul Sănătăţii anunţă un proiect în valoare de 180 de milioane de lei din fonduri europene nerambursabile, pentru prevenirea adicţiilor, tratarea dependenţelor şi recuperarea ",
-      "addedAt": "2026-10-28T16:14:28.822Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-digi24-noi-probleme-raportate-printre-utilizatorii-26232d",
-      "title": "Noi probleme raportate printre utilizatorii Revolut, la mai puțin de zece zile de la ultimul episod similar",
-      "summary": "Mai mulți utilizatori au raportat, miercuri seară, probleme cu aplicația Revolut. Inclusiv fintech-ul britanic arată, pe site-ul propriu, că există probleme în ceea ce privește logarea utilizatorilor.",
-      "date": "2026-10-28T16:08:03.000Z",
-      "url": "https://www.digi24.ro/stiri/actualitate/noi-probleme-raportate-printre-utilizatorii-revolut-la-mai-putin-de-zece-zile-de-la-ultimul-episod-similar-4012645",
-      "source": "digi24",
-      "sourceName": "Digi24",
-      "categories": [],
-      "author": "",
-      "theme": "drustvo",
-      "image": "https://s.iw.ro/gateway/g/ZmlsZVNvdXJjZT1odHRwJTNBJTJGJTJG/c3RvcmFnZTA4dHJhbnNjb2Rlci5yY3Mt/cmRzLnJvJTJGc3RvcmFnZSUyRjIwMjYl/MkYwOSUyRjEzJTJGMjk1NjM1N18yOTU2/MzU3X3Byb2ZpbWVkaWEtMTA0NTg3NTMw/My5qcGcmaGFzaD01Mjg5YmQxNmE2NGZiYmJiYTEzMjdhYjc5ZTExZmJmZg==.jpg",
-      "imageAlt": "Noi probleme raportate printre utilizatorii Revolut, la mai puțin de zece zile de la ultimul episod similar",
-      "addedAt": "2026-10-28T16:14:27.055Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-dominic-fritz-dilema-psd-e-ca-programul-lor-b448f7",
-      "title": "Dominic Fritz: Dilema PSD e că programul lor promite tot: pensii indexate din 2027, salarii mai mari, eliminarea impozitului minim pe cifra de afaceri, un pachet de relansare de 5…",
-      "summary": "Preşedintele USR, Dominic Fritz, declară miercuri că dilema PSD e că programul lor promite tot: pensii indexate din 2027, salarii mai mari, eliminarea impozitului minim pe cifra de afaceri, un pachet de relansare de 5 miliarde de euro şi Sorin Grindeanu promite solemn: zero taxe noi. Preşedintele USR mai arată că scenariul e deja scris: ”întâi gaura, apoi „n-am ştiut\", ţipete şi cămăşi rupte, „USR e de vină\", apoi taxele”.",
-      "date": "2026-10-28T16:07:11.000Z",
-      "url": "https://www.news.ro/politic-intern/dominic-fritz-dilema-psd-e-programul-promite-tot-pensii-indexate-2027-salarii-mari-eliminarea-impozitului-minim-cifra-afaceri-pachet-relansare-5-miliarde-euro-grindeanu-promite-solemn-zero-taxe-1922400728112026101822898584",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "ekonomija",
-      "image": "",
-      "imageAlt": "Dominic Fritz: Dilema PSD e că programul lor promite tot: pensii indexate din 2027, salarii mai mari, eliminarea impozitului minim pe cifra de afaceri, un pachet de relansare de 5 ",
-      "addedAt": "2026-10-28T16:14:28.822Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-g4media-kremlinul-exclude-o-prezenta-europeana-in-ce002d",
-      "title": "Kremlinul exclude o prezenţă europeană în negocierile cu Ucraina şi SUA de la Abu Dhabi",
-      "summary": "Kremlinul a exclus miercuri o prezenţă europeană în noua rundă de negocieri despre războiul din Ucraina care va avea loc în noiembrie în oraşul Abu Dhabi din Emiratele Arabe Unite, informează agenția de știri EFE, citată de Agerpres. „Am convenit că negocierile tripartite cu participarea Rusiei, Ucrainei şi SUA vor fi reluate”, a declarat pentru […] © G4Media.ro .",
-      "date": "2026-10-28T16:07:07.000Z",
-      "url": "https://www.g4media.ro/kremlinul-exclude-o-prezenta-europeana-in-negocierile-cu-ucraina-si-sua-de-la-abu-dhabi.html",
-      "source": "g4media",
-      "sourceName": "G4Media",
-      "categories": [
-        "Articole",
-        "negocieri",
-        "Rusia",
-        "SUA"
-      ],
-      "author": "Rareș Constantin",
-      "theme": "drustvo",
-      "image": "https://www.g4media.ro//wp-content/uploads/2026/01/profimedia-1060447737.jpg",
-      "imageAlt": "Kremlinul exclude o prezenţă europeană în negocierile cu Ucraina şi SUA de la Abu Dhabi",
-      "addedAt": "2026-10-28T16:14:28.418Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-newsro-jocurile-olimpice-de-tineret-dakar-2026-16-ee3a28",
-      "title": "Jocurile Olimpice de Tineret Dakar 2026: 16 sportivi vor reprezenta România",
-      "summary": "Prezentarea oficială a Team Romania pentru Jocurile Olimpice de Tineret Dakar 2026 a avut loc miercuri, la Casa Olimpică din Bucureşti.",
-      "date": "2026-10-28T16:06:48.000Z",
-      "url": "https://www.news.ro/sport/jocurile-olimpice-de-tineret-dakar-2026-16-sportivi-vor-reprezenta-romania-1922400628482026101822898603",
-      "source": "newsro",
-      "sourceName": "News.ro",
-      "categories": [],
-      "author": "",
-      "theme": "sport",
-      "image": "",
-      "imageAlt": "Jocurile Olimpice de Tineret Dakar 2026: 16 sportivi vor reprezenta România",
-      "addedAt": "2026-10-28T16:14:28.822Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-g4media-ucraineanul-acuzat-de-sabotaj-la-uzina-29341c",
-      "title": "Ucraineanul acuzat de sabotaj la Uzina Carfil a fost arestat preventiv pentru șapte zile în Polonia / A refuzat extrădarea în România",
-      "summary": "Cetățeanul ucrainean Artem S., suspectat de participarea la pregătirea unor acte de sabotaj care vizau incendierea unei fabrici de armament din România, a fost arestat preventiv pentru șapte zile, a anunțat miercuri Parchetul Districtual din Varșovia. Bărbatul în vârstă de 25 de ani locuia în Polonia, în regiunea Ursus, a declarat Comisarul Krzysztof Wrześniowski, purtător […] © G4Media.ro .",
-      "date": "2026-10-28T16:04:48.000Z",
-      "url": "https://www.g4media.ro/ucraineanul-acuzat-de-sabotaj-la-uzina-carfil-a-fost-arestat-preventiv-pentru-sapte-zile-in-polonia-a-refuzat-extradarea-in-romania.html",
-      "source": "g4media",
-      "sourceName": "G4Media",
-      "categories": [
-        "Articole"
-      ],
-      "author": "Teodora Stroe",
-      "theme": "drustvo",
-      "image": "https://www.g4media.ro//wp-content/uploads/2026/10/Suspecti-sabotaj-Carfil-e1793096053281.jpeg",
-      "imageAlt": "Ucraineanul acuzat de sabotaj la Uzina Carfil a fost arestat preventiv pentru șapte zile în Polonia / A refuzat extrădarea în România",
-      "addedAt": "2026-10-28T16:14:28.418Z"
-    },
-    {
-      "slug": "bukurest-2026-10-28-g4media-senatul-francez-a-aprobat-o-lege-prin-care-bf78af",
-      "title": "Senatul francez a aprobat o lege prin care protestatarii ar putea plăti până la 10.000 de euro pentru pagubele din timpul manifestațiilor",
-      "summary": "Senatul francez a aprobat, miercuri, un proiect de lege prin care protestatarii ar putea plăti până la 10.000 de euro pentru eventualele pagube din timpul manifestațiilor. Decizia a atras critici din partea organizațiilor pentru drepturile omului, care avertizează că această legislație ar putea submina dreptul fundamental al cetățenilor la protest, scrie Mediafax. Senatul Franței a […] © G4Media.ro .",
-      "date": "2026-10-28T15:59:15.000Z",
-      "url": "https://www.g4media.ro/senatul-francez-a-aprobat-o-lege-prin-care-protestatarii-ar-putea-plati-pana-la-10-000-de-euro-pentru-pagubele-din-timpul-manifestatiilor.html",
-      "source": "g4media",
-      "sourceName": "G4Media",
-      "categories": [
-        "Articole",
-        "lege",
-        "protestatari",
-        "senat francez"
-      ],
-      "author": "Rareș Constantin",
-      "theme": "drustvo",
-      "image": "https://www.g4media.ro//wp-content/uploads/2026/10/profimedia-1144923104-scaled.jpg",
-      "imageAlt": "Senatul francez a aprobat o lege prin care protestatarii ar putea plăti până la 10.000 de euro pentru pagubele din timpul manifestațiilor",
-      "addedAt": "2026-10-28T16:14:28.418Z"
     }
   ]
 }
