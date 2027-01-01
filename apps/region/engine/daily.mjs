@@ -13,19 +13,23 @@
  *   node apps/region/engine/daily.mjs --channel beograd
  *   node apps/region/engine/daily.mjs --no-build --dry-run
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, lstatSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWithdrawnItem } from './withdrawals.mjs';
 import { fetchText, hash6, isCorrupt, ISO_DAY, parseDate, slugify, themeFor, truncate } from './lib.mjs';
 import { looksLikeFeed, parseFeed } from './feed.mjs';
 import { buildChannel, CHANNELS } from './build.mjs';
+import { parsePage } from '../../../scripts/region/recover-items-from-pages-v1.mjs';
+import { readValidatedZagrebArchive,planDisplacedZagreb,writeArchiveAndActive } from './preserve-zagreb-displaced-v1.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, '..');
 const ROOT = join(APP, '..', '..');
 const DATA = join(APP, 'data');
 const STATUS = join(DATA, '_status.json');
+const ZAGREB_ARCHIVE=join(DATA,'archive','zagreb.json');
+const ZAGREB_PAGES=join(ROOT,'apps','portal','kanal','zagreb','clanak');
 
 const arg = (name, fallback = null) => {
   const index = process.argv.indexOf(name);
@@ -85,6 +89,8 @@ const itemKey = (item) => `${item.url}#${item.date.slice(0, 10)}`;
 export async function runChannel(channel, { dry = false, report = {} } = {}) {
   const data = loadChannelData(channel);
   const seen = new Map(data.items.map((i) => [itemKey(i), i]));
+  const historic=channel.id==='zagreb'?readValidatedZagrebArchive(ZAGREB_ARCHIVE,isWithdrawnItem):null;
+  if(historic)for(const item of historic.items)seen.set(itemKey(item),item);
   const added = [];
   const sourceReport = [];
 
@@ -160,7 +166,15 @@ export async function runChannel(channel, { dry = false, report = {} } = {}) {
     items: merged
   };
 
-  if (!dry) writeJSON(channelFile(channel.id), next);
+  const preserved=historic?planDisplacedZagreb({before:data.items,after:merged,archive:historic,isWithdrawn:isWithdrawnItem,
+    readExistingPage:slug=>{const folder=join(ZAGREB_PAGES,slug),page=join(folder,'index.html');if(!existsSync(folder)||!existsSync(page)||!lstatSync(folder).isDirectory()||!lstatSync(page).isFile())return null;return readFileSync(page,'utf8');},
+    parsePage:(html,slug)=>parsePage(html,channel,slug)}):null;
+  const displaced=preserved?preserved.items.length-historic.items.length:0;
+  if(displaced)console.log('Zagreb historical records '+(dry?'verified for preservation (dry-run): ':'preserved on publication: ')+displaced);
+  if (!dry) {
+    if(displaced)writeArchiveAndActive(ZAGREB_ARCHIVE,preserved,channelFile(channel.id),next);
+    else writeJSON(channelFile(channel.id),next);
+  }
   report[channel.id] = {
     fetched: added.length,
     total: merged.length,
