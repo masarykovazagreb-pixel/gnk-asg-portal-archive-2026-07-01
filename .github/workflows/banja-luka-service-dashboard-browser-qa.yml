@@ -63,17 +63,30 @@ jobs:
           assert.equal((sm.match(/<url>/g)||[]).length,2);assert.ok(sm.includes('<loc>https://gnk-asg.hr/aktual/?city=banja-luka</loc>'));assert.ok(sm.includes('<loc>https://gnk-asg.hr/aktual/?city=banja-luka&amp;lang=en</loc>'));assert.equal(sitemap(rows,'<urlset>'+sm+'</urlset>',now),'');assert.equal(sitemap([],'<urlset></urlset>',now),'')
           const pages={};for(const locale of ['bs','en']){const res=cityResponse(rows,{now,locale}),html=await res.text(),csp=res.headers.get('content-security-policy'),script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];assert.ok(script&&csp.includes('sha256-'+createHash('sha256').update(script).digest('base64')));assert.match(csp,/connect-src 'none'/);assert.match(csp,/form-action 'none'/);assert.ok(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie|innerHTML/.test(script));pages[locale]={html,csp}}
           const worker=fs.readFileSync('worker.js','utf8');assert.ok(worker.includes("choice=cityRoute(u,rss)")&&worker.includes("return cityResponse(rows,{rss,locale:choice.locale})")&&worker.includes("Response.redirect(new URL(choice.redirect,u),308)"))
-          const origin='https://city-route-fixture.invalid',url=origin+'/aktual/',browser=await chromium.launch({headless:true})
+          const {createServer}=await import('node:http')
+          const serverRequests=[]
+          let origin
+          const server=createServer((req,res)=>{
+           const u=new URL(req.url,origin),choice=u.pathname==='/aktual/'?cityRoute(u,false):null
+           if(!choice){serverRequests.push([u.search,400]);res.writeHead(400,{'content-type':'text/plain;charset=utf-8'});return res.end('Invalid request')}
+           if(choice.redirect){serverRequests.push([u.search,308]);res.writeHead(308,{location:new URL(choice.redirect,origin).href});return res.end()}
+           serverRequests.push([u.search,200]);const x=pages[choice.locale];res.writeHead(200,{'content-type':'text/html;charset=utf-8','cache-control':'no-store','content-security-policy':x.csp});res.end(x.html)
+          })
+          await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})
+          origin='http://127.0.0.1:'+server.address().port
+          const url=origin+'/aktual/',browser=await chromium.launch({headless:true})
           try{
            const c=await browser.newContext({serviceWorkers:'block'});let requests=[]
-           await c.route('**/*',async r=>{const u=new URL(r.request().url());requests.push(u.href);if(u.origin!==origin||r.request().resourceType()!=='document')return r.abort();const choice=cityRoute(u,false);if(!choice)return r.fulfill({status:400,body:''});if(choice.redirect)return r.fulfill({status:308,headers:{location:new URL(choice.redirect,origin).href},body:''});const x=pages[choice.locale];return r.fulfill({status:200,headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store','content-security-policy':x.csp},body:x.html})})
+           await c.route('**/*',async r=>{const u=new URL(r.request().url());requests.push(u.href);if(u.origin!==origin)return r.abort();return r.continue()})
            const p=await c.newPage()
            for(const [query,target] of [['?city=banja-luka','?city=banja-luka'],['?city=banja-luka&lang=en','?city=banja-luka&lang=en'],['?lang=en&city=banja-luka','?city=banja-luka&lang=en'],['?city=banja-luka&lang=bs','?city=banja-luka']]){
             const res=await p.goto(url+query,{waitUntil:'networkidle'});assert.equal(res.status(),200);assert.equal(p.url(),url+target);assert.equal(await p.locator('html').getAttribute('lang'),target.includes('lang=en')?'en':'bs')
            }
            for(const query of ['?city=banja-luka&lang=hr','?city=banja-luka&lang=','?city=banja-luka&lang=en&lang=en','?city=banja-luka&city=banja-luka','?city=banja-luka&radio=1','?city=banja-luka&x=1']){const res=await p.goto(url+query);assert.equal(res.status(),400)}
-           assert.ok(requests.every(x=>x.startsWith(origin+'/aktual/')));await c.close()
-          }finally{await browser.close()}
+           assert.ok(serverRequests.some(([q,s])=>q==='?lang=en&city=banja-luka'&&s===308))
+           assert.ok(serverRequests.some(([q,s])=>q==='?city=banja-luka&lang=bs'&&s===308))
+           assert.ok(requests.every(x=>new URL(x).origin===origin));await c.close()
+          }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
           console.log('PASS actual 308 normalization, duplicate/unknown 400 matrix, exact worker guard, RSS5 byte identity, both sitemap canonical entries escaped/unique, both CSP hashes and no query network/storage')
           JS
       - name: Actual bilingual mobile desktop and JS-disabled contract
