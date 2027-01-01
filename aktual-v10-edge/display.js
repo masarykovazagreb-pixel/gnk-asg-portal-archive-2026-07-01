@@ -58,6 +58,11 @@ export function links(list){
 export function block(list){
  return list.length?`<section style="background:#131722;color:#f8f6f1;padding:20px 6%;font:17px/1.5 system-ui"><h2>Aktual Media</h2><div data-am-related style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:12px 0">${list.slice(0,20).map(a=>`<a lang="${e(a.lang)}" href="${e(a.url)}" style="color:inherit;background:#202737;border-radius:12px;overflow:hidden;text-decoration:none"><img loading="lazy" src="${e(a.images[0].path)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><small style="display:block;padding:12px 14px 0;color:#ffabb2">Aktual Media · ${e(a.type)} · ${e(a.section)}</small><strong style="display:block;padding:6px 14px 16px;line-height:1.3">${e(a.title)}</strong></a>`).join('')}</div><a href="/aktual/arhiva/" style="color:#ffabb2">Arhiva →</a></section>`:''
 }
+function newsRadioCta(a){
+ if(a.portal!=='Aktual Media'||!['Vijest','Analiza','Komentar','Kolumna'].includes(a.type))return ''
+ const [lang,label]=a.lang==='de'?['de','Aktual News Radio · Test']:['hr','bs','sr'].includes(a.lang)?[a.lang,'Aktual News Radio · proba']:['en','Aktual News Radio · trial']
+ return '<nav class="am-reader-links" data-am-news-radio aria-label="'+e(label)+'"><a lang="'+e(lang)+'" href="https://aktual-news-radio-3012.astraltern260.chatgpt.site/">'+e(label)+'</a></nav>'
+}
 export function article(a,list){
  const oldStationTarget=formerStationTarget(a)
  const stationTarget=oldStationTarget?radioPopupTarget:null
@@ -80,7 +85,7 @@ export function article(a,list){
 <nav><a href="${e(articleHome)}">${e(articleHomeLabel)}</a> / <a href="${e(edition)}">${e(c.name)}</a> / <a href="/aktual/${a.route}">${e(a.section)}</a></nav>
 <article>${cityBack}${sibling?pairNav('top'):english(a)?'<a href="'+a.url+'en/" lang="en">English brief ↗</a>':''}<h1>${e(a.title)}</h1><h2>${e(a.subtitle)}</h2><b>${a.type}</b> · ${e(a.author)} · <time datetime="${a.date}">${new Date(a.date).toLocaleString('hr-HR',{timeZone:'Europe/Zagreb'})} Zagreb</time>
 ${a.ai?'<aside>'+(en?'This article was produced by artificial intelligence using the cited sources. It has not undergone human editorial review.':'Tekst je izradila umjetna inteligencija na temelju navedenih izvora. Nije prošao ljudsku uredničku provjeru.')+'</aside>':''}
-${a.images.map((i,n)=>`<figure><a href="${radioPromo&&n===0?promoTarget:a.url+'slika-'+(n+1)+'/'}"${radioPromo&&n===0?(a.lang==='en'?' aria-label="Click here to listen"':' aria-label="Klikni ovdje i slušaj radio"'):''}><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a>${stationTarget&&n===0?stationHeroCta(stationTarget,a.lang==='en'):''}<figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">${en?'Photo':'Slika'} ${n+1} ↗</a></figcaption>${radioPromo&&n===0?renderRadioPromoCta(a.lang==='en'):''}</figure>`).join('')}
+${newsRadioCta(a)}${a.images.map((i,n)=>`<figure><a href="${radioPromo&&n===0?promoTarget:a.url+'slika-'+(n+1)+'/'}"${radioPromo&&n===0?(a.lang==='en'?' aria-label="Click here to listen"':' aria-label="Klikni ovdje i slušaj radio"'):''}><img ${n?'loading="lazy"':''} src="${i.path}" alt="${e(i.alt)}"></a>${stationTarget&&n===0?stationHeroCta(stationTarget,a.lang==='en'):''}<figcaption>${e(i.credit)} · <a href="${a.url}slika-${n+1}/">${en?'Photo':'Slika'} ${n+1} ↗</a></figcaption>${radioPromo&&n===0?renderRadioPromoCta(a.lang==='en'):''}</figure>`).join('')}
 ${renderBodyLinks(a.body,e)}
 ${a.sources.length?'<h3>'+(en?'Sources':'Izvori')+'</h3><div class="am-reader-links">'+a.sources.map(s=>'<a rel="noopener noreferrer" href="'+e(s)+'">'+e(new URL(s).hostname)+'</a>').join(' · ')+'</div>':''}
 ${pairNav('bottom')}${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">${en?'Archive':'Arhiva'}</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
