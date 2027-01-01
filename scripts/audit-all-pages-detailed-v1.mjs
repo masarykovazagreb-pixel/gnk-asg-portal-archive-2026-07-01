@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {verifyEdgeDocuments,reviewedEdgeHref} from './audit-owned-edge-documents-v1.mjs';
 
 const ROOT=path.resolve('apps/portal');
 const REPORT=path.resolve('artifacts/all-pages-detailed-audit.json');
@@ -44,6 +45,9 @@ const edgeNormalizedRef=(ref,file)=>edgeNormalization&&(legacyLogoRef(ref)||(rel
 const menuRoutes=[...menu.matchAll(/['"](\/(?:[^'"?#]*\/)?)(?:['"])/g)].map(match=>match[1]).filter(route=>route.startsWith('/')&&!route.startsWith('/assets/')&&!route.startsWith('/api/'));
 const uniqueMenuRoutes=[...new Set(menuRoutes)];
 const menuMissing=uniqueMenuRoutes.filter(route=>!routeExists(route));
+const rootDocument=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,'');
+const edgeDocuments=await verifyEdgeDocuments(extract(rootDocument,'href'));
+console.log('Owned edge document proof',JSON.stringify(edgeDocuments.evidence));
 // Detailed per-page audit can exceed 200k files. Stream exact original evidence
 // into disk-backed JSON arrays instead of retaining every HTML report in V8 heap.
 fs.mkdirSync(path.dirname(REPORT),{recursive:true});
@@ -65,8 +69,8 @@ for(const file of walk(ROOT)){
  const viewport=/<meta\b[^>]*name=["']viewport["']/i.test(html);
  const robots=html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1]||'';
  const htmlForRefScan=html.replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,'');
- const refs=[...extract(htmlForRefScan,'href'),...extract(htmlForRefScan,'src')];
- const broken=[...new Set(refs.filter(ref=>!targetExists(ref,file)&&!edgeNormalizedRef(ref,file)))];
+ const hrefs=extract(htmlForRefScan,'href'),srcs=extract(htmlForRefScan,'src'),refs=[...hrefs,...srcs];
+ const broken=[...new Set(refs.filter(ref=>!targetExists(ref,file)&&!edgeNormalizedRef(ref,file)&&!(hrefs.includes(ref)&&!srcs.includes(ref)&&reviewedEdgeHref(ref,rel(file),edgeDocuments.routes))))];
  const logoRefs=extract(html,'src').filter(src=>/(?:^|\/)(?:logo[-_][^/]+|gnk[-_]gold[-_]logo|GNK_ASG_logo_gold_transparent)\.(?:svg|png|jpe?g)(?:[?#]|$)/i.test(src));
  const nonCanonicalLogoRefs=logoRefs.filter(src=>legacyLogoRef(src));
  const inlineCss=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(match=>match[1]).join('\n');
