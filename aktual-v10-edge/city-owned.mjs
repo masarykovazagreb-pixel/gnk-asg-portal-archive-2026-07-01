@@ -14,7 +14,7 @@ const sourceCheckedAt='2027-01-01T03:52:00+01:00';
 const serviceTypes={health:'Zdravstvo',jobs:'Javni konkursi',holiday:'Praznični rad',transport:'Saobraćaj',utilities:'Komunalne službe'};
 const serviceFor={'decfef35f750':'health','338c1c0159c3':'jobs','5472472563dd':'holiday','72cc70369ff7':'transport','c5592c80f8fd':'utilities'};
 const services=[
- ['Hitne službe','Policija 122 · vatrogasci 123 · hitna pomoć 124','https://www.banjaluka.rs.ba/gradjani/dezurne-sluzbe/','Gradski imenik dežurnih službi; medicinski broj 124 potvrđuje i Dom zdravlja.'],
+ ['Hitne službe','Policija 122 · vatrogasci 123 · hitna pomoć 124','https://www.banjaluka.rs.ba/gradjani/dezurne-sluzbe/','Gradski imenik dežurnih službi; medicinski broj 124 potvrđuje i Dom zdravlja.',[['Dom zdravlja – Služba hitne medicinske pomoći','https://domzdravljabanjaluka.com/dz/sluzba-hitne-medicinske-pomoci-sa-edukativnim-centrom/']]],
  ['Dnevne servisne informacije','Gradski dnevni pregled','https://www.banjaluka.rs.ba/gradjani/servisne-informacije/','Provjerite datum pojedinačne informacije; stariji izvještaj nije trenutno stanje.',[['Aktual Media: vodič za prijavu komunalnog kvara','https://gnk-asg.hr/aktual/vijesti/banja-luka-kome-prijaviti-komunalni-kvar-i-gdje-provjeriti-gradske-servi-7fd95031f9c5/']]],
  ['Vodosnabdijevanje','Vodovod – najave radova i obavještenja','https://vodovod-bl.com/najave-radova-i-obavjestenja/','Provjerite datum i važenje najave; ne potvrđujemo stanje vodosnabdijevanja uživo.',[['Kontakt Vodovoda za kvarove','https://vodovod-bl.com/kontakt/']]],
  ['Električna energija','Elektrokrajina – planirana isključenja Banja Luka','https://www.elektrokrajina.com/banja-luka/?lang=bs','Provjerite datum planiranih radova; izostanak najave ne potvrđuje da nema kvara.',[['Uslužni centar – prijava kvara i informacije','https://www.elektrokrajina.com/mapa-radnih-jedinica/?lang=bs']]],
@@ -35,7 +35,7 @@ export function cityRoute(u,rss=false){
 }
 export function cityEditionUrls(){return [HOST+CITY,HOST+CITY_EN];}
 const enServices=[
- ['Emergency services','Police 122 · Fire service 123 · Emergency medical help 124','City emergency directory; the health centre also confirms medical emergency number 124.'],
+ ['Emergency services','Police 122 · Fire service 123 · Emergency medical help 124','City emergency directory; the health centre also confirms medical emergency number 124.',['Health centre – emergency medical service']],
  ['Daily service information','City daily service overview','Check the date of each notice; an older report does not establish current conditions.',['Aktual Media: guide to reporting municipal faults (original language)']],
  ['Water supply','Vodovod – planned works and notices','Check the date and validity of each notice; we do not confirm water supply conditions live.',['Vodovod contact for faults']],
  ['Electricity','Elektrokrajina – planned outages in Banja Luka','Check the date of planned works; no published notice does not mean there is no fault.',['Service centre – fault reporting and information']],
