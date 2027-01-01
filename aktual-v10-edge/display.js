@@ -59,7 +59,7 @@ export function block(list){
  return list.length?`<section style="background:#131722;color:#f8f6f1;padding:20px 6%;font:17px/1.5 system-ui"><h2>Aktual Media</h2><div data-am-related style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:12px 0">${list.slice(0,20).map(a=>`<a lang="${e(a.lang)}" href="${e(a.url)}" style="color:inherit;background:#202737;border-radius:12px;overflow:hidden;text-decoration:none"><img loading="lazy" src="${e(a.images[0].path)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><small style="display:block;padding:12px 14px 0;color:#ffabb2">Aktual Media · ${e(a.type)} · ${e(a.section)}</small><strong style="display:block;padding:6px 14px 16px;line-height:1.3">${e(a.title)}</strong></a>`).join('')}</div><a href="/aktual/arhiva/" style="color:#ffabb2">Arhiva →</a></section>`:''
 }
 function newsRadioCta(a){
- if(a.portal!=='Aktual Media'||!['Vijest','Analiza','Komentar','Kolumna'].includes(a.type))return ''
+ if(!['Aktual Media','GNK Aktual'].includes(a.portal)||!['Vijest','Analiza','Komentar','Kolumna'].includes(a.type))return ''
  const [lang,label]=a.lang==='de'?['de','Aktual News Radio · Test']:['hr','bs','sr'].includes(a.lang)?[a.lang,'Aktual News Radio · proba']:['en','Aktual News Radio · trial']
  return '<nav class="am-reader-links" data-am-news-radio aria-label="'+e(label)+'"><a lang="'+e(lang)+'" href="https://aktual-news-radio-3012.astraltern260.chatgpt.site/">'+e(label)+'</a></nav>'
 }
