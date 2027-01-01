@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {EDGE_DOCUMENTS,verifyEdgeDocuments,reviewedEdgeHref} from './audit-owned-edge-documents-v1.mjs';
 
 const ROOT=path.resolve('apps/portal');
 const REPORT=path.resolve('artifacts/public-portal-audit.json');
@@ -58,11 +59,14 @@ function edgeNormalize(html,route){
 // title, description, canonical, JSON-LD, hreflang, feed i sitemap po izdanju.
 const isKanalPage=file=>file.split(path.sep).join('/').includes('/apps/portal/kanal/');
 const htmlFiles=walk(ROOT).filter(file=>file.endsWith('.html')&&!utility(file)&&!isKanalPage(file));
+const rootHtml=edgeNormalize(fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),'/'),rootForRefScan=rootHtml.replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,'');
+const edgeDocuments=await verifyEdgeDocuments(extract(rootForRefScan,'href'));
+console.log('Owned edge document proof',JSON.stringify(edgeDocuments.evidence));
 const findings=[];
 const pages=[];
 for(const file of htmlFiles){
- const source=fs.readFileSync(file,'utf8'),route=routeFor(file),html=edgeNormalize(source,route),protectedRoute=isProtected(route),base=baseHref(html),htmlForRefScan=html.replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,''),refs=[...extract(htmlForRefScan,'href'),...extract(htmlForRefScan,'src')];
- const broken=[...new Set(refs.filter(ref=>!targetExists(ref,file,base)))];
+ const source=fs.readFileSync(file,'utf8'),route=routeFor(file),html=edgeNormalize(source,route),protectedRoute=isProtected(route),base=baseHref(html),htmlForRefScan=html.replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,''),hrefs=extract(htmlForRefScan,'href'),srcs=extract(htmlForRefScan,'src'),refs=[...hrefs,...srcs];
+ const broken=[...new Set(refs.filter(ref=>{const reviewedRootHref=rel(file)==='index.html'&&hrefs.includes(ref)&&Object.prototype.hasOwnProperty.call(EDGE_DOCUMENTS,ref);return reviewedRootHref?srcs.includes(ref)||!reviewedEdgeHref(ref,rel(file),edgeDocuments.routes):!targetExists(ref,file,base)}))];
  const robots=html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1]||'';
  const noindex=/noindex/i.test(robots),indexable=!protectedRoute&&!noindex,lang=html.match(/<html\b[^>]*lang=["']([^"']+)["']/i)?.[1]||'',canon=canonical(html);
  const unifiedMenuCount=(html.match(/public-unified-menu-v6\.js/g)||[]).length,contrastCount=(html.match(/public-contrast-hardening-v1\.js/g)||[]).length;
