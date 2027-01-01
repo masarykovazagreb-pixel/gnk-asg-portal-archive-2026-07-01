@@ -49,10 +49,27 @@ const ui={
  bs:{skip:'Preskoči na servisne vijesti',nav:'Glavna navigacija',country:'BiH',quick:'Brze poveznice',listen:'Slušajte Aktual News (probni player)',searchAll:'Pretražite sve vijesti na Aktual Media',intro:'Gradske servisne vijesti i arhiva. Starije obavijesti nisu potvrda trenutnog stanja; provjerite važenje kod nadležne službe.',official:'Službeni izvori i kontakti',checked:'Izvori provjereni',checkedText:'01.01.2027. u 03:52 CET',caution:'(provjera dostupnosti i naziva, ne potvrda trenutnog stanja svih usluga).',archive:'Objavljene servisne vijesti',filter:'Prikaži po vrsti usluge',all:'Sve',search:'Pretraži naslove gradskih servisnih vijesti',placeholder:'Npr. dežurne',empty:'Trenutno nema dostupnih objavljenih članaka za ovu rubriku.',defaultTag:'Servisne vijesti',rss:'RSS',description:'Gradske servisne vijesti, provjereni službeni izvori i arhiva Banje Luke.',title:'Banja Luka | Aktual Media',language:'Jezik sučelja',sourceNote:'',titleNote:''},
  en:{skip:'Skip to service notices',nav:'Main navigation',country:'Bosnia and Herzegovina',quick:'Quick links',listen:'Listen to Aktual News (pilot player)',searchAll:'Search all news on Aktual Media',intro:'City service notices and archive. Older notices do not establish current conditions; check their validity with the responsible service.',official:'Official sources and contacts',checked:'Sources checked',checkedText:'1 January 2027 at 03:52 CET',caution:'(availability and source names checked; not confirmation of current conditions across all services).',archive:'Published service notices',filter:'Filter by service type',all:'All',search:'Search original-language service headlines',placeholder:'E.g. dežurne',empty:'No published articles are currently available in this section.',defaultTag:'Service notices',rss:'RSS (original language)',description:'Banja Luka city service notices, verified official sources and the original-language archive.',title:'Banja Luka service information | Aktual Media',language:'Interface language',sourceNote:'Official source pages and the linked editorial guide may be in their original language.',titleNote:'Article headlines are shown in their original Bosnian language. The English interface does not translate the articles.'}
 };
+// Dates below describe the last observed source notices, not a live service status.
+const sourceDates=[
+ [null,'Imenik nije potvrda trenutne raspoloživosti službe.','Directory; current availability is not confirmed.'],
+ ['2026-12-31','Datum dnevnog izvještaja; ne potvrđuje stanje 1. januara.','Daily report date; does not establish conditions on 1 January.'],
+ ['2026-12-31','Datum posljednje viđene najave radova; nije potvrda današnjeg stanja.','Date of the latest observed works notice; not confirmation of current conditions.'],
+ [null,'Nije potvrđena datirana najava za 1. ili 2. januar; stanje uživo nije potvrđeno.','No dated notice for 1 or 2 January was confirmed; live status is unconfirmed.'],
+ [null,'Pregled nije vozni red uživo; trenutne polaske potvrdite s prevoznikom.','Overview is not a live timetable; confirm departures with the carrier.'],
+ ['2026-12-30','Datum objave; raspored vrijedi samo za dane navedene u obavijesti.','Publication date; schedule applies only on the days specified in the notice.'],
+ ['2026-12-30','Datum objave; za 1, 2, 6. i 7. januar provjerite konkretan termin s ustanovom.','Publication date; for 1, 2, 6 and 7 January confirm specific hours with the health centre.'],
+ [null,'Ranije upozorenje navodi period 31.12.2026–01.01.2027; provjerite važenje kod izvora.','Earlier warning lists 31 December 2026–1 January 2027; confirm validity at the source.']
+];
+function sourceDate(i,locale){
+ const [date,bs,en]=sourceDates[i],isEn=locale==='en';
+ const label=date?(isEn?'Date of observed source notice: ':'Datum zatečene obavijesti izvora: '):(isEn?'No current source date confirmed. ':'Nije potvrđen aktuelni datum izvora. ');
+ const display=date?(isEn?(date==='2026-12-31'?'31 December 2026':'30 December 2026'):(date==='2026-12-31'?'31.12.2026.':'30.12.2026.')):'';
+ return '<p class="city-source-status">'+esc(label)+(date?'<time datetime="'+date+'">'+esc(display)+'</time> ':'')+esc(isEn?en:bs)+'</p>';
+}
 function serviceLinks(locale){
  const t=ui[locale],cards=services.map(([title,label,url,note,extra=[]],i)=>{
   if(locale==='en'){const [head,main,description,extras=[]]=enServices[i];title=head;label=main;note=description;extra=extra.map(([,u],j)=>[extras[j],u]);}
-  return '<article><h3>'+esc(title)+'</h3><div class="city-service-links"><a href="'+esc(url)+'">'+esc(label)+'</a>'+extra.map(([l,u])=>'<a href="'+esc(u)+'">'+esc(l)+'</a>').join('')+'</div><p>'+esc(note)+'</p></article>';
+  return '<article><h3>'+esc(title)+'</h3><div class="city-service-links"><a href="'+esc(url)+'">'+esc(label)+'</a>'+extra.map(([l,u])=>'<a href="'+esc(u)+'">'+esc(l)+'</a>').join('')+'</div><p>'+esc(note)+'</p>'+sourceDate(i,locale)+'</article>';
  }).join('');
  return '<section aria-labelledby="official"><h2 id="official">'+esc(t.official)+'</h2><p>'+esc(t.checked)+' <time datetime="'+sourceCheckedAt+'">'+esc(t.checkedText)+'</time> '+esc(t.caution)+'</p>'+(t.sourceNote?'<p>'+esc(t.sourceNote)+'</p>':'')+'<div class="city-services">'+cards+'</div></section>';
 }
