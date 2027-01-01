@@ -4,6 +4,7 @@ import {isRadioPromo,promoTarget,renderRadioPromoCta} from './radio-app.mjs'
 import {english,oldPhotos} from './world.js'
 import {pairedSibling,pairedNav} from './article-language-pairs.mjs'
 import {branding} from './branding.js'
+import {cityRows} from './city-owned.mjs'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
 // Only the six approved own station campaign records may render this hero CTA.
@@ -83,6 +84,11 @@ ${renderBodyLinks(a.body,e)}
 ${a.sources.length?'<h3>'+(en?'Sources':'Izvori')+'</h3><div class="am-reader-links">'+a.sources.map(s=>'<a rel="noopener noreferrer" href="'+e(s)+'">'+e(new URL(s).hostname)+'</a>').join(' · ')+'</div>':''}
 ${pairNav('bottom')}${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">${en?'Archive':'Arhiva'}</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
+function citySitemapEntry(list,xml,now=Date.now()){
+ const rows=cityRows(list,now),url=host+root+'?city=banja-luka';
+ if(!rows.length||xml.includes('<loc>'+url+'</loc>'))return '';
+ return '<url><loc>'+url+'</loc><lastmod>'+new Date(rows[0].at).toISOString()+'</lastmod></url>';
+}
 export async function expand(response,p,list){
  if(!response.ok)return response
  const rss=p==='api/rss/central',news=p==='news-sitemap.xml',images=p==='image-sitemap.xml'
@@ -100,7 +106,7 @@ export async function expand(response,p,list){
  let xml=await response.text()
  if(p==='sitemap.xml'){
   const categories=['drustvo','ostalo'].map(route=>host+root+route).filter(url=>!xml.includes('<loc>'+url+'</loc>'))
-  xml=xml.replace('</urlset>',()=>categories.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>')
+  xml=xml.replace('</urlset>',()=>categories.map(url=>'<url><loc>'+url+'</loc></url>').join('')+citySitemapEntry(list,xml)+'</urlset>')
  }
  xml=rss?xml.replace('<item>',()=>entries+'<item>'):xml.replace('</urlset>',()=>entries+legacy+'</urlset>')
  const h=new Headers(response.headers);h.delete('content-length');h.delete('etag');h.delete('content-encoding');h.set('cache-control','no-store');return new Response(xml,{headers:h})
