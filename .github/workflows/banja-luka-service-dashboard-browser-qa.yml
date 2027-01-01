@@ -1,0 +1,85 @@
+name: Banja Luka service dashboard exact browser QA
+on:
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    paths:
+      - '.github/workflows/banja-luka-service-dashboard-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.repository == 'masarykovazagreb-pixel/gnk-asg-portal-archive-2026-07-01' && github.event.pull_request.head.ref == 'qa/banja-luka-service-dashboard-browser-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '672390dca96bd1e5a5d068bf3d624eaa222521fe'
+          persist-credentials: false
+      - name: Verify base and reconstruct byte-exact candidate in runner only
+        working-directory: aktual-v10-edge
+        run: |
+          test "$(git rev-parse HEAD)" = '672390dca96bd1e5a5d068bf3d624eaa222521fe'
+          test "$(git hash-object city-owned.mjs)" = '801b4d18e8a342518b03e75c31efb8aacfcea025'
+          printf '%s' 'Y29uc3QgSE9TVD0naHR0cHM6Ly9nbmstYXNnLmhyJywgQ0lUWT0nL2FrdHVhbC8/Y2l0eT1iYW5qYS1sdWthJywgUlNTPScvYWt0dWFsL2FwaS9yc3MvY2l0eS9iYW5qYS1sdWthJzsKY29uc3QgcmV2aWV3ZWQ9bmV3IFNldChbCicvYWt0dWFsL3ZpamVzdGkvYmFuamEtbHVrYS1pcmJycy1yYXNwaXNhbGEtamF2bmkta29ua3Vycy16YS1kaXJla3RvcmEtaW50ZXJuZS1yZXZpemlqZS0zMzhjMWMwMTU5YzMvJywKJy9ha3R1YWwvdmlqZXN0aS9iYW5qYS1sdWthLW9iamF2aWxhLXByYXpuaWNuby1yYWRuby12cmlqZW1lLXRyZ292aW5lLTItamFudWFyYS1ncmFkc2thLXUtNTQ3MjQ3MjU2M2RkLycsCicvYWt0dWFsL3ZpamVzdGkvYmFuamEtbHVrYS1kdmlqZS1ub3ZvZ29kaXNuamUtb2J1c3RhdmUtc2FvYnJhY2FqYS11LWNlbnRydS0zMS1kZWNlbWJyYS1pLTcyY2M3MDM2OWZmNy8nLAonL2FrdHVhbC92aWplc3RpL2JhbmphLWx1a2EtcmFkb3ZpLW5hLWxhdXN1LWRvLTE4LXNhdGktZGlvLXVsaWNlLWZpbGlwYS1rbGphamljYS1iZXotc3RydS1jNTU5MmM4MGY4ZmQvJywKJy9ha3R1YWwvdmlqZXN0aS9iYW5qYS1sdWthLWRlenVybmUtemRyYXZzdHZlbmUtc2x1emJlLXRva29tLWphbnVhcnNraWgtcHJhem5pa2EtZGVjZmVmMzVmNzUwLycKXSk7CmNvbnN0IGVzYz14PT5TdHJpbmcoeCkucmVwbGFjZSgvWyY8PiInXS9nLGM9Pih7JyYnOicmYW1wOycsJzwnOicmbHQ7JywnPic6JyZndDsnLCciJzonJnF1b3Q7JywiJyI6JyYjMzk7J31bY10pKTsKY29uc3QgeG1sPXg9PmVzYyh4KS5yZXBsYWNlKC8mIzM5Oy9nLCcmYXBvczsnKTsKY29uc3QgdmFsaWRUaXRsZT14PT50eXBlb2YgeD09PSdzdHJpbmcnJiZ4LnRyaW0oKSYmeC5sZW5ndGg8PTQwMCYmIS9bXHgwMC1ceDFmPD5dLy50ZXN0KHgpOwpleHBvcnQgZnVuY3Rpb24gY2l0eVJvd3Mocm93cyxub3c9RGF0ZS5ub3coKSl7Y29uc3Qgc2Vlbj1uZXcgU2V0KCksb3V0PVtdO2Zvcihjb25zdCByIG9mIHJvd3N8fFtdKXtjb25zdCBhdD1EYXRlLnBhcnNlKHI/LmRhdGUpO2lmKCFyfHwhcmV2aWV3ZWQuaGFzKHIudXJsKXx8ci5jb3VudHJ5IT09J2JpaCd8fHIudHlwZSE9PSdWaWplc3QnfHwhdmFsaWRUaXRsZShyLnRpdGxlKXx8IU51bWJlci5pc0Zpbml0ZShhdCl8fGF0Pm5vd3x8c2Vlbi5oYXMoci51cmwpKWNvbnRpbnVlO3NlZW4uYWRkKHIudXJsKTtvdXQucHVzaCh7dXJsOnIudXJsLHRpdGxlOnIudGl0bGUsYXQsc2VydmljZTpzZXJ2aWNlRm9yW3IudXJsLnNwbGl0KCctJykuYXQoLTEpLnNsaWNlKDAsLTEpXXx8Jyd9KTt9cmV0dXJuIG91dC5zb3J0KChhLGIpPT5iLmF0LWEuYXR8fGEudXJsLmxvY2FsZUNvbXBhcmUoYi51cmwpKTt9CmNvbnN0IHNvdXJjZUNoZWNrZWRBdD0nMjAyNy0wMS0wMVQwMDo0NTowMCswMTowMCc7CmNvbnN0IHNlcnZpY2VUeXBlcz17aGVhbHRoOidaZHJhdnN0dm8nLGpvYnM6J0phdm5pIGtvbmt1cnNpJyxob2xpZGF5OidQcmF6bmnEjW5pIHJhZCcsdHJhbnNwb3J0OidTYW9icmHEh2FqJyx1dGlsaXRpZXM6J0tvbXVuYWxuZSBzbHXFvmJlJ307CmNvbnN0IHNlcnZpY2VGb3I9eydkZWNmZWYzNWY3NTAnOidoZWFsdGgnLCczMzhjMWMwMTU5YzMnOidqb2JzJywnNTQ3MjQ3MjU2M2RkJzonaG9saWRheScsJzcyY2M3MDM2OWZmNyc6J3RyYW5zcG9ydCcsJ2M1NTkyYzgwZjhmZCc6J3V0aWxpdGllcyd9Owpjb25zdCBzZXJ2aWNlcz1bCiBbJ0hpdG5lIHNsdcW+YmUnLCdQb2xpY2lqYSAxMjIgwrcgdmF0cm9nYXNjaSAxMjMgwrcgaGl0bmEgcG9tb8SHIDEyNCcsJ2h0dHBzOi8vd3d3LmJhbmphbHVrYS5ycy5iYS9ncmFkamFuaS9kZXp1cm5lLXNsdXpiZS8nLCdHcmFkc2tpIGltZW5payBkZcW+dXJuaWggc2x1xb5iaTsgbWVkaWNpbnNraSBicm9qIDEyNCBwb3R2csSRdWplIGkgRG9tIHpkcmF2bGphLiddLAogWydEbmV2bmUgc2VydmlzbmUgaW5mb3JtYWNpamUnLCdHcmFkc2tpIGRuZXZuaSBwcmVnbGVkJywnaHR0cHM6Ly93d3cuYmFuamFsdWthLnJzLmJhL2dyYWRqYW5pL3NlcnZpc25lLWluZm9ybWFjaWplLycsJ1Byb3ZqZXJpdGUgZGF0dW0gcG9qZWRpbmHEjW5lIGluZm9ybWFjaWplOyBzdGFyaWppIGl6dmplxaF0YWogbmlqZSB0cmVudXRubyBzdGFuamUuJ10sCiBbJ1Nhb2JyYcSHYWogaSBwcmV2b3onLCdTbHXFvmJlbmkgZ3JhZHNraSBwcmVnbGVkJywnaHR0cHM6Ly93d3cuYmFuamFsdWthLnJzLmJhL2dyYWRqYW5pL3Nhb2JyYWNhai8nLCdQcm92amVyaXRlIGl6bWplbmUgaSB0ZXJtaW5lIGtvZCBuYWRsZcW+bmUgc2x1xb5iZS4nXSwKIFsnUHJhem5pxI1uaSByYXNwb3JlZCcsJ0dyYWRza2Egb2JhdmlqZXN0IG9kIDMwLjEyLjIwMjYuJywnaHR0cHM6Ly93d3cuYmFuamFsdWthLnJzLmJhL3JhZG5vLXZyaWplbWUtcG92b2RvbS1wcmVkc3RvamVjaWgtbi8nLCdUZXJtaW4gc2Ugb2Rub3NpIHNhbW8gbmEgbmF2ZWRlbmUgZGFuZSBpIHNsdcW+YmUuJ10sCiBbJ1pkcmF2c3R2bycsJ0RvbSB6ZHJhdmxqYTogb2JhdmlqZXN0IG9kIDMwLjEyLjIwMjYuJywnaHR0cHM6Ly9kb216ZHJhdmxqYWJhbmphbHVrYS5jb20vZHovMjAyNi8xMi8zMC9yYWQtc2x1emJpLXphLXZyaWplbWUtbm92b2dvZGlzbmppaC1pLWJvemljbmloLXByYXpuaWthLTgvJywnWmEgbmVoaXRuZSBwb3NqZXRlIHByb3ZqZXJpdGUgcmFzcG9yZWQgZGlyZWt0bm8gcyB1c3Rhbm92b20uJ10sCiBbJ1ZyaWplbWUgaSB1cG96b3JlbmphJywnUmVwdWJsacSNa2kgaGlkcm9tZXRlb3JvbG/FoWtpIHphdm9kJywnaHR0cHM6Ly93d3cucmhtenJzLmNvbS8nLCdQcm92amVyaXRlIHZhxb5lbmplIHN2YWtvZyB1cG96b3JlbmphOyBvdm8gbmlqZSBwcm9nbm96YSB1xb5pdm8uJ10KXTsKY29uc3QgbGlua3M9JzxzZWN0aW9uIGFyaWEtbGFiZWxsZWRieT0ib2ZmaWNpYWwiPjxoMiBpZD0ib2ZmaWNpYWwiPlNsdcW+YmVuaSBpenZvcmkgaSBrb250YWt0aTwvaDI+PHA+SXp2b3JpIHByb3ZqZXJlbmkgPHRpbWUgZGF0ZXRpbWU9Iicrc291cmNlQ2hlY2tlZEF0KyciPjAxLjAxLjIwMjcuIHUgMDA6NDUgQ0VUPC90aW1lPiAocHJvdmplcmEgZG9zdHVwbm9zdGkgaSBuYXppdmEsIG5lIHBvdHZyZGEgdHJlbnV0bm9nIHN0YW5qYSBzdmloIHVzbHVnYSkuPC9wPjxkaXYgY2xhc3M9ImNpdHktc2VydmljZXMiPicrc2VydmljZXMubWFwKChbdGl0bGUsbGFiZWwsdXJsLG5vdGVdKT0+JzxhcnRpY2xlPjxoMz4nK2VzYyh0aXRsZSkrJzwvaDM+PGEgaHJlZj0iJytlc2ModXJsKSsnIj4nK2VzYyhsYWJlbCkrJzwvYT48cD4nK2VzYyhub3RlKSsnPC9wPjwvYXJ0aWNsZT4nKS5qb2luKCcnKSsnPC9kaXY+PC9zZWN0aW9uPic7CmZ1bmN0aW9uIGFyY2hpdmUoaXRlbXMpe2lmKCFpdGVtcy5sZW5ndGgpcmV0dXJuICc8cD5UcmVudXRubyBuZW1hIGRvc3R1cG5paCBvYmphdmxqZW5paCDEjWxhbmFrYSB6YSBvdnUgcnVicmlrdS48L3A+Jztjb25zdCBjb3VudHM9T2JqZWN0LmZyb21FbnRyaWVzKE9iamVjdC5rZXlzKHNlcnZpY2VUeXBlcykubWFwKGs9PltrLGl0ZW1zLmZpbHRlcih4PT54LnNlcnZpY2U9PT1rKS5sZW5ndGhdKSk7Y29uc3Qga2V5cz1PYmplY3Qua2V5cyhzZXJ2aWNlVHlwZXMpLmZpbHRlcihrPT5jb3VudHNba10pO2NvbnN0IGNvbnRyb2xzPSc8ZmllbGRzZXQgY2xhc3M9ImNpdHktZmlsdGVyIj48bGVnZW5kPlByaWthxb5pIHBvIHZyc3RpIHVzbHVnZTwvbGVnZW5kPjxsYWJlbD48aW5wdXQgdHlwZT0icmFkaW8iIG5hbWU9ImNpdHktY2F0ZWdvcnkiIHZhbHVlPSJhbGwiIGNoZWNrZWQ+IFN2ZSAoJytpdGVtcy5sZW5ndGgrJyk8L2xhYmVsPicra2V5cy5tYXAoaz0+JzxsYWJlbD48aW5wdXQgdHlwZT0icmFkaW8iIG5hbWU9ImNpdHktY2F0ZWdvcnkiIHZhbHVlPSInK2srJyI+ICcrc2VydmljZVR5cGVzW2tdKycgKCcrY291bnRzW2tdKycpPC9sYWJlbD4nKS5qb2luKCcnKSsnPC9maWVsZHNldD4nO3JldHVybiBjb250cm9scysnPHVsIGNsYXNzPSJjaXR5LWl0ZW1zIj4nK2l0ZW1zLm1hcCh4PT4nPGxpIGRhdGEtc2VydmljZT0iJytlc2MoeC5zZXJ2aWNlKSsnIj48dGltZSBkYXRldGltZT0iJytuZXcgRGF0ZSh4LmF0KS50b0lTT1N0cmluZygpKyciPicrbmV3IERhdGUoeC5hdCkudG9Mb2NhbGVEYXRlU3RyaW5nKCdicy1CQScse3RpbWVab25lOidFdXJvcGUvU2FyYWpldm8nfSkrJzwvdGltZT48c3BhbiBjbGFzcz0iY2l0eS10YWciPicrZXNjKHNlcnZpY2VUeXBlc1t4LnNlcnZpY2VdfHwnU2VydmlzbmUgdmlqZXN0aScpKyc8L3NwYW4+PGEgaHJlZj0iJytlc2MoeC51cmwpKyciPicrZXNjKHgudGl0bGUpKyc8L2E+PC9saT4nKS5qb2luKCcnKSsnPC91bD4nO30KZXhwb3J0IGZ1bmN0aW9uIGNpdHlSZXNwb25zZShyb3dzLHtyc3M9ZmFsc2Usbm93PURhdGUubm93KCl9PXt9KXtpZighQXJyYXkuaXNBcnJheShyb3dzKSlyZXR1cm4gbmV3IFJlc3BvbnNlKCdQcml2cmVtZW5vIG5lZG9zdHVwbm8nLHtzdGF0dXM6NTAzLGhlYWRlcnM6eydjYWNoZS1jb250cm9sJzonbm8tc3RvcmUnLCdjb250ZW50LXR5cGUnOid0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04J319KTtjb25zdCBpdGVtcz1jaXR5Um93cyhyb3dzLG5vdyksaD17J2NhY2hlLWNvbnRyb2wnOiduby1zdG9yZScsJ3gtY29udGVudC10eXBlLW9wdGlvbnMnOidub3NuaWZmJ307CmlmKHJzcyl7Y29uc3QgYm9keT0nPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48cnNzIHZlcnNpb249IjIuMCI+PGNoYW5uZWw+PHRpdGxlPkFrdHVhbCBNZWRpYSDigJMgQmFuamEgTHVrYTwvdGl0bGU+PGxpbms+Jyt4bWwoSE9TVCtDSVRZKSsnPC9saW5rPjxkZXNjcmlwdGlvbj5PZGFicmFuZSBqYXZubyBkb3N0dXBuZSBncmFkc2tlIHNlcnZpc25lIHZpamVzdGkgaSBhcmhpdmEuPC9kZXNjcmlwdGlvbj4nK2l0ZW1zLm1hcCh4PT4nPGl0ZW0+PHRpdGxlPicreG1sKHgudGl0bGUpKyc8L3RpdGxlPjxsaW5rPicreG1sKEhPU1QreC51cmwpKyc8L2xpbms+PGd1aWQgaXNQZXJtYUxpbms9InRydWUiPicreG1sKEhPU1QreC51cmwpKyc8L2d1aWQ+PHB1YkRhdGU+JytuZXcgRGF0ZSh4LmF0KS50b1VUQ1N0cmluZygpKyc8L3B1YkRhdGU+PC9pdGVtPicpLmpvaW4oJycpKyc8L2NoYW5uZWw+PC9yc3M+JztyZXR1cm4gbmV3IFJlc3BvbnNlKGJvZHkse2hlYWRlcnM6ey4uLmgsJ2NvbnRlbnQtdHlwZSc6J2FwcGxpY2F0aW9uL3Jzcyt4bWw7IGNoYXJzZXQ9dXRmLTgnfX0pfQpjb25zdCBib2R5PSc8IWRvY3R5cGUgaHRtbD48aHRtbCBsYW5nPSJicyI+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPkJhbmphIEx1a2EgfCBBa3R1YWwgTWVkaWE8L3RpdGxlPjxtZXRhIG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50PSJHcmFkc2tlIHNlcnZpc25lIHZpamVzdGksIHByb3ZqZXJlbmkgc2x1xb5iZW5pIGl6dm9yaSBpIGFyaGl2YSBCYW5qZSBMdWtlLiI+JysoaXRlbXMubGVuZ3RoPycnOic8bWV0YSBuYW1lPSJyb2JvdHMiIGNvbnRlbnQ9Im5vaW5kZXgsZm9sbG93Ij4nKSsnPGxpbmsgcmVsPSJjYW5vbmljYWwiIGhyZWY9IicrSE9TVCtDSVRZKyciPjxtZXRhIHByb3BlcnR5PSJvZzp1cmwiIGNvbnRlbnQ9IicrSE9TVCtDSVRZKyciPjxtZXRhIHByb3BlcnR5PSJvZzp0aXRsZSIgY29udGVudD0iQmFuamEgTHVrYSB8IEFrdHVhbCBNZWRpYSI+PGxpbmsgcmVsPSJhbHRlcm5hdGUiIHR5cGU9ImFwcGxpY2F0aW9uL3Jzcyt4bWwiIHRpdGxlPSJBa3R1YWwgTWVkaWEgQmFuamEgTHVrYSIgaHJlZj0iJytIT1NUK1JTUysnIj48c3R5bGU+Ym9keXtiYWNrZ3JvdW5kOiMxMDE0MWI7Y29sb3I6I2Y1ZjdmYjtmb250OjE4cHgvMS42IHN5c3RlbS11aTttYXJnaW46YXV0bzttYXgtd2lkdGg6NjByZW07cGFkZGluZzoxcmVtfWF7Y29sb3I6IzhkZTllZjtkaXNwbGF5OmlubGluZS1ibG9jaztwYWRkaW5nOi4zNXJlbSAwfWE6Zm9jdXMtdmlzaWJsZXtvdXRsaW5lOjNweCBzb2xpZCAjZmZmfW5hdixzZWN0aW9ue21hcmdpbjoxcmVtIDB9bGl7bWFyZ2luLWJvdHRvbTouNzVyZW19dGltZXtkaXNwbGF5OmJsb2NrO2NvbG9yOiNiOWM5ZDZ9LmNpdHktc2VydmljZXN7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoYXV0by1maXQsbWlubWF4KG1pbigxMDAlLDE2cmVtKSwxZnIpKTtnYXA6LjlyZW19LmNpdHktc2VydmljZXMgYXJ0aWNsZXtiYWNrZ3JvdW5kOiMxYjI0MzI7Ym9yZGVyOjFweCBzb2xpZCAjNTM2NDc4O2JvcmRlci1yYWRpdXM6LjVyZW07cGFkZGluZzoxcmVtO292ZXJmbG93LXdyYXA6YW55d2hlcmV9LmNpdHktc2VydmljZXMgaDN7bWFyZ2luOjAgMCAuNHJlbX0uY2l0eS1zZXJ2aWNlcyBwe21hcmdpbjouNXJlbSAwIDB9LmNpdHktZmlsdGVye2Rpc3BsYXk6ZmxleDtmbGV4LXdyYXA6d3JhcDtnYXA6LjQ1cmVtO2JvcmRlcjoxcHggc29saWQgIzUzNjQ3ODtwYWRkaW5nOi42cmVtO21pbi13aWR0aDowfS5jaXR5LWZpbHRlciBsYWJlbHtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDouNDVyZW07bWluLWhlaWdodDo0NHB4O3BhZGRpbmc6MCAuNDVyZW07Ym9yZGVyOjFweCBzb2xpZCAjNTM2NDc4O2JvcmRlci1yYWRpdXM6LjM1cmVtO2N1cnNvcjpwb2ludGVyfS5jaXR5LWZpbHRlciBpbnB1dHthY2NlbnQtY29sb3I6IzhkZTllZjttaW4td2lkdGg6MS4xNXJlbTttaW4taGVpZ2h0OjEuMTVyZW19LmNpdHktZmlsdGVyIGxhYmVsOmZvY3VzLXdpdGhpbntvdXRsaW5lOjJweCBzb2xpZCAjZmZmfS5jaXR5LXRhZ3tkaXNwbGF5OmJsb2NrO2NvbG9yOiNiOWM5ZDY7Zm9udC1zaXplOi45NXJlbX0uY2l0eS1maWx0ZXI6aGFzKGlucHV0W3ZhbHVlPSJoZWFsdGgiXTpjaGVja2VkKSsuY2l0eS1pdGVtcyBsaTpub3QoW2RhdGEtc2VydmljZT0iaGVhbHRoIl0pe2Rpc3BsYXk6bm9uZX0uY2l0eS1maWx0ZXI6aGFzKGlucHV0W3ZhbHVlPSJqb2JzIl06Y2hlY2tlZCkrLmNpdHktaXRlbXMgbGk6bm90KFtkYXRhLXNlcnZpY2U9ImpvYnMiXSl7ZGlzcGxheTpub25lfS5jaXR5LWZpbHRlcjpoYXMoaW5wdXRbdmFsdWU9ImhvbGlkYXkiXTpjaGVja2VkKSsuY2l0eS1pdGVtcyBsaTpub3QoW2RhdGEtc2VydmljZT0iaG9saWRheSJdKXtkaXNwbGF5Om5vbmV9LmNpdHktZmlsdGVyOmhhcyhpbnB1dFt2YWx1ZT0idHJhbnNwb3J0Il06Y2hlY2tlZCkrLmNpdHktaXRlbXMgbGk6bm90KFtkYXRhLXNlcnZpY2U9InRyYW5zcG9ydCJdKXtkaXNwbGF5Om5vbmV9LmNpdHktZmlsdGVyOmhhcyhpbnB1dFt2YWx1ZT0idXRpbGl0aWVzIl06Y2hlY2tlZCkrLmNpdHktaXRlbXMgbGk6bm90KFtkYXRhLXNlcnZpY2U9InV0aWxpdGllcyJdKXtkaXNwbGF5Om5vbmV9PC9zdHlsZT48L2hlYWQ+PGJvZHk+PG5hdiBhcmlhLWxhYmVsPSJHbGF2bmEgbmF2aWdhY2lqYSI+PGEgaHJlZj0iL2FrdHVhbC8iPkFrdHVhbCBNZWRpYTwvYT4gwrcgPGEgaHJlZj0iL2FrdHVhbC8/Y291bnRyeT1iaWgiPkJpSDwvYT4gwrcgPGEgaHJlZj0iJytDSVRZKyciIGFyaWEtY3VycmVudD0icGFnZSI+QmFuamEgTHVrYTwvYT4gwrcgPGEgaHJlZj0iJytSU1MrJyI+UlNTPC9hPjwvbmF2PjxtYWluPjxoMT5CYW5qYSBMdWthPC9oMT48cD5HcmFkc2tlIHNlcnZpc25lIHZpamVzdGkgaSBhcmhpdmEuIFN0YXJpamUgb2JhdmlqZXN0aSBuaXN1IHBvdHZyZGEgdHJlbnV0bm9nIHN0YW5qYTsgcHJvdmplcml0ZSB2YcW+ZW5qZSBrb2QgbmFkbGXFvm5lIHNsdcW+YmUuPC9wPicrbGlua3MrJzxzZWN0aW9uPjxoMj5PYmphdmxqZW5lIHNlcnZpc25lIHZpamVzdGk8L2gyPicrYXJjaGl2ZShpdGVtcykrJzwvc2VjdGlvbj48L21haW4+PC9ib2R5PjwvaHRtbD4nO3JldHVybiBuZXcgUmVzcG9uc2UoYm9keSx7aGVhZGVyczp7Li4uaCwnY29udGVudC10eXBlJzondGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04JywuLi4oaXRlbXMubGVuZ3RoP3t9OnsneC1yb2JvdHMtdGFnJzonbm9pbmRleCwgZm9sbG93J30pfX0pfQo=' | base64 -d > .qa-city-owned.mjs
+          printf '%s  %s\n' 'c44e852e91af6323761eede925f86643270224e0f9bd774a4aa0e4848d69bee3' '.qa-city-owned.mjs' | sha256sum -c -
+          test "$(git hash-object .qa-city-owned.mjs)" = '435e4fbe0a24f846b258ce8d14cf9651860f5e49'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Existing locked dependencies only
+        working-directory: aktual-v10-edge
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Install local Chromium
+        working-directory: aktual-v10-edge
+        run: npx playwright-core install --with-deps chromium
+      - name: Exact service dashboard contract, local intercepted fixture only
+        working-directory: aktual-v10-edge
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {chromium} from 'playwright-core'
+          import {cityResponse} from './.qa-city-owned.mjs'
+          import {cityResponse as baseResponse} from './city-owned.mjs'
+          const rows=[
+          ['/aktual/vijesti/banja-luka-dezurne-zdravstvene-sluzbe-tokom-januarskih-praznika-decfef35f750/','Banja Luka: dežurne zdravstvene službe tokom januarskih praznika','2026-12-31T23:23:07.707Z'],
+          ['/aktual/vijesti/banja-luka-irbrs-raspisala-javni-konkurs-za-direktora-interne-revizije-338c1c0159c3/','Banja Luka: IRBRS raspisala javni konkurs za direktora interne revizije','2026-12-30T12:00:00Z'],
+          ['/aktual/vijesti/banja-luka-objavila-praznicno-radno-vrijeme-trgovine-2-januara-gradska-u-5472472563dd/','Banja Luka objavila praznično radno vrijeme: trgovine 2. januara, gradska uprava i javni prevoz','2026-12-29T12:00:00Z'],
+          ['/aktual/vijesti/banja-luka-dvije-novogodisnje-obustave-saobracaja-u-centru-31-decembra-i-72cc70369ff7/','Banja Luka: dvije novogodišnje obustave saobraćaja u centru 31. decembra i 1. januara','2026-12-29T11:00:00Z'],
+          ['/aktual/vijesti/banja-luka-radovi-na-lausu-do-18-sati-dio-ulice-filipa-kljajica-bez-stru-c5592c80f8fd/','Banja Luka: radovi na Laušu do 18 sati, dio Ulice Filipa Kljajića bez struje prema planu do 14 sati','2026-12-29T10:00:00Z']].map(([url,title,date])=>({url,title,date,country:'bih',type:'Vijest'}));
+          const now=Date.parse('2027-01-01T00:00:00Z')
+          const html=await cityResponse(rows,{now}).text()
+          const rss=await cityResponse(rows,{rss:true,now}).text()
+          assert.equal(rss,await baseResponse(rows,{rss:true,now}).text())
+          assert.equal((rss.match(/<item>/g)||[]).length,5)
+          const browser=await chromium.launch({headless:true})
+          const url='https://city-fixture.invalid/aktual/?city=banja-luka'
+          try {
+           for(const [width,height] of [[320,568],[375,812],[1280,900]]){
+            const c=await browser.newContext({viewport:{width,height},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'})
+            let requests=[]
+            await c.route('**/*',async r=>{requests.push(r.request().url());if(r.request().url()===url&&r.request().resourceType()==='document')return r.fulfill({status:200,headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"},body:html});return r.abort()})
+            const p=await c.newPage();await p.goto(url,{waitUntil:'networkidle'})
+            assert.equal(await p.locator('form,script,iframe').count(),0)
+            assert.equal(await p.locator('.city-services article').count(),6)
+            assert.equal(await p.locator('.city-items li:visible').count(),5)
+            assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+            assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.city-filter label')].every(e=>e.getBoundingClientRect().height>=44)))
+            assert.ok(await p.evaluate(()=>CSS.supports('selector(:has(input:checked))')))
+            await p.locator('input[value=all]').focus()
+            await p.keyboard.press('ArrowRight')
+            assert.equal(await p.evaluate(()=>document.activeElement.value),'health')
+            assert.equal(await p.locator('.city-items li:visible').count(),1)
+            assert.ok(await p.locator('.city-items li[data-service=health]:visible').isVisible())
+            await p.keyboard.press('ArrowLeft')
+            assert.equal(await p.locator('.city-items li:visible').count(),5)
+            for(const key of ['jobs','holiday','transport','utilities']){await p.locator('input[value='+key+']').check();assert.equal(await p.locator('.city-items li:visible').count(),1);assert.ok(await p.locator('.city-items li[data-service='+key+']:visible').isVisible())}
+            await p.locator('input[value=all]').check()
+            assert.equal(await p.locator('.city-items li:visible').count(),5)
+            assert.ok(requests.every(x=>x.startsWith('https://city-fixture.invalid/')))
+            console.log('PASS',width+'x'+height,'no overflow, six service cards, 44px labels, keyboard + all filters, 5 unique records, no external traffic')
+            await c.close()
+           }
+          } finally {await browser.close()}
+          console.log('PASS byte-identical five-item RSS')
+          JS
