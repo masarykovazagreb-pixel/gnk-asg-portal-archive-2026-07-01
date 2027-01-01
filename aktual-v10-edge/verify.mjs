@@ -59,19 +59,24 @@ try{
  const scope=await page.evaluate(async()=>Promise.race([navigator.serviceWorker.ready.then(r=>r.scope),new Promise(resolve=>setTimeout(()=>resolve('timeout'),12000))]))
  assert.equal(scope,base)
  const origin='https://aktual-news-radio-3012.astraltern260.chatgpt.site'
- const ownMedia=/^https:\/\/aktual-news-radio-3012\.astraltern260\.chatgpt\.site\/api\/(?:music\/clip|voice-clip)\/[a-f0-9]{64}\.mp3$/
+ const ownMedia=/^https:\/\/aktual-news-radio-3012\.astraltern260\.chatgpt\.site\/api\/(?:music\/clip|voice-clip|speech\/clip)\/[a-f0-9]{64}\.mp3$/
  const radioContext=await browser.newContext({serviceWorkers:'block'})
  const unexpectedMedia=[]
  const portalOrigin=new URL(base).origin
  await radioContext.route('**/*',async route=>{
    const request=route.request(),url=new URL(request.url()),kind=request.resourceType()
-   const ownApi=url.origin===origin&&!url.search&&['/api/music/window','/api/playout'].includes(url.pathname)
-   if(ownMedia.test(url.href)||ownApi||(url.origin===portalOrigin&&kind!=='media'))return route.continue()
+   const ownGet=request.method()==='GET'&&url.origin===origin
+   const ownDocument=ownGet&&kind==='document'&&url.href===origin+'/'
+   const keys=[...url.searchParams.keys()],uniqueKeys=keys.length===new Set(keys).size
+   const ownApi=ownGet&&((!url.search&&['/api/music/window','/api/playout','/api/speech/playout','/api/status','/api/catalog'].includes(url.pathname))||
+     (url.pathname==='/api/voice-queue'&&uniqueKeys&&keys.length===1&&/^\d{1,12}$/.test(url.searchParams.get('after')||''))||
+     (url.pathname==='/api/headlines'&&uniqueKeys&&keys.every(k=>['mode','edition','lang','cursor'].includes(k))&&url.search.length<=512&&['edition','page'].includes(url.searchParams.get('mode'))))
+   if(ownDocument||(ownGet&&ownMedia.test(url.href))||ownApi||(url.origin===portalOrigin&&kind!=='media'))return route.continue()
    if(kind==='media'||kind==='xhr'||kind==='fetch')unexpectedMedia.push(url.origin+url.pathname)
    return route.abort()
  })
  const radioPage=await radioContext.newPage()
- let newsButton=null
+ let onStandalone=false
  try{
  await radioPage.goto(base+'radioaktual',{waitUntil:'domcontentloaded',timeout:18000})
  await radioPage.getByRole('button',{name:'Otvori radio',exact:true}).click({timeout:9000})
@@ -87,28 +92,38 @@ try{
  const radioConfig=await radioApp.json()
  assert.equal(radioConfig.start_url,'/aktual/radioaktual');assert.equal(radioConfig.scope,'/aktual/radioaktual');assert.equal(radioConfig.display,'standalone')
  const newsRegion=radioPage.locator('[data-aktual-news-slot="radio-list"]')
- newsButton=newsRegion.locator('[data-aktual-news-start]')
- assert.equal(await newsRegion.getByRole('link',{name:'Otvori News Radio'}).getAttribute('href'),origin+'/')
- assert.equal(await newsButton.count(),1);assert(await newsButton.isVisible())
- // Only exact own original /api/music/clip and own /api/voice-clip may play.
+ const newsLink=newsRegion.locator('a[data-aktual-news-canonical]')
+ const newsHeader=radioPage.locator('[data-aktual-news-slot="header"] a[data-aktual-news-canonical]')
+ assert.equal(await newsLink.count(),1);assert(await newsLink.isVisible())
+ assert.equal(await newsHeader.count(),1);assert(await newsHeader.isVisible())
+ assert.equal(await newsLink.getAttribute('href'),origin+'/');assert.equal(await newsHeader.getAttribute('href'),origin+'/')
+ assert.equal(await radioPage.locator('[data-aktual-news-slot] button,[data-aktual-news-start],[data-aktual-news-transport]').count(),0,'Unexpected alternate inline News player')
+ assert(await radioPage.evaluate(()=>[...document.querySelectorAll('audio')].every(a=>a.paused&&!a.getAttribute('src'))),'Unexpected autoplay before News navigation')
+ // The seventh station is now a canonical link, not an inline transport.
+ await Promise.all([radioPage.waitForURL(origin+'/',{waitUntil:'domcontentloaded',timeout:18000}),newsLink.click({timeout:7000})])
+ onStandalone=true
+ assert.equal(radioPage.url(),origin+'/');assert.match(await radioPage.title(),/^AKTUAL NEWS RADIO/)
+ const start=radioPage.locator('#go'),stop=radioPage.locator('#stop')
+ await start.waitFor({state:'visible',timeout:10000});assert.equal(await start.count(),1);assert(await stop.isVisible())
+ assert(await radioPage.evaluate(()=>{const audio=[...document.querySelectorAll('audio')];return audio.length===3&&audio.every(a=>a.paused&&!a.getAttribute('src'))}),'Unexpected standalone autoplay')
+ // Preserve the actual own original scheduled music proof on the canonical standalone player.
  const readable=async()=>{const r=await fetch(origin+'/api/music/window',{redirect:'error',signal:AbortSignal.timeout(10000)});assert.equal(r.status,200);const j=await r.json();assert.equal(j.kind,'immutable_music_window');assert.equal(j.segmentMs,32000);return j}
  const before=await readable()
  assert(before.current?.available===true||before.next?.available===true,'No authorized original music available for release audio verification')
- assert(await radioPage.evaluate(()=>[...document.querySelectorAll('audio')].every(a=>a.paused&&!a.getAttribute('src'))),'Unexpected autoplay before explicit News click')
-   await newsButton.click({timeout:7000})
-   const activeMusic=()=>radioPage.evaluate(()=>[...document.querySelectorAll('audio')].filter(a=>!a.paused&&a.readyState>=3&&/^aktual-news-independent-controller-v1-bed(?:-next)?$/.test(a.id)).map(a=>({src:a.src,t:a.currentTime})))
-   await radioPage.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.readyState>=3&&/^aktual-news-independent-controller-v1-bed(?:-next)?$/.test(a.id)&&a.src.includes('/api/music/clip/')),null,{timeout:25000})
-   const a=await activeMusic();assert.equal(a.length,1);assert(ownMedia.test(a[0].src))
-   await radioPage.waitForFunction(previous=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.readyState>=3&&/^aktual-news-independent-controller-v1-bed(?:-next)?$/.test(a.id)&&(a.src!==previous.src||a.currentTime>previous.t+.1)),a[0],{timeout:10000})
-   const b=await activeMusic();assert.equal(b.length,1);assert(ownMedia.test(b[0].src))
-   const after=await readable(),allowed=new Set([before.current,before.next,after.current,after.next].filter(x=>x?.available===true).map(x=>origin+x.url))
-   assert(allowed.has(a[0].src)&&allowed.has(b[0].src),'Music was not an available authorized original schedule slot')
-   assert(await radioPage.evaluate(pattern=>[...document.querySelectorAll('audio')].every(a=>!a.getAttribute('src')||new RegExp(pattern).test(a.src)),ownMedia.source),'Unexpected audio source')
-   assert.equal(unexpectedMedia.length,0,'Unexpected external media request was blocked')
-   console.log('CHECK 7 radio controls and actual original scheduled audio progression',a[0].t,b[0].t)
+ await start.click({timeout:7000})
+ const activeMusic=()=>radioPage.evaluate(()=>[...document.querySelectorAll('audio')].filter(a=>!a.paused&&a.readyState>=3&&/^(?:bed|bedNext)$/.test(a.id)).map(a=>({src:a.src,t:a.currentTime})))
+ await radioPage.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.readyState>=3&&/^(?:bed|bedNext)$/.test(a.id)&&a.src.includes('/api/music/clip/')),null,{timeout:25000})
+ const a=await activeMusic();assert.equal(a.length,1);assert(ownMedia.test(a[0].src))
+ await radioPage.waitForFunction(previous=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.readyState>=3&&/^(?:bed|bedNext)$/.test(a.id)&&(a.src!==previous.src||a.currentTime>previous.t+.1)),a[0],{timeout:10000})
+ const b=await activeMusic();assert.equal(b.length,1);assert(ownMedia.test(b[0].src))
+ const after=await readable(),allowed=new Set([before.current,before.next,after.current,after.next].filter(x=>x?.available===true).map(x=>origin+x.url))
+ assert(allowed.has(a[0].src)&&allowed.has(b[0].src),'Music was not an available authorized original schedule slot')
+ assert(await radioPage.evaluate(pattern=>[...document.querySelectorAll('audio')].every(a=>!a.getAttribute('src')||new RegExp(pattern).test(a.src)),ownMedia.source),'Unexpected audio source')
+ assert.equal(unexpectedMedia.length,0,'Unexpected external media request was blocked')
+ console.log('CHECK 7 radio controls, canonical standalone navigation and actual original scheduled audio progression',a[0].t,b[0].t)
  }finally{
   try{
-   if(newsButton&&await newsButton.getAttribute('aria-pressed')==='true')await newsButton.click({timeout:7000})
+   if(onStandalone&&radioPage.url()===origin+'/')await radioPage.locator('#stop').click({timeout:7000})
    await radioPage.waitForFunction(()=>[...document.querySelectorAll('audio')].every(a=>a.paused),null,{timeout:7000})
   }finally{await radioContext.close()}
  }
