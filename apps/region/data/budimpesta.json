@@ -4,17 +4,23 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2026-12-31T23:30:36.452Z",
+  "updatedAt": "2027-01-01T02:31:12.616Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": true,
-      "fetched": 50,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2026-12-31T23:30:33.028Z"
+      "errors": [
+        "https://telex.hu/rss: HTTP 403",
+        "https://telex.hu/rss/belfold: HTTP 403",
+        "https://telex.hu/rss/kulfold: HTTP 403",
+        "https://telex.hu/rss/gazdasag: HTTP 403",
+        "https://telex.hu/rss/sport: HTTP 403"
+      ],
+      "checkedAt": "2027-01-01T02:31:08.668Z"
     },
     {
       "id": "444",
@@ -24,7 +30,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:30:33.067Z"
+      "checkedAt": "2027-01-01T02:31:08.743Z"
     },
     {
       "id": "hvg",
@@ -34,7 +40,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:30:33.109Z"
+      "checkedAt": "2027-01-01T02:31:08.788Z"
     },
     {
       "id": "portfolio",
@@ -44,7 +50,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:30:33.680Z"
+      "checkedAt": "2027-01-01T02:31:09.472Z"
     },
     {
       "id": "index",
@@ -56,7 +62,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-31T23:30:35.361Z"
+      "checkedAt": "2027-01-01T02:31:11.406Z"
     },
     {
       "id": "24hu",
@@ -66,7 +72,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2026-12-31T23:30:35.378Z"
+      "checkedAt": "2027-01-01T02:31:11.468Z"
     },
     {
       "id": "mandiner",
@@ -78,10 +84,50 @@
       "errors": [
         "https://mandiner.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2026-12-31T23:30:36.451Z"
+      "checkedAt": "2027-01-01T02:31:12.615Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2026-12-31-444-baka-andras-a-nemzetnek-annyi-uszitas-19cede",
+      "title": "Baka András: A nemzetnek annyi uszítás, háborúval való fenyegetés és zaklatott választási küzdelem után nyugalomra van szüksége",
+      "summary": "A köztársasági elnök szerint 2026 korszakhatárként vonul be Magyarország történelmébe, a közbeszéd állapotát viszont lesújtónak nevezte.",
+      "date": "2026-12-31T23:37:56.000Z",
+      "url": "https://444.hu/2027/01/01/baka-andras-a-nemzetnek-annyi-uszitas-haboruval-valo-fenyegetes-es-zaklatott-valasztasi-kuzdelem-utan-nyugalomra-van-szuksege?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "független igazságszolgáltatás",
+        "baka andrás",
+        "közbeszéd",
+        "Magyarország"
+      ],
+      "author": "Diószegi-Horváth Nóra",
+      "theme": "rat",
+      "image": "https://assets.4cdn.hu/kraken/8R2DYF58kHbbsHaBs.jpeg",
+      "imageAlt": "Baka András: A nemzetnek annyi uszítás, háborúval való fenyegetés és zaklatott választási küzdelem után nyugalomra van szüksége",
+      "addedAt": "2027-01-01T02:31:08.744Z"
+    },
+    {
+      "slug": "budimpesta-2026-12-31-24hu-baka-andras-magyarorszag-nem-a-valasztasok-ec4577",
+      "title": "Baka András: Magyarország nem a választások győzteseié, hanem mindannyiunké",
+      "summary": "Az előző rendszer lebontásáról is beszélt az államfő újévi beszédében, ám hangsúlyozta: a jogállam helyreállításának eszközei kizárólag jogállamiak lehetnek. The post Baka András: Magyarország nem a választások győzteseié, hanem mindannyiunké first appeared on 24.hu .",
+      "date": "2026-12-31T23:33:37.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/baka-andras-ujevi-beszed-2027-breaking/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "baka andrás",
+        "államfő",
+        "újévi beszéd"
+      ],
+      "author": "24.hu",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2027/01/d__ep20261204010-e1798759978483-1024x577.jpg",
+      "imageAlt": "Baka András: Magyarország nem a választások győzteseié, hanem mindannyiunké",
+      "addedAt": "2027-01-01T02:31:11.468Z"
+    },
     {
       "slug": "budimpesta-2026-12-31-telex-baka-andras-magyarorszag-nem-a-valasztasok-28e27a",
       "title": "Baka András: Magyarország nem a választások győzteseié",
