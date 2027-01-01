@@ -4,7 +4,7 @@ import {isRadioPromo,promoTarget,renderRadioPromoCta} from './radio-app.mjs'
 import {english,oldPhotos} from './world.js'
 import {pairedSibling,pairedNav} from './article-language-pairs.mjs'
 import {branding} from './branding.js'
-import {cityRows} from './city-owned.mjs'
+import {cityRows,cityEditionUrls} from './city-owned.mjs'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
 // Only the six approved own station campaign records may render this hero CTA.
@@ -85,9 +85,10 @@ ${a.sources.length?'<h3>'+(en?'Sources':'Izvori')+'</h3><div class="am-reader-li
 ${pairNav('bottom')}${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">${en?'Archive':'Arhiva'}</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
 function citySitemapEntry(list,xml,now=Date.now()){
- const rows=cityRows(list,now),url=host+root+'?city=banja-luka';
- if(!rows.length||xml.includes('<loc>'+url+'</loc>'))return '';
- return '<url><loc>'+url+'</loc><lastmod>'+new Date(rows[0].at).toISOString()+'</lastmod></url>';
+ const rows=cityRows(list,now);
+ if(!rows.length)return '';
+ const lastmod=new Date(rows[0].at).toISOString();
+ return cityEditionUrls().filter(url=>!xml.includes('<loc>'+e(url)+'</loc>')&&!xml.includes('<loc>'+url+'</loc>')).map(url=>'<url><loc>'+e(url)+'</loc><lastmod>'+lastmod+'</lastmod></url>').join('');
 }
 export async function expand(response,p,list){
  if(!response.ok)return response
