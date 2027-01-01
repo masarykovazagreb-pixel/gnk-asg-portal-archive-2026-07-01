@@ -5,6 +5,7 @@ import {english,oldPhotos} from './world.js'
 import {pairedSibling,pairedNav} from './article-language-pairs.mjs'
 import {branding} from './branding.js'
 import {cityRows,cityEditionUrls} from './city-owned.mjs'
+import {recentOwnRows} from './recent-own-links.mjs'
 import {host,root,escape as e} from './press.js'
 import editions from './assets/izdanja.json'
 // Only the six approved own station campaign records may render this hero CTA.
@@ -90,6 +91,20 @@ ${renderBodyLinks(a.body,e)}
 ${a.sources.length?'<h3>'+(en?'Sources':'Izvori')+'</h3><div class="am-reader-links">'+a.sources.map(s=>'<a rel="noopener noreferrer" href="'+e(s)+'">'+e(new URL(s).hostname)+'</a>').join(' · ')+'</div>':''}
 ${pairNav('bottom')}${articlePromo(a,list)}<footer>${footer(a)}</footer></article>${block(related)}<a href="/aktual/arhiva/">${en?'Archive':'Arhiva'}</a></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}})
 }
+// Only advance the canonical home entry from the newest story in its actual
+// server-rendered, guarded recent-own section. No clock/mtime-derived lastmod.
+function homeSitemapLastmod(xml,list,now=Date.now()){
+ const newest=recentOwnRows(list,now)[0];if(!newest)return xml;
+ const loc='<loc>'+host+root+'</loc>';
+ const matches=[...xml.matchAll(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g)].filter(m=>m[0].includes(loc));
+ if(matches.length!==1)return xml;
+ const m=matches[0],entry=m[0],dates=[...entry.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)];
+ if(dates.length!==1)return xml;
+ const oldAt=Date.parse(dates[0][1]);
+ if(!Number.isFinite(oldAt)||oldAt>now||newest.at<=oldAt)return xml;
+ const updated=entry.replace(dates[0][0],'<lastmod>'+newest.published+'</lastmod>');
+ return xml.slice(0,m.index)+updated+xml.slice(m.index+entry.length);
+}
 function citySitemapEntry(list,xml,now=Date.now()){
  const rows=cityRows(list,now);
  if(!rows.length)return '';
@@ -112,6 +127,7 @@ export async function expand(response,p,list){
  }).join('')
  let xml=await response.text()
  if(p==='sitemap.xml'){
+  xml=homeSitemapLastmod(xml,list);
   const categories=['drustvo','ostalo'].map(route=>host+root+route).filter(url=>!xml.includes('<loc>'+url+'</loc>'))
   xml=xml.replace('</urlset>',()=>categories.map(url=>'<url><loc>'+url+'</loc></url>').join('')+citySitemapEntry(list,xml)+'</urlset>')
  }
