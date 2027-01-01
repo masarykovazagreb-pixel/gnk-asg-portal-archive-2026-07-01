@@ -18,7 +18,7 @@ const services=[
  ['Dnevne servisne informacije','Gradski dnevni pregled','https://www.banjaluka.rs.ba/gradjani/servisne-informacije/','Provjerite datum pojedinačne informacije; stariji izvještaj nije trenutno stanje.',[['Aktual Media: vodič za prijavu komunalnog kvara','https://gnk-asg.hr/aktual/vijesti/banja-luka-kome-prijaviti-komunalni-kvar-i-gdje-provjeriti-gradske-servi-7fd95031f9c5/']]],
  ['Vodosnabdijevanje','Vodovod – najave radova i obavještenja','https://vodovod-bl.com/najave-radova-i-obavjestenja/','Provjerite datum i važenje najave; ne potvrđujemo stanje vodosnabdijevanja uživo.',[['Kontakt Vodovoda za kvarove','https://vodovod-bl.com/kontakt/']]],
  ['Električna energija','Elektrokrajina – planirana isključenja Banja Luka','https://www.elektrokrajina.com/banja-luka/?lang=bs','Provjerite datum planiranih radova; izostanak najave ne potvrđuje da nema kvara.',[['Uslužni centar – prijava kvara i informacije','https://www.elektrokrajina.com/mapa-radnih-jedinica/?lang=bs']]],
- ['Saobraćaj i prevoz','Službeni gradski pregled','https://www.banjaluka.rs.ba/gradjani/saobracaj/','Provjerite izmjene i termine kod nadležne službe.'],
+ ['Saobraćaj i prevoz','Službeni gradski pregled','https://www.banjaluka.rs.ba/gradjani/saobracaj/','Provjerite izmjene i termine kod nadležne službe.',[['Gradske linije – objavljeni vozni redovi','https://www.banjaluka.rs.ba/red-voznje-gradske-linije/'],['Prigradske linije – objavljeni vozni redovi','https://www.banjaluka.rs.ba/gradjani/red-voznje-prigradske-linije/']]],
  ['Praznični raspored','Gradska obavijest od 30.12.2026.','https://www.banjaluka.rs.ba/radno-vrijeme-povodom-predstojecih-n/','Termin se odnosi samo na navedene dane i službe.'],
  ['Zdravstvo','Dom zdravlja: obavijest od 30.12.2026.','https://domzdravljabanjaluka.com/dz/2026/12/30/rad-sluzbi-za-vrijeme-novogodisnjih-i-bozicnih-praznika-8/','Za nehitne posjete provjerite raspored direktno s ustanovom.'],
  ['Vrijeme i upozorenja','Republički hidrometeorološki zavod','https://www.rhmzrs.com/','Provjerite važenje svakog upozorenja; ovo nije prognoza uživo.']
@@ -39,7 +39,7 @@ const enServices=[
  ['Daily service information','City daily service overview','Check the date of each notice; an older report does not establish current conditions.',['Aktual Media: guide to reporting municipal faults (original language)']],
  ['Water supply','Vodovod – planned works and notices','Check the date and validity of each notice; we do not confirm water supply conditions live.',['Vodovod contact for faults']],
  ['Electricity','Elektrokrajina – planned outages in Banja Luka','Check the date of planned works; no published notice does not mean there is no fault.',['Service centre – fault reporting and information']],
- ['Traffic and transport','Official city transport overview','Check changes and schedules with the responsible service.'],
+ ['Traffic and transport','Official city transport overview','Check changes and schedules with the responsible service.',['Urban routes – published timetables','Suburban routes – published timetables']],
  ['Holiday schedule','City notice of 30 December 2026','The schedule applies only to the days and services specified.'],
  ['Health services','Health centre – notice of 30 December 2026','For non-emergency visits, confirm the schedule directly with the health centre.'],
  ['Weather and warnings','Republika Srpska Hydrometeorological Institute','Check the validity of each warning; this is not a live forecast.']
