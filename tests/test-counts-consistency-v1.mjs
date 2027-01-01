@@ -32,13 +32,28 @@ if (!counts) { console.log(JSON.stringify({ ok: false, failures: fails.length })
 
 /* --- 1. zapis odgovara podacima --- */
 const regionDir = join(ROOT, 'apps/region/data');
+const registry=readJSON(join(ROOT,'apps/region/channels.json'));
+const ids=Array.isArray(registry?.channels)?registry.channels.map(channel=>channel.id):[];
+const registered=new Set(ids);
+check(ids.length>0&&registered.size===ids.length&&ids.every(id=>typeof id==='string'&&/^[a-z0-9-]+$/.test(id)), 'neispravan registar gradskih izdanja');
+const expected=new Set(ids.map(id=>id+'.json'));
 let realTexts = 0;
 let channels = 0;
 for (const name of readdirSync(regionDir)) {
   if (!name.endsWith('.json') || name.startsWith('_')) continue;
-  const data = readJSON(join(regionDir, name), { items: [] });
-  realTexts += (data.items || []).length;
-  channels += 1;
+  if(name==='withdrawn-content-v1.json'){
+    const manifest=readJSON(join(regionDir,name));
+    check(manifest?.schema==='AKTUAL_REGION_WITHDRAWN_V1'&&!Object.prototype.hasOwnProperty.call(manifest,'items'),'neispravna evidencija povučenog sadržaja');
+    continue;
+  }
+  check(expected.has(name),`neregistrirana datoteka regionalnih podataka: ${name}`);
+}
+for(const id of ids){
+  const data=readJSON(join(regionDir,id+'.json'));
+  check(data?.channel===id&&Array.isArray(data.items),`nedostaje valjan zapis izdanja ${id}`);
+  if(data?.channel!==id||!Array.isArray(data.items))continue;
+  realTexts+=data.items.length;
+  channels+=1;
 }
 check(counts.texts === realTexts, `zapis kaže ${counts.texts} tekstova, podaci ${realTexts}`);
 check(counts.cities === channels, `zapis kaže ${counts.cities} gradova, podaci ${channels}`);
