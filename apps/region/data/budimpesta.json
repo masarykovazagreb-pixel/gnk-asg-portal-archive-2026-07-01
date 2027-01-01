@@ -4,23 +4,17 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2027-01-01T02:31:12.616Z",
+  "updatedAt": "2027-01-01T09:41:40.955Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 50,
       "corrupt": 0,
-      "errors": [
-        "https://telex.hu/rss: HTTP 403",
-        "https://telex.hu/rss/belfold: HTTP 403",
-        "https://telex.hu/rss/kulfold: HTTP 403",
-        "https://telex.hu/rss/gazdasag: HTTP 403",
-        "https://telex.hu/rss/sport: HTTP 403"
-      ],
-      "checkedAt": "2027-01-01T02:31:08.668Z"
+      "errors": [],
+      "checkedAt": "2027-01-01T09:41:36.394Z"
     },
     {
       "id": "444",
@@ -30,7 +24,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:31:08.743Z"
+      "checkedAt": "2027-01-01T09:41:36.596Z"
     },
     {
       "id": "hvg",
@@ -40,7 +34,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:31:08.788Z"
+      "checkedAt": "2027-01-01T09:41:36.936Z"
     },
     {
       "id": "portfolio",
@@ -50,7 +44,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:31:09.472Z"
+      "checkedAt": "2027-01-01T09:41:37.626Z"
     },
     {
       "id": "index",
@@ -62,7 +56,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2027-01-01T02:31:11.406Z"
+      "checkedAt": "2027-01-01T09:41:39.508Z"
     },
     {
       "id": "24hu",
@@ -72,7 +66,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:31:11.468Z"
+      "checkedAt": "2027-01-01T09:41:39.759Z"
     },
     {
       "id": "mandiner",
@@ -84,10 +78,528 @@
       "errors": [
         "https://mandiner.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2027-01-01T02:31:12.615Z"
+      "checkedAt": "2027-01-01T09:41:40.954Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2027-01-01-telex-hora-pezsgo-hagyomanyos-disznovagas-husz-e54d4e",
+      "title": "Hóra, pezsgő, hagyományos disznóvágás – húsz éve így ünnepelte Románia az EU-csatlakozást",
+      "summary": "Traian Băsescu államfő a bukaresti szilveszterezőkkel hórát táncolt, a magyar pénzügyminiszter pedig a Csanálos–Vállaj átkelőnél koccintott Románia EU-csatlakozásának örömére.",
+      "date": "2027-01-01T09:41:35.000Z",
+      "url": "https://telex.hu/transtelex/2027/01/01/husz-eve-igy-unnepelte-romania-az-eu-csatlakozast-1",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Transtelex"
+      ],
+      "author": "Zsizsmann Erika (Transtelex)",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20270101/1798793256-temp-gitc07amnvj27amkfnf_cimlap-normal.jpg",
+      "imageAlt": "Hóra, pezsgő, hagyományos disznóvágás – húsz éve így ünnepelte Románia az EU-csatlakozást",
+      "addedAt": "2027-01-01T09:41:36.395Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-telex-fabry-sandor-orban-viktorrol-hogy-egy-7c6252",
+      "title": "Fábry Sándor Orbán Viktorról: Hogy egy értelmes ember miként tudta magát ennyi sötét fasszal körülvenni",
+      "summary": "A humorista szerint Magyar Péter olykor majdnem olyan jó showk-at csinált a parlamentben, mint ő fénykorában, de az nem szimpatikus neki, hogy a miniszterelnök időnként lepillant a saját péniszére.",
+      "date": "2027-01-01T09:33:59.000Z",
+      "url": "https://telex.hu/belfold/2027/01/01/fabry-sandor-interju-kozmedia-orban-viktor-fidesz-magyar-peter",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Belföld"
+      ],
+      "author": "Cseke Balázs",
+      "theme": "politika",
+      "image": "https://assets.telex.hu/images/20270101/1798792924-temp-8jasn0dj9dv1dapamcn_cimlap-normal.jpg",
+      "imageAlt": "Fábry Sándor Orbán Viktorról: Hogy egy értelmes ember miként tudta magát ennyi sötét fasszal körülvenni",
+      "addedAt": "2027-01-01T09:41:36.395Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-szombatunk-esik-szakad-az-eso-hajlik-a-3cc1a0",
+      "title": "Szombatunk: esik (szakad) az eső, hajlik a vessző",
+      "summary": "Sőt, még a havazás is lehet.",
+      "date": "2027-01-01T09:32:50.000Z",
+      "url": "https://444.hu/2027/01/01/szombatunk-esik-szakad-az-eso-hajlik-a-vesszo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "havazás",
+        "bács-kiskun",
+        "mecsek",
+        "baranya"
+      ],
+      "author": "Takács Lili",
+      "theme": "sigurnost",
+      "image": "https://assets.4cdn.hu/kraken/8Iu9gP9im9ucGWAys.jpeg",
+      "imageAlt": "Szombatunk: esik (szakad) az eső, hajlik a vessző",
+      "addedAt": "2027-01-01T09:41:36.597Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-portfolio-mediterran-ciklon-csap-le-magyarorszagra-9cff79",
+      "title": "Mediterrán ciklon csap le Magyarországra – Mutatjuk, hol várható a legtöbb eső",
+      "summary": "Viharos széllel és kiadós esővel érkezik egy mediterrán ciklon, amely szombaton elsősorban az ország déli részén hozhat jelentős csapadékot – közölte a HungaroMet Nonprofit Zrt. egy Facebook-bejegyzésben .",
+      "date": "2027-01-01T09:25:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20270101/mediterran-ciklon-csap-le-magyarorszagra-mutatjuk-hol-varhato-a-legtobb-eso-886551",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://pcdn.hu/articles/images-xl/v/i/h/viharelott-551989.jpg",
+      "imageAlt": "Mediterrán ciklon csap le Magyarországra – Mutatjuk, hol várható a legtöbb eső",
+      "addedAt": "2027-01-01T09:41:37.626Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-hatodszorra-is-szoboszlai-nyerte-a-magyar-d269ac",
+      "title": "Hatodszorra is Szoboszlai nyerte a magyar aranylabdát",
+      "summary": "Ezzel az ötszörös győztes Király Gábort megelőzve ő a rekorder.",
+      "date": "2027-01-01T09:24:35.000Z",
+      "url": "https://hvg.hu/sport/20270101_hatodszorra-is-szoboszlai-nyerte-a-magyar-aranylabdat",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Sport",
+        "csapatsportok",
+        "Szoboszlai Dominik",
+        "Magyar Aranylabda"
+      ],
+      "author": "szerzo@hvg.hu (MTI)",
+      "theme": "sigurnost",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/995c5979-7e2e-4b93-9858-d927751c1171.jpg",
+      "imageAlt": "Hatodszorra is Szoboszlai nyerte a magyar aranylabdát",
+      "addedAt": "2027-01-01T09:41:36.937Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-az-orszag-deli-reszen-szakadni-fog-az-eso-f82db2",
+      "title": "Az ország déli részén szakadni fog az eső, sőt talán a hó is",
+      "summary": "Egy nap alatt 4 centiméternyi csapadék is hullhat.",
+      "date": "2027-01-01T09:17:45.000Z",
+      "url": "https://hvg.hu/itthon/20270101_az-orszag-deli-reszen-szakadni-fog-az-eso-sot-talan-a-ho-is",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "időjárás"
+      ],
+      "author": "szerzo@hvg.hu (MTI)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/dc4bd992-d8b3-4353-9db4-1dcfcc44904c.jpg",
+      "imageAlt": "Az ország déli részén szakadni fog az eső, sőt talán a hó is",
+      "addedAt": "2027-01-01T09:41:36.937Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-kiadtak-a-narancs-figyelmeztetest-eloszor-ade492",
+      "title": "Kiadták a narancs figyelmeztetést: először zuhé, majd havas eső és hó jön",
+      "summary": "Mutatjuk, hol mire lehet számítani. The post Kiadták a narancs figyelmeztetést: először zuhé, majd havas eső és hó jön first appeared on 24.hu .",
+      "date": "2027-01-01T09:17:14.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/idojaras-hetvege-eso-ho-havas-narancs-figyelmeztetes-hungaromet/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "időjárás"
+      ],
+      "author": "Molnár Dávid",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2027/01/gettyimages-2153452989-e1798795005329-1024x577.jpg",
+      "imageAlt": "Kiadták a narancs figyelmeztetést: először zuhé, majd havas eső és hó jön",
+      "addedAt": "2027-01-01T09:41:39.759Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-telex-mibe-fektessunk-2027-ben-4c1144",
+      "title": "Mibe fektessünk 2027-ben?",
+      "summary": "A hazai elemzők segítségével idén is elkészítettünk befektetési összeállításunkat. A szakemberek a magyar, a lengyel és az amerikai hosszabb kötvényekben is bíznak, de jó befektetések lehetnek a magyar blue chipek, illetve bizonyos MI-vezérelt cégek is.",
+      "date": "2027-01-01T09:09:41.000Z",
+      "url": "https://telex.hu/gazdasag/2027/01/01/befektetes-reszveny-kotveny-arany-tozsde-elemzes",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "Brückner Gergely",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20261221/1797840691-temp-2ujo3ptqen2g4dbgokm_cimlap-normal.jpg",
+      "imageAlt": "Mibe fektessünk 2027-ben?",
+      "addedAt": "2027-01-01T09:41:36.395Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-zavarba-ejto-mennyire-emberien-mozognak-a-281d83",
+      "title": "Zavarba ejtő, mennyire emberien mozognak a Tesla legújabb humanoid robotjai: videó",
+      "summary": "Elon Musk cége működés közben is megmutatta az Optimus névre keresztelt humanoid robotjának harmadik generációját, amelyek ijesztően emberszerűek. The post Zavarba ejtő, mennyire emberien mozognak a Tesla legújabb humanoid robotjai: videó first appeared on 24.hu .",
+      "date": "2027-01-01T09:07:55.000Z",
+      "url": "https://24.hu/tech/2027/01/01/tesla-robotok-optimus-gen-3-video/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Tech",
+        "tesla",
+        "optimus"
+      ],
+      "author": "Besenyei Balázs",
+      "theme": "ai",
+      "image": "https://s.24.hu/app/uploads/2027/01/tesla-e1798794282634-1024x576.jpg",
+      "imageAlt": "Zavarba ejtő, mennyire emberien mozognak a Tesla legújabb humanoid robotjai: videó",
+      "addedAt": "2027-01-01T09:41:39.760Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-kovats-eszter-es-ungar-peter-2026-a-7fd6c9",
+      "title": "Kováts Eszter és Ungár Péter: 2026 a szurikáta éve",
+      "summary": "A szurikátával az a baj, hogy megeszi a közpolitikai vita lehetőségét, és így nem tudja működtetni a demokratikus nyilvánosságot. The post Kováts Eszter és Ungár Péter: 2026 a szurikáta éve first appeared on 24.hu .",
+      "date": "2027-01-01T09:00:23.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/kovats-eszter-es-ungar-peter-2026-a-szurikata-eve/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "kováts eszter",
+        "ungár péter",
+        "vélemény"
+      ],
+      "author": "Kováts Eszter",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/ill24_kiem_szur_k_-e1798636753712-1024x577.png",
+      "imageAlt": "Kováts Eszter és Ungár Péter: 2026 a szurikáta éve",
+      "addedAt": "2027-01-01T09:41:39.760Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-tota-w-arpad-magyarorszag-rajthoz-all-b8569a",
+      "title": "Tóta W. Árpád: Magyarország rajthoz áll",
+      "summary": "2027-ben vitatkozni fogunk és veszekedni. És ennek ellenére magyarok maradunk. Vagy éppen ezáltal. Talán megszokjuk végre, hogy különbözhetünk.",
+      "date": "2027-01-01T09:00:00.000Z",
+      "url": "https://hvg.hu/360/20270101_magyarorszag-rajthozall-tota-w-velemeny-hvg",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "hvg360",
+        "vélemény",
+        "belpolitika",
+        "Magyarország"
+      ],
+      "author": "totawarpad@gmail.com (Tóta W. Árpád)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/755d65aa-ed97-442e-be75-5604707412d3.jpg",
+      "imageAlt": "Tóta W. Árpád: Magyarország rajthoz áll",
+      "addedAt": "2027-01-01T09:41:36.937Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-portfolio-tobb-mint-ot-ev-utan-vegre-tenyleg-8db8ff",
+      "title": "Több mint öt év után végre tényleg megajándékozhatják Magyarországot? Itt a 2027-es év legfontosabb naptára",
+      "summary": "Várhatóan 2027-ben is kétszer vizsgálja majd a magyar adósbesorolást mindhárom nagy hitelminősítő, így hat lehetőségünk lesz arra, hogy 2021 szeptembere óta nem látott ajándékot kapjon. A piac már most is több fokozattal magasabbra árazza Magyarországot, de ha valóban megtörténne a felminősítés, az további lökést adhatna a hazai eszközöknek, elsősorban az állampapíroknak. Ahhoz azonban a kormánynak még fontos dolgokat kell tennie, hogy a hitelminősítők elismerjék a törekvéseit, a fegyelmezett költségvetés mellett az euróbevezetési sztorit kellene tovább vinni.",
+      "date": "2027-01-01T09:00:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20270101/tobb-mint-ot-ev-utan-vegre-tenyleg-megajandekozhatjak-magyarorszagot-itt-a-2027-es-ev-legfontosabb-naptara-885477",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Portfolio signature"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/n/o/_/no-parlament-budapest-648587.jpg",
+      "imageAlt": "Több mint öt év után végre tényleg megajándékozhatják Magyarországot? Itt a 2027-es év legfontosabb naptára",
+      "addedAt": "2027-01-01T09:41:37.626Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-telex-beperelte-a-gta-vi-keszitoit-egy-amerikai-a0c688",
+      "title": "Beperelte a GTA VI készítőit egy amerikai színész, szerinte róla mintázták az egyik karaktert",
+      "summary": "A férfi úgy gondolja, feltűnően nagy a hasonlóság közte és Boobie Ike között.",
+      "date": "2027-01-01T08:57:41.000Z",
+      "url": "https://telex.hu/after/2027/01/01/per-gta-vi-hasonlosag-boobie-ike",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "After"
+      ],
+      "author": "Bánáti Anna",
+      "theme": "drustvo",
+      "image": "https://assets.telex.hu/images/20270101/1798793185-temp-pmj275dgis701cdnlgg_cimlap-normal.jpg",
+      "imageAlt": "Beperelte a GTA VI készítőit egy amerikai színész, szerinte róla mintázták az egyik karaktert",
+      "addedAt": "2027-01-01T09:41:36.395Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-portfolio-ujabb-vamcsapast-mert-trump-kanadara-d21a54",
+      "title": "Újabb vámcsapást mért Trump Kanadára",
+      "summary": "Huszonöt százalékról harmincöt százalékra emelte a kanadai személyautókra és a főbb autóalkatrészekre kivetett vámot Donald Trump amerikai elnök, ez azonban elmarad a korábban kilátásba helyezett ötvenszázalékos mértéktől.",
+      "date": "2027-01-01T08:56:00.000Z",
+      "url": "https://www.portfolio.hu/global/20270101/ujabb-vamcsapast-mert-trump-kanadara-886549",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-2148056404-amerika-erdo-hataratkelo-kanada-nemzetkozi-park-termeszet-turizmus-ut-735765.jpg",
+      "imageAlt": "Újabb vámcsapást mért Trump Kanadára",
+      "addedAt": "2027-01-01T09:41:37.626Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-meghalt-a-la-bamba-cimu-dallal-vilaghiresse-f325cc",
+      "title": "Meghalt a La Bamba című dallal világhíressé vált Los Lobos alapítója, Louie Pérez",
+      "summary": "A Los Lobos zenekar négy Grammy-díjat is nyert a fél évszázados működése során.",
+      "date": "2027-01-01T08:52:02.000Z",
+      "url": "https://hvg.hu/kultura/20270101_meghalt-a-la-bamba-cimu-dallal-hiresse-valt-zenekart-alapito-louie-perez",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Kult",
+        "zene"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/1183c999-1c33-4aa4-84a1-e51c6431e983.jpg",
+      "imageAlt": "Meghalt a La Bamba című dallal világhíressé vált Los Lobos alapítója, Louie Pérez",
+      "addedAt": "2027-01-01T09:41:36.937Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-tobb-mint-30-halalos-aldozata-van-az-egesz-b05a08",
+      "title": "Több mint 30 halálos áldozata van az egész falut maga alá temető kasmíri lavinának",
+      "summary": "A rossz időjárás a kommunikációs hálózatokat is megbénította, így egyelőre nem tudni pontosan, mikor történt a lavina. A mentési munkálatok folyamatban vannak.",
+      "date": "2027-01-01T08:50:30.000Z",
+      "url": "https://444.hu/2027/01/01/tobb-mint-30-halalos-aldozata-van-az-egesz-falut-maga-ala-temeto-kasmiri-lavinanak?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "kasmír",
+        "mentési munkálatok",
+        "Gurez-völgy",
+        "lavina"
+      ],
+      "author": "Takács Lili",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8R2oV2lzci2iWGI9s.jpeg",
+      "imageAlt": "Több mint 30 halálos áldozata van az egész falut maga alá temető kasmíri lavinának",
+      "addedAt": "2027-01-01T09:41:36.597Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-telex-ijesztoen-sokat-fejlodott-a-tesla-robotja-a296d1",
+      "title": "Ijesztően sokat fejlődött a Tesla robotja az előző generációhoz képest",
+      "summary": "A bemutatásakor csetlő-botló Optimus harmadik generációjának mozgása sima és folyamatos, a bemutatója alapján el lehet róla hinni, hogy képes a megbízható munkavégzésre.",
+      "date": "2027-01-01T08:44:39.000Z",
+      "url": "https://telex.hu/techtud/2027/01/01/ijesztoen-sokat-fejlodott-a-tesla-robotja-az-elozo-generaciohoz-kepest",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Techtud"
+      ],
+      "author": "Zách Dániel",
+      "theme": "ai",
+      "image": "https://assets.telex.hu/images/20270101/1798791837-temp-5kkaekc9hva61dhmlbl_cimlap-normal.jpg",
+      "imageAlt": "Ijesztően sokat fejlődött a Tesla robotja az előző generációhoz képest",
+      "addedAt": "2027-01-01T09:41:36.395Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-jovo-honapban-kaphatjak-meg-az-elso-9191bd",
+      "title": "Jövő hónapban kaphatják meg az első Gripeneket az ukránok",
+      "summary": "A svéd gépekkel le tudnák szedni az orosz siklóbombákat is. The post Jövő hónapban kaphatják meg az első Gripeneket az ukránok first appeared on 24.hu .",
+      "date": "2027-01-01T08:44:11.000Z",
+      "url": "https://24.hu/kulfold/2027/01/01/ukrajna-zelenszkij-gripen-haboru/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "ukrajna",
+        "orosz-ukrán háború",
+        "volodimir zelenszkij"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2027/01/central-1146164030-e1798792988603-1024x577.jpg",
+      "imageAlt": "Jövő hónapban kaphatják meg az első Gripeneket az ukránok",
+      "addedAt": "2027-01-01T09:41:39.760Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-januartol-nincs-tobb-rendelesi-korlat-az-45f470",
+      "title": "Januártól nincs több rendelési korlát az analóg inzulinokra",
+      "summary": "A cukorbetegek egyszerűbben és szélesebb körben férhetnek hozzá a modern kezelésekhez.",
+      "date": "2027-01-01T08:32:42.000Z",
+      "url": "https://hvg.hu/elet/20270101_januartol-nincs-tobb-rendelesi-korlat-az-analog-inzulinokra",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Élet+Stílus",
+        "egészségügy",
+        "inzulin"
+      ],
+      "author": "szerzo@hvg.hu (MTI)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/49cecd79-c7d0-4a8f-a740-a8157709402f.jpg",
+      "imageAlt": "Januártól nincs több rendelési korlát az analóg inzulinokra",
+      "addedAt": "2027-01-01T09:41:36.937Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-portfolio-tisza-kormany-fontos-uzenetet-kuldott-a-192df6",
+      "title": "Tisza-kormány: fontos üzenetet küldött a köztársasági elnök, nagy változásokkal indul 2027",
+      "summary": "A demokratikus hatalom korlátainak tiszteletben tartására és a társadalmi megosztottság enyhítésére szólított fel Baka András köztársasági elnök újévi beszédében. Magyar Péter miniszterelnök pénteken délben mondja el újévi köszöntőjét, miközben a zalaszentbalázsi gyermekgyilkosság ügyében továbbra is vizsgálják az esetleges hatósági mulasztásokat. Január elsejével jelentős adóváltozások is életbe léptek, köztük az új vagyonadó és a munkabérek adójóváírása. Az év első napjának legfontosabb belpolitikai és kormányzati fejleményeiről folyamatosan frissülő cikkünkben számolunk be.",
+      "date": "2027-01-01T08:27:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20270101/tisza-kormany-fontos-uzenetet-kuldott-a-koztarsasagi-elnok-nagy-valtozasokkal-indul-2027-886537",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "politika",
+      "image": "https://pcdn.hu/articles/images-xl/p/a/r/parlament-584888.jpg",
+      "imageAlt": "Tisza-kormány: fontos üzenetet küldött a köztársasági elnök, nagy változásokkal indul 2027",
+      "addedAt": "2027-01-01T09:41:37.626Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-portfolio-kotelezettsegszegest-allapitottak-meg-8ca692",
+      "title": "Kötelezettségszegést állapítottak meg Merkely Bélánál, újabb vizsgálat indult ellene",
+      "summary": "Megsértette az összeférhetetlenségi szabályokat Merkely Béla két hozzátartozójának egyetemi foglalkoztatása során – állapította meg a Semmelweis Egyetemet fenntartó alapítvány vizsgálata. Bár vezetői megbízatása a mai nappal, 2027. január 1-jével hivatalosan is véget ért, a fenntartó az időközben tudomására jutott új adatok alapján újabb eljárást indít ellene - tudósított a Telex .",
+      "date": "2027-01-01T08:27:00.000Z",
+      "url": "https://www.portfolio.hu/gazdasag/20270101/kotelezettsegszegest-allapitottak-meg-merkely-belanal-ujabb-vizsgalat-indult-ellene-886547",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Gazdaság"
+      ],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://pcdn.hu/articles/images-lg/m/e/r/merkelybela2-427214.jpg",
+      "imageAlt": "Kötelezettségszegést állapítottak meg Merkely Bélánál, újabb vizsgálat indult ellene",
+      "addedAt": "2027-01-01T09:41:37.626Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-telex-zsinorban-otodszor-is-szoboszlai-dominik-c4a0a7",
+      "title": "Zsinórban ötödször is Szoboszlai Dominik nyerte a Magyar Aranylabda-díjat",
+      "summary": "Varga Barnabást és Sallai Rolandot előzte meg a sportújságírók szavazásán.",
+      "date": "2027-01-01T08:26:30.000Z",
+      "url": "https://telex.hu/sport/2027/01/01/szoboszlai-dominik-liverpool-magyar-aranylabda-dij",
+      "source": "telex",
+      "sourceName": "Telex",
+      "categories": [
+        "Sport"
+      ],
+      "author": "Cseke Balázs",
+      "theme": "sport",
+      "image": "https://assets.telex.hu/images/20270101/1798791891-temp-9ll135mcnejv3lpkcgp_cimlap-normal.jpg",
+      "imageAlt": "Zsinórban ötödször is Szoboszlai Dominik nyerte a Magyar Aranylabda-díjat",
+      "addedAt": "2027-01-01T09:41:36.395Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-adyval-uzent-lazar-janos-valahonnan-a-d9e8bb",
+      "title": "Adyval üzent Lázár János valahonnan a hegyekből",
+      "summary": "Száz bús vasárnap helyett víg hétköznapokat kívánt a fideszes politikus. The post Adyval üzent Lázár János valahonnan a hegyekből first appeared on 24.hu .",
+      "date": "2027-01-01T08:21:33.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/lazar-janos-ady-endre/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "lázár jános",
+        "ady endre",
+        "fidesz"
+      ],
+      "author": "24.hu",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2027/01/lazr-2-e1798791664565-1024x577.jpg",
+      "imageAlt": "Adyval üzent Lázár János valahonnan a hegyekből",
+      "addedAt": "2027-01-01T09:41:39.760Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-le-pen-gyozelme-akkora-sokkot-jelentene-6ebe26",
+      "title": "Le Pen győzelme akkora sokkot jelentene, mint a Brexit",
+      "summary": "Trump éppen Kubában ismétli meg a Nyugat egyik visszatérő hibáját. Ez a HVG nemzetközi lapszemléje.",
+      "date": "2027-01-01T08:10:08.000Z",
+      "url": "https://hvg.hu/360/20270101_le-pen-gyozelme-akkora-sokkot-jelentene-mint-a-brexit",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "hvg360",
+        "lapszemle",
+        "Marine Le Pen",
+        "Donald Trump"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/c3e36640-6908-4476-a617-d04a8608ba39.jpg",
+      "imageAlt": "Le Pen győzelme akkora sokkot jelentene, mint a Brexit",
+      "addedAt": "2027-01-01T09:41:36.937Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-az-ev-gyoztese-a-magyar-tarsadalom-eb522d",
+      "title": "„Az év győztese a magyar társadalom” – politikai évértékelés Szabó Andreától",
+      "summary": "Miben változott meg a politika ebben az évben? Évértékelő sorozatunk kilencedik része. The post „Az év győztese a magyar társadalom” – politikai évértékelés Szabó Andreától first appeared on 24.hu .",
+      "date": "2027-01-01T08:01:28.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/politikai-evertekeles-szabo-andrea/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "2026",
+        "szabó andrea"
+      ],
+      "author": "24.hu",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2026/12/central-0943621639-1024x576.jpg",
+      "imageAlt": "„Az év győztese a magyar társadalom” – politikai évértékelés Szabó Andreától",
+      "addedAt": "2027-01-01T09:41:39.760Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-borizu-helyett-notlentiszti-3-formatumporno-2b1e3f",
+      "title": "Borízű helyett Nőtlentiszti 3: Formátumpornó, fülledt fürdőzés Matolcsyval, zenés-táncos kabarészámok",
+      "summary": "A legnagyobb formátumforradalom az ókori fekete Pákó, Homérosz óta. Winkler 35 év után újra rockszínpadon. A magyar Gálvölgyi Sándor parádés paródiái. Példaképünk: az Anettka space projekt. Gombóc Artúr az Operaházból.",
+      "date": "2027-01-01T08:00:23.000Z",
+      "url": "https://444.hu/2027/01/01/borizu-helyett-notlentiszti-3-formatumporno-fulledt-furdozes-matolcsyval-zenes-tancos-kabareszamok?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "borízű hang",
+        "kovácsics iván",
+        "byd",
+        "keresett a feri"
+      ],
+      "author": "Uj Péter",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8R0pq2ItkCJoQyFBs.png",
+      "imageAlt": "Borízű helyett Nőtlentiszti 3: Formátumpornó, fülledt fürdőzés Matolcsyval, zenés-táncos kabarészámok",
+      "addedAt": "2027-01-01T09:41:36.597Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-matol-nem-johet-orosz-lng-az-europai-unioba-c881d4",
+      "title": "Mától nem jöhet orosz LNG az Európai Unióba",
+      "summary": "Az orosz vezetékes földgáz behozatala pedig szeptember 30-tól kezdve teljesen tilos lesz.",
+      "date": "2027-01-01T07:47:51.000Z",
+      "url": "https://444.hu/2027/01/01/matol-nem-johet-orosz-lng-az-europai-unioba?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "oroszország",
+        "lng",
+        "LNG-importtilalom",
+        "orosz földgáz"
+      ],
+      "author": "Takács Lili",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8Pv2nxf1OL161KSrDs.jpeg",
+      "imageAlt": "Mától nem jöhet orosz LNG az Európai Unióba",
+      "addedAt": "2027-01-01T09:41:36.597Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-egy-ferfi-beperelte-a-gta-6-keszitoit-mert-8c23c7",
+      "title": "Egy férfi beperelte a GTA 6 készítőit, mert szerinte az egyik karaktert róla mintázták",
+      "summary": "Ki az igazi Boobie Ike? És vajon mit szól ehhez Lucia?",
+      "date": "2027-01-01T06:57:30.000Z",
+      "url": "https://444.hu/2027/01/01/egy-ferfi-beperelte-a-gta-6-keszitoit-mert-szerinte-az-egyik-karaktert-rola-mintaztak?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "gta 6",
+        "képmásfelhasználás",
+        "Boobie Ike",
+        "George Anthony Richardson"
+      ],
+      "author": "Takács Lili",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8R2gwOJDrv7NkSZ8s.jpeg",
+      "imageAlt": "Egy férfi beperelte a GTA 6 készítőit, mert szerinte az egyik karaktert róla mintázták",
+      "addedAt": "2027-01-01T09:41:36.597Z"
+    },
     {
       "slug": "budimpesta-2026-12-31-444-baka-andras-a-nemzetnek-annyi-uszitas-19cede",
       "title": "Baka András: A nemzetnek annyi uszítás, háborúval való fenyegetés és zaklatott választási küzdelem után nyugalomra van szüksége",

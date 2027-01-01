@@ -4,7 +4,7 @@
   "lang": "id",
   "city": "Jakarta",
   "country": "Indonezija",
-  "updatedAt": "2027-01-01T02:33:09.944Z",
+  "updatedAt": "2027-01-01T09:43:08.050Z",
   "sources": [
     {
       "id": "antara",
@@ -14,7 +14,7 @@
       "fetched": 50,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:33:04.247Z"
+      "checkedAt": "2027-01-01T09:43:01.748Z"
     },
     {
       "id": "kompas",
@@ -24,10 +24,10 @@
       "fetched": 0,
       "corrupt": 0,
       "errors": [
-        "https://www.kompas.com/rss: HTTP 404",
-        "https://nasional.kompas.com/rss: HTTP 404"
+        "https://www.kompas.com/rss: empty response",
+        "https://nasional.kompas.com/rss: empty response"
       ],
-      "checkedAt": "2027-01-01T02:33:06.193Z"
+      "checkedAt": "2027-01-01T09:43:03.440Z"
     },
     {
       "id": "detik",
@@ -39,7 +39,7 @@
       "errors": [
         "https://rss.detik.com/index.php/detikcom: fetch failed"
       ],
-      "checkedAt": "2027-01-01T02:33:07.061Z"
+      "checkedAt": "2027-01-01T09:43:04.932Z"
     },
     {
       "id": "tempo",
@@ -51,7 +51,7 @@
       "errors": [
         "https://www.tempo.co/rss: HTTP 403"
       ],
-      "checkedAt": "2027-01-01T02:33:07.828Z"
+      "checkedAt": "2027-01-01T09:43:05.770Z"
     },
     {
       "id": "cnnindonesia",
@@ -61,7 +61,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:33:08.077Z"
+      "checkedAt": "2027-01-01T09:43:05.865Z"
     },
     {
       "id": "republika",
@@ -71,7 +71,7 @@
       "fetched": 15,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:33:08.672Z"
+      "checkedAt": "2027-01-01T09:43:06.777Z"
     },
     {
       "id": "cnbcindonesia",
@@ -81,7 +81,7 @@
       "fetched": 100,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T02:33:09.050Z"
+      "checkedAt": "2027-01-01T09:43:06.964Z"
     },
     {
       "id": "kumparan",
@@ -93,10 +93,335 @@
       "errors": [
         "https://kumparan.com/feed: nije feed"
       ],
-      "checkedAt": "2027-01-01T02:33:09.943Z"
+      "checkedAt": "2027-01-01T09:43:08.049Z"
     }
   ],
   "items": [
+    {
+      "slug": "jakarta-2027-01-01-cnbcindonesia-kado-tahun-baru-putin-ke-zelensky-rusia-dan-c117cc",
+      "title": "\"Kado Tahun Baru\" Putin ke Zelensky, Rusia dan Ukraina Lakukan Ini",
+      "summary": "Rusia dan Ukraina masing-masing menukarkan 350 tawanan. Pertukaran ini merupakan bagian dari rangkaian pertukaran yang dimediasi oleh Amerika Serikat.",
+      "date": "2027-01-01T09:40:52.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261231083642-7-798628/kado-tahun-baru-putin-ke-zelensky-rusia-ukraina-lakukan-ini",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2026/12/31/rusia-dan-ukraina-masing-masing-menukarkan-350-tawanan-pada-rabu-30-desember-2026-pertukaran-ini-merupakan-bagian-dari-rangkai-1798680579574_169.jpeg?w=1200&q=90",
+      "imageAlt": "\"Kado Tahun Baru\" Putin ke Zelensky, Rusia dan Ukraina Lakukan Ini",
+      "addedAt": "2027-01-01T09:43:06.965Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnnindonesia-aturan-baru-inggris-warga-18-tahun-ke-bawah-46f3d7",
+      "title": "Aturan Baru Inggris, Warga 18 Tahun ke Bawah Tak Akan Bisa Beli Rokok",
+      "summary": "Remaja yang menginjak usia 18 tahun sejak Jumat 1 Januari 2027 dan seterusnya tidak akan pernah bisa membeli rokok atau tembakau secara legal di Inggris.",
+      "date": "2027-01-01T09:35:04.000Z",
+      "url": "https://www.cnnindonesia.com/internasional/20270101150356-134-1445216/aturan-baru-inggris-warga-18-tahun-ke-bawah-tak-akan-bisa-beli-rokok",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://akcdn.detik.net.id/visual/2022/12/27/ilustrasi-rokok-2_169.jpeg?w=360&q=90",
+      "imageAlt": "Aturan Baru Inggris, Warga 18 Tahun ke Bawah Tak Akan Bisa Beli Rokok",
+      "addedAt": "2027-01-01T09:43:05.866Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnnindonesia-kepco-vs-kb-stars-boy-arnez-cs-bisa-cetak-6e862c",
+      "title": "Kepco vs KB Stars: Boy Arnez Cs Bisa Cetak Rekor Baru",
+      "summary": "KB Insurance Stars berpeluang mencetak rekor baru lain jika mengalahkan Kepco Vixtorm dalam lanjutan ronde tiga Liga Voli Korea di Gimnasium Suwon, Sabtu (2/1).",
+      "date": "2027-01-01T09:30:41.000Z",
+      "url": "https://www.cnnindonesia.com/olahraga/20270101160340-178-1445240/kepco-vs-kb-stars-boy-arnez-cs-bisa-cetak-rekor-baru",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "sport",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/11/boy-arnez-arabi-1796952197872_169.webp?w=360&q=90",
+      "imageAlt": "Kepco vs KB Stars: Boy Arnez Cs Bisa Cetak Rekor Baru",
+      "addedAt": "2027-01-01T09:43:05.866Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnbcindonesia-deretan-10-orang-terkaya-di-dunia-awal-2027-ac1943",
+      "title": "Deretan 10 Orang Terkaya di Dunia Awal 2027, Hartanya Bikin Melongo",
+      "summary": "Elon Musk tetap sebagai orang terkaya di dunia dengan kekayaan US$953,2 miliar. Jeff Bezos dan Mark Zuckerberg mengikuti di posisi kedua dan ketiga.",
+      "date": "2027-01-01T09:30:25.000Z",
+      "url": "https://www.cnbcindonesia.com/market/20270101144325-17-799088/deretan-10-orang-terkaya-di-dunia-awal-2027-hartanya-bikin-melongo",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2023/01/03/ilustrasi-orang-terkaya-1_169.jpeg?w=1200&q=90",
+      "imageAlt": "Deretan 10 Orang Terkaya di Dunia Awal 2027, Hartanya Bikin Melongo",
+      "addedAt": "2027-01-01T09:43:06.965Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-antara-polda-kerahkan-60-personel-brimob-bantu-069a15",
+      "title": "Polda kerahkan 60 personel Brimob bantu pencarian korban banjir Parimo",
+      "summary": "Kepolisian Daerah Sulawesi Tengah mengerahkan 60 personel Brigade Mobil (Brimob) untuk membantu operasi pencarian dan ...",
+      "date": "2027-01-01T09:28:52.000Z",
+      "url": "https://www.antaranews.com/berita/5946259/polda-kerahkan-60-personel-brimob-bantu-pencarian-korban-banjir-parimo",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "potres",
+      "image": "https://img.antaranews.com/cache/800x533/2027/01/01/IMG-20270101-WA0002-1-1.jpg",
+      "imageAlt": "Polda kerahkan 60 personel Brimob bantu pencarian korban banjir Parimo",
+      "addedAt": "2027-01-01T09:43:01.748Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnnindonesia-di-tengah-tekanan-global-kebijakan-bi-jaga-b3a674",
+      "title": "Di Tengah Tekanan Global, Kebijakan BI Jaga Pasar Tetap Berfungsi",
+      "summary": "Tekanan global akibat penguatan dolar AS dan tingginya suku bunga Negeri Paman Sam masih membayangi pergerakan mata uang negara berkembang, termasuk rupiah.",
+      "date": "2027-01-01T09:28:19.000Z",
+      "url": "https://www.cnnindonesia.com/ekonomi/20270101161559-78-1445242/di-tengah-tekanan-global-kebijakan-bi-jaga-pasar-tetap-berfungsi",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://akcdn.detik.net.id/visual/2019/05/10/867da350-4af5-464b-b97b-b1b3060afd9e_169.jpeg?w=360&q=90",
+      "imageAlt": "Di Tengah Tekanan Global, Kebijakan BI Jaga Pasar Tetap Berfungsi",
+      "addedAt": "2027-01-01T09:43:05.866Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-antara-menteri-kebudayaan-ingin-kasteel-batavia-b43e78",
+      "title": "Menteri Kebudayaan ingin Kasteel Batavia dijadikan ruang publik",
+      "summary": "Menteri Kebudayaan Fadli Zon berharap Kasteel Batavia atau Gudang Timur di kawasan Kota Tua Jakarta bisa ...",
+      "date": "2027-01-01T09:27:02.000Z",
+      "url": "https://www.antaranews.com/berita/5946255/menteri-kebudayaan-ingin-kasteel-batavia-dijadikan-ruang-publik",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://img.antaranews.com/cache/800x533/2027/01/01/IMG-20270101-WA0013.jpg",
+      "imageAlt": "Menteri Kebudayaan ingin Kasteel Batavia dijadikan ruang publik",
+      "addedAt": "2027-01-01T09:43:01.748Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-antara-pemkab-parimo-segera-bangun-jembatan-68576b",
+      "title": "Pemkab Parimo segera bangun jembatan darurat setelah banjir",
+      "summary": "Pemerintah Kabupaten Parigi Moutong (Pemkab Parimo), Sulawesi Tengah segera membangun jembatan darurat setelah banjir ...",
+      "date": "2027-01-01T09:25:36.000Z",
+      "url": "https://www.antaranews.com/berita/5946251/pemkab-parimo-segera-bangun-jembatan-darurat-setelah-banjir",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "potres",
+      "image": "https://img.antaranews.com/cache/800x533/2027/01/01/1000684684.jpg",
+      "imageAlt": "Pemkab Parimo segera bangun jembatan darurat setelah banjir",
+      "addedAt": "2027-01-01T09:43:01.748Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-antara-presiden-taiwan-lai-ching-te-sebut-hubungan-a8b8e4",
+      "title": "Presiden Taiwan Lai Ching-te sebut hubungan Taiwan-AS tetap kuat",
+      "summary": "ANTARA - Presiden Taiwan Lai Ching-te menegaskan hubungan Taiwan dengan Amerika Serikat tetap kuat dan kokoh, di tengah ...",
+      "date": "2027-01-01T09:23:27.000Z",
+      "url": "https://www.antaranews.com/video/5946203/presiden-taiwan-lai-ching-te-sebut-hubungan-taiwan-as-tetap-kuat",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://img.antaranews.com/cache/800x533/2027/01/PRESIDEN-TAIWAN-LAI-CHING-TE-SEBUT-HUBUNGAN-TAIWAN-AS-TETAP-KUAT.jpg",
+      "imageAlt": "Presiden Taiwan Lai Ching-te sebut hubungan Taiwan-AS tetap kuat",
+      "addedAt": "2027-01-01T09:43:01.748Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-antara-pnbp-ditjen-hubla-rp6-8-triliun-capai-120-5dca9e",
+      "title": "PNBP Ditjen Hubla Rp6,8 triliun, capai 120 persen dari target 2026",
+      "summary": "Direktorat Jenderal Perhubungan Laut Kementerian Perhubungan mencatatkan realisasi Penerimaan Negara Bukan Pajak (PNBP) ...",
+      "date": "2027-01-01T09:23:17.000Z",
+      "url": "https://ramadhan.antaranews.com/berita/5946247/pnbp-ditjen-hubla-rp68-triliun-capai-120-persen-dari-target-2026",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "ekonomija",
+      "image": "https://img.antaranews.com/cache/800x533/2027/01/01/HUBLA.jpg",
+      "imageAlt": "PNBP Ditjen Hubla Rp6,8 triliun, capai 120 persen dari target 2026",
+      "addedAt": "2027-01-01T09:43:01.748Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-antara-turki-konfirmasi-pengiriman-sistem-6d5472",
+      "title": "Turki konfirmasi pengiriman sistem pertahanan S-400 ke luar negeri",
+      "summary": "ANTARA - Pemerintah Turki mengonfirmasi telah mengirimkan sistem pertahanan udara S-400 buatan Rusia ke luar negeri ...",
+      "date": "2027-01-01T09:22:30.000Z",
+      "url": "https://www.antaranews.com/video/5946207/turki-konfirmasi-pengiriman-sistem-pertahanan-s-400-ke-luar-negeri",
+      "source": "antara",
+      "sourceName": "ANTARA",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://img.antaranews.com/cache/800x533/2027/01/TURKI-KONFIRMASI-PENGIRIMAN-SISTEM-PERTAHANAN-S-400-KE-LUAR-NEGERI.jpg",
+      "imageAlt": "Turki konfirmasi pengiriman sistem pertahanan S-400 ke luar negeri",
+      "addedAt": "2027-01-01T09:43:01.748Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnnindonesia-menkeu-tulis-surat-tangan-untuk-anak-buah-d65616",
+      "title": "Menkeu Tulis Surat Tangan untuk Anak Buah, Bicara APBN 2026",
+      "summary": "Menteri Keuangan Suahasil Nazara menulis surat secara tulisan tangan untuk jajarannya, mengapresiasi kinerja APBN 2026 dan mempersiapkan tugas di 2027.",
+      "date": "2027-01-01T09:18:03.000Z",
+      "url": "https://www.cnnindonesia.com/ekonomi/20270101150952-78-1445218/menkeu-tulis-surat-tangan-untuk-anak-buah-bicara-apbn-2026",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "politika",
+      "image": "https://akcdn.detik.net.id/visual/2026/12/14/kementerian-keuangan-merinci-bahwa-realisasi-belanja-negara-hingga-30-november-2026-mencapai-rp33837-triliun-1797244206001_169.jpeg?w=360&q=90",
+      "imageAlt": "Menkeu Tulis Surat Tangan untuk Anak Buah, Bicara APBN 2026",
+      "addedAt": "2027-01-01T09:43:05.866Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnbcindonesia-video-perdana-abuja-nigeria-gelar-pesta-509faa",
+      "title": "Video: Perdana! Abuja Nigeria Gelar Pesta Kembang Api",
+      "summary": "Perdana! Abuja Nigeria Gelar Pesta Kembang Api Sambut Tahun Baru 2027",
+      "date": "2027-01-01T09:15:52.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20261230184116-8-798557/video-perdana-abuja-nigeria-gelar-pesta-kembang-api",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2027/01/01/perdana-abuja-nigeria-gelar-pesta-kembang-api-sambut-tahun-baru-2027-1798789656893_169.png?w=1200&q=90",
+      "imageAlt": "Video: Perdana! Abuja Nigeria Gelar Pesta Kembang Api",
+      "addedAt": "2027-01-01T09:43:06.965Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnbcindonesia-2027-jadi-penentuan-6-tren-besar-ini-bakal-114539",
+      "title": "2027 Jadi Penentuan! 6 Tren Besar Ini Bakal Guncang Pasar Energi Dunia",
+      "summary": "Surplus minyak, pelemahan OPEC, cadangan minyak China, prospek batu bara, mahalnya listrik Eropa, dan ledakan AI akan mewarnai pasar energi global pada 2027.",
+      "date": "2027-01-01T09:15:35.000Z",
+      "url": "https://www.cnbcindonesia.com/research/20261230123629-128-798396/2027-jadi-penentuan-6-tren-besar-ini-bakal-guncang-pasar-energi-dunia",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "energija",
+      "image": "https://awsimages.detik.net.id/visual/2026/03/10/10-negara-dengan-konsumsi-minyak-mentah-terbesar-di-dunia-as-terboros-1773139275255_169.jpeg?w=1200&q=90",
+      "imageAlt": "2027 Jadi Penentuan! 6 Tren Besar Ini Bakal Guncang Pasar Energi Dunia",
+      "addedAt": "2027-01-01T09:43:06.965Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnnindonesia-pantone-pilih-aqua-splash-jadi-warna-tahun-0c8166",
+      "title": "Pantone Pilih Aqua Splash Jadi Warna Tahun 2027",
+      "summary": "Pantone memilih Aqua Splash sebagai warna tahun 2027. Warna dinilai bisa membangkitkan semangat serta mewakili fluiditas dan kebebasan.",
+      "date": "2027-01-01T09:10:50.000Z",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20270101103537-277-1445140/pantone-pilih-aqua-splash-jadi-warna-tahun-2027",
+      "source": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "rat",
+      "image": "https://akcdn.detik.net.id/visual/2027/01/01/aqua-splash-pantone-color-1798774376761_169.jpeg?w=360&q=90",
+      "imageAlt": "Pantone Pilih Aqua Splash Jadi Warna Tahun 2027",
+      "addedAt": "2027-01-01T09:43:05.866Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-republika-alokasi-pupuk-subsidi-9-8-juta-ton-pada-056050",
+      "title": "Alokasi Pupuk Subsidi 9,8 Juta Ton pada 2027, Pupuk Indonesia: Petani Bisa Tebus Mulai 1 Januari",
+      "summary": "JAKARTA – Petani dan pembudidaya ikan yang terdaftar dapat menebus pupuk bersubsidi mulai 1 Januari 2027. Pemerintah menetapkan alokasi pupuk bersubsidi sebanyak 9,85 juta ton untuk sektor pertanian dan...",
+      "date": "2027-01-01T09:10:37.000Z",
+      "url": "https://ekonomi.republika.co.id/berita/tqyeph416/alokasi-pupuk-subsidi-98-juta-ton-pada-2027-pupuk-indonesia-petani-bisa-tebus-mulai-1-januari",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Pertanian"
+      ],
+      "author": "Satria K Yudha",
+      "theme": "drustvo",
+      "image": "https://cdn.republika.co.id/uploads/images/detailnews/_270101161003-638.png",
+      "imageAlt": "Alokasi Pupuk Subsidi 9,8 Juta Ton pada 2027, Pupuk Indonesia: Petani Bisa Tebus Mulai 1 Januari",
+      "addedAt": "2027-01-01T09:43:06.778Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-cnbcindonesia-video-pyongyang-hingga-times-square-21ab9b",
+      "title": "Video: Pyongyang hingga Times Square Berpesta di Malam Tahun Baru 2027",
+      "summary": "Pyongyang hingga Times Square Berpesta di Malam Tahun Baru 2027",
+      "date": "2027-01-01T09:00:43.000Z",
+      "url": "https://www.cnbcindonesia.com/news/20270101141528-8-799085/video-pyongyang-hingga-times-square-berpesta-di-malam-tahun-baru-2027",
+      "source": "cnbcindonesia",
+      "sourceName": "CNBC Indonesia",
+      "categories": [],
+      "author": "",
+      "theme": "drustvo",
+      "image": "https://awsimages.detik.net.id/visual/2027/01/01/pyongyang-hingga-times-square-berpesta-di-malam-tahun-baru-2027-1798789021758_169.png?w=1200&q=90",
+      "imageAlt": "Video: Pyongyang hingga Times Square Berpesta di Malam Tahun Baru 2027",
+      "addedAt": "2027-01-01T09:43:06.965Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-republika-dua-pemain-pamit-generasi-emas-evos-divine-eb9e8d",
+      "title": "Dua Pemain Pamit, Generasi Emas EVOS Divine Juara EWC 2025 Berakhir",
+      "summary": "EVOS Divine Sumber:SKOR.id - EVOS Divine kembali melakukan perubahan besar menjelang bergulirnya kompetisi Free Fire musim 2027. Kali ini, organisasi berjuluk Macan Putih tersebut resmi berpisah dengan dua pemain...",
+      "date": "2027-01-01T09:00:01.000Z",
+      "url": "https://skor.id/posts/800348/dua-pemain-pamit-generasi-emas-evos-divine-juara-ewc-2025-berakhir",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Skor"
+      ],
+      "author": "Skor",
+      "theme": "drustvo",
+      "image": "https://cdn.republika.co.id/uploads/images/detailnews/063960400-1798794001-large_EVOS_Divine_Juara_EWC_20.jpeg",
+      "imageAlt": "Dua Pemain Pamit, Generasi Emas EVOS Divine Juara EWC 2025 Berakhir",
+      "addedAt": "2027-01-01T09:43:06.778Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-republika-bus-wisatawan-asal-indramayu-overheat-masuk-b32dc3",
+      "title": "Bus Wisatawan Asal Indramayu Overheat Masuk Selokan di Lembang",
+      "summary": "BANDUNG BARAT -- Sebuah bus pariwisata terperosok ke dalam saluran air atau selolan di Jalan Kolonel Masturi, Kecamatan Lembang, Kabupaten Bandung Barat (KBB), Jawa Barat pada Jumat (1/1/2027) siang...",
+      "date": "2027-01-01T08:52:53.000Z",
+      "url": "https://rejabar.republika.co.id/berita/tqye05484/bus-wisatawan-asal-indramayu-overheat-masuk-selokan-di-lembang",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Bandung Raya"
+      ],
+      "author": "Erik Purnama Putra",
+      "theme": "ai",
+      "image": "https://cdn.republika.co.id/uploads/images/detailnews/_270101155137-349.png",
+      "imageAlt": "Bus Wisatawan Asal Indramayu Overheat Masuk Selokan di Lembang",
+      "addedAt": "2027-01-01T09:43:06.778Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-republika-rekor-baru-commuter-line-jabodetabek-layani-bfaf17",
+      "title": "Rekor Baru, Commuter Line Jabodetabek Layani 1,3 Juta Pengguna Malam Tahun Baru",
+      "summary": "JAKARTA -- KAI Commuter mencatat lonjakan volume pengguna yang signifikan pada malam pergantian tahun 2026 menuju 2027. Sepanjang Kamis (31/12/2026) hingga Jumat (1/1/2027) dini hari, layanan Commuter Line Jabodetabek...",
+      "date": "2027-01-01T08:42:23.000Z",
+      "url": "https://ekonomi.republika.co.id/berita/tqydin370/rekor-baru-commuter-line-jabodetabek-layani-13-juta-pengguna-malam-tahun-baru",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Bisnis"
+      ],
+      "author": "Friska Yolandha",
+      "theme": "drustvo",
+      "image": "https://cdn.republika.co.id/uploads/images/detailnews/047661700-1796616248-830-556.jpg",
+      "imageAlt": "Rekor Baru, Commuter Line Jabodetabek Layani 1,3 Juta Pengguna Malam Tahun Baru",
+      "addedAt": "2027-01-01T09:43:06.778Z"
+    },
+    {
+      "slug": "jakarta-2027-01-01-republika-mengubah-nota-kasir-menjadi-peta-bisnis-b9ebeb",
+      "title": "Mengubah Nota Kasir Menjadi Peta Bisnis: Cara Algoritma Membaca Pasangan Produk Favorit Pelanggan",
+      "summary": "JAKARTA -- Bagi banyak pelaku usaha mikro, kecil, dan menengah (UMKM), struk atau catatan transaksi penjualan sering kali hanya dianggap sebagai alat untuk menghitung omzet di akhir hari. Padahal,...",
+      "date": "2027-01-01T08:41:15.000Z",
+      "url": "https://ekonomi.republika.co.id/berita/tqyddn416/mengubah-nota-kasir-menjadi-peta-bisnis-cara-algoritma-membaca-pasangan-produk-favorit-pelanggan",
+      "source": "republika",
+      "sourceName": "Republika",
+      "categories": [
+        "Bisnis"
+      ],
+      "author": "Satria K Yudha",
+      "theme": "ai",
+      "image": "https://cdn.republika.co.id/uploads/images/detailnews/tim-peneliti-universitas-nusa-mandiri-mengkaji-pemanfaatan-data-transaksi_270101154007-892.jpeg",
+      "imageAlt": "Mengubah Nota Kasir Menjadi Peta Bisnis: Cara Algoritma Membaca Pasangan Produk Favorit Pelanggan",
+      "addedAt": "2027-01-01T09:43:06.778Z"
+    },
     {
       "slug": "jakarta-2027-01-01-antara-41-rumah-dan-7-fasilitas-umum-di-lumajang-9e157c",
       "title": "41 rumah dan 7 fasilitas umum di Lumajang rusak akibat gempa",
