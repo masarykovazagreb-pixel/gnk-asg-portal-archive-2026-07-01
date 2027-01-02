@@ -4,17 +4,23 @@
   "lang": "hu",
   "city": "Budimpešta",
   "country": "Mađarska",
-  "updatedAt": "2027-01-01T18:14:12.662Z",
+  "updatedAt": "2027-01-02T02:45:31.789Z",
   "sources": [
     {
       "id": "telex",
       "name": "Telex",
       "url": "https://telex.hu/rss",
-      "ok": true,
-      "fetched": 50,
+      "ok": false,
+      "fetched": 0,
       "corrupt": 0,
-      "errors": [],
-      "checkedAt": "2027-01-01T18:14:08.699Z"
+      "errors": [
+        "https://telex.hu/rss: HTTP 403",
+        "https://telex.hu/rss/belfold: HTTP 403",
+        "https://telex.hu/rss/kulfold: HTTP 403",
+        "https://telex.hu/rss/gazdasag: HTTP 403",
+        "https://telex.hu/rss/sport: HTTP 403"
+      ],
+      "checkedAt": "2027-01-02T02:45:27.941Z"
     },
     {
       "id": "444",
@@ -24,7 +30,7 @@
       "fetched": 30,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T18:14:08.771Z"
+      "checkedAt": "2027-01-02T02:45:28.125Z"
     },
     {
       "id": "hvg",
@@ -34,7 +40,7 @@
       "fetched": 60,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T18:14:08.819Z"
+      "checkedAt": "2027-01-02T02:45:28.291Z"
     },
     {
       "id": "portfolio",
@@ -44,7 +50,7 @@
       "fetched": 20,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T18:14:09.543Z"
+      "checkedAt": "2027-01-02T02:45:28.887Z"
     },
     {
       "id": "index",
@@ -56,7 +62,7 @@
       "errors": [
         "https://index.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2027-01-01T18:14:11.503Z"
+      "checkedAt": "2027-01-02T02:45:30.477Z"
     },
     {
       "id": "24hu",
@@ -66,7 +72,7 @@
       "fetched": 10,
       "corrupt": 0,
       "errors": [],
-      "checkedAt": "2027-01-01T18:14:11.556Z"
+      "checkedAt": "2027-01-02T02:45:30.677Z"
     },
     {
       "id": "mandiner",
@@ -78,10 +84,412 @@
       "errors": [
         "https://mandiner.hu/rss: HTTP 404"
       ],
-      "checkedAt": "2027-01-01T18:14:12.661Z"
+      "checkedAt": "2027-01-02T02:45:31.788Z"
     }
   ],
   "items": [
+    {
+      "slug": "budimpesta-2027-01-02-24hu-littler-egy-vilagbajnokot-mar-kiejtett-ha-2843f7",
+      "title": "Littler egy világbajnokot már kiejtett, ha ezt még egyszer megteszi, döntős a vébén",
+      "summary": "Kialakult a világbajnokság elődöntős mezőnye. The post Littler egy világbajnokot már kiejtett, ha ezt még egyszer megteszi, döntős a vébén first appeared on 24.hu .",
+      "date": "2027-01-02T02:37:14.000Z",
+      "url": "https://24.hu/sport/2027/01/02/darts-vb-elodontok-humphries/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Sport",
+        "darts",
+        "darts vb",
+        "darts vb 2027"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2027/01/gettyimages-2311906574-e1798848308699-1024x576.jpg",
+      "imageAlt": "Littler egy világbajnokot már kiejtett, ha ezt még egyszer megteszi, döntős a vébén",
+      "addedAt": "2027-01-02T02:45:30.677Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-02-portfolio-kiszivargott-europat-is-celba-vette-volna-a80598",
+      "title": "Kiszivárgott: Európát is célba vette volna Irán",
+      "summary": "Az amerikai hírszerzés információi szerint Irán európai célpontok ellen is vegyi fegyverek bevetését tervezhette. A CNN értesülései szerint ugyanakkor a hírszerzés nem azonosított közvetlenül fenyegető veszélyt. A Trump-kormányzat ugyanakkor részben ezekkel a hírszerzési információkkal indokolja az Irán elleni katonai műveletek újraindítását.",
+      "date": "2027-01-02T01:30:00.000Z",
+      "url": "https://www.portfolio.hu/global/20270102/kiszivargott-europat-is-celba-vette-volna-iran-886615",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/v/e/g/vegyi-anyagok-kornyezetszennyezes-karosanyag-694649.jpg",
+      "imageAlt": "Kiszivárgott: Európát is célba vette volna Irán",
+      "addedAt": "2027-01-02T02:45:28.887Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-02-portfolio-ledobta-amerika-minden-bombak-anyjat-iranra-d446f4",
+      "title": "Ledobta Amerika minden bombák anyját Iránra - Rég nem látott fegyver került elő",
+      "summary": "Az Egyesült Államok az Irán elleni támadás során bevetette arzenáljának egyik legpusztítóbb, nem nukleáris fegyverét, a „minden bombák anyjaként” emlegetett MOAB-ot. Azóta az is kiderült, mi lehetett a célpont.",
+      "date": "2027-01-02T01:27:00.000Z",
+      "url": "https://www.portfolio.hu/global/20270102/ledobta-amerika-minden-bombak-anyjat-iranra-reg-nem-latott-fegyver-kerult-elo-886613",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-2060714429-cirklrakta-rakta-raktatmads-lgitmads-lgicsaps-hbor-805250.jpg",
+      "imageAlt": "Ledobta Amerika minden bombák anyját Iránra - Rég nem látott fegyver került elő",
+      "addedAt": "2027-01-02T02:45:28.887Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-02-portfolio-boldog-uj-evet-hatborzongato-terkeppel-239283",
+      "title": "„Boldog új évet!” - Hátborzongató térképpel üzent Irán",
+      "summary": "Különös újévi üdvözletet tett közzé az iráni állami televízió az amerikai és izraeli légicsapásokat követően. Eközben a Forradalmi Gárda azzal fenyegetőzött, hogy saját otthonaikban veszi célba ellenfelei vezetőit - írja a Washington Post.",
+      "date": "2027-01-02T01:08:00.000Z",
+      "url": "https://www.portfolio.hu/global/20270102/boldog-uj-evet-hatborzongato-terkeppel-uzent-iran-886611",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/g/e/t/gettyimages-182699726-iran-kozel-kelet-fegyver-loszer-haboru-geopolitikai-feszultseg-konflikt-798951.jpg",
+      "imageAlt": "„Boldog új évet!” - Hátborzongató térképpel üzent Irán",
+      "addedAt": "2027-01-02T02:45:28.887Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-02-portfolio-robbanasok-dubajban-teljes-keszultsegben-az-1f242f",
+      "title": "Robbanások Dubajban, teljes készültségben az Emírségek",
+      "summary": "Robbanásokat hallottak Dubajban szombat hajnalban, miközben az iráni hadsereg bejelentette, hogy megkezdte a „megsemmisítő” válaszcsapást az amerikai és izraeli támadásokra. A Wall Street Journal beszámolója szerint fényvillanások jelentek meg az égbolton, amelyeket robbanások követtek.",
+      "date": "2027-01-02T00:55:00.000Z",
+      "url": "https://www.portfolio.hu/global/20270102/robbanasok-dubajban-teljes-keszultsegben-az-emirsegek-886609",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://pcdn.hu/articles/images-xl/b/u/r/burj-khalifa-toronyhaz-felhokarcolo-epulet-ingatlan-budapest-640457.jpg",
+      "imageAlt": "Robbanások Dubajban, teljes készültségben az Emírségek",
+      "addedAt": "2027-01-02T02:45:28.888Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-02-portfolio-donald-trump-egyik-legnagyobb-remalma-28e470",
+      "title": "Donald Trump egyik legnagyobb rémálma válhat valóra vasárnap",
+      "summary": "Kevesebb mint 48 órával azelőtt indított újabb támadást Irán ellen Donald Trump, hogy a demokraták átveszik az irányítást az amerikai kongresszus mindkét házában. Az amerikai képviselőház leendő elnöke már be is jelentette, hogy a jövő hét elején lépni fognak a háború leállítása érdekében.",
+      "date": "2027-01-02T00:50:00.000Z",
+      "url": "https://www.portfolio.hu/global/20270102/donald-trump-egyik-legnagyobb-remalma-valhat-valora-vasarnap-886607",
+      "source": "portfolio",
+      "sourceName": "Portfolio",
+      "categories": [
+        "Globál"
+      ],
+      "author": "",
+      "theme": "rat",
+      "image": "https://pcdn.hu/articles/images-xl/d/o/n/donald-turmp-709587.jpg",
+      "imageAlt": "Donald Trump egyik legnagyobb rémálma válhat valóra vasárnap",
+      "addedAt": "2027-01-02T02:45:28.888Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-matolcsy-gyorgy-a-bortonbol-uzent-es-16-f7a7b4",
+      "title": "Matolcsy György a börtönből üzent, és 16 oldalon át bizonygatja, hogy „a pénzt senki nem vitte el”",
+      "summary": "A letartóztatásban lévő volt jegybankelnök azon írásos nyilatkozata került most elő, amely alapján decemberben a parlamenti vizsgálóbizottság kérdéseire is válaszolt.",
+      "date": "2027-01-01T21:20:10.000Z",
+      "url": "https://hvg.hu/itthon/20270101_matolcsy-gyorgy-a-bortonbol-uzent-es-16-oldalon-at-bizonygatja-hogy-a-penzt-senki-nem-vitte-el",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "gazdaság",
+        "bűnügyek",
+        "vizsgálóbizottság"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "politika",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/70a1af9a-4480-4848-8884-0d4e3b3fedbc.jpg",
+      "imageAlt": "Matolcsy György a börtönből üzent, és 16 oldalon át bizonygatja, hogy „a pénzt senki nem vitte el”",
+      "addedAt": "2027-01-02T02:45:28.292Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-szilveszteri-bulit-tartottak-a-hazteton-ot-587869",
+      "title": "Szilveszteri bulit tartottak a háztetőn, öt emelet magasból esett le egy lány Hódmezővásárhelyen",
+      "summary": "A 16 év körüli fiatal egy bozótos területre zuhant, a mentők a sürgősségire szállították.",
+      "date": "2027-01-01T20:59:00.000Z",
+      "url": "https://hvg.hu/itthon/20270101_szilveszteri-bulit-tartottak-a-hazteton-ot-emelet-magasbol-esett-le-egy-lany-hodmezovasarhelyen",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "baleset",
+        "szilveszter",
+        "Hódmezővásárhely"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/89ffb1b2-bc09-4911-b4fc-be7346ec18f2.jpg",
+      "imageAlt": "Szilveszteri bulit tartottak a háztetőn, öt emelet magasból esett le egy lány Hódmezővásárhelyen",
+      "addedAt": "2027-01-02T02:45:28.292Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-a-legfontosabb-hirek-2027-elso-napjan-cf608b",
+      "title": "A legfontosabb hírek 2027 első napján",
+      "summary": "Az ország nem a választások győzteseié, újévi beszédek, aztán virrasztás a Parlamentnél. The post A legfontosabb hírek 2027 első napján first appeared on 24.hu .",
+      "date": "2027-01-01T20:55:28.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/a-legfontosabb-hirek-2027-01-01/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "a nap legfontosabb hírei"
+      ],
+      "author": "24.hu",
+      "theme": "politika",
+      "image": "https://s.24.hu/app/uploads/2027/01/virraszt-e1798836894654-1024x575.png",
+      "imageAlt": "A legfontosabb hírek 2027 első napján",
+      "addedAt": "2027-01-02T02:45:30.677Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-legalabb-72-embert-oltek-meg-lavinak-5547ac",
+      "title": "Legalább 72 embert öltek meg lavinák Indiában",
+      "summary": "Az utóbbi napokban évtizedek óta nem tapasztalt havazás érte Kasmír térségét, és több lavina, földcsuszamlás érte a hegyvidéki falvakat. The post Legalább 72 embert öltek meg lavinák Indiában first appeared on 24.hu .",
+      "date": "2027-01-01T20:50:12.000Z",
+      "url": "https://24.hu/kulfold/2027/01/01/lavina-india-72-halott/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Nagyvilág",
+        "lavina",
+        "india",
+        "kasmír"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2027/01/afp__20270101__nazir-notitle270101_nprqj__v1__highres__atleast65deadinavalancheinind-e1798836480969-1024x577.jpg",
+      "imageAlt": "Legalább 72 embert öltek meg lavinák Indiában",
+      "addedAt": "2027-01-02T02:45:30.677Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-cristiano-ronaldo-elveszitett-rangadoval-39d37d",
+      "title": "Cristiano Ronaldo elveszített rangadóval kezdte a 2027-es évet",
+      "summary": "Minden szempontból csalódást jelentett Ronaldóéknak a meccs. The post Cristiano Ronaldo elveszített rangadóval kezdte a 2027-es évet first appeared on 24.hu .",
+      "date": "2027-01-01T20:47:51.000Z",
+      "url": "https://24.hu/sport/foci/2027/01/01/szaudi-bajnoksag-al-hilal-al-nasszr-ronaldo/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Foci",
+        "sport",
+        "foci",
+        "labdarúgás"
+      ],
+      "author": "24.hu",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2027/01/afp__20270101__e3t74nf__v3__highres__topshotfblksanassrhilal-e1798836213770-1024x575.jpg",
+      "imageAlt": "Cristiano Ronaldo elveszített rangadóval kezdte a 2027-es évet",
+      "addedAt": "2027-01-02T02:45:30.677Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-26-repuloteret-ellenoriztek-a-kalocsai-5b2e03",
+      "title": "26 repülőteret ellenőriztek a kalocsai repülőgéplopás után",
+      "summary": "A nyáron egy zavart férfi lopott el egy Cessnát, amellyel a Paksi Atomerőmű tiltott légterébe is berepült.",
+      "date": "2027-01-01T20:34:21.000Z",
+      "url": "https://hvg.hu/itthon/20270101_26-repuloteret-ellenoriztek-a-kalocsai-repulogeplopas-utan",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "bűnügyek",
+        "repülőgép",
+        "Cessna"
+      ],
+      "author": "szerzo@hvg.hu (HVG)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/30eb188e-76c8-436b-8505-544edefd1763.jpg",
+      "imageAlt": "26 repülőteret ellenőriztek a kalocsai repülőgéplopás után",
+      "addedAt": "2027-01-02T02:45:28.292Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-gajdos-laszlo-hivatalba-lepett-az-orszagos-c45921",
+      "title": "Gajdos László: Hivatalba lépett az Országos Élőkörnyezet-felügyeleti Főhatóság elnöke",
+      "summary": "Modori László január elsején foglalta el posztját. The post Gajdos László: Hivatalba lépett az Országos Élőkörnyezet-felügyeleti Főhatóság elnöke first appeared on 24.hu .",
+      "date": "2027-01-01T20:23:31.000Z",
+      "url": "https://24.hu/belfold/2027/01/01/gajdos-laszlo-hivatalba-lepes-orszagos-elokornyezet-felugyeleti-fohatosag-elnoke/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Belföld",
+        "gajdos lászló",
+        "országos élőkörnyezet-felügyeleti főhatóság",
+        "modori lászló"
+      ],
+      "author": "Spirk József",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2027/01/962569638_1546323110644644_3453950004393125055_n-e1798834851628-1024x576.jpg",
+      "imageAlt": "Gajdos László: Hivatalba lépett az Országos Élőkörnyezet-felügyeleti Főhatóság elnöke",
+      "addedAt": "2027-01-02T02:45:30.677Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-hivatalba-lepett-az-akar-otmilliardos-39fb97",
+      "title": "Hivatalba lépett az akár ötmilliárdos bírságokat is kiszabó új főhatóság elnöke",
+      "summary": "Modori László feladata lesz a természeti örökség és az éghajlat védelme.",
+      "date": "2027-01-01T20:19:13.000Z",
+      "url": "https://hvg.hu/zhvg/20270101_hivatalba-lepett-az-akar-otmilliardos-birsagokat-is-kiszabo-uj-fohatosag-elnoke",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Zhvg",
+        "Országos Élőkörnyezet-felügyeleti Főhatóság",
+        "környezetvédelem",
+        "Gajdos László"
+      ],
+      "author": "szerzo@hvg.hu (MTI)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/521b5b38-2d5a-413a-b409-568bf463b9c2.jpg",
+      "imageAlt": "Hivatalba lépett az akár ötmilliárdos bírságokat is kiszabó új főhatóság elnöke",
+      "addedAt": "2027-01-02T02:45:28.292Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-24hu-negy-kedvenc-kutyum-2026-bol-amiket-meg-34a395",
+      "title": "Négy kedvenc kütyüm 2026-ból, amiket még idén is érdemes megvenni",
+      "summary": "Bár 2026 már a múlté, de a tavaly piacra dobott kütyük még velünk vannak, és akadnak köztük olyanokat, amelyeket még 2027-ben is bőven megéri beszerezni. The post Négy kedvenc kütyüm 2026-ból, amiket még idén is érdemes megvenni first appeared on 24.hu .",
+      "date": "2027-01-01T20:03:25.000Z",
+      "url": "https://24.hu/tech/2027/01/01/negy-kedvenc-kutyu-2026-bol-okosora-adapter-zsebkamera-biztonsagi-kamera-24extra/",
+      "source": "24hu",
+      "sourceName": "24.hu",
+      "categories": [
+        "Tech",
+        "adapter",
+        "best of",
+        "biztonsági kamera"
+      ],
+      "author": "Birkás Péter",
+      "theme": "drustvo",
+      "image": "https://s.24.hu/app/uploads/2026/12/best-of-kutyu-2026-kamera-zsebkamera-okosora-adapter-1160030662-e1798540135858-1024x575.jpg",
+      "imageAlt": "Négy kedvenc kütyüm 2026-ból, amiket még idén is érdemes megvenni",
+      "addedAt": "2027-01-02T02:45:30.678Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-tobb-europai-teve-es-radiocsatorna-55ee14",
+      "title": "Több európai tévé- és rádiócsatorna bojkottja ellenére orosz karmester vezényelte a Bécsi Filharmonikusok újévi koncertjét",
+      "summary": "Az oszét származású Tugan Szohijev a koncert végén a békéről beszélt.",
+      "date": "2027-01-01T19:40:39.000Z",
+      "url": "https://444.hu/2027/01/01/tobb-europai-teve-es-radiocsatorna-bojkottja-mellett-egy-orosz-karmester-vezenyelte-a-becsi-filharmonikusok-ujevi-koncertjet?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "újévi koncert",
+        "Bécsi Filharmonikusok",
+        "orosz-ukrán háború",
+        "Tugan Szohijev"
+      ],
+      "author": "Kaufmann Balázs",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8R3VduECZxWi2AB1Nqs.jpeg",
+      "imageAlt": "Több európai tévé- és rádiócsatorna bojkottja ellenére orosz karmester vezényelte a Bécsi Filharmonikusok újévi koncertjét",
+      "addedAt": "2027-01-02T02:45:28.125Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-mar-lehet-jelentkezni-a-gyermekvedelemben-dab457",
+      "title": "Már lehet jelentkezni a gyermekvédelemben bántalmazottak jóvátételi alapjához",
+      "summary": "Elindult a Tisza választási ígéretének beváltása: megkezdődött a jelentkezés a gyermekvédelemben bántalmazottak jóvátételi szolgáltatásaira.",
+      "date": "2027-01-01T19:37:44.000Z",
+      "url": "https://hvg.hu/itthon/20270101_mar-lehet-jelentkezni-a-gyermekvedelemben-bantalmazottak-jovateteli-alapjahoz",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "Itthon",
+        "belpolitika",
+        "gyermekvédelem"
+      ],
+      "author": "",
+      "theme": "sigurnost",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/cd087244-cfca-46ac-abe3-96e2f0d93929.jpg",
+      "imageAlt": "Már lehet jelentkezni a gyermekvédelemben bántalmazottak jóvátételi alapjához",
+      "addedAt": "2027-01-02T02:45:28.292Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-hvg-kozos-a-felelossegunk-a-zalaszentbalazsi-01801c",
+      "title": "Közös a felelősségünk a zalaszentbalázsi gyilkosság után, a gesztuspolitika már kevés",
+      "summary": "A plakátok eltűntek, a méreg viszont maradt, ezt vágta arcunkba a zalaszentbalázsi gyerekgyilkosság. Szembe kell néznünk azzal, hogy a NER kodifikálta a feudális viszonyokat, amelyben a romák másodrangú állampolgárok, a gyűlölet pedig átszövi az államot. Egy olyan rendszerváltáshoz kell hozzáfognunk, amelyhez mindenkire szükség van, bátorság kell hozzá és áldozatokkal fog járni.",
+      "date": "2027-01-01T19:09:56.000Z",
+      "url": "https://hvg.hu/360/20270101_kozos-felelosseg-zalaszentbalazsi-gyilkossag-gesztuspolitika",
+      "source": "hvg",
+      "sourceName": "HVG",
+      "categories": [
+        "hvg360",
+        "vélemény",
+        "romagyilkosságok",
+        "cigányság"
+      ],
+      "author": "szerzo@hvg.hu (Parászka Boróka)",
+      "theme": "drustvo",
+      "image": "https://img.hvg.hu/Img/64092e40-39ef-4e7c-88f1-4e482711b139/9eeb2e1f-09bc-49dc-81b5-1c3b50c2a423.jpg",
+      "imageAlt": "Közös a felelősségünk a zalaszentbalázsi gyilkosság után, a gesztuspolitika már kevés",
+      "addedAt": "2027-01-02T02:45:28.292Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-megemlekezeseket-tartottak-orszagszerte-a-c41893",
+      "title": "Megemlékezéseket tartottak országszerte a zalaszentbalázsi gyerekgyilkosság áldozatának emlékére",
+      "summary": "Gyertyagyújtással, rövid beszédekkel emlékeztek a 9 éves kislányra.",
+      "date": "2027-01-01T19:01:56.000Z",
+      "url": "https://444.hu/2027/01/01/megemlekezeseket-tartottak-orszagszerte-a-zalaszentbalazsi-gyerekgyilkossag-aldozatanak-emlekere?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "megemlékezés",
+        "rasszista indíték",
+        "zalaszentbalázs",
+        "gyermekgyilkosság"
+      ],
+      "author": "Kaufmann Balázs",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8R3Sp2nqLHc129A1Qms.jpeg",
+      "imageAlt": "Megemlékezéseket tartottak országszerte a zalaszentbalázsi gyerekgyilkosság áldozatának emlékére",
+      "addedAt": "2027-01-02T02:45:28.125Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-megengedhetjuk-magunknak-nokent-az-oszulest-67e819",
+      "title": "Megengedhetjük magunknak nőként az őszülést?",
+      "summary": "Van, aki szerint ha büszkén viselheted az ősz hajadat nőként, az kiváltság, és ha munkát akarsz találni, az egyik első lépés, hogy veszel egy doboz hajfestéket. De egyre többen szállnak szembe a felfogással, hogy a szépséget a fiatalság határozza meg.",
+      "date": "2027-01-01T18:35:38.000Z",
+      "url": "https://444.hu/2027/01/01/megengedhetjuk-magunknak-nokent-az-oszulest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "őszülés",
+        "ősz",
+        "diszkrimináció",
+        "grey blending"
+      ],
+      "author": "Mészáros Juli",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/8QhMzzPT7Y481Uuzws.jpeg",
+      "imageAlt": "Megengedhetjük magunknak nőként az őszülést?",
+      "addedAt": "2027-01-02T02:45:28.125Z"
+    },
+    {
+      "slug": "budimpesta-2027-01-01-444-az-egyesult-kiralysagban-soha-nem-vehet-e0590d",
+      "title": "Az Egyesült Királyságban soha nem vehet dohánytermékeket az, aki 2008 után született",
+      "summary": "Hiába lett valaki ma 18 éves, nem fog cigarettát kapni.",
+      "date": "2027-01-01T18:15:08.000Z",
+      "url": "https://444.hu/2027/01/01/az-egyesult-kiralysagban-soha-nem-vehet-dohanytermekeket-az-aki-2008-utan-szuletett?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_syndication",
+      "source": "444",
+      "sourceName": "444",
+      "categories": [
+        "Egyesült Királyság",
+        "tilalom",
+        "generációs dohánytilalom",
+        "dohányzás"
+      ],
+      "author": "Kaufmann Balázs",
+      "theme": "drustvo",
+      "image": "https://assets.4cdn.hu/kraken/7vsFADcwt7YqcaQKs.jpeg",
+      "imageAlt": "Az Egyesült Királyságban soha nem vehet dohánytermékeket az, aki 2008 után született",
+      "addedAt": "2027-01-02T02:45:28.126Z"
+    },
     {
       "slug": "budimpesta-2027-01-01-telex-elgazolt-egy-embert-a-villamos-a-kossuth-b60bce",
       "title": "Elgázolt egy embert a villamos a Kossuth téren",

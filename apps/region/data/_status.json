@@ -1,11 +1,11 @@
 {
   "version": 1,
   "lastRun": {
-    "at": "2027-01-01T18:17:54.912Z",
+    "at": "2027-01-02T02:48:48.610Z",
     "channels": {
       "beograd": {
         "fetched": 23,
-        "total": 3764,
+        "total": 3787,
         "sourcesOk": 4,
         "sourcesTotal": 6,
         "corrupt": 0,
@@ -15,19 +15,20 @@
         ]
       },
       "budimpesta": {
-        "fetched": 27,
-        "total": 3685,
-        "sourcesOk": 5,
+        "fetched": 21,
+        "total": 3706,
+        "sourcesOk": 4,
         "sourcesTotal": 7,
         "corrupt": 0,
         "failed": [
+          "telex",
           "index",
           "mandiner"
         ]
       },
       "rim": {
         "fetched": 18,
-        "total": 2610,
+        "total": 2628,
         "sourcesOk": 5,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -38,18 +39,16 @@
         ]
       },
       "bukurest": {
-        "fetched": 34,
+        "fetched": 33,
         "total": 5000,
-        "sourcesOk": 6,
+        "sourcesOk": 7,
         "sourcesTotal": 7,
         "corrupt": 0,
-        "failed": [
-          "agerpres"
-        ]
+        "failed": []
       },
       "jakarta": {
         "fetched": 21,
-        "total": 3529,
+        "total": 3550,
         "sourcesOk": 4,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -61,8 +60,8 @@
         ]
       },
       "saopaulo": {
-        "fetched": 30,
-        "total": 4412,
+        "fetched": 29,
+        "total": 4441,
         "sourcesOk": 6,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -72,8 +71,8 @@
         ]
       },
       "singapur": {
-        "fetched": 10,
-        "total": 2125,
+        "fetched": 13,
+        "total": 2138,
         "sourcesOk": 3,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -86,8 +85,8 @@
         ]
       },
       "tokio": {
-        "fetched": 6,
-        "total": 3593,
+        "fetched": 28,
+        "total": 3621,
         "sourcesOk": 6,
         "sourcesTotal": 8,
         "corrupt": 0,
@@ -100,18 +99,18 @@
     "built": [
       {
         "channel": "beograd",
-        "pages": 3781,
-        "items": 3764
+        "pages": 3804,
+        "items": 3787
       },
       {
         "channel": "budimpesta",
-        "pages": 3703,
-        "items": 3685
+        "pages": 3724,
+        "items": 3706
       },
       {
         "channel": "rim",
-        "pages": 2628,
-        "items": 2610
+        "pages": 2646,
+        "items": 2628
       },
       {
         "channel": "bukurest",
@@ -120,23 +119,23 @@
       },
       {
         "channel": "jakarta",
-        "pages": 3548,
-        "items": 3529
+        "pages": 3569,
+        "items": 3550
       },
       {
         "channel": "saopaulo",
-        "pages": 4431,
-        "items": 4412
+        "pages": 4460,
+        "items": 4441
       },
       {
         "channel": "singapur",
-        "pages": 2141,
-        "items": 2125
+        "pages": 2154,
+        "items": 2138
       },
       {
         "channel": "tokio",
-        "pages": 3612,
-        "items": 3593
+        "pages": 3640,
+        "items": 3621
       }
     ],
     "env": {
@@ -144,6 +143,148 @@
     }
   },
   "runs": [
+    {
+      "at": "2027-01-02T02:48:48.610Z",
+      "channels": {
+        "beograd": {
+          "fetched": 23,
+          "total": 3787,
+          "sourcesOk": 4,
+          "sourcesTotal": 6,
+          "corrupt": 0,
+          "failed": [
+            "rts",
+            "b92"
+          ]
+        },
+        "budimpesta": {
+          "fetched": 21,
+          "total": 3706,
+          "sourcesOk": 4,
+          "sourcesTotal": 7,
+          "corrupt": 0,
+          "failed": [
+            "telex",
+            "index",
+            "mandiner"
+          ]
+        },
+        "rim": {
+          "fetched": 18,
+          "total": 2628,
+          "sourcesOk": 5,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "ilpost",
+            "fanpage",
+            "adnkronos"
+          ]
+        },
+        "bukurest": {
+          "fetched": 33,
+          "total": 5000,
+          "sourcesOk": 7,
+          "sourcesTotal": 7,
+          "corrupt": 0,
+          "failed": []
+        },
+        "jakarta": {
+          "fetched": 21,
+          "total": 3550,
+          "sourcesOk": 4,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "kompas",
+            "detik",
+            "tempo",
+            "kumparan"
+          ]
+        },
+        "saopaulo": {
+          "fetched": 29,
+          "total": 4441,
+          "sourcesOk": 6,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "estadao",
+            "valor"
+          ]
+        },
+        "singapur": {
+          "fetched": 13,
+          "total": 2138,
+          "sourcesOk": 3,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "mothership",
+            "today",
+            "onlinecitizen",
+            "zaobao",
+            "stworld"
+          ]
+        },
+        "tokio": {
+          "fetched": 28,
+          "total": 3621,
+          "sourcesOk": 6,
+          "sourcesTotal": 8,
+          "corrupt": 0,
+          "failed": [
+            "kyodo",
+            "nikkei"
+          ]
+        }
+      },
+      "built": [
+        {
+          "channel": "beograd",
+          "pages": 3804,
+          "items": 3787
+        },
+        {
+          "channel": "budimpesta",
+          "pages": 3724,
+          "items": 3706
+        },
+        {
+          "channel": "rim",
+          "pages": 2646,
+          "items": 2628
+        },
+        {
+          "channel": "bukurest",
+          "pages": 5020,
+          "items": 5000
+        },
+        {
+          "channel": "jakarta",
+          "pages": 3569,
+          "items": 3550
+        },
+        {
+          "channel": "saopaulo",
+          "pages": 4460,
+          "items": 4441
+        },
+        {
+          "channel": "singapur",
+          "pages": 2154,
+          "items": 2138
+        },
+        {
+          "channel": "tokio",
+          "pages": 3640,
+          "items": 3621
+        }
+      ],
+      "env": {
+        "node": "v22.24.0"
+      }
+    },
     {
       "at": "2027-01-01T18:17:54.912Z",
       "channels": {
@@ -5904,170 +6045,6 @@
           "channel": "tokio",
           "pages": 3059,
           "items": 3040
-        }
-      ],
-      "env": {
-        "node": "v22.23.5"
-      }
-    },
-    {
-      "at": "2026-12-09T06:38:15.551Z",
-      "channels": {
-        "zagreb": {
-          "fetched": 31,
-          "total": 5000,
-          "sourcesOk": 7,
-          "sourcesTotal": 7,
-          "corrupt": 0,
-          "failed": []
-        },
-        "sarajevo": {
-          "fetched": 17,
-          "total": 4628,
-          "sourcesOk": 6,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "oslobodjenje",
-            "hayat"
-          ]
-        },
-        "ljubljana": {
-          "fetched": 10,
-          "total": 4510,
-          "sourcesOk": 6,
-          "sourcesTotal": 13,
-          "corrupt": 0,
-          "failed": [
-            "sta",
-            "dnevnik",
-            "siol",
-            "mladina",
-            "zurnal24",
-            "primorske",
-            "staslo"
-          ]
-        },
-        "sofija": {
-          "fetched": 7,
-          "total": 3293,
-          "sourcesOk": 5,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "bta",
-            "novinite",
-            "btaen"
-          ]
-        },
-        "nairobi": {
-          "fetched": 1,
-          "total": 2012,
-          "sourcesOk": 3,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "star",
-            "businessdaily",
-            "citizen",
-            "kbc",
-            "eastafrican"
-          ]
-        },
-        "newyork": {
-          "fetched": 3,
-          "total": 2950,
-          "sourcesOk": 7,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "politico"
-          ]
-        },
-        "sydney": {
-          "fetched": 7,
-          "total": 2761,
-          "sourcesOk": 4,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "newscomau",
-            "afr",
-            "theaustralian",
-            "9news"
-          ]
-        },
-        "kairo": {
-          "fetched": 5,
-          "total": 1439,
-          "sourcesOk": 4,
-          "sourcesTotal": 9,
-          "corrupt": 0,
-          "failed": [
-            "youm7",
-            "almasryalyoum",
-            "aljazeera",
-            "ahram",
-            "ahramonline"
-          ]
-        },
-        "peking": {
-          "fetched": 8,
-          "total": 2460,
-          "sourcesOk": 6,
-          "sourcesTotal": 8,
-          "corrupt": 0,
-          "failed": [
-            "zaobaozh",
-            "chinadaily"
-          ]
-        }
-      },
-      "built": [
-        {
-          "channel": "zagreb",
-          "pages": 5020,
-          "items": 5000
-        },
-        {
-          "channel": "sarajevo",
-          "pages": 4648,
-          "items": 4628
-        },
-        {
-          "channel": "ljubljana",
-          "pages": 4532,
-          "items": 4510
-        },
-        {
-          "channel": "sofija",
-          "pages": 3312,
-          "items": 3293
-        },
-        {
-          "channel": "nairobi",
-          "pages": 2029,
-          "items": 2012
-        },
-        {
-          "channel": "newyork",
-          "pages": 2970,
-          "items": 2950
-        },
-        {
-          "channel": "sydney",
-          "pages": 2779,
-          "items": 2761
-        },
-        {
-          "channel": "kairo",
-          "pages": 1457,
-          "items": 1439
-        },
-        {
-          "channel": "peking",
-          "pages": 2479,
-          "items": 2460
         }
       ],
       "env": {
