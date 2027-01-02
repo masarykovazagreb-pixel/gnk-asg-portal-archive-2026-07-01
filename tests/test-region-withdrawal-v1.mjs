@@ -53,3 +53,37 @@ test('the publisher automation and both downstream builders retain the fail-clos
     assert.match(source,/isWithdrawnItem/);
   }
 });
+
+// The existing scoped privacy workflow executes this test file on the ordinary PR.
+// This fixture uses synthetic source rows only, not archived personal details.
+import { planDisplacedZagreb, writeArchiveAndActive } from '../apps/region/engine/preserve-zagreb-displaced-v1.mjs';
+import { mkdtempSync, writeFileSync, renameSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const archiveRow = id => ({slug:'zagreb-'+id,title:'Example '+id,date:'2026-12-01T10:00:00Z',url:'https://example.org/'+id,source:'example',sourceName:'Example'});
+const historical=archiveRow('historical'),displaced=archiveRow('displaced'),active=archiveRow('active'),newRow=archiveRow('new');
+const proposal={before:[active,displaced],after:[active,newRow],archive:{version:1,channel:'zagreb',items:[historical]},isWithdrawn:()=>false,
+  readExistingPage:slug=>`<link rel="canonical" href="https://gnk-asg.hr/kanal/zagreb/clanak/${slug}/">`,parsePage:()=>({item:displaced})};
+test('retention preserves only already-published displaced exact metadata, old archive unchanged',()=>{
+  const result=planDisplacedZagreb(proposal);
+  assert.deepEqual(result.items,[historical,displaced]);
+  assert.deepEqual(proposal.archive.items,[historical]);
+  assert.equal(result.items.some(x=>x.slug===newRow.slug),false);
+  for(const key of Object.keys(displaced)) assert.throws(()=>planDisplacedZagreb({...proposal,parsePage:()=>({item:{...displaced,[key]:key==='date'?'2026-12-01T10:00:00.000Z':'different'}})}));
+});
+test('retention fails closed for withdrawn, hidden, mismatched and missing canonical pages',()=>{
+  for(const target of [historical.slug,displaced.slug]) assert.throws(()=>planDisplacedZagreb({...proposal,isWithdrawn:r=>r.slug===target}));
+  assert.throws(()=>planDisplacedZagreb({...proposal,readExistingPage:()=>null}));
+  for(const content of ['noindex','noarchive','none']) assert.throws(()=>planDisplacedZagreb({...proposal,readExistingPage:s=>proposal.readExistingPage(s)+`<meta content="${content}" name="robots">`}));
+});
+test('retention rolls back archive if active replacement fails',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'region-retention-ci-'));
+  try {
+    const historicPath=join(dir,'archive.json'),activePath=join(dir,'active.json');
+    const oldArchive=JSON.stringify(proposal.archive),oldActive=JSON.stringify({items:proposal.before});
+    writeFileSync(historicPath,oldArchive);writeFileSync(activePath,oldActive);
+    assert.throws(()=>writeArchiveAndActive(historicPath,planDisplacedZagreb(proposal),activePath,{items:proposal.after},{rename:(a,b)=>{if(b===activePath)throw Error('fixture active failure');renameSync(a,b)}}));
+    assert.equal(readFileSync(historicPath,'utf8'),oldArchive);
+    assert.equal(readFileSync(activePath,'utf8'),oldActive);
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
