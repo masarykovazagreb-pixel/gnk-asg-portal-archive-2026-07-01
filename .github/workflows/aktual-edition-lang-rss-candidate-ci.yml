@@ -1,0 +1,50 @@
+name: Aktual edition RSS candidate CI
+on:
+  pull_request:
+    branches: [isolated/aktual-v10-edge]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'aktual-v10-edge/edition-rss.mjs'
+      - 'aktual-v10-edge/edition-rss.test.mjs'
+      - 'aktual-v10-edge/worker.js'
+      - 'aktual-v10-edge/assets/izdanja.json'
+      - 'aktual-v10-edge/assets/_next/static/chunks/0jgql-vm-3vht.js'
+      - '.github/workflows/aktual-edition-lang-rss-candidate-ci.yml'
+permissions:
+  contents: read
+jobs:
+  edition-rss-check:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm exact candidate SHA
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - name: Check SSR worker and RSS module syntax
+        run: |
+          node --check aktual-v10-edge/worker.js
+          node --check aktual-v10-edge/edition-rss.mjs
+      - name: Check country and language RSS, SSR metadata, and client rewriting
+        run: node --test aktual-v10-edge/edition-rss.test.mjs
+      - name: Validate rewritten client JavaScript syntax without deploying
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import {spawnSync} from 'node:child_process'
+          import {patchRssClient,oldRssChunk} from './aktual-v10-edge/edition-rss.mjs'
+          const original=readFileSync('./aktual-v10-edge/assets/_next/static/chunks/'+oldRssChunk,'utf8')
+          const patched=patchRssClient(original)
+          if(patched===null)throw Error('RSS client source drift')
+          const result=spawnSync(process.execPath,['--check','-'],{input:patched,stdio:['pipe','inherit','inherit']})
+          if(result.status!==0)throw Error('Rewritten RSS client syntax failed')
+          JS
